@@ -20,7 +20,8 @@ abstract class OverworldBiomeBuilderMixin {
 	private void lostchapters$splitSwamp(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, Climate.Parameter temperature,
 		Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset,
 		ResourceKey<Biome> second, CallbackInfo ci) {
-		if (second == Biomes.SWAMP) {
+		// Beim Erzeugen der Daten gibt es die Moor-Biome noch nicht.
+		if (second == Biomes.SWAMP && System.getProperty("fabric-api.datagen") == null) {
 			ModBiomes.splitSwamp(biomes, continentalness, erosion, weirdness, offset, second);
 			ci.cancel();
 		}

@@ -17,6 +17,15 @@
               "type": "minecraft:bat",
               "count": 8,
               "weight": 10
+            },
+            {
+              "type": "lostchapters:wisp",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 4
             }
           ],
           "creature": [
@@ -38,6 +47,24 @@
                 "max_inclusive": 5
               },
               "weight": 10
+            },
+            {
+              "type": "lostchapters:beaver",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 3
+              },
+              "weight": 12
+            },
+            {
+              "type": "lostchapters:bog_schrat",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 3
             }
           ],
           "monster": [
@@ -84,6 +111,15 @@
               "type": "minecraft:slime",
               "count": 1,
               "weight": 1
+            },
+            {
+              "type": "lostchapters:bog_body",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 25
             }
           ],
           "underground_water_creature": [

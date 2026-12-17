@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "lostchapters:crane_feather",
+    "S": "minecraft:stick",
+    "X": "minecraft:flint"
+  },
+  "pattern": [
+    "X",
+    "S",
+    "F"
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:arrow"
+  }
+}

@@ -18,6 +18,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
+		if ("mobs".equals(System.getProperty("lostchapters.test"))) {
+			mobs(context);
+			return;
+		}
 		if ("biomes".equals(System.getProperty("lostchapters.test"))) {
 			biomes(context);
 			return;
@@ -86,6 +90,56 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("biomes-result.txt"), result);
 		} catch (java.io.IOException e) {
 			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
+	private static final String[] ITEMS = {"alder_bark", "crane_feather", "beaver_pelt", "raw_crane", "cooked_crane", "raw_beaver", "cooked_beaver",
+		"crane_with_cranberry_sauce", "bog_stew", "wisp_ember", "wisp_in_a_bottle", "bronze_fibula", "schrat_root", "bog_boots",
+		"crane_spawn_egg", "beaver_spawn_egg", "wisp_spawn_egg", "bog_body_spawn_egg", "bog_schrat_spawn_egg"};
+
+	/** Stellt alle Moor-Mobs (ohne KI) in eine Reihe, dazu die neuen Items in Rahmen an einer Wand. */
+	private static void mobs(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			world.getServer().runOnServer(server -> {
+				run(server, "time set 6000");
+				run(server, "weather clear");
+				run(server, "gamerule doMobSpawning false");
+				run(server, "gamemode spectator @a");
+				run(server, "fill -4 " + (BASE - 1) + " -4 30 " + (BASE - 1) + " 20 lostchapters:peat");
+				run(server, "fill -4 " + BASE + " -4 30 " + (BASE + 12) + " 20 air");
+				String[] mobs = {"crane", "beaver", "wisp", "bog_body", "bog_schrat"};
+				for (int i = 0; i < mobs.length; i++) {
+					int y = mobs[i].equals("wisp") ? BASE + 1 : BASE;
+					run(server, "summon lostchapters:" + mobs[i] + " " + (i * 3 + 0.5) + " " + y + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				}
+				run(server, "summon lostchapters:crane 15.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[150f,0f]}");
+				run(server, "summon lostchapters:beaver 17.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[210f,0f]}");
+				run(server, "summon minecraft:zombie 20.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				run(server, "item replace entity @e[type=lostchapters:bog_body] armor.feet with lostchapters:bog_boots");
+				run(server, "fill -2 " + BASE + " 16 22 " + (BASE + 3) + " 16 lostchapters:peat_bricks");
+				for (int i = 0; i < ITEMS.length; i++) {
+					int x = i % 10, y = BASE + (i < 10 ? 2 : 1);
+					run(server, "summon item_frame " + x + " " + y + " 15 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + ITEMS[i] + "\",count:1}}");
+				}
+			});
+			context.waitTicks(80);
+			view(world, 7, 2, 0, 0, 12);
+			context.waitTicks(30);
+			context.takeScreenshot("mobs-1-front");
+			view(world, -4, 3, 3, -60, 18);
+			context.waitTicks(30);
+			context.takeScreenshot("mobs-2-side");
+			view(world, 10, 1, 2, 0, 5);
+			context.waitTicks(30);
+			context.takeScreenshot("mobs-3-close");
+			view(world, 4, 1, 8, 0, 8);
+			context.waitTicks(30);
+			context.takeScreenshot("mobs-4-items");
+			world.getServer().runOnServer(server -> run(server, "time set 18000"));
+			view(world, 7, 2, 0, 0, 12);
+			context.waitTicks(40);
+			context.takeScreenshot("mobs-5-night");
 		}
 	}
 

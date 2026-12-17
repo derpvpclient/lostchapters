@@ -11,6 +11,7 @@ public class LostChapters implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.init();
+		ModEntities.init();
 		ModItems.init();
 		ModSetup.init();
 		LOG.info("Lost Chapters geladen");

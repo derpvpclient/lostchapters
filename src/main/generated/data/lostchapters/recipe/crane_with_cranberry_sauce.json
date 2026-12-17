@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:cooked_crane",
+    "lostchapters:cranberries",
+    "lostchapters:cranberries",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "lostchapters:crane_with_cranberry_sauce"
+  }
+}

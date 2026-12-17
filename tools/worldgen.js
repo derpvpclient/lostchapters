@@ -146,3 +146,66 @@ for (const step of overworld.sequence) {
 }
 write('minecraft', 'worldgen/material_rule/overworld', overworld);
 console.log('Weltgenerierung geschrieben.');
+
+// ---------- Beute der Mobs ----------
+// Jeder Drop hat einen Zweck. Fleisch wird gebraten, wenn das Tier brennt oder die Waffe Verbrennung hat.
+const VANILLA_CHICKEN = JSON.parse(fs.readFileSync(path.join(__dirname, 'chicken_loot.json'), 'utf8'));
+function mobLoot(name, pools) {
+  write(NS, 'loot_table/entities/' + name, { type: 'minecraft:entity', pools, random_sequence: id('entities/' + name) });
+}
+const looting = VANILLA_CHICKEN.pools[0].entries[0].modifier[1];
+const smelt = VANILLA_CHICKEN.pools[1].entries[0].modifier[0];
+const drop = (item, min, max, cooked) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item, modifier: [
+  ...(cooked ? [smelt] : []),
+  { type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }, looting] }] });
+mobLoot('crane', [drop(id('crane_feather'), 1, 3), drop(id('raw_crane'), 1, 1, true)]);
+mobLoot('beaver', [drop(id('beaver_pelt'), 0, 1), drop(id('raw_beaver'), 1, 2, true), drop('minecraft:stick', 0, 2)]);
+write(NS, 'tags/item/crane_food', { values: ['minecraft:cod', 'minecraft:salmon', id('cranberries')] });
+write(NS, 'tags/item/beaver_food', { values: [id('alder_sapling'), id('alder_bark'), 'minecraft:sweet_berries'] });
+
+// Wo die Tiere leben.
+function addSpawn(biomeName, category, entry) {
+  const f = path.join(ROOT, NS, 'worldgen/biome/' + biomeName + '.json');
+  const b = JSON.parse(fs.readFileSync(f, 'utf8'));
+  b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category[category].push(entry);
+  fs.writeFileSync(f, JSON.stringify(b, null, 2) + '\n');
+}
+const group = (type, min, max, weight) => ({ type: id(type), count: { type: 'minecraft:uniform', min_inclusive: min, max_inclusive: max }, weight });
+addSpawn('raised_bog', 'creature', group('crane', 2, 4, 12));
+addSpawn('bog_lake', 'creature', group('crane', 2, 3, 10));
+addSpawn('bog_lake', 'creature', group('beaver', 1, 3, 10));
+addSpawn('alder_carr', 'creature', group('beaver', 2, 3, 12));
+console.log('Beute und Tiere geschrieben.');
+
+// ---------- Brauen ----------
+// Irrlichtglut braut wie eine goldene Karotte Nachtsicht, in allen drei Trankformen.
+const BREW = JSON.parse(fs.readFileSync(path.join(__dirname, 'brew_template.json'), 'utf8'));
+for (const form of ['potion', 'splash_potion', 'lingering_potion']) {
+  const r = JSON.parse(JSON.stringify(BREW).replaceAll('minecraft:potion"', 'minecraft:' + form + '"'));
+  r.reagent = { item: id('wisp_ember') };
+  write(NS, 'recipe/brewing/' + form + '_awkward_wisp_ember', r);
+}
+console.log('Braurezepte geschrieben.');
+
+// ---------- Irrlichter ----------
+mobLoot('wisp', [drop(id('wisp_ember'), 1, 2)]);
+for (const b of ['raised_bog', 'bog_lake', 'alder_carr']) addSpawn(b, 'ambient', group('wisp', 1, 3, b === 'alder_carr' ? 4 : 8));
+write(NS, 'tags/worldgen/structure/wisp_treasure', { values: ['#minecraft:on_treasure_maps', '#minecraft:ruined_portal', '#minecraft:abandoned_camp', '#minecraft:shipwreck'] });
+console.log('Irrlichter geschrieben.');
+
+// ---------- Moorleiche, Moorschrat, Moorstiefel ----------
+const rare = (item, chance, bonus) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item }], conditions: [
+  { type: 'minecraft:killed_by_player' },
+  { type: 'minecraft:random_chance_with_enchanted_bonus', enchantment: 'minecraft:looting', unenchanted_chance: chance,
+    enchanted_chance: { type: 'minecraft:linear', base: chance + bonus, per_level_above_first: bonus } }] });
+mobLoot('bog_body', [drop('minecraft:rotten_flesh', 0, 2), drop(id('peat'), 0, 2), rare(id('bog_amber'), 0.25, 0.05), rare(id('bronze_fibula'), 0.04, 0.02)]);
+mobLoot('bog_schrat', [drop(id('sphagnum_moss'), 1, 3), drop(id('schrat_root'), 1, 1)]);
+for (const b of ['raised_bog', 'bog_lake']) addSpawn(b, 'monster', group('bog_body', 1, 2, 60));
+addSpawn('alder_carr', 'monster', group('bog_body', 1, 1, 25));
+addSpawn('raised_bog', 'creature', group('bog_schrat', 1, 1, 2));
+addSpawn('alder_carr', 'creature', group('bog_schrat', 1, 1, 3));
+write(NS, 'tags/item/repairs_bog_boots', { values: [id('beaver_pelt')] });
+for (const t of ['foot_armor', 'enchantable/foot_armor', 'enchantable/armor', 'enchantable/equippable', 'enchantable/durability', 'enchantable/vanishing']) {
+  write('minecraft', 'tags/item/' + t, { replace: false, values: [id('bog_boots')] });
+}
+console.log('Moorleiche und Moorschrat geschrieben.');

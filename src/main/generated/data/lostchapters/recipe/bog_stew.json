@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:cooked_beaver",
+    "minecraft:brown_mushroom",
+    "lostchapters:cranberries",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "lostchapters:bog_stew"
+  }
+}

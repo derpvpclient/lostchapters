@@ -1,5 +1,6 @@
 package de.derpvpclient.lostchapters.datagen;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import de.derpvpclient.lostchapters.ModItems;
 import de.derpvpclient.lostchapters.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -23,6 +24,6 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 			BlockItemTags.SAPLINGS, BlockItemTags.STAIRS, BlockItemTags.SLABS, BlockItemTags.WALLS, BlockItemTags.DIRT}) {
 			copy(id);
 		}
-		builder(ModTags.PREVENTS_SINKING);
+		builder(ModTags.PREVENTS_SINKING).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.ModItems.BOG_BOOTS).orElseThrow());
 	}
 }

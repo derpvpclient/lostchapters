@@ -61,6 +61,8 @@ public final class ModSetup {
 				BlockState next = stripped.defaultBlockState().setValue(RotatedPillarBlock.AXIS, state.getValue(RotatedPillarBlock.AXIS));
 				level.setBlock(pos, next, Block.UPDATE_ALL_IMMEDIATE);
 				level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, next));
+				// Erlenrinde: zum Zähmen von Bibern.
+				Block.popResourceFromFace(level, pos, hit.getDirection(), new ItemStack(ModItems.ALDER_BARK));
 				stack.hurtAndBreak(1, player, hand == net.minecraft.world.InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 			}
 			return InteractionResult.SUCCESS;

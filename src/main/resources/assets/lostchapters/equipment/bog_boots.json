@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "lostchapters:bog_boots"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "lostchapters:bog_boots"
+      }
+    ]
+  }
+}

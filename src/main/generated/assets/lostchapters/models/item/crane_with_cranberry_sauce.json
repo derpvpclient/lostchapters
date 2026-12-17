@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lostchapters:item/crane_with_cranberry_sauce"
+  }
+}

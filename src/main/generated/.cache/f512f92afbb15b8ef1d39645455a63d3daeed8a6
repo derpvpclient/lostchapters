@@ -1,6 +1,6 @@
 // 26.4	-999999999-01-01T00:00:00	Lost Chapters/Tags for minecraft:item
 efe06bea430d2b70cdde8a220416328b6fdd4508 data/lostchapters/tags/item/alder_logs.json
-35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/lostchapters/tags/item/prevents_sinking.json
+8087487b033ff1fc2ccb48d3317d1c21d27afd30 data/lostchapters/tags/item/prevents_sinking.json
 1f83b4052f65c44f4572f91349aae206d6af6718 data/minecraft/tags/item/dirt.json
 5024b768858f13c39a308efe9dedfcc8a4756d54 data/minecraft/tags/item/fence_gates.json
 2e46fd6a9cc7ec03c260a4e5eac5ad2609e7660f data/minecraft/tags/item/hanging_signs.json

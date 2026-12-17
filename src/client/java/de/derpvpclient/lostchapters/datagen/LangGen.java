@@ -76,6 +76,30 @@ public final class LangGen {
 			t.add(ModItems.BOG_AMBER, "Moorbernstein");
 			t.add(ModItems.CRANBERRIES, "Moosbeeren");
 			t.add(ModItems.CRANBERRY_PIE, "Moosbeerenkuchen");
+			t.add(ModItems.ALDER_BARK, "Erlenrinde");
+			t.add(ModItems.CRANE_FEATHER, "Kranichfeder");
+			t.add(ModItems.BEAVER_PELT, "Biberfell");
+			t.add(ModItems.RAW_CRANE, "Rohes Kranichfleisch");
+			t.add(ModItems.COOKED_CRANE, "Gebratenes Kranichfleisch");
+			t.add(ModItems.RAW_BEAVER, "Rohes Biberfleisch");
+			t.add(ModItems.COOKED_BEAVER, "Gebratenes Biberfleisch");
+			t.add(ModItems.CRANE_WITH_CRANBERRY_SAUCE, "Kranich mit Moosbeerensoße");
+			t.add(ModItems.BOG_STEW, "Moor-Eintopf");
+			t.add(ModItems.WISP_EMBER, "Irrlichtglut");
+			t.add(ModItems.BRONZE_FIBULA, "Bronzefibel");
+			t.add(ModItems.SCHRAT_ROOT, "Schratwurzel");
+			t.add(ModItems.BOG_BOOTS, "Moorstiefel");
+			t.add(ModItems.BOG_BODY_SPAWN_EGG, "Moorleichen-Spawn-Ei");
+			t.add(ModItems.BOG_SCHRAT_SPAWN_EGG, "Moorschrat-Spawn-Ei");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_BODY, "Moorleiche");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_SCHRAT, "Moorschrat");
+			t.add(ModItems.WISP_IN_A_BOTTLE, "Irrlicht in der Flasche");
+			t.add(ModItems.WISP_SPAWN_EGG, "Irrlicht-Spawn-Ei");
+			t.add(de.derpvpclient.lostchapters.ModEntities.WISP, "Irrlicht");
+			t.add(ModItems.CRANE_SPAWN_EGG, "Kranich-Spawn-Ei");
+			t.add(ModItems.BEAVER_SPAWN_EGG, "Biber-Spawn-Ei");
+			t.add(de.derpvpclient.lostchapters.ModEntities.CRANE, "Kranich");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BEAVER, "Biber");
 		}
 	}
 
@@ -167,6 +191,30 @@ public final class LangGen {
 			t.add(ModItems.BOG_AMBER, "Bog Amber");
 			t.add(ModItems.CRANBERRIES, "Cranberries");
 			t.add(ModItems.CRANBERRY_PIE, "Cranberry Pie");
+			t.add(ModItems.ALDER_BARK, "Alder Bark");
+			t.add(ModItems.CRANE_FEATHER, "Crane Feather");
+			t.add(ModItems.BEAVER_PELT, "Beaver Pelt");
+			t.add(ModItems.RAW_CRANE, "Raw Crane");
+			t.add(ModItems.COOKED_CRANE, "Cooked Crane");
+			t.add(ModItems.RAW_BEAVER, "Raw Beaver");
+			t.add(ModItems.COOKED_BEAVER, "Cooked Beaver");
+			t.add(ModItems.CRANE_WITH_CRANBERRY_SAUCE, "Crane with Cranberry Sauce");
+			t.add(ModItems.BOG_STEW, "Bog Stew");
+			t.add(ModItems.WISP_EMBER, "Wisp Ember");
+			t.add(ModItems.BRONZE_FIBULA, "Bronze Fibula");
+			t.add(ModItems.SCHRAT_ROOT, "Schrat Root");
+			t.add(ModItems.BOG_BOOTS, "Bog Boots");
+			t.add(ModItems.BOG_BODY_SPAWN_EGG, "Bog Body Spawn Egg");
+			t.add(ModItems.BOG_SCHRAT_SPAWN_EGG, "Bog Schrat Spawn Egg");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_BODY, "Bog Body");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_SCHRAT, "Bog Schrat");
+			t.add(ModItems.WISP_IN_A_BOTTLE, "Wisp in a Bottle");
+			t.add(ModItems.WISP_SPAWN_EGG, "Wisp Spawn Egg");
+			t.add(de.derpvpclient.lostchapters.ModEntities.WISP, "Wisp");
+			t.add(ModItems.CRANE_SPAWN_EGG, "Crane Spawn Egg");
+			t.add(ModItems.BEAVER_SPAWN_EGG, "Beaver Spawn Egg");
+			t.add(de.derpvpclient.lostchapters.ModEntities.CRANE, "Crane");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BEAVER, "Beaver");
 		}
 	}
 }

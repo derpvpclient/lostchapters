@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crane_feather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:crane_feather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:arrows_from_crane_feather"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crane_feather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:arrows_from_crane_feather"
+    ]
+  }
+}

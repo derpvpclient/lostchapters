@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lostchapters:item/wisp_in_a_bottle_fast"
+  }
+}
