@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "lostchapters:block/bog_altar_bottom",
+    "side": "lostchapters:block/bog_altar_side",
+    "top": "lostchapters:block/bog_altar_top"
+  }
+}

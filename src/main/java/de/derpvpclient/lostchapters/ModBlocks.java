@@ -120,6 +120,8 @@ public final class ModBlocks {
 	public static final Block AMBER_BLOCK = register("amber_block", TransparentBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1.5f).sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion().lightLevel(s -> 6));
 	public static final Block AMBER_LANTERN = register("amber_lantern", LanternBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).forceSolidOn().strength(3.5f).sound(BlockSoundSets.LANTERN).lightLevel(s -> 15).noOcclusion().pushReaction(PushReaction.POPPED));
 	public static final Block BEAVER_DAM = register("beaver_dam", RotatedPillarBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(BlockSoundSets.WOOD).ignitedByLava(), FUEL_WOOD);
+	public static final Block BOG_ALTAR = register("bog_altar", de.derpvpclient.lostchapters.block.BogAltarBlock::new,
+		bricks().strength(25.0f, 1200.0f).lightLevel(s -> 7), p -> p.rarity(net.minecraft.world.item.Rarity.RARE));
 
 	// --- Eigenschaften ---
 	private static BlockBehaviour.Properties wood(MapColor color) {

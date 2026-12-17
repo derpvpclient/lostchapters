@@ -27,5 +27,6 @@ public class LostChaptersClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(BogSchratRenderer.LAYER, BogSchratModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_SCHRAT, BogSchratRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_BODY, BogBodyRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_WARDEN, de.derpvpclient.lostchapters.client.render.BogWardenRenderer::new);
 	}
 }

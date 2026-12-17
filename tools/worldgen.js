@@ -209,3 +209,77 @@ for (const t of ['foot_armor', 'enchantable/foot_armor', 'enchantable/armor', 'e
   write('minecraft', 'tags/item/' + t, { replace: false, values: [id('bog_boots')] });
 }
 console.log('Moorleiche und Moorschrat geschrieben.');
+
+// ---------- Schritt 3: Bauwerke, Schätze, Boss ----------
+const item = (name, weight, min, max, extra) => {
+  const e = { type: 'minecraft:item', name: name.includes(':') ? name : id(name), weight };
+  const mods = [];
+  if (min !== undefined) mods.push({ type: 'minecraft:set_count', count: min === max ? min : { type: 'minecraft:uniform', min, max } });
+  if (extra) mods.push(extra);
+  if (mods.length) e.modifier = mods;
+  return e;
+};
+const enchanted = { type: 'minecraft:enchant_randomly', options: '#minecraft:on_random_loot' };
+const pool = (rolls, entries) => ({ rolls, entries });
+const range = (min, max) => ({ type: 'minecraft:uniform', min, max });
+function chest(name, pools) {
+  write(NS, 'loot_table/chests/' + name, { type: 'minecraft:chest', pools, random_sequence: id('chests/' + name) });
+}
+// Hünengrab: Grabbeigaben aus der Bronzezeit.
+chest('barrow', [
+  pool(1, [item('bronze_fibula', 1, 1, 1)]),
+  pool(range(3, 6), [
+    item('bog_amber', 20, 1, 4), item('minecraft:gold_nugget', 15, 3, 9), item('minecraft:copper_ingot', 15, 2, 6),
+    item('minecraft:bone', 12, 1, 4), item('minecraft:raw_gold', 6, 1, 3), item('wisp_ember', 8, 1, 2),
+    item('minecraft:golden_sword', 5, 1, 1, enchanted), item('minecraft:golden_axe', 4, 1, 1, enchanted),
+    item('minecraft:golden_helmet', 3, 1, 1, enchanted), item('minecraft:emerald', 6, 1, 3), item('minecraft:name_tag', 2, 1, 1)]),
+]);
+// Moorkloster: Vorräte und Wissen der Mönche.
+chest('monastery', [
+  pool(range(4, 8), [
+    item('minecraft:book', 15, 1, 3), item('minecraft:paper', 15, 2, 6), item('minecraft:candle', 10, 1, 3),
+    item('cranberries', 15, 3, 8), item('cranberry_pie', 8, 1, 2), item('bog_stew', 5, 1, 1),
+    item('minecraft:glass_bottle', 10, 1, 4), item('wisp_ember', 8, 1, 3), item('minecraft:brewing_stand', 2, 1, 1),
+    item('bog_amber', 10, 1, 3), item('minecraft:emerald', 6, 1, 4)]),
+  pool(1, [item('minecraft:book', 6, 1, 1, enchanted), item('bronze_fibula', 2, 1, 1),
+    item('wisp_in_a_bottle', 2, 1, 1), item('minecraft:golden_apple', 2, 1, 1), item('minecraft:experience_bottle', 4, 2, 5)]),
+]);
+// Bohlenweg: was Reisende verloren haben.
+chest('boardwalk', [
+  pool(range(2, 5), [
+    item('minecraft:bread', 15, 1, 3), item('cooked_crane', 10, 1, 2), item('minecraft:torch', 10, 2, 6),
+    item('minecraft:stick', 10, 2, 6), item('alder_bark', 10, 1, 4), item('minecraft:iron_nugget', 10, 2, 7),
+    item('minecraft:glass_bottle', 8, 1, 2), item('bog_boots', 2, 1, 1), item('minecraft:map', 3, 1, 1)]),
+]);
+write(NS, 'loot_table/archaeology/barrow', { type: 'minecraft:archaeology', pools: [pool(1, [
+  item('bog_amber', 6), item('bronze_fibula', 2), item('minecraft:gold_nugget', 5), item('minecraft:bone', 5),
+  item('minecraft:copper_ingot', 4), item('peat', 4), item('minecraft:emerald', 2)])], random_sequence: id('archaeology/barrow') });
+mobLoot('bog_warden', [
+  pool(1, [item('heart_of_the_bog', 1)]),
+  pool(1, [item('bog_amber', 1, 6, 12)]),
+  pool(1, [item('schrat_root', 1, 3, 6)]),
+  pool(1, [item('bronze_fibula', 1, 0, 2)]),
+]);
+
+// Bauwerke. Jedes besteht aus einer Vorlage (structure/<name>.nbt), gebaut vom Spieltest "structures".
+// sink = wie viele Blöcke die Vorlage unter die Oberfläche reicht.
+const STRUCTURES = [
+  { name: 'barrow', biomes: ['raised_bog', 'bog_lake'], sink: 7, spacing: 24, separation: 8, salt: 51837201, adapt: 'beard_thin' },
+  { name: 'boardwalk', biomes: ['raised_bog', 'bog_lake', 'alder_carr'], sink: 5, spacing: 14, separation: 5, salt: 51837202, adapt: 'none' },
+  { name: 'monastery', biomes: ['raised_bog', 'alder_carr'], sink: 4, spacing: 40, separation: 14, salt: 51837203, adapt: 'beard_box' },
+];
+for (const s of STRUCTURES) {
+  write(NS, 'tags/worldgen/biome/has_structure/' + s.name, { values: s.biomes.map(id) });
+  write(NS, 'worldgen/template_pool/' + s.name, { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+    element_type: 'minecraft:single_pool_element', location: id(s.name), processors: { processors: [] }, projection: 'rigid' } }] });
+  write(NS, 'worldgen/structure/' + s.name, {
+    type: 'minecraft:jigsaw', biomes: '#' + id('has_structure/' + s.name), max_distance_from_center: 80,
+    project_start_to_heightmap: 'WORLD_SURFACE_WG', size: 1, spawn_overrides: {}, start_height: { absolute: -s.sink },
+    start_pool: id(s.name), step: 'surface_structures', terrain_adaptation: s.adapt, use_expansion_hack: false });
+  write(NS, 'worldgen/structure_set/' + s.name, { structures: [{ structure: id(s.name), weight: 1 }],
+    placement: { type: 'minecraft:random_spread', spacing: s.spacing, separation: s.separation, salt: s.salt } });
+}
+// Das Irrlicht aus der Flasche führt zu Hünengräbern und zum Kloster (und den alten Vanilla-Schätzen).
+write(NS, 'tags/worldgen/structure/wisp_treasure', { values: [id('barrow'), id('monastery'),
+  '#minecraft:on_treasure_maps', '#minecraft:ruined_portal', '#minecraft:abandoned_camp', '#minecraft:shipwreck'] });
+console.log('Bauwerke und Schätze geschrieben.');

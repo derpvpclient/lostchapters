@@ -31,6 +31,7 @@ public class BogSoilBlock extends Block {
 	public static boolean holdsUp(Entity entity) {
 		if (!(entity instanceof LivingEntity living)) return true;
 		if (living.getItemBySlot(EquipmentSlot.FEET).is(ModTags.PREVENTS_SINKING)) return true;
+		if (living.getItemBySlot(EquipmentSlot.OFFHAND).is(de.derpvpclient.lostchapters.ModItems.HEART_OF_THE_BOG)) return true;
 		if (living.isSpectator()) return true;
 		// Wer sich bewegt oder springt, bleibt oben.
 		Vec3 motion = entity.getDeltaMovement();

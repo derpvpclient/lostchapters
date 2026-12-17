@@ -32,7 +32,7 @@ public class BlockLootGen extends FabricBlockLootSubProvider {
 			ModBlocks.PEAT, ModBlocks.DRIED_PEAT, ModBlocks.PEAT_BRICKS, ModBlocks.PEAT_BRICK_STAIRS, ModBlocks.PEAT_BRICK_WALL,
 			ModBlocks.CRACKED_PEAT_BRICKS, ModBlocks.CHISELED_PEAT_BRICKS, ModBlocks.MOSSY_PEAT_BRICKS, ModBlocks.MOSSY_PEAT_BRICK_STAIRS,
 			ModBlocks.MOSSY_PEAT_BRICK_WALL, ModBlocks.BOG_SOIL, ModBlocks.SPHAGNUM_MOSS, ModBlocks.WET_SPHAGNUM_MOSS, ModBlocks.SUNDEW,
-			ModBlocks.AMBER_BLOCK, ModBlocks.AMBER_LANTERN, ModBlocks.BEAVER_DAM}) {
+			ModBlocks.AMBER_BLOCK, ModBlocks.AMBER_LANTERN, ModBlocks.BEAVER_DAM, ModBlocks.BOG_ALTAR}) {
 			dropSelf(b);
 		}
 		for (Block b : new Block[] {ModBlocks.ALDER_SLAB, ModBlocks.PEAT_BRICK_SLAB, ModBlocks.MOSSY_PEAT_BRICK_SLAB}) add(b, createSlabItemTable(b));

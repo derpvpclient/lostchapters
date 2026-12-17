@@ -60,6 +60,12 @@ public final class LangGen {
 			t.add(MOSSY_PEAT_BRICK_WALL, "Bemooste Torfziegelmauer");
 			t.add(SUSPICIOUS_PEAT, "Seltsamer Torf");
 			t.add(BOG_SOIL, "Moorboden");
+			t.add(BOG_ALTAR, "Moor-Altar");
+			t.add("block.lostchapters.bog_altar.awake", "Der Moorwächter erwacht!");
+			t.add("block.lostchapters.bog_altar.busy", "Der Moorwächter ist schon wach.");
+			t.add(ModItems.HEART_OF_THE_BOG, "Herz des Moores");
+			t.add(ModItems.BOG_WARDEN_SPAWN_EGG, "Moorwächter-Spawn-Ei");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN, "Moorwächter");
 			t.add(SPHAGNUM_MOSS, "Torfmoos");
 			t.add(WET_SPHAGNUM_MOSS, "Nasses Torfmoos");
 			t.add(COTTON_GRASS, "Wollgras");
@@ -175,6 +181,12 @@ public final class LangGen {
 			t.add(MOSSY_PEAT_BRICK_WALL, "Mossy Peat Brick Wall");
 			t.add(SUSPICIOUS_PEAT, "Suspicious Peat");
 			t.add(BOG_SOIL, "Bog Soil");
+			t.add(BOG_ALTAR, "Bog Altar");
+			t.add("block.lostchapters.bog_altar.awake", "The Bog Warden awakens!");
+			t.add("block.lostchapters.bog_altar.busy", "The Bog Warden is already awake.");
+			t.add(ModItems.HEART_OF_THE_BOG, "Heart of the Bog");
+			t.add(ModItems.BOG_WARDEN_SPAWN_EGG, "Bog Warden Spawn Egg");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN, "Bog Warden");
 			t.add(SPHAGNUM_MOSS, "Sphagnum Moss");
 			t.add(WET_SPHAGNUM_MOSS, "Wet Sphagnum Moss");
 			t.add(COTTON_GRASS, "Cotton Grass");

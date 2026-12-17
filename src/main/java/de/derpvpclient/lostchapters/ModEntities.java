@@ -4,6 +4,7 @@ import de.derpvpclient.lostchapters.entity.Beaver;
 import de.derpvpclient.lostchapters.entity.Crane;
 import de.derpvpclient.lostchapters.entity.Wisp;
 import de.derpvpclient.lostchapters.entity.BogBody;
+import de.derpvpclient.lostchapters.entity.BogWarden;
 import de.derpvpclient.lostchapters.entity.BogSchrat;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -26,6 +27,8 @@ public final class ModEntities {
 		EntityType.Builder.of(BogBody::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.74F).clientTrackingRange(8));
 	public static final EntityType<BogSchrat> BOG_SCHRAT = register("bog_schrat",
 		EntityType.Builder.of(BogSchrat::new, MobCategory.CREATURE).sized(1.0F, 2.2F).eyeHeight(1.9F).clientTrackingRange(10));
+	public static final EntityType<BogWarden> BOG_WARDEN = register("bog_warden",
+		EntityType.Builder.of(BogWarden::new, MobCategory.MONSTER).sized(1.6F, 3.5F).eyeHeight(3.0F).fireImmune().clientTrackingRange(12));
 	public static final EntityType<Wisp> WISP = register("wisp",
 		EntityType.Builder.of(Wisp::new, MobCategory.AMBIENT).sized(0.4F, 0.4F).eyeHeight(0.2F).fireImmune().clientTrackingRange(10));
 
@@ -39,6 +42,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(BEAVER, Beaver.createAttributes());
 		FabricDefaultAttributeRegistry.register(WISP, Wisp.createAttributes());
 		FabricDefaultAttributeRegistry.register(BOG_BODY, BogBody.createAttributes());
+		FabricDefaultAttributeRegistry.register(BOG_WARDEN, BogWarden.createAttributes());
 		FabricDefaultAttributeRegistry.register(BOG_SCHRAT, BogSchrat.createAttributes());
 		net.minecraft.world.entity.SpawnPlacements.register(BOG_BODY, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
 			net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkMonsterSpawnRules);

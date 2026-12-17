@@ -18,6 +18,27 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
+		if ("places".equals(System.getProperty("lostchapters.test"))) {
+			places(context);
+			return;
+		}
+		if ("structures".equals(System.getProperty("lostchapters.test"))) {
+			try (TestSingleplayerContext world = context.worldBuilder().create()) {
+				context.waitTicks(40);
+				world.getServer().runOnServer(server -> {
+					run(server, "gamerule doMobSpawning false");
+					run(server, "forceload add 0 0 120 40");
+				});
+				context.waitTicks(40);
+				world.getServer().runOnServer(server -> {
+					StructureBuilder.barrow(server, new BlockPos(0, -40, 0));
+					StructureBuilder.boardwalk(server, new BlockPos(30, -40, 0));
+					StructureBuilder.monastery(server, new BlockPos(50, -40, 0));
+				});
+				context.waitTicks(20);
+			}
+			return;
+		}
 		if ("mobs".equals(System.getProperty("lostchapters.test"))) {
 			mobs(context);
 			return;
@@ -54,6 +75,67 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			context.getInput().pressMouse(0);
 			context.waitTicks(10);
 			context.takeScreenshot("modmenu-2-entry");
+		}
+	}
+
+	/** Sucht in einer normalen Welt jedes neue Bauwerk, fliegt hin und macht Bilder von außen (und beim Grab von innen). */
+	private static void places(ClientGameTestContext context) {
+		StringBuilder result = new StringBuilder();
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
+			context.waitTicks(100);
+			world.getServer().runOnServer(server -> {
+				run(server, "time set 6000");
+				run(server, "gamerule doDaylightCycle false");
+				run(server, "weather clear");
+				run(server, "gamemode spectator @a");
+			});
+			for (String name : new String[] {"monastery", "barrow", "boardwalk"}) {
+				var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", name));
+				net.minecraft.world.level.levelgen.structure.BoundingBox box = world.getServer().computeOnServer(server -> {
+					var level = server.overworld();
+					var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getOrThrow(key);
+					BlockPos found = level.findNearestMapStructure(net.minecraft.core.HolderSet.direct(holder), BlockPos.ZERO, 200, false);
+					if (found == null) return null;
+					var start = level.structureManager().getStartForStructure(holder.value(), level.getChunk(found));
+					return start == null || start.getPieces().isEmpty() ? null : start.getPieces().get(0).getBoundingBox();
+				});
+				result.append(name).append(": ").append(box).append('\n');
+				if (box == null) continue;
+				var c = box.getCenter();
+				world.getServer().runOnServer(server -> run(server, "tp @a " + (c.getX() + 0.5) + " " + (box.maxY() + 4) + " " + (box.maxZ() + 10) + " 180 25"));
+				context.waitTicks(200);
+				context.takeScreenshot("place-" + name + "-1");
+				world.getServer().runOnServer(server -> run(server, "tp @a " + (box.minX() - 8) + " " + (box.maxY() + 8) + " " + (box.minZ() - 8) + " -45 35"));
+				context.waitTicks(60);
+				context.takeScreenshot("place-" + name + "-2");
+				if (name.equals("barrow")) {
+					world.getServer().runOnServer(server -> {
+						BlockPos skull = findBlock(server, box, "skeleton_skull");
+						if (skull != null) run(server, "tp @a " + (skull.getX() + 0.5) + " " + (skull.getY() + 2.2) + " " + (skull.getZ() + 0.5) + " 0 75");
+					});
+					context.waitTicks(40);
+					context.takeScreenshot("place-barrow-inside");
+				}
+				if (name.equals("monastery")) {
+					world.getServer().runOnServer(server -> {
+						run(server, "difficulty peaceful");
+						run(server, "difficulty normal");
+						BlockPos altar = findBlock(server, box, "bog_altar");
+						if (altar != null) {
+							run(server, "summon lostchapters:bog_warden " + (altar.getX() + 0.5) + " " + (altar.getY() + 1) + " " + (altar.getZ() + 0.5) + " {NoAI:1b,Rotation:[0f,0f]}");
+							run(server, "tp @a " + (altar.getX() + 0.5) + " " + (altar.getY() + 4) + " " + (altar.getZ() + 9.5) + " 180 15");
+						}
+					});
+					context.waitTicks(40);
+					context.takeScreenshot("place-monastery-boss");
+					world.getServer().runOnServer(server -> run(server, "kill @e[type=lostchapters:bog_warden]"));
+				}
+			}
+		}
+		try {
+			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("places-result.txt"), result);
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
 		}
 	}
 
@@ -141,6 +223,14 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			context.takeScreenshot("mobs-5-night");
 		}
+	}
+
+	private static BlockPos findBlock(MinecraftServer server, net.minecraft.world.level.levelgen.structure.BoundingBox box, String path) {
+		var level = server.overworld();
+		for (BlockPos p : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+			if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock()).getPath().equals(path)) return p.immutable();
+		}
+		return null;
 	}
 
 	private static void view(TestSingleplayerContext world, int x, int y, int z, float yaw, float pitch) {
