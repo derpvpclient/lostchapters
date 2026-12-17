@@ -1,0 +1,18 @@
+package de.derpvpclient.lostchapters;
+
+import net.fabricmc.api.ModInitializer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class LostChapters implements ModInitializer {
+	public static final String MOD_ID = "lostchapters";
+	public static final Logger LOG = LoggerFactory.getLogger("Lost Chapters");
+
+	@Override
+	public void onInitialize() {
+		ModBlocks.init();
+		ModItems.init();
+		ModSetup.init();
+		LOG.info("Lost Chapters geladen");
+	}
+}

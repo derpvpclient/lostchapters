@@ -1,0 +1,172 @@
+package de.derpvpclient.lostchapters.datagen;
+
+import static de.derpvpclient.lostchapters.ModBlocks.*;
+
+import de.derpvpclient.lostchapters.ModItems;
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderLookup;
+
+/** Alle Namen auf Deutsch und Englisch. Ein neuer Block oder ein neues Item braucht hier je eine Zeile. */
+public final class LangGen {
+	private LangGen() {}
+
+	public static class German extends FabricLanguageProvider {
+		public German(FabricPackOutput out, CompletableFuture<HolderLookup.Provider> reg) {
+			this(out, "de_de", reg);
+		}
+
+		protected German(FabricPackOutput out, String code, CompletableFuture<HolderLookup.Provider> reg) {
+			super(out, code, reg);
+		}
+
+		@Override
+		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
+			t.add("itemGroup.lostchapters.moor", "Lost Chapters: Das Moor");
+			t.add("modmenu.summaryTranslation.lostchapters", "Neue Kapitel für Minecraft, gebaut wie echte Updates.");
+			t.add("modmenu.descriptionTranslation.lostchapters", "Neue Kapitel für Minecraft, gebaut wie echte Updates. Jedes Kapitel bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n\u00a72\u2766 \u00a7fKapitel 1: Das Moor\n\u00a7a\u2714 \u00a7fHochmoor, Erlenbruch und Moorsee\u00a77, drei neue Biome\n\u00a76\u2726 \u00a7fIrrlichter, Kraniche und Biber\u00a77, dazu der Moorwächter\n\u00a7e\u2668 \u00a7fErlenholz, Torf und Bernstein\u00a77, Moosbeeren und Moorgerichte\n\u00a7b\u2604 \u00a7fHünengräber und ein vergessenes Moorkloster\n\n\u00a78Weitere Kapitel folgen.");
+			t.add("lostchapters.update.message", "v%s auf Modrinth und CurseForge");
+			t.add("lostchapters.update.message.curseforge", "v%s auf CurseForge und Modrinth");
+			t.add(ALDER_LOG, "Erlenstamm");
+			t.add(ALDER_WOOD, "Erlenholz");
+			t.add(STRIPPED_ALDER_LOG, "Entrindeter Erlenstamm");
+			t.add(STRIPPED_ALDER_WOOD, "Entrindetes Erlenholz");
+			t.add(ALDER_PLANKS, "Erlenholzbretter");
+			t.add(ALDER_STAIRS, "Erlenholztreppe");
+			t.add(ALDER_SLAB, "Erlenholzstufe");
+			t.add(ALDER_FENCE, "Erlenholzzaun");
+			t.add(ALDER_FENCE_GATE, "Erlenholzzauntor");
+			t.add(ALDER_DOOR, "Erlenholztür");
+			t.add(ALDER_TRAPDOOR, "Erlenholzfalltür");
+			t.add(ALDER_PRESSURE_PLATE, "Erlenholzdruckplatte");
+			t.add(ALDER_BUTTON, "Erlenholzknopf");
+			t.add(ALDER_SIGN, "Erlenholzschild");
+			t.add(ALDER_HANGING_SIGN, "Erlenholzhängeschild");
+			t.add(ALDER_LEAVES, "Erlenlaub");
+			t.add(ALDER_SAPLING, "Erlensetzling");
+			t.add(POTTED_ALDER_SAPLING, "Eingetopfter Erlensetzling");
+			t.add(PEAT, "Torf");
+			t.add(DRIED_PEAT, "Getrockneter Torf");
+			t.add(PEAT_BRICKS, "Torfziegel");
+			t.add(PEAT_BRICK_STAIRS, "Torfziegeltreppe");
+			t.add(PEAT_BRICK_SLAB, "Torfziegelstufe");
+			t.add(PEAT_BRICK_WALL, "Torfziegelmauer");
+			t.add(CRACKED_PEAT_BRICKS, "Rissige Torfziegel");
+			t.add(CHISELED_PEAT_BRICKS, "Gemeißelte Torfziegel");
+			t.add(MOSSY_PEAT_BRICKS, "Bemooste Torfziegel");
+			t.add(MOSSY_PEAT_BRICK_STAIRS, "Bemooste Torfziegeltreppe");
+			t.add(MOSSY_PEAT_BRICK_SLAB, "Bemooste Torfziegelstufe");
+			t.add(MOSSY_PEAT_BRICK_WALL, "Bemooste Torfziegelmauer");
+			t.add(SUSPICIOUS_PEAT, "Seltsamer Torf");
+			t.add(BOG_SOIL, "Moorboden");
+			t.add(SPHAGNUM_MOSS, "Torfmoos");
+			t.add(WET_SPHAGNUM_MOSS, "Nasses Torfmoos");
+			t.add(COTTON_GRASS, "Wollgras");
+			t.add(SUNDEW, "Sonnentau");
+			t.add(CRANBERRY_BUSH, "Moosbeerenstrauch");
+			t.add(BOG_IRON_ORE, "Raseneisenerz");
+			t.add(AMBER_BLOCK, "Bernsteinblock");
+			t.add(AMBER_LANTERN, "Bernsteinlaterne");
+			t.add(BEAVER_DAM, "Biberdamm");
+			t.add("biome.lostchapters.raised_bog", "Hochmoor");
+			t.add("biome.lostchapters.alder_carr", "Erlenbruch");
+			t.add("biome.lostchapters.bog_lake", "Moorsee");
+		t.add(ModItems.PEAT_BRICK, "Torfziegelstein");
+			t.add(ModItems.BOG_AMBER, "Moorbernstein");
+			t.add(ModItems.CRANBERRIES, "Moosbeeren");
+			t.add(ModItems.CRANBERRY_PIE, "Moosbeerenkuchen");
+		}
+	}
+
+	public static class Austrian extends German {
+		public Austrian(FabricPackOutput out, CompletableFuture<HolderLookup.Provider> reg) {
+			super(out, "de_at", reg);
+		}
+	}
+
+	/** Schweizer Schreibweise: ss statt ß. */
+	public static class Swiss extends German {
+		public Swiss(FabricPackOutput out, CompletableFuture<HolderLookup.Provider> reg) {
+			super(out, "de_ch", reg);
+		}
+
+		@Override
+		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
+			super.generateTranslations(reg, new TranslationBuilder() {
+				@Override
+				public boolean has(String key) {
+					return t.has(key);
+				}
+
+				@Override
+				public String overwrite(String key, String value) {
+					return t.overwrite(key, value.replace("ß", "ss"));
+				}
+			});
+		}
+	}
+
+	public static class English extends FabricLanguageProvider {
+		public English(FabricPackOutput out, CompletableFuture<HolderLookup.Provider> reg) {
+			super(out, "en_us", reg);
+		}
+
+		@Override
+		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
+			t.add("itemGroup.lostchapters.moor", "Lost Chapters: The Bog");
+			t.add("modmenu.summaryTranslation.lostchapters", "New chapters for Minecraft, built like real updates.");
+			t.add("modmenu.descriptionTranslation.lostchapters", "New chapters for Minecraft, built like real updates. Every chapter brings its own place with blocks, animals, food and secrets.\n\n\u00a72\u2766 \u00a7fChapter 1: The Bog\n\u00a7a\u2714 \u00a7fRaised Bog, Alder Carr and Bog Lake\u00a77, three new biomes\n\u00a76\u2726 \u00a7fWisps, cranes and beavers\u00a77, and the Bog Warden\n\u00a7e\u2668 \u00a7fAlder wood, peat and amber\u00a77, cranberries and bog dishes\n\u00a7b\u2604 \u00a7fBarrows and a forgotten bog monastery\n\n\u00a78More chapters to come.");
+			t.add("lostchapters.update.message", "v%s on Modrinth and CurseForge");
+			t.add("lostchapters.update.message.curseforge", "v%s on CurseForge and Modrinth");
+			t.add(ALDER_LOG, "Alder Log");
+			t.add(ALDER_WOOD, "Alder Wood");
+			t.add(STRIPPED_ALDER_LOG, "Stripped Alder Log");
+			t.add(STRIPPED_ALDER_WOOD, "Stripped Alder Wood");
+			t.add(ALDER_PLANKS, "Alder Planks");
+			t.add(ALDER_STAIRS, "Alder Stairs");
+			t.add(ALDER_SLAB, "Alder Slab");
+			t.add(ALDER_FENCE, "Alder Fence");
+			t.add(ALDER_FENCE_GATE, "Alder Fence Gate");
+			t.add(ALDER_DOOR, "Alder Door");
+			t.add(ALDER_TRAPDOOR, "Alder Trapdoor");
+			t.add(ALDER_PRESSURE_PLATE, "Alder Pressure Plate");
+			t.add(ALDER_BUTTON, "Alder Button");
+			t.add(ALDER_SIGN, "Alder Sign");
+			t.add(ALDER_HANGING_SIGN, "Alder Hanging Sign");
+			t.add(ALDER_LEAVES, "Alder Leaves");
+			t.add(ALDER_SAPLING, "Alder Sapling");
+			t.add(POTTED_ALDER_SAPLING, "Potted Alder Sapling");
+			t.add(PEAT, "Peat");
+			t.add(DRIED_PEAT, "Dried Peat");
+			t.add(PEAT_BRICKS, "Peat Bricks");
+			t.add(PEAT_BRICK_STAIRS, "Peat Brick Stairs");
+			t.add(PEAT_BRICK_SLAB, "Peat Brick Slab");
+			t.add(PEAT_BRICK_WALL, "Peat Brick Wall");
+			t.add(CRACKED_PEAT_BRICKS, "Cracked Peat Bricks");
+			t.add(CHISELED_PEAT_BRICKS, "Chiseled Peat Bricks");
+			t.add(MOSSY_PEAT_BRICKS, "Mossy Peat Bricks");
+			t.add(MOSSY_PEAT_BRICK_STAIRS, "Mossy Peat Brick Stairs");
+			t.add(MOSSY_PEAT_BRICK_SLAB, "Mossy Peat Brick Slab");
+			t.add(MOSSY_PEAT_BRICK_WALL, "Mossy Peat Brick Wall");
+			t.add(SUSPICIOUS_PEAT, "Suspicious Peat");
+			t.add(BOG_SOIL, "Bog Soil");
+			t.add(SPHAGNUM_MOSS, "Sphagnum Moss");
+			t.add(WET_SPHAGNUM_MOSS, "Wet Sphagnum Moss");
+			t.add(COTTON_GRASS, "Cotton Grass");
+			t.add(SUNDEW, "Sundew");
+			t.add(CRANBERRY_BUSH, "Cranberry Bush");
+			t.add(BOG_IRON_ORE, "Bog Iron Ore");
+			t.add(AMBER_BLOCK, "Block of Amber");
+			t.add(AMBER_LANTERN, "Amber Lantern");
+			t.add(BEAVER_DAM, "Beaver Dam");
+			t.add("biome.lostchapters.raised_bog", "Raised Bog");
+			t.add("biome.lostchapters.alder_carr", "Alder Carr");
+			t.add("biome.lostchapters.bog_lake", "Bog Lake");
+		t.add(ModItems.PEAT_BRICK, "Peat Brick");
+			t.add(ModItems.BOG_AMBER, "Bog Amber");
+			t.add(ModItems.CRANBERRIES, "Cranberries");
+			t.add(ModItems.CRANBERRY_PIE, "Cranberry Pie");
+		}
+	}
+}

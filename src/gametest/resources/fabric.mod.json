@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "lostchapters-gametest",
+	"version": "1.0.0",
+	"name": "Lost Chapters game test",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["de.derpvpclient.lostchapters.gametest.ShowcaseGameTest"]
+	}
+}

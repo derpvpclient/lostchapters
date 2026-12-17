@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "lostchapters",
+	"version": "${version}",
+	"name": "Lost Chapters",
+	"description": "New chapters for Minecraft, built like real updates. Chapter 1: The Bog.",
+	"authors": ["derpvpclient"],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/lost-chapters",
+		"issues": "https://github.com/derpvpclient/lost-chapters/issues",
+		"sources": "https://github.com/derpvpclient/lost-chapters"
+	},
+	"license": "MIT",
+	"icon": "assets/lostchapters/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["de.derpvpclient.lostchapters.LostChapters"],
+		"client": ["de.derpvpclient.lostchapters.client.LostChaptersClient"],
+		"modmenu": ["de.derpvpclient.lostchapters.LostChaptersModMenu"],
+		"fabric-datagen": ["de.derpvpclient.lostchapters.datagen.LostChaptersDataGen"]
+	},
+	"mixins": ["lostchapters.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.modrinth": "https://modrinth.com/mod/lost-chapters",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/lost-chapters"
+			}
+		}
+	}
+}

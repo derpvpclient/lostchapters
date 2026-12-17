@@ -1,0 +1,55 @@
+package de.derpvpclient.lostchapters.datagen;
+
+import de.derpvpclient.lostchapters.ModBlocks;
+import de.derpvpclient.lostchapters.ModFamilies;
+import de.derpvpclient.lostchapters.ModItems;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+public class ModelGen extends FabricModelProvider {
+	public ModelGen(FabricPackOutput output) {
+		super(output);
+	}
+
+	@Override
+	public void generateBlockStateModels(BlockModelGenerators gen) {
+		gen.woodProvider(ModBlocks.ALDER_LOG).logWithHorizontal(ModBlocks.ALDER_LOG).wood(ModBlocks.ALDER_WOOD);
+		gen.woodProvider(ModBlocks.STRIPPED_ALDER_LOG).logWithHorizontal(ModBlocks.STRIPPED_ALDER_LOG).wood(ModBlocks.STRIPPED_ALDER_WOOD);
+		gen.woodProvider(ModBlocks.BEAVER_DAM).log(ModBlocks.BEAVER_DAM);
+		ModFamilies.ALL.forEach(f -> gen.family(f.getBaseBlock()).generateFor(f));
+		gen.createTrivialBlock(ModBlocks.ALDER_LEAVES, TexturedModel.LEAVES);
+		gen.createPlantWithDefaultItem(ModBlocks.ALDER_SAPLING, ModBlocks.POTTED_ALDER_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
+
+		gen.createTrivialCube(ModBlocks.PEAT);
+		gen.createTrivialCube(ModBlocks.DRIED_PEAT);
+		gen.createTrivialCube(ModBlocks.SPHAGNUM_MOSS);
+		gen.createTrivialCube(ModBlocks.WET_SPHAGNUM_MOSS);
+		gen.createTrivialCube(ModBlocks.BOG_IRON_ORE);
+		gen.createTrivialCube(ModBlocks.AMBER_BLOCK);
+		gen.createBrushableBlock(ModBlocks.SUSPICIOUS_PEAT);
+		gen.createLantern(ModBlocks.AMBER_LANTERN);
+		gen.createTrivialBlock(ModBlocks.BOG_SOIL, TexturedModel.createDefault(
+			b -> new TextureMapping().put(TextureSlot.TOP, TextureMapping.getBlockTexture(b, "_top"))
+				.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(b, "_side"))
+				.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(de.derpvpclient.lostchapters.ModBlocks.PEAT)),
+			ModelTemplates.CUBE_BOTTOM_TOP));
+
+		gen.createCrossBlockWithDefaultItem(ModBlocks.COTTON_GRASS, BlockModelGenerators.PlantType.NOT_TINTED);
+		gen.createCrossBlockWithDefaultItem(ModBlocks.SUNDEW, BlockModelGenerators.PlantType.NOT_TINTED);
+		gen.createCrossBlock(ModBlocks.CRANBERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, BlockStateProperties.AGE_3, 0, 1, 2, 3);
+	}
+
+	@Override
+	public void generateItemModels(ItemModelGenerators gen) {
+		gen.generateFlatItem(ModItems.PEAT_BRICK, ModelTemplates.FLAT_ITEM);
+		gen.generateFlatItem(ModItems.BOG_AMBER, ModelTemplates.FLAT_ITEM);
+		gen.generateFlatItem(ModItems.CRANBERRY_PIE, ModelTemplates.FLAT_ITEM);
+	}
+}

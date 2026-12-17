@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:cranberries",
+    "lostchapters:cranberries",
+    "lostchapters:cranberries",
+    "minecraft:sugar",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "lostchapters:cranberry_pie"
+  }
+}

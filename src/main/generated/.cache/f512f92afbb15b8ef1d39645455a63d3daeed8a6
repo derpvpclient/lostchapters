@@ -1,0 +1,21 @@
+// 26.4	-999999999-01-01T00:00:00	Lost Chapters/Tags for minecraft:item
+efe06bea430d2b70cdde8a220416328b6fdd4508 data/lostchapters/tags/item/alder_logs.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/lostchapters/tags/item/prevents_sinking.json
+1f83b4052f65c44f4572f91349aae206d6af6718 data/minecraft/tags/item/dirt.json
+5024b768858f13c39a308efe9dedfcc8a4756d54 data/minecraft/tags/item/fence_gates.json
+2e46fd6a9cc7ec03c260a4e5eac5ad2609e7660f data/minecraft/tags/item/hanging_signs.json
+8b51d0575ca7219d2890c21f3db902c2086c233c data/minecraft/tags/item/leaves.json
+5665913fa917d4c8764ca7c34a2989669e861e07 data/minecraft/tags/item/logs_that_burn.json
+03e33dba7ef374aa03f4c459a601c9caae9a27b6 data/minecraft/tags/item/planks.json
+f298749cea5d5add8bf8620670bcd8edb9ce724d data/minecraft/tags/item/saplings.json
+fe53fc6b0fcd3fa9b3dd0e4e21ec5a82752b9c46 data/minecraft/tags/item/signs.json
+cc6d38a3376f6862e72576e970116d08038c8c9c data/minecraft/tags/item/slabs.json
+e06e46abe4d835111d7a7fe3b397779daf65b0eb data/minecraft/tags/item/stairs.json
+a8a753e25b368819ff50c26225420a085e90a446 data/minecraft/tags/item/walls.json
+52aeebf5ac661b2caf380a7c45d60a125dc79620 data/minecraft/tags/item/wooden_buttons.json
+54878864ead2d10aaf042fc89f22cdc3ad790528 data/minecraft/tags/item/wooden_doors.json
+bae31c750a1568287940cbb96c9eb0167675acba data/minecraft/tags/item/wooden_fences.json
+a47123da2998d1d3676c571ab0588ca6c699a826 data/minecraft/tags/item/wooden_pressure_plates.json
+4f1961b0bb408146006353116c95478949963fdb data/minecraft/tags/item/wooden_slabs.json
+56422ec5f7797f6b9333e69f2b8c47fc095e0ad2 data/minecraft/tags/item/wooden_stairs.json
+1a05327ee7ee9064c6bd972bdabd7db17a26e518 data/minecraft/tags/item/wooden_trapdoors.json

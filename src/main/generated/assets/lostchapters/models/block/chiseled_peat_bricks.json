@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "lostchapters:block/chiseled_peat_bricks"
+  }
+}

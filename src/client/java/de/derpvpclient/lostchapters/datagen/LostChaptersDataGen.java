@@ -1,0 +1,21 @@
+package de.derpvpclient.lostchapters.datagen;
+
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+
+/** Erzeugt Modelle, Blockzustände, Beute, Rezepte, Tags und Sprachdateien: ./gradlew runDatagen */
+public class LostChaptersDataGen implements DataGeneratorEntrypoint {
+	@Override
+	public void onInitializeDataGenerator(FabricDataGenerator generator) {
+		FabricDataGenerator.Pack pack = generator.createPack();
+		pack.addProvider(ModelGen::new);
+		pack.addProvider(BlockLootGen::new);
+		pack.addProvider(RecipeGen::new);
+		BlockTagGen blocks = pack.addProvider(BlockTagGen::new);
+		pack.addProvider((out, reg) -> new ItemTagGen(out, reg, blocks));
+		pack.addProvider(LangGen.German::new);
+		pack.addProvider(LangGen.Austrian::new);
+		pack.addProvider(LangGen.Swiss::new);
+		pack.addProvider(LangGen.English::new);
+	}
+}

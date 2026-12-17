@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lostchapters:block/beaver_dam_top",
+    "side": "lostchapters:block/beaver_dam"
+  }
+}

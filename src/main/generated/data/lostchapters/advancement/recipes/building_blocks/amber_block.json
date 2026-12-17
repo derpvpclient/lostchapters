@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bog_amber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:bog_amber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:amber_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bog_amber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:amber_block"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lostchapters:block/beaver_dam",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lostchapters:block/beaver_dam"
+    },
+    "axis=z": {
+      "model": "lostchapters:block/beaver_dam",
+      "x": 90
+    }
+  }
+}

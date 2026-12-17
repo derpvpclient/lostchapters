@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "lostchapters:alder_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "lostchapters:alder_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

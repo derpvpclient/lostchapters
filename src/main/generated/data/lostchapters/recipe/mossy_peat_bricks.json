@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "lostchapters:peat_bricks",
+    "lostchapters:sphagnum_moss"
+  ],
+  "result": {
+    "id": "lostchapters:mossy_peat_bricks"
+  }
+}

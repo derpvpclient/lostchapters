@@ -1,0 +1,28 @@
+package de.derpvpclient.lostchapters.datagen;
+
+import de.derpvpclient.lostchapters.ModItems;
+import de.derpvpclient.lostchapters.ModTags;
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.tags.BlockItemTags;
+import net.minecraft.tags.ItemTags;
+
+public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
+	public ItemTagGen(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries, FabricTagsProvider.BlockTagsProvider blocks) {
+		super(output, registries, blocks);
+	}
+
+	@Override
+	protected void addTags(HolderLookup.Provider registries) {
+		copy(ModTags.ALDER_LOGS, ModTags.ALDER_LOGS_ITEM);
+		for (var id : new net.minecraft.tags.BlockItemTagId[] {BlockItemTags.LOGS_THAT_BURN, BlockItemTags.PLANKS, BlockItemTags.WOODEN_STAIRS,
+			BlockItemTags.WOODEN_SLABS, BlockItemTags.WOODEN_FENCES, BlockItemTags.FENCE_GATES, BlockItemTags.WOODEN_DOORS, BlockItemTags.WOODEN_TRAPDOORS,
+			BlockItemTags.WOODEN_PRESSURE_PLATES, BlockItemTags.WOODEN_BUTTONS, BlockItemTags.SIGNS, BlockItemTags.HANGING_SIGNS, BlockItemTags.LEAVES,
+			BlockItemTags.SAPLINGS, BlockItemTags.STAIRS, BlockItemTags.SLABS, BlockItemTags.WALLS, BlockItemTags.DIRT}) {
+			copy(id);
+		}
+		builder(ModTags.PREVENTS_SINKING);
+	}
+}

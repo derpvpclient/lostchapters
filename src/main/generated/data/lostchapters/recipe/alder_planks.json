@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#lostchapters:alder_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lostchapters:alder_planks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "lostchapters:block/alder_door_bottom",
+    "top": "lostchapters:block/alder_door_top"
+  }
+}

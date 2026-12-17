@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/alder_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/alder_planks"
+    },
+    "type=top": {
+      "model": "lostchapters:block/alder_slab_top"
+    }
+  }
+}

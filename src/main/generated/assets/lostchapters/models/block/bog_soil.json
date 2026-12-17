@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "lostchapters:block/peat",
+    "side": "lostchapters:block/bog_soil_side",
+    "top": "lostchapters:block/bog_soil_top"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sphagnum_moss": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:sphagnum_moss"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:bog_soil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sphagnum_moss"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:bog_soil"
+    ]
+  }
+}
