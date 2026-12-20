@@ -31,6 +31,7 @@ public final class VolcanoSetup {
 		VolcanoBlocks.init();
 		VolcanoItems.init();
 		VolcanoStructure.init();
+		VolcanoEruptions.init();
 		net.minecraft.world.level.block.entity.BlockEntityTypes.SIGN.addValidBlock(VolcanoBlocks.EMBER.sign);
 		net.minecraft.world.level.block.entity.BlockEntityTypes.SIGN.addValidBlock(VolcanoBlocks.EMBER.wallSign);
 		net.minecraft.world.level.block.entity.BlockEntityTypes.HANGING_SIGN.addValidBlock(VolcanoBlocks.EMBER.hangingSign);

@@ -71,6 +71,15 @@ final class VolcanoShowcase {
 				world.getServer().runOnServer(server -> run(server, "tp @a " + cone.getX() + " 135 " + (cone.getZ() - 12) + " 0 70"));
 				context.waitTicks(80);
 				context.takeScreenshot("volcano-crater");
+				world.getServer().runOnServer(server -> {
+					var level = server.overworld();
+					var crater = de.derpvpclient.lostchapters.volcano.VolcanoEruptions.findCrater(level, cone);
+					result.append("Krater: ").append(crater).append("\n");
+					if (crater != null) de.derpvpclient.lostchapters.volcano.VolcanoEruptions.start(level, crater);
+					run(server, "tp @a " + (cone.getX() - 50) + " 100 " + (cone.getZ() - 50) + " -45 5");
+				});
+				context.waitTicks(120);
+				context.takeScreenshot("volcano-eruption");
 			}
 			world.getServer().runOnServer(server -> {
 				run(server, "forceload add -8 -8 40 40");
