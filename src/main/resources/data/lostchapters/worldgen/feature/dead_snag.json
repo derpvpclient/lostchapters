@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block_column",
+  "direction": "up",
+  "prioritize_tip": false,
+  "allowed_placement": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:air"
+  },
+  "layers": [
+    {
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 7
+      },
+      "provider": {
+        "id": "lostchapters:stripped_alder_log",
+        "properties": {
+          "axis": "y"
+        }
+      }
+    }
+  ]
+}

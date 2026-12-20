@@ -1,0 +1,19 @@
+{
+  "entity.owl.hoot": { "subtitle": "subtitles.lostchapters.entity.owl.hoot", "sounds": [
+    { "name": "minecraft:note/flute", "pitch": 0.5, "volume": 0.7 },
+    { "name": "minecraft:note/flute", "pitch": 0.45, "volume": 0.7 },
+    { "name": "minecraft:note/flute", "pitch": 0.53, "volume": 0.6 } ] },
+  "entity.owl.hurt": { "subtitle": "subtitles.lostchapters.entity.owl.hurt", "sounds": [
+    { "name": "minecraft:mob/chicken/hurt1", "pitch": 0.7 }, { "name": "minecraft:mob/chicken/hurt2", "pitch": 0.7 } ] },
+  "entity.black_grouse.ambient": { "subtitle": "subtitles.lostchapters.entity.black_grouse.ambient", "sounds": [
+    { "name": "minecraft:mob/chicken/say1", "pitch": 0.6, "volume": 0.7 }, { "name": "minecraft:mob/chicken/say2", "pitch": 0.6, "volume": 0.7 },
+    { "name": "minecraft:mob/chicken/say3", "pitch": 0.6, "volume": 0.7 } ] },
+  "entity.black_grouse.lek": { "subtitle": "subtitles.lostchapters.entity.black_grouse.lek", "sounds": [
+    { "name": "minecraft:note/flute", "pitch": 0.7, "volume": 0.6 }, { "name": "minecraft:note/flute", "pitch": 0.75, "volume": 0.6 },
+    { "name": "minecraft:mob/chicken/say2", "pitch": 0.5, "volume": 0.8 } ] },
+  "entity.black_grouse.hurt": { "subtitle": "subtitles.lostchapters.entity.black_grouse.hurt", "sounds": [
+    { "name": "minecraft:mob/chicken/hurt1", "pitch": 0.6 }, { "name": "minecraft:mob/chicken/hurt2", "pitch": 0.6 } ] },
+  "entity.dragonfly.buzz": { "subtitle": "subtitles.lostchapters.entity.dragonfly.buzz", "sounds": [
+    { "name": "minecraft:mob/bee/loop1", "pitch": 1.8, "volume": 0.4, "attenuation_distance": 6 },
+    { "name": "minecraft:mob/bee/loop2", "pitch": 1.9, "volume": 0.4, "attenuation_distance": 6 } ] }
+}

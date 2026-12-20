@@ -55,7 +55,7 @@ public class ModelGen extends FabricModelProvider {
 		for (var item : new net.minecraft.world.item.Item[] {ModItems.ALDER_BARK, ModItems.CRANE_FEATHER, ModItems.BEAVER_PELT, ModItems.RAW_CRANE, ModItems.COOKED_CRANE,
 			ModItems.RAW_BEAVER, ModItems.COOKED_BEAVER, ModItems.CRANE_WITH_CRANBERRY_SAUCE, ModItems.BOG_STEW, ModItems.CRANE_SPAWN_EGG, ModItems.BEAVER_SPAWN_EGG, ModItems.WISP_EMBER, ModItems.WISP_SPAWN_EGG,
 			ModItems.BRONZE_FIBULA, ModItems.SCHRAT_ROOT, ModItems.BOG_BOOTS, ModItems.BOG_BODY_SPAWN_EGG, ModItems.BOG_SCHRAT_SPAWN_EGG,
-			ModItems.HEART_OF_THE_BOG, ModItems.BOG_WARDEN_SPAWN_EGG}) {
+			ModItems.HEART_OF_THE_BOG, ModItems.BOG_WARDEN_SPAWN_EGG, ModItems.RAW_GROUSE, ModItems.COOKED_GROUSE, ModItems.GROUSE_WITH_MUSHROOMS, ModItems.OWL_SPAWN_EGG, ModItems.BLACK_GROUSE_SPAWN_EGG, ModItems.DRAGONFLY_SPAWN_EGG}) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
 	}

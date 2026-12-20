@@ -1,0 +1,15 @@
+{
+  "asset_id": "lostchapters:entity/frog/moor_frog",
+  "spawn_conditions": [
+    {
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": [
+          "lostchapters:raised_bog",
+          "lostchapters:bog_lake"
+        ]
+      },
+      "priority": 1
+    }
+  ]
+}

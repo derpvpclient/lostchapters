@@ -36,6 +36,12 @@ public class LostChaptersClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(BogSchratRenderer.LAYER, BogSchratModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_SCHRAT, BogSchratRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_BODY, BogBodyRenderer::new);
+		ModelLayerRegistry.registerModelLayer(de.derpvpclient.lostchapters.client.render.OwlRenderer.LAYER, de.derpvpclient.lostchapters.client.model.OwlModel::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.OWL, de.derpvpclient.lostchapters.client.render.OwlRenderer::new);
+		ModelLayerRegistry.registerModelLayer(de.derpvpclient.lostchapters.client.render.BlackGrouseRenderer.LAYER, de.derpvpclient.lostchapters.client.model.BlackGrouseModel::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BLACK_GROUSE, de.derpvpclient.lostchapters.client.render.BlackGrouseRenderer::new);
+		ModelLayerRegistry.registerModelLayer(de.derpvpclient.lostchapters.client.render.DragonflyRenderer.LAYER, de.derpvpclient.lostchapters.client.model.DragonflyModel::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.DRAGONFLY, de.derpvpclient.lostchapters.client.render.DragonflyRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_WARDEN, de.derpvpclient.lostchapters.client.render.BogWardenRenderer::new);
 	}
 }

@@ -76,13 +76,66 @@ placed('disk_peat', { feature: id('disk_peat'), placement: [{ type: 'minecraft:c
   { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR_WG' },
   { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:matching_fluids', fluids: 'minecraft:water', state: { source: 'true' } } }, { type: 'minecraft:biome' }] });
 
+// ---------- Eigene Gestalt je Biom ----------
+plantPatch('cotton_grass_sea', { id: id('cotton_grass') }, 14, 48, 8);
+// Wurzelwald: hohe Erlen auf Stelzwurzeln mit Hängemoos, dazwischen uralte Riesenerlen.
+const ROOTS = { type: 'minecraft:mangrove_root_placer',
+  above_root_placement: { above_root_placement_chance: 0.6, above_root_provider: { id: 'minecraft:moss_carpet' } },
+  mangrove_root_placement: { can_grow_through: '#minecraft:mangrove_roots_can_grow_through', max_root_length: 12, max_root_width: 6,
+    muddy_roots_in: ['minecraft:mud'], muddy_roots_provider: { id: 'minecraft:muddy_mangrove_roots', properties: { axis: 'y' } },
+    random_skew_chance: 0.2 },
+  root_provider: { id: id('alder_wood'), properties: { axis: 'y' } },
+  trunk_offset_y: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 4 } };
+const ALDER_LEAVES = { id: id('alder_leaves'), properties: { distance: '7', persistent: 'false', waterlogged: 'false' } };
+const MOSS = { type: 'minecraft:attached_to_leaves', block_provider: { id: 'minecraft:pale_hanging_moss' },
+  directions: ['down'], exclusion_radius_xz: 0, exclusion_radius_y: 0, probability: 0.25, required_empty_blocks: 1 };
+feature('stilt_alder', { type: 'minecraft:tree', below_trunk_provider: 'minecraft:soil_beneath_tree', ignore_vines: true,
+  decorators: [{ type: 'minecraft:leave_vine', probability: 0.3 }, MOSS],
+  foliage_placer: { type: 'minecraft:random_spread_foliage_placer', foliage_height: 3, leaf_placement_attempts: 110, offset: 0, radius: 4 },
+  foliage_provider: ALDER_LEAVES, minimum_size: { type: 'minecraft:two_layers_feature_size', limit: 2, lower_size: 0, upper_size: 2 },
+  root_placer: ROOTS,
+  trunk_placer: { type: 'minecraft:straight_trunk_placer', base_height: 9, height_rand_a: 4, height_rand_b: 3 },
+  trunk_provider: { id: id('alder_log'), properties: { axis: 'y' } } });
+feature('giant_alder', { type: 'minecraft:tree', below_trunk_provider: 'minecraft:soil_beneath_tree', ignore_vines: true,
+  decorators: [{ type: 'minecraft:leave_vine', probability: 0.4 }, { type: 'minecraft:trunk_vine' }, MOSS],
+  foliage_placer: { type: 'minecraft:jungle_foliage_placer', height: 3, offset: 0, radius: 3 },
+  foliage_provider: ALDER_LEAVES, minimum_size: { type: 'minecraft:two_layers_feature_size', limit: 1, lower_size: 1, upper_size: 2 },
+  trunk_placer: { type: 'minecraft:giant_trunk_placer', base_height: 20, height_rand_a: 6, height_rand_b: 8 },
+  trunk_provider: { id: id('alder_log'), properties: { axis: 'y' } } });
+trees('trees_stilt_alder', 'stilt_alder', { type: 'minecraft:weighted_list', distribution: [{ data: 5, weight: 3 }, { data: 7, weight: 1 }] });
+trees('trees_giant_alder', 'giant_alder', 1, 3);
+feature('moss_floor', { type: 'minecraft:vegetation_patch', depth: 1, extra_bottom_block_chance: 0, extra_edge_column_chance: 0.3,
+  ground_state: { id: 'minecraft:moss_block' }, replaceable: '#minecraft:moss_replaceable', surface: 'floor',
+  vegetation_chance: 0.25, vegetation_feature: { feature: { type: 'minecraft:simple_block', to_place: { id: 'minecraft:moss_carpet' } }, placement: [] },
+  vertical_range: 3, xz_radius: { type: 'minecraft:uniform', min_inclusive: 3, max_inclusive: 6 } });
+placed('moss_floor', { feature: id('moss_floor'), placement: [{ type: 'minecraft:count', count: 3 }, { type: 'minecraft:in_square' },
+  { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' }] });
+// Irrlichtmoor: abgestorbene, silbrige Baumstümpfe ragen aus dem Wollgras.
+feature('dead_snag', { type: 'minecraft:block_column', direction: 'up', prioritize_tip: false,
+  allowed_placement: { type: 'minecraft:matching_blocks', blocks: 'minecraft:air' },
+  layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 3, max_inclusive: 7 }, provider: { id: id('stripped_alder_log'), properties: { axis: 'y' } } }] });
+placed('dead_snags', { feature: id('dead_snag'), placement: [{ type: 'minecraft:count', count: 2 }, { type: 'minecraft:in_square' },
+  { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' },
+  { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:all_of', predicates: [
+    { type: 'minecraft:matching_blocks', blocks: 'minecraft:air' },
+    { type: 'minecraft:matching_blocks', offset: [0, -1, 0], blocks: [id('peat'), id('sphagnum_moss'), id('bog_soil'), 'minecraft:grass_block'] }] } }] });
+// Bernsteinsee: leuchtende Bernsteinsäulen wachsen aus dem Wasser.
+feature('amber_column', { type: 'minecraft:block_column', direction: 'up', prioritize_tip: true,
+  allowed_placement: { type: 'minecraft:any_of', predicates: [{ type: 'minecraft:matching_blocks', blocks: ['minecraft:air', 'minecraft:water'] }] },
+  layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 3, max_inclusive: 8 }, provider: { id: id('amber_block') } },
+    { height: 1, provider: { id: id('amber_lantern') } }] });
+placed('amber_columns', { feature: id('amber_column'), placement: [{ type: 'minecraft:count', count: 6 }, { type: 'minecraft:in_square' },
+  { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR' },
+  { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:matching_fluids', fluids: 'minecraft:water' } }, { type: 'minecraft:biome' }] });
+pond('amber_ponds', 12);
+
 // Biome. Untergrund und Erze wie im Sumpf, eigene Pflanzen und Farben.
 const swamp = JSON.parse(fs.readFileSync(path.join(__dirname, 'swamp.json'), 'utf8'));
 function biome(name, o) {
   const b = JSON.parse(JSON.stringify(swamp));
   b.temperature = o.temperature; b.downfall = o.downfall;
-  b.effects = { water_color: '#4b4630', foliage_color: o.foliage, grass_color: o.grass, dry_foliage_color: '#7b5334' };
-  b.attributes['minecraft:visual/water_fog_color'] = '#211d10';
+  b.effects = { water_color: o.water || '#4b4630', foliage_color: o.foliage, grass_color: o.grass, dry_foliage_color: '#7b5334' };
+  b.attributes['minecraft:visual/water_fog_color'] = o.waterFog || '#211d10';
   b.attributes['minecraft:visual/sky_color'] = o.sky;
   const spawns = b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category;
   spawns.creature = o.creatures;
@@ -95,21 +148,21 @@ function biome(name, o) {
   b.features[9] = [vanilla[0], ...own, ...vanilla.slice(1)];
   write(NS, 'worldgen/biome/' + name, b);
 }
-const OWN = ['trees_alder_carr', 'trees_alder_sparse', 'patch_cotton_grass', 'patch_cotton_grass_sparse', 'patch_sundew', 'patch_cranberry_bush'].map(id);
+const OWN = ['moss_floor', 'trees_giant_alder', 'trees_stilt_alder', 'trees_alder_carr', 'trees_alder_sparse', 'dead_snags', 'amber_columns', 'patch_cotton_grass_sea', 'patch_cotton_grass', 'patch_cotton_grass_sparse', 'patch_sundew', 'patch_cranberry_bush'].map(id);
 const frogs = { type: 'minecraft:frog', count: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 5 }, weight: 10 };
 const common = ['minecraft:glow_lichen', 'minecraft:patch_grass_normal', 'minecraft:brown_mushroom_swamp', 'minecraft:red_mushroom_swamp', 'minecraft:patch_waterlily'];
-biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#8e9450', foliage: '#6c7a3c', sky: '#8aa8c8',
+biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#6e64a8', water: '#5a52a0', waterFog: '#241f44',
   creatures: [{ type: 'minecraft:sheep', count: 4, weight: 8 }, { type: 'minecraft:rabbit', count: 3, weight: 6 }, frogs],
   lakes: [id('bog_ponds_rare')],
-  vegetation: [...common, id('trees_alder_sparse'), id('patch_cotton_grass'), id('patch_sundew'), id('patch_cranberry_bush'), 'minecraft:patch_firefly_bush_swamp'] });
-biome('alder_carr', { temperature: 0.6, downfall: 1.0, grass: '#5f7a35', foliage: '#4e6a2e', sky: '#7da4d6',
+  vegetation: [...common, id('dead_snags'), id('patch_cotton_grass_sea'), id('patch_sundew'), id('patch_cranberry_bush'), 'minecraft:patch_firefly_bush_swamp'] });
+biome('alder_carr', { temperature: 0.6, downfall: 1.0, grass: '#3f6e28', foliage: '#2e5c1c', sky: '#55784a', water: '#24402a', waterFog: '#0f1f12',
   creatures: [{ type: 'minecraft:pig', count: 4, weight: 6 }, { type: 'minecraft:chicken', count: 4, weight: 6 }, frogs],
   lakes: [],
-  vegetation: [...common, id('trees_alder_carr'), id('patch_cotton_grass_sparse'), 'minecraft:patch_sugar_cane_swamp', 'minecraft:patch_firefly_bush_near_water_swamp', 'minecraft:seagrass_swamp'] });
-biome('bog_lake', { temperature: 0.5, downfall: 0.9, grass: '#879050', foliage: '#6a7a3c', sky: '#8aa8c8',
+  vegetation: [...common, id('moss_floor'), id('trees_giant_alder'), id('trees_stilt_alder'), 'minecraft:patch_sugar_cane_swamp', 'minecraft:patch_firefly_bush_near_water_swamp', 'minecraft:seagrass_swamp'] });
+biome('bog_lake', { temperature: 0.7, downfall: 0.8, grass: '#b4a644', foliage: '#9aa040', sky: '#f2b866', water: '#d98a1a', waterFog: '#6e3c08',
   creatures: [frogs],
-  lakes: [id('bog_ponds')],
-  vegetation: [...common, id('trees_alder_sparse'), id('patch_cotton_grass_sparse'), id('patch_sundew'), 'minecraft:seagrass_swamp', 'minecraft:patch_firefly_bush_near_water_swamp'] });
+  lakes: [id('amber_ponds')],
+  vegetation: [...common, id('trees_alder_sparse'), id('amber_columns'), id('patch_cotton_grass_sparse'), id('patch_sundew'), 'minecraft:seagrass_swamp', 'minecraft:patch_firefly_bush_near_water_swamp'] });
 
 // Biome-Tags.
 const BIOMES = ['raised_bog', 'alder_carr', 'bog_lake'].map(id);
@@ -189,7 +242,7 @@ console.log('Braurezepte geschrieben.');
 
 // ---------- Irrlichter ----------
 mobLoot('wisp', [drop(id('wisp_ember'), 1, 2)]);
-for (const b of ['raised_bog', 'bog_lake', 'alder_carr']) addSpawn(b, 'ambient', group('wisp', 1, 3, b === 'alder_carr' ? 4 : 8));
+for (const b of ['raised_bog', 'bog_lake', 'alder_carr']) addSpawn(b, 'ambient', group('wisp', 1, 3, b === 'alder_carr' ? 4 : b === 'raised_bog' ? 18 : 8));
 write(NS, 'tags/worldgen/structure/wisp_treasure', { values: ['#minecraft:on_treasure_maps', '#minecraft:ruined_portal', '#minecraft:abandoned_camp', '#minecraft:shipwreck'] });
 console.log('Irrlichter geschrieben.');
 
@@ -286,9 +339,9 @@ console.log('Bauwerke und Schätze geschrieben.');
 
 // ---------- Stimmung: Nebel, Himmel, Klänge ----------
 const MOOD = {
-  raised_bog: { fog: '#a3a893', sky: '#a7b4bb', start: 0.15, end: 0.55, particle: 'minecraft:spore_blossom_air', p: 0.006 },
-  bog_lake: { fog: '#98a49c', sky: '#9fb1ba', start: 0.1, end: 0.45, particle: 'minecraft:spore_blossom_air', p: 0.004 },
-  alder_carr: { fog: '#8f9a7e', sky: '#9db0a6', start: 0.2, end: 0.6, particle: 'minecraft:firefly', p: 0.0025 },
+  raised_bog: { fog: '#8c84c0', sky: '#6e64a8', start: 0.15, end: 0.6, particles: [['minecraft:end_rod', 0.0012], ['minecraft:spore_blossom_air', 0.004]] },
+  bog_lake: { fog: '#e0a858', sky: '#f2b866', start: 0.2, end: 0.7, particles: [['minecraft:wax_on', 0.004]] },
+  alder_carr: { fog: '#2c4428', sky: '#55784a', start: 0.05, end: 0.35, particles: [['minecraft:firefly', 0.012]] },
 };
 for (const [name, m] of Object.entries(MOOD)) {
   const f = path.join(ROOT, NS, 'worldgen/biome/' + name + '.json');
@@ -298,7 +351,7 @@ for (const [name, m] of Object.entries(MOOD)) {
     'minecraft:visual/sky_color': m.sky,
     'minecraft:visual/fog_start_distance': { argument: m.start, modifier: 'multiply' },
     'minecraft:visual/fog_end_distance': { argument: m.end, modifier: 'multiply' },
-    'minecraft:visual/ambient_particles': { argument: [{ particle: { type: m.particle }, probability: m.p }], modifier: 'append' },
+    'minecraft:visual/ambient_particles': { argument: m.particles.map(([t, p]) => ({ particle: { type: t }, probability: p })), modifier: 'append' },
     'minecraft:audio/ambient_sounds': {
       additions: { sound: 'minecraft:entity.frog.ambient', tick_chance: 0.0035 },
       mood: { block_search_extent: 8, offset: 2.0, sound: 'minecraft:ambient.cave', tick_delay: 6000 },
@@ -346,3 +399,20 @@ for (const a of ADV) {
   write(NS, 'advancement/moor/' + a.name, out);
 }
 console.log('Fortschritte geschrieben.');
+
+// ---------- Neue Moorvögel: Sumpfohreule, Birkhuhn, Libelle, blauer Moorfrosch ----------
+mobLoot('owl', [drop('minecraft:feather', 1, 2)]);
+mobLoot('black_grouse', [drop(id('raw_grouse'), 1, 1, true), drop('minecraft:feather', 0, 2)]);
+mobLoot('dragonfly', []);
+write(NS, 'tags/item/owl_food', { values: ['minecraft:rabbit', 'minecraft:chicken'] });
+write(NS, 'tags/item/grouse_food', { values: ['minecraft:wheat_seeds', 'minecraft:sweet_berries', id('cranberries')] });
+addSpawn('raised_bog', 'creature', group('owl', 1, 2, 6));
+addSpawn('alder_carr', 'creature', group('owl', 1, 2, 8));
+addSpawn('raised_bog', 'creature', group('black_grouse', 2, 4, 12));
+addSpawn('bog_lake', 'creature', group('black_grouse', 1, 3, 5));
+addSpawn('bog_lake', 'ambient', group('dragonfly', 2, 4, 14));
+addSpawn('alder_carr', 'ambient', group('dragonfly', 1, 3, 6));
+addSpawn('raised_bog', 'ambient', group('dragonfly', 1, 3, 6));
+write(NS, 'frog_variant/moor', { asset_id: id('entity/frog/moor_frog'),
+  spawn_conditions: [{ condition: { type: 'minecraft:biome', biomes: [id('raised_bog'), id('bog_lake')] }, priority: 1 }] });
+console.log('Moorvögel geschrieben.');

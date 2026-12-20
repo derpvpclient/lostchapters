@@ -1,0 +1,92 @@
+{
+  "type": "minecraft:tree",
+  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "ignore_vines": true,
+  "decorators": [
+    {
+      "type": "minecraft:leave_vine",
+      "probability": 0.3
+    },
+    {
+      "type": "minecraft:attached_to_leaves",
+      "block_provider": {
+        "id": "minecraft:pale_hanging_moss"
+      },
+      "directions": [
+        "down"
+      ],
+      "exclusion_radius_xz": 0,
+      "exclusion_radius_y": 0,
+      "probability": 0.25,
+      "required_empty_blocks": 1
+    }
+  ],
+  "foliage_placer": {
+    "type": "minecraft:random_spread_foliage_placer",
+    "foliage_height": 3,
+    "leaf_placement_attempts": 110,
+    "offset": 0,
+    "radius": 4
+  },
+  "foliage_provider": {
+    "id": "lostchapters:alder_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 2,
+    "lower_size": 0,
+    "upper_size": 2
+  },
+  "root_placer": {
+    "type": "minecraft:mangrove_root_placer",
+    "above_root_placement": {
+      "above_root_placement_chance": 0.6,
+      "above_root_provider": {
+        "id": "minecraft:moss_carpet"
+      }
+    },
+    "mangrove_root_placement": {
+      "can_grow_through": "#minecraft:mangrove_roots_can_grow_through",
+      "max_root_length": 12,
+      "max_root_width": 6,
+      "muddy_roots_in": [
+        "minecraft:mud"
+      ],
+      "muddy_roots_provider": {
+        "id": "minecraft:muddy_mangrove_roots",
+        "properties": {
+          "axis": "y"
+        }
+      },
+      "random_skew_chance": 0.2
+    },
+    "root_provider": {
+      "id": "lostchapters:alder_wood",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    "trunk_offset_y": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    }
+  },
+  "trunk_placer": {
+    "type": "minecraft:straight_trunk_placer",
+    "base_height": 9,
+    "height_rand_a": 4,
+    "height_rand_b": 3
+  },
+  "trunk_provider": {
+    "id": "lostchapters:alder_log",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

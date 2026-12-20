@@ -38,6 +38,15 @@
                 "max_inclusive": 3
               },
               "weight": 8
+            },
+            {
+              "type": "lostchapters:dragonfly",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 14
             }
           ],
           "creature": [
@@ -67,6 +76,15 @@
                 "max_inclusive": 3
               },
               "weight": 10
+            },
+            {
+              "type": "lostchapters:black_grouse",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 5
             }
           ],
           "monster": [
@@ -143,24 +161,24 @@
       "argument": [
         {
           "particle": {
-            "type": "minecraft:spore_blossom_air"
+            "type": "minecraft:wax_on"
           },
           "probability": 0.004
         }
       ],
       "modifier": "append"
     },
-    "minecraft:visual/fog_color": "#98a49c",
+    "minecraft:visual/fog_color": "#e0a858",
     "minecraft:visual/fog_end_distance": {
-      "argument": 0.45,
+      "argument": 0.7,
       "modifier": "multiply"
     },
     "minecraft:visual/fog_start_distance": {
-      "argument": 0.1,
+      "argument": 0.2,
       "modifier": "multiply"
     },
-    "minecraft:visual/sky_color": "#9fb1ba",
-    "minecraft:visual/water_fog_color": "#211d10",
+    "minecraft:visual/sky_color": "#f2b866",
+    "minecraft:visual/water_fog_color": "#6e3c08",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.85,
       "modifier": "multiply"
@@ -171,18 +189,18 @@
     "minecraft:cave_extra_underground",
     "minecraft:canyon"
   ],
-  "downfall": 0.9,
+  "downfall": 0.8,
   "effects": {
-    "water_color": "#4b4630",
-    "foliage_color": "#6a7a3c",
-    "grass_color": "#879050",
+    "water_color": "#d98a1a",
+    "foliage_color": "#9aa040",
+    "grass_color": "#b4a644",
     "dry_foliage_color": "#7b5334"
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "lostchapters:bog_ponds"
+      "lostchapters:amber_ponds"
     ],
     [
       "minecraft:amethyst_geode"
@@ -233,6 +251,7 @@
     [
       "minecraft:glow_lichen",
       "lostchapters:trees_alder_sparse",
+      "lostchapters:amber_columns",
       "lostchapters:patch_cotton_grass_sparse",
       "lostchapters:patch_sundew",
       "minecraft:patch_grass_normal",
@@ -247,5 +266,5 @@
     ]
   ],
   "has_precipitation": true,
-  "temperature": 0.5
+  "temperature": 0.7
 }

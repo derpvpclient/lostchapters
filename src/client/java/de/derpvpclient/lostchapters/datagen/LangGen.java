@@ -25,7 +25,7 @@ public final class LangGen {
 		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: Das Moor");
 			t.add("modmenu.summaryTranslation.lostchapters", "Neue Kapitel für Minecraft, gebaut wie echte Updates.");
-			t.add("modmenu.descriptionTranslation.lostchapters", "Neue Kapitel für Minecraft, gebaut wie echte Updates. Jedes Kapitel bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n\u00a72\u2766 \u00a7fKapitel 1: Das Moor\n\u00a7a\u2714 \u00a7fHochmoor, Erlenbruch und Moorsee\u00a77, drei neue Biome\n\u00a76\u2726 \u00a7fIrrlichter, Kraniche und Biber\u00a77, dazu der Moorwächter\n\u00a7e\u2668 \u00a7fErlenholz, Torf und Bernstein\u00a77, Moosbeeren und Moorgerichte\n\u00a7b\u2604 \u00a7fHünengräber und ein vergessenes Moorkloster\n\n\u00a78Weitere Kapitel folgen.");
+			t.add("modmenu.descriptionTranslation.lostchapters", "Neue Kapitel für Minecraft, gebaut wie echte Updates. Jedes Kapitel bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n\u00a72\u2766 \u00a7fKapitel 1: Das Moor\n\u00a7a\u2714 \u00a7fIrrlichtmoor, Wurzelwald und Bernsteinsee\u00a77, drei neue Biome\n\u00a76\u2726 \u00a7fIrrlichter, Kraniche und Biber\u00a77, dazu der Moorwächter\n\u00a7e\u2668 \u00a7fErlenholz, Torf und Bernstein\u00a77, Moosbeeren und Moorgerichte\n\u00a7b\u2604 \u00a7fHünengräber und ein vergessenes Moorkloster\n\n\u00a78Weitere Kapitel folgen.");
 			t.add("lostchapters.update.message", "v%s auf Modrinth und CurseForge");
 			t.add("lostchapters.update.message.curseforge", "v%s auf CurseForge und Modrinth");
 			t.add(ALDER_LOG, "Erlenstamm");
@@ -83,7 +83,7 @@ public final class LangGen {
 			t.add("advancements.lostchapters.wisp_catcher.title", "Licht in der Flasche");
 			t.add("advancements.lostchapters.wisp_catcher.description", "Fange ein Irrlicht mit einer leeren Flasche");
 			t.add("advancements.lostchapters.all_moors.title", "Moorkenner");
-			t.add("advancements.lostchapters.all_moors.description", "Besuche Hochmoor, Erlenbruch und Moorsee");
+			t.add("advancements.lostchapters.all_moors.description", "Besuche Irrlichtmoor, Wurzelwald und Bernsteinsee");
 			t.add("advancements.lostchapters.barrow.title", "Hier ruht …");
 			t.add("advancements.lostchapters.barrow.description", "Betrete ein Hünengrab");
 			t.add("advancements.lostchapters.grave_robber.title", "Grabräuber");
@@ -106,9 +106,9 @@ public final class LangGen {
 			t.add(AMBER_BLOCK, "Bernsteinblock");
 			t.add(AMBER_LANTERN, "Bernsteinlaterne");
 			t.add(BEAVER_DAM, "Biberdamm");
-			t.add("biome.lostchapters.raised_bog", "Hochmoor");
-			t.add("biome.lostchapters.alder_carr", "Erlenbruch");
-			t.add("biome.lostchapters.bog_lake", "Moorsee");
+			t.add("biome.lostchapters.raised_bog", "Irrlichtmoor");
+			t.add("biome.lostchapters.alder_carr", "Wurzelwald");
+			t.add("biome.lostchapters.bog_lake", "Bernsteinsee");
 		t.add(ModItems.PEAT_BRICK, "Torfziegelstein");
 			t.add(ModItems.BOG_AMBER, "Moorbernstein");
 			t.add(ModItems.CRANBERRIES, "Moosbeeren");
@@ -136,6 +136,22 @@ public final class LangGen {
 			t.add(ModItems.CRANE_SPAWN_EGG, "Kranich-Spawn-Ei");
 			t.add(ModItems.BEAVER_SPAWN_EGG, "Biber-Spawn-Ei");
 			t.add(de.derpvpclient.lostchapters.ModEntities.CRANE, "Kranich");
+			t.add(ModItems.RAW_GROUSE, "Rohes Birkhuhn");
+			t.add(ModItems.COOKED_GROUSE, "Gebratenes Birkhuhn");
+			t.add(ModItems.GROUSE_WITH_MUSHROOMS, "Birkhuhn mit Pilzen");
+			t.add(ModItems.OWL_SPAWN_EGG, "Sumpfohreulen-Spawn-Ei");
+			t.add(ModItems.BLACK_GROUSE_SPAWN_EGG, "Birkhuhn-Spawn-Ei");
+			t.add(ModItems.DRAGONFLY_SPAWN_EGG, "Libellen-Spawn-Ei");
+			t.add(de.derpvpclient.lostchapters.ModEntities.OWL, "Sumpfohreule");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BLACK_GROUSE, "Birkhuhn");
+			t.add(de.derpvpclient.lostchapters.ModEntities.DRAGONFLY, "Libelle");
+			t.add("item.lostchapters.grouse_with_mushrooms.desc", "Sättigt fast wie ein Festmahl");
+			t.add("subtitles.lostchapters.entity.owl.hoot", "Eule ruft");
+			t.add("subtitles.lostchapters.entity.owl.hurt", "Eule wird verletzt");
+			t.add("subtitles.lostchapters.entity.black_grouse.ambient", "Birkhuhn gluckst");
+			t.add("subtitles.lostchapters.entity.black_grouse.lek", "Birkhahn balzt");
+			t.add("subtitles.lostchapters.entity.black_grouse.hurt", "Birkhuhn wird verletzt");
+			t.add("subtitles.lostchapters.entity.dragonfly.buzz", "Libelle surrt");
 			t.add(de.derpvpclient.lostchapters.ModEntities.BEAVER, "Biber");
 		}
 	}
@@ -177,7 +193,7 @@ public final class LangGen {
 		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: The Bog");
 			t.add("modmenu.summaryTranslation.lostchapters", "New chapters for Minecraft, built like real updates.");
-			t.add("modmenu.descriptionTranslation.lostchapters", "New chapters for Minecraft, built like real updates. Every chapter brings its own place with blocks, animals, food and secrets.\n\n\u00a72\u2766 \u00a7fChapter 1: The Bog\n\u00a7a\u2714 \u00a7fRaised Bog, Alder Carr and Bog Lake\u00a77, three new biomes\n\u00a76\u2726 \u00a7fWisps, cranes and beavers\u00a77, and the Bog Warden\n\u00a7e\u2668 \u00a7fAlder wood, peat and amber\u00a77, cranberries and bog dishes\n\u00a7b\u2604 \u00a7fBarrows and a forgotten bog monastery\n\n\u00a78More chapters to come.");
+			t.add("modmenu.descriptionTranslation.lostchapters", "New chapters for Minecraft, built like real updates. Every chapter brings its own place with blocks, animals, food and secrets.\n\n\u00a72\u2766 \u00a7fChapter 1: The Bog\n\u00a7a\u2714 \u00a7fWisp Mire, Rootwood and Amber Lake\u00a77, three new biomes\n\u00a76\u2726 \u00a7fWisps, cranes and beavers\u00a77, and the Bog Warden\n\u00a7e\u2668 \u00a7fAlder wood, peat and amber\u00a77, cranberries and bog dishes\n\u00a7b\u2604 \u00a7fBarrows and a forgotten bog monastery\n\n\u00a78More chapters to come.");
 			t.add("lostchapters.update.message", "v%s on Modrinth and CurseForge");
 			t.add("lostchapters.update.message.curseforge", "v%s on CurseForge and Modrinth");
 			t.add(ALDER_LOG, "Alder Log");
@@ -235,7 +251,7 @@ public final class LangGen {
 			t.add("advancements.lostchapters.wisp_catcher.title", "Light in a Bottle");
 			t.add("advancements.lostchapters.wisp_catcher.description", "Catch a wisp with an empty bottle");
 			t.add("advancements.lostchapters.all_moors.title", "Bog Expert");
-			t.add("advancements.lostchapters.all_moors.description", "Visit the Raised Bog, Alder Carr and Bog Lake");
+			t.add("advancements.lostchapters.all_moors.description", "Visit the Wisp Mire, the Rootwood and the Amber Lake");
 			t.add("advancements.lostchapters.barrow.title", "Here Lies …");
 			t.add("advancements.lostchapters.barrow.description", "Enter a barrow");
 			t.add("advancements.lostchapters.grave_robber.title", "Grave Robber");
@@ -258,9 +274,9 @@ public final class LangGen {
 			t.add(AMBER_BLOCK, "Block of Amber");
 			t.add(AMBER_LANTERN, "Amber Lantern");
 			t.add(BEAVER_DAM, "Beaver Dam");
-			t.add("biome.lostchapters.raised_bog", "Raised Bog");
-			t.add("biome.lostchapters.alder_carr", "Alder Carr");
-			t.add("biome.lostchapters.bog_lake", "Bog Lake");
+			t.add("biome.lostchapters.raised_bog", "Wisp Mire");
+			t.add("biome.lostchapters.alder_carr", "Rootwood");
+			t.add("biome.lostchapters.bog_lake", "Amber Lake");
 		t.add(ModItems.PEAT_BRICK, "Peat Brick");
 			t.add(ModItems.BOG_AMBER, "Bog Amber");
 			t.add(ModItems.CRANBERRIES, "Cranberries");
@@ -288,6 +304,22 @@ public final class LangGen {
 			t.add(ModItems.CRANE_SPAWN_EGG, "Crane Spawn Egg");
 			t.add(ModItems.BEAVER_SPAWN_EGG, "Beaver Spawn Egg");
 			t.add(de.derpvpclient.lostchapters.ModEntities.CRANE, "Crane");
+			t.add(ModItems.RAW_GROUSE, "Raw Grouse");
+			t.add(ModItems.COOKED_GROUSE, "Cooked Grouse");
+			t.add(ModItems.GROUSE_WITH_MUSHROOMS, "Grouse with Mushrooms");
+			t.add(ModItems.OWL_SPAWN_EGG, "Short-eared Owl Spawn Egg");
+			t.add(ModItems.BLACK_GROUSE_SPAWN_EGG, "Black Grouse Spawn Egg");
+			t.add(ModItems.DRAGONFLY_SPAWN_EGG, "Dragonfly Spawn Egg");
+			t.add(de.derpvpclient.lostchapters.ModEntities.OWL, "Short-eared Owl");
+			t.add(de.derpvpclient.lostchapters.ModEntities.BLACK_GROUSE, "Black Grouse");
+			t.add(de.derpvpclient.lostchapters.ModEntities.DRAGONFLY, "Dragonfly");
+			t.add("item.lostchapters.grouse_with_mushrooms.desc", "Almost as filling as a feast");
+			t.add("subtitles.lostchapters.entity.owl.hoot", "Owl hoots");
+			t.add("subtitles.lostchapters.entity.owl.hurt", "Owl hurts");
+			t.add("subtitles.lostchapters.entity.black_grouse.ambient", "Grouse clucks");
+			t.add("subtitles.lostchapters.entity.black_grouse.lek", "Black grouse displays");
+			t.add("subtitles.lostchapters.entity.black_grouse.hurt", "Grouse hurts");
+			t.add("subtitles.lostchapters.entity.dragonfly.buzz", "Dragonfly buzzes");
 			t.add(de.derpvpclient.lostchapters.ModEntities.BEAVER, "Beaver");
 		}
 	}

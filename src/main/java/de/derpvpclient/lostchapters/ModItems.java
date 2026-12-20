@@ -63,6 +63,15 @@ public final class ModItems {
 	public static final Item CRANE_SPAWN_EGG = register("crane_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(ModEntities.CRANE));
 	public static final Item BEAVER_SPAWN_EGG = register("beaver_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(ModEntities.BEAVER));
 
+	// Neue Moorvögel: Birkhuhn zum Braten, Eule und Libelle nur zum Anschauen.
+	public static final Item RAW_GROUSE = register("raw_grouse", Item::new, new Item.Properties().food(food(2, 0.3f)));
+	public static final Item COOKED_GROUSE = register("cooked_grouse", Item::new, new Item.Properties().food(food(6, 0.7f)));
+	public static final Item GROUSE_WITH_MUSHROOMS = register("grouse_with_mushrooms", Item::new,
+		new Item.Properties().stacksTo(1).food(food(11, 0.8f)).usingConvertsTo(net.minecraft.world.item.Items.BOWL));
+	public static final Item OWL_SPAWN_EGG = register("owl_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(ModEntities.OWL));
+	public static final Item BLACK_GROUSE_SPAWN_EGG = register("black_grouse_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(ModEntities.BLACK_GROUSE));
+	public static final Item DRAGONFLY_SPAWN_EGG = register("dragonfly_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(ModEntities.DRAGONFLY));
+
 	private static FoodProperties food(int nutrition, float saturation) {
 		return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
 	}

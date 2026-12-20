@@ -43,13 +43,15 @@ public class RecipeGen extends FabricRecipeProvider {
 					.pattern("###").pattern("#X#").pattern("###").unlockedBy("has_bog_amber", has(ModItems.BOG_AMBER)).save(output());
 				shaped(RecipeCategory.BUILDING_BLOCKS, BEAVER_DAM, 2).define('S', Items.STICK).define('M', Items.MUD)
 					.pattern("SM").pattern("MS").unlockedBy("has_mud", has(Items.MUD)).save(output());
-				for (var pair : new net.minecraft.world.item.Item[][] {{ModItems.RAW_CRANE, ModItems.COOKED_CRANE}, {ModItems.RAW_BEAVER, ModItems.COOKED_BEAVER}}) {
+				for (var pair : new net.minecraft.world.item.Item[][] {{ModItems.RAW_CRANE, ModItems.COOKED_CRANE}, {ModItems.RAW_BEAVER, ModItems.COOKED_BEAVER}, {ModItems.RAW_GROUSE, ModItems.COOKED_GROUSE}}) {
 					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
 				}
 				shapeless(RecipeCategory.FOOD, ModItems.BOG_STEW).requires(ModItems.COOKED_BEAVER).requires(Items.BROWN_MUSHROOM).requires(ModItems.CRANBERRIES).requires(Items.BOWL)
 					.unlockedBy("has_cooked_beaver", has(ModItems.COOKED_BEAVER)).save(output());
+				shapeless(RecipeCategory.FOOD, ModItems.GROUSE_WITH_MUSHROOMS).requires(ModItems.COOKED_GROUSE).requires(Items.BROWN_MUSHROOM).requires(Items.RED_MUSHROOM).requires(Items.BOWL)
+					.unlockedBy("has_cooked_grouse", has(ModItems.COOKED_GROUSE)).save(output());
 				shapeless(RecipeCategory.FOOD, ModItems.CRANE_WITH_CRANBERRY_SAUCE).requires(ModItems.COOKED_CRANE).requires(ModItems.CRANBERRIES, 2).requires(Items.SUGAR)
 					.unlockedBy("has_cooked_crane", has(ModItems.COOKED_CRANE)).save(output());
 				shaped(RecipeCategory.COMBAT, ModItems.BOG_BOOTS).define('P', ModItems.BEAVER_PELT).define('S', SPHAGNUM_MOSS)

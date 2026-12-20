@@ -153,7 +153,22 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 				BlockPos found = world.getServer().computeOnServer(server -> {
 					var level = server.overworld();
 					var hit = level.findClosestBiome3d(h -> h.is(key), BlockPos.containing(0, 64, 0), 6400, 32, 64);
-					return hit == null ? null : hit.getFirst();
+					if (hit == null) return null;
+					// Einen Punkt tief im Biom suchen, damit Himmel und Nebel ganz zum Biom gehören.
+					BlockPos best = hit.getFirst();
+					BlockPos chosen = best;
+					int bestScore = -1;
+					var source = level.getChunkSource().getGenerator().getBiomeSource();
+					var resolver = source.createResolver(level.getChunkSource().randomState().createClimateSampler(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED));
+					for (int dx = -160; dx <= 160; dx += 16) for (int dz = -160; dz <= 160; dz += 16) {
+						int score = 0;
+						for (int ox = -40; ox <= 40; ox += 20) for (int oz = -40; oz <= 40; oz += 20) {
+							int x = best.getX() + dx + ox, z = best.getZ() + dz + oz;
+							if (resolver.getNoiseBiome(x >> 2, 16, z >> 2).is(key)) score++;
+						}
+						if (score > bestScore) { bestScore = score; chosen = best.offset(dx, 0, dz); }
+					}
+					return chosen;
 				});
 				result.append(name).append(": ").append(found).append('\n');
 				if (found == null) continue;
@@ -170,6 +185,9 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 				});
 				context.waitTicks(160);
 				context.takeScreenshot("biome-" + name);
+				world.getServer().runOnServer(server -> run(server, "time set 12600"));
+				context.waitTicks(60);
+				context.takeScreenshot("biome-" + name + "-dusk");
 			}
 		}
 		try {
@@ -181,7 +199,7 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 
 	private static final String[] ITEMS = {"alder_bark", "crane_feather", "beaver_pelt", "raw_crane", "cooked_crane", "raw_beaver", "cooked_beaver",
 		"crane_with_cranberry_sauce", "bog_stew", "wisp_ember", "wisp_in_a_bottle", "bronze_fibula", "schrat_root", "bog_boots",
-		"crane_spawn_egg", "beaver_spawn_egg", "wisp_spawn_egg", "bog_body_spawn_egg", "bog_schrat_spawn_egg"};
+		"crane_spawn_egg", "beaver_spawn_egg", "wisp_spawn_egg", "bog_body_spawn_egg", "bog_schrat_spawn_egg", "raw_grouse", "cooked_grouse", "grouse_with_mushrooms", "owl_spawn_egg", "black_grouse_spawn_egg", "dragonfly_spawn_egg"};
 
 	/** Stellt alle Moor-Mobs (ohne KI) in eine Reihe, dazu die neuen Items in Rahmen an einer Wand. */
 	private static void mobs(ClientGameTestContext context) {
@@ -194,18 +212,19 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 				run(server, "gamemode spectator @a");
 				run(server, "fill -4 " + (BASE - 1) + " -4 30 " + (BASE - 1) + " 20 lostchapters:peat");
 				run(server, "fill -4 " + BASE + " -4 30 " + (BASE + 12) + " 20 air");
-				String[] mobs = {"crane", "beaver", "wisp", "bog_body", "bog_schrat"};
+				String[] mobs = {"crane", "beaver", "wisp", "bog_body", "bog_schrat", "owl", "black_grouse", "dragonfly"};
 				for (int i = 0; i < mobs.length; i++) {
-					int y = mobs[i].equals("wisp") ? BASE + 1 : BASE;
+					int y = mobs[i].equals("wisp") || mobs[i].equals("dragonfly") ? BASE + 1 : BASE;
 					run(server, "summon lostchapters:" + mobs[i] + " " + (i * 3 + 0.5) + " " + y + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
 				}
-				run(server, "summon lostchapters:crane 15.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[150f,0f]}");
-				run(server, "summon lostchapters:beaver 17.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[210f,0f]}");
-				run(server, "summon minecraft:zombie 20.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:crane 24.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[150f,0f]}");
+				run(server, "summon lostchapters:beaver 26.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[210f,0f]}");
+				run(server, "summon minecraft:frog 28.5 " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,variant:\"lostchapters:moor\",Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:black_grouse 21.5 " + BASE + " 4.5 {NoAI:1b,PersistenceRequired:1b,Age:-24000,Rotation:[180f,0f]}");
 				run(server, "item replace entity @e[type=lostchapters:bog_body] armor.feet with lostchapters:bog_boots");
 				run(server, "fill -2 " + BASE + " 16 22 " + (BASE + 3) + " 16 lostchapters:peat_bricks");
 				for (int i = 0; i < ITEMS.length; i++) {
-					int x = i % 10, y = BASE + (i < 10 ? 2 : 1);
+					int x = i % 13, y = BASE + (i < 13 ? 2 : 1);
 					run(server, "summon item_frame " + x + " " + y + " 15 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + ITEMS[i] + "\",count:1}}");
 				}
 			});
@@ -213,6 +232,9 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			view(world, 7, 2, 0, 0, 12);
 			context.waitTicks(30);
 			context.takeScreenshot("mobs-1-front");
+			view(world, 19, 1, 2, 0, 8);
+			context.waitTicks(30);
+			context.takeScreenshot("mobs-6-birds");
 			view(world, -4, 3, 3, -60, 18);
 			context.waitTicks(30);
 			context.takeScreenshot("mobs-2-side");

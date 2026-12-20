@@ -3,6 +3,9 @@ package de.derpvpclient.lostchapters;
 import de.derpvpclient.lostchapters.entity.Beaver;
 import de.derpvpclient.lostchapters.entity.Crane;
 import de.derpvpclient.lostchapters.entity.Wisp;
+import de.derpvpclient.lostchapters.entity.Owl;
+import de.derpvpclient.lostchapters.entity.BlackGrouse;
+import de.derpvpclient.lostchapters.entity.Dragonfly;
 import de.derpvpclient.lostchapters.entity.BogBody;
 import de.derpvpclient.lostchapters.entity.BogWarden;
 import de.derpvpclient.lostchapters.entity.BogSchrat;
@@ -29,6 +32,12 @@ public final class ModEntities {
 		EntityType.Builder.of(BogSchrat::new, MobCategory.CREATURE).sized(1.0F, 2.2F).eyeHeight(1.9F).clientTrackingRange(10));
 	public static final EntityType<BogWarden> BOG_WARDEN = register("bog_warden",
 		EntityType.Builder.of(BogWarden::new, MobCategory.MONSTER).sized(1.6F, 3.5F).eyeHeight(3.0F).fireImmune().clientTrackingRange(12));
+	public static final EntityType<Owl> OWL = register("owl",
+		EntityType.Builder.of(Owl::new, MobCategory.CREATURE).sized(0.5F, 0.8F).eyeHeight(0.65F).clientTrackingRange(10));
+	public static final EntityType<BlackGrouse> BLACK_GROUSE = register("black_grouse",
+		EntityType.Builder.of(BlackGrouse::new, MobCategory.CREATURE).sized(0.5F, 0.7F).eyeHeight(0.6F).clientTrackingRange(10));
+	public static final EntityType<Dragonfly> DRAGONFLY = register("dragonfly",
+		EntityType.Builder.of(Dragonfly::new, MobCategory.AMBIENT).sized(0.5F, 0.25F).eyeHeight(0.12F).clientTrackingRange(8));
 	public static final EntityType<Wisp> WISP = register("wisp",
 		EntityType.Builder.of(Wisp::new, MobCategory.AMBIENT).sized(0.4F, 0.4F).eyeHeight(0.2F).fireImmune().clientTrackingRange(10));
 
@@ -41,6 +50,12 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(CRANE, Crane.createAttributes());
 		FabricDefaultAttributeRegistry.register(BEAVER, Beaver.createAttributes());
 		FabricDefaultAttributeRegistry.register(WISP, Wisp.createAttributes());
+		FabricDefaultAttributeRegistry.register(OWL, Owl.createAttributes());
+		FabricDefaultAttributeRegistry.register(BLACK_GROUSE, BlackGrouse.createAttributes());
+		FabricDefaultAttributeRegistry.register(DRAGONFLY, Dragonfly.createAttributes());
+		net.minecraft.world.entity.SpawnPlacements.register(DRAGONFLY, net.minecraft.world.entity.SpawnPlacementTypes.NO_RESTRICTIONS,
+			net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Dragonfly::checkDragonflySpawnRules);
+		ModSounds.init();
 		FabricDefaultAttributeRegistry.register(BOG_BODY, BogBody.createAttributes());
 		FabricDefaultAttributeRegistry.register(BOG_WARDEN, BogWarden.createAttributes());
 		FabricDefaultAttributeRegistry.register(BOG_SCHRAT, BogSchrat.createAttributes());

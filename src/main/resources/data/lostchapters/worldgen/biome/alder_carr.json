@@ -38,6 +38,15 @@
                 "max_inclusive": 3
               },
               "weight": 4
+            },
+            {
+              "type": "lostchapters:dragonfly",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 6
             }
           ],
           "creature": [
@@ -77,6 +86,15 @@
                 "max_inclusive": 1
               },
               "weight": 3
+            },
+            {
+              "type": "lostchapters:owl",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 8
             }
           ],
           "monster": [
@@ -155,22 +173,22 @@
           "particle": {
             "type": "minecraft:firefly"
           },
-          "probability": 0.0025
+          "probability": 0.012
         }
       ],
       "modifier": "append"
     },
-    "minecraft:visual/fog_color": "#8f9a7e",
+    "minecraft:visual/fog_color": "#2c4428",
     "minecraft:visual/fog_end_distance": {
-      "argument": 0.6,
+      "argument": 0.35,
       "modifier": "multiply"
     },
     "minecraft:visual/fog_start_distance": {
-      "argument": 0.2,
+      "argument": 0.05,
       "modifier": "multiply"
     },
-    "minecraft:visual/sky_color": "#9db0a6",
-    "minecraft:visual/water_fog_color": "#211d10",
+    "minecraft:visual/sky_color": "#55784a",
+    "minecraft:visual/water_fog_color": "#0f1f12",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.85,
       "modifier": "multiply"
@@ -183,9 +201,9 @@
   ],
   "downfall": 1,
   "effects": {
-    "water_color": "#4b4630",
-    "foliage_color": "#4e6a2e",
-    "grass_color": "#5f7a35",
+    "water_color": "#24402a",
+    "foliage_color": "#2e5c1c",
+    "grass_color": "#3f6e28",
     "dry_foliage_color": "#7b5334"
   },
   "features": [
@@ -241,8 +259,9 @@
     ],
     [
       "minecraft:glow_lichen",
-      "lostchapters:trees_alder_carr",
-      "lostchapters:patch_cotton_grass_sparse",
+      "lostchapters:moss_floor",
+      "lostchapters:trees_giant_alder",
+      "lostchapters:trees_stilt_alder",
       "minecraft:patch_grass_normal",
       "minecraft:patch_waterlily",
       "minecraft:brown_mushroom_swamp",

@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:tree",
+  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "ignore_vines": true,
+  "decorators": [
+    {
+      "type": "minecraft:leave_vine",
+      "probability": 0.4
+    },
+    {
+      "type": "minecraft:trunk_vine"
+    },
+    {
+      "type": "minecraft:attached_to_leaves",
+      "block_provider": {
+        "id": "minecraft:pale_hanging_moss"
+      },
+      "directions": [
+        "down"
+      ],
+      "exclusion_radius_xz": 0,
+      "exclusion_radius_y": 0,
+      "probability": 0.25,
+      "required_empty_blocks": 1
+    }
+  ],
+  "foliage_placer": {
+    "type": "minecraft:jungle_foliage_placer",
+    "height": 3,
+    "offset": 0,
+    "radius": 3
+  },
+  "foliage_provider": {
+    "id": "lostchapters:alder_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 1,
+    "upper_size": 2
+  },
+  "trunk_placer": {
+    "type": "minecraft:giant_trunk_placer",
+    "base_height": 20,
+    "height_rand_a": 6,
+    "height_rand_b": 8
+  },
+  "trunk_provider": {
+    "id": "lostchapters:alder_log",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

@@ -17,6 +17,8 @@ public final class ModTags {
 	public static final TagKey<Block> BOG_PLANTABLE = TagKey.create(Registries.BLOCK, Ids.of("bog_plantable"));
 	/** Damit lockt und züchtet man Kraniche. */
 	public static final TagKey<Item> CRANE_FOOD = TagKey.create(Registries.ITEM, Ids.of("crane_food"));
+	public static final TagKey<Item> OWL_FOOD = TagKey.create(Registries.ITEM, Ids.of("owl_food"));
+	public static final TagKey<Item> GROUSE_FOOD = TagKey.create(Registries.ITEM, Ids.of("grouse_food"));
 	/** Damit lockt und züchtet man Biber. */
 	public static final TagKey<Item> BEAVER_FOOD = TagKey.create(Registries.ITEM, Ids.of("beaver_food"));
 	/** Wohin das Irrlicht aus der Flasche führt. Kapitel 1 nimmt später die Hünengräber dazu. */
