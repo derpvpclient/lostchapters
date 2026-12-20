@@ -122,6 +122,33 @@
                 "max_inclusive": 2
               },
               "weight": 60
+            },
+            {
+              "type": "lostchapters:peat_skeleton",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 70
+            },
+            {
+              "type": "lostchapters:marsh_gas_creeper",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 50
+            },
+            {
+              "type": "lostchapters:raft_spider",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 70
             }
           ],
           "underground_water_creature": [

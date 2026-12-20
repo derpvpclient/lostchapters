@@ -26,6 +26,7 @@ public final class LangGen {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: Das Moor");
 			CoastLang.german(t);
 			DungeonLang.german(t);
+			MonsterLang.german(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates.");
 			t.add("modmenu.descriptionTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates. Jedes Update bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n\u00a72\u2766 \u00a7fDas Moor\n\u00a7a\u2714 \u00a7fIrrlichtmoor mit Bernsteintümpeln und Wurzelwald\u00a77, zwei neue Biome\n\u00a76\u2726 \u00a7fIrrlichter, Kraniche und Biber\u00a77, dazu der Moorwächter\n\u00a7e\u2668 \u00a7fErlenholz, Torf und Bernstein\u00a77, Moosbeeren und Moorgerichte\n\u00a7b\u2604 \u00a7fHünengräber und ein vergessenes Moorkloster\n\n\u00a73\u2693 \u00a7fDie Küste\n\u00a7a\u2714 \u00a7fSalzwiese, Watt und Kreideklippen\u00a77, mit echten Gezeiten\n\u00a76\u2726 \u00a7fSeehunde, Möwen und Krebse\u00a77, dazu der Sturmwächter der Tiefe\n\n\u00a78Weitere Updates folgen.");
 			t.add("lostchapters.update.message", "v%s auf Modrinth und CurseForge");
@@ -196,6 +197,7 @@ public final class LangGen {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: The Bog");
 			CoastLang.english(t);
 			DungeonLang.english(t);
+			MonsterLang.english(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "New places for Minecraft, built like real updates.");
 			t.add("modmenu.descriptionTranslation.lostchapters", "New places for Minecraft, built like real updates. Every update brings its own place with blocks, animals, food and secrets.\n\n\u00a72\u2766 \u00a7fThe Bog\n\u00a7a\u2714 \u00a7fWisp Mire with amber pools and Rootwood\u00a77, two new biomes\n\u00a76\u2726 \u00a7fWisps, cranes and beavers\u00a77, and the Bog Warden\n\u00a7e\u2668 \u00a7fAlder wood, peat and amber\u00a77, cranberries and bog dishes\n\u00a7b\u2604 \u00a7fBarrows and a forgotten bog monastery\n\n\u00a73\u2693 \u00a7fThe Coast\n\u00a7a\u2714 \u00a7fSalt marsh, tidal flats and chalk cliffs\u00a77, with real tides\n\u00a76\u2726 \u00a7fSeals, gulls and crabs\u00a77, and the Storm Warden of the Deep\n\n\u00a78More updates to come.");
 			t.add("lostchapters.update.message", "v%s on Modrinth and CurseForge");

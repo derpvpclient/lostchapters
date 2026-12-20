@@ -1,0 +1,79 @@
+{
+  "parent": "lostchapters:moor/root",
+  "criteria": {
+    "barnacle_zombie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:barnacle_zombie"
+          }
+        }
+      }
+    },
+    "salt_skeleton": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:salt_skeleton"
+          }
+        }
+      }
+    },
+    "kelp_creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:kelp_creeper"
+          }
+        }
+      }
+    },
+    "cliff_spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:cliff_spider"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "barnacle_zombie"
+    ],
+    [
+      "salt_skeleton"
+    ],
+    [
+      "kelp_creeper"
+    ],
+    [
+      "cliff_spider"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "lostchapters:salt_skeleton_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.coast_guard.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.coast_guard.description"
+    },
+    "frame": "task"
+  }
+}

@@ -305,3 +305,4 @@ write(NS, 'worldgen/structure/rungholt', {
   start_pool: id('rungholt'), step: 'surface_structures', terrain_adaptation: 'none', use_expansion_hack: false });
 write(NS, 'worldgen/structure_set/rungholt', { structures: [{ structure: id('rungholt'), weight: 1 }],
   placement: { type: 'minecraft:random_spread', spacing: 36, separation: 12, salt: 62837205 } });
+require('./monster-data.js');

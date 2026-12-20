@@ -150,6 +150,24 @@
                 "max_inclusive": 1
               },
               "weight": 25
+            },
+            {
+              "type": "lostchapters:peat_skeleton",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 30
+            },
+            {
+              "type": "lostchapters:raft_spider",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 30
             }
           ],
           "underground_water_creature": [

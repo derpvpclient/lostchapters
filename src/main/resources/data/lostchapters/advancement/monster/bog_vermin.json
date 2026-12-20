@@ -1,0 +1,79 @@
+{
+  "parent": "lostchapters:moor/root",
+  "criteria": {
+    "bog_body": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:bog_body"
+          }
+        }
+      }
+    },
+    "peat_skeleton": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:peat_skeleton"
+          }
+        }
+      }
+    },
+    "marsh_gas_creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:marsh_gas_creeper"
+          }
+        }
+      }
+    },
+    "raft_spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:raft_spider"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bog_body"
+    ],
+    [
+      "peat_skeleton"
+    ],
+    [
+      "marsh_gas_creeper"
+    ],
+    [
+      "raft_spider"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "lostchapters:marsh_gas_creeper_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.bog_vermin.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.bog_vermin.description"
+    },
+    "frame": "task"
+  }
+}

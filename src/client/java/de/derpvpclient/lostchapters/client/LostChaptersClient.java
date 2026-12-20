@@ -45,5 +45,6 @@ public class LostChaptersClient implements ClientModInitializer {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_WARDEN, de.derpvpclient.lostchapters.client.render.BogWardenRenderer::new);
 		de.derpvpclient.lostchapters.client.coast.CoastClient.init();
 		de.derpvpclient.lostchapters.client.dungeon.DungeonClient.init();
+		de.derpvpclient.lostchapters.client.monster.MonsterClient.init();
 	}
 }
