@@ -1,0 +1,101 @@
+{
+  "type": "minecraft:equipment",
+  "random_sequence": "lostchapters:equipment/dungeon_floor_3",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_helmet",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 10
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_chestplate",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 10
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_leggings",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 10
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_boots",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 10
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 15
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_axe",
+          "weight": 1,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 10
+          }
+        }
+      ]
+    }
+  ]
+}

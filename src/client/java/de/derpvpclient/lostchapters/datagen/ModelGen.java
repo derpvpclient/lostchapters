@@ -49,6 +49,7 @@ public class ModelGen extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerators gen) {
+		for (var item : de.derpvpclient.lostchapters.dungeon.Dungeons.CREATIVE) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.PEAT_BRICK, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.BOG_AMBER, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.CRANBERRY_PIE, ModelTemplates.FLAT_ITEM);

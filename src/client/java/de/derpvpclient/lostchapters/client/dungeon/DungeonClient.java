@@ -1,0 +1,69 @@
+package de.derpvpclient.lostchapters.client.dungeon;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import de.derpvpclient.lostchapters.dungeon.ArtifactMenu;
+import de.derpvpclient.lostchapters.dungeon.Dungeons;
+import de.derpvpclient.lostchapters.mixin.client.ContainerScreenAccess;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Inventory;
+
+/** Artefakt-Fenster: Taste B oder der Knopf rechts am Inventar. */
+public final class DungeonClient {
+	private DungeonClient() {}
+
+	private static final KeyMapping OPEN = KeyMappingHelper.registerKeyMapping(
+		new KeyMapping("key.lostchapters.artifacts", InputConstants.KEY_B, KeyMapping.Category.INVENTORY));
+
+	public static void init() {
+		@SuppressWarnings("unchecked")
+		var screens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
+		MenuScreens.register(screens, Dungeons.MENU, ArtifactScreen::new);
+
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (OPEN.consumeClick()) {
+				if (client.player != null) ClientPlayNetworking.send(new Dungeons.OpenPayload());
+			}
+		});
+
+		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+			if (!(screen instanceof InventoryScreen) || !ClientPlayNetworking.canSend(Dungeons.OpenPayload.TYPE)) return;
+			ContainerScreenAccess pos = (ContainerScreenAccess) screen;
+			Button button = Button.builder(Component.literal("✦"), b -> ClientPlayNetworking.send(new Dungeons.OpenPayload()))
+				.bounds(0, 0, 20, 20).tooltip(Component.translatable("container.lostchapters.artifacts")).build();
+			Runnable place = () -> button.setPosition(pos.lostchapters$leftPos() + 178, pos.lostchapters$topPos() + 4);
+			place.run();
+			Screens.getWidgets(screen).add(button);
+			ScreenEvents.afterTick(screen).register(s -> place.run());
+		});
+	}
+
+	static final class ArtifactScreen extends AbstractContainerScreen<ArtifactMenu> {
+		private static final Identifier HOPPER = Identifier.withDefaultNamespace("textures/gui/container/hopper.png");
+
+		ArtifactScreen(ArtifactMenu menu, Inventory inventory, Component title) {
+			super(menu, inventory, title, 176, 133);
+			this.inventoryLabelY = this.imageHeight - 94;
+		}
+
+		@Override
+		public void extractBackground(GuiGraphicsExtractor graphics) {
+			super.extractBackground(graphics);
+			graphics.blit(GuiPipeline.TEXTURED, HOPPER, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+		}
+	}
+}

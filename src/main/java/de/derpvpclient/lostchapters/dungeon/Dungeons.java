@@ -1,0 +1,145 @@
+package de.derpvpclient.lostchapters.dungeon;
+
+import de.derpvpclient.lostchapters.Ids;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.gamerules.GameRules;
+
+/** Dungeons und Artefakte: Artefakt-Slots am Spieler, die Artefakte selbst und der Dungeonschlüssel. */
+public final class Dungeons {
+	private Dungeons() {}
+
+	public static final int SLOTS = 5;
+	public static final List<Item> CREATIVE = new ArrayList<>();
+	public static final List<ArtifactItem> ARTIFACTS = new ArrayList<>();
+
+	public static final ArtifactItem RING_OF_STRENGTH = artifact("ring_of_strength", Rarity.RARE, ArtifactItem.Kind.RING, null,
+		mod(Attributes.ATTACK_DAMAGE, 2, Operation.ADD_VALUE));
+	public static final ArtifactItem RING_OF_HASTE = artifact("ring_of_haste", Rarity.RARE, ArtifactItem.Kind.RING, null,
+		mod(Attributes.MOVEMENT_SPEED, 0.15, Operation.ADD_MULTIPLIED_TOTAL));
+	public static final ArtifactItem RING_OF_FORTUNE = artifact("ring_of_fortune", Rarity.RARE, ArtifactItem.Kind.RING, null,
+		mod(Attributes.LUCK, 2, Operation.ADD_VALUE));
+	public static final ArtifactItem AMULET_OF_LIFE = artifact("amulet_of_life", Rarity.EPIC, ArtifactItem.Kind.AMULET, null,
+		mod(Attributes.MAX_HEALTH, 4, Operation.ADD_VALUE));
+	public static final ArtifactItem AMULET_OF_THE_DEEP = artifact("amulet_of_the_deep", Rarity.RARE, ArtifactItem.Kind.AMULET, MobEffects.WATER_BREATHING);
+	public static final ArtifactItem AMULET_OF_EMBERS = artifact("amulet_of_embers", Rarity.RARE, ArtifactItem.Kind.AMULET, MobEffects.FIRE_RESISTANCE);
+	public static final ArtifactItem FEATHER_BELT = artifact("feather_belt", Rarity.RARE, ArtifactItem.Kind.BELT, null,
+		mod(Attributes.FALL_DAMAGE_MULTIPLIER, -1, Operation.ADD_MULTIPLIED_TOTAL));
+	public static final ArtifactItem GIANTS_BELT = artifact("giants_belt", Rarity.RARE, ArtifactItem.Kind.BELT, null,
+		mod(Attributes.ARMOR, 4, Operation.ADD_VALUE), mod(Attributes.KNOCKBACK_RESISTANCE, 0.3, Operation.ADD_VALUE));
+	public static final ArtifactItem TALISMAN_OF_HEALING = artifact("talisman_of_healing", Rarity.EPIC, ArtifactItem.Kind.CHARM, MobEffects.REGENERATION);
+
+	/** Öffnet den Tresor ganz unten im Dungeon. Fällt aus den Prüfungsspawnern. */
+	public static final Item DUNGEON_KEY = register("dungeon_key", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+
+	/** Die fünf Artefakt-Slots jedes Spielers. Bleiben beim Tod erhalten, wenn keepInventory an ist; sonst fallen sie raus. */
+	public static final AttachmentType<SimpleContainer> WORN = AttachmentRegistry.<SimpleContainer>builder()
+		.persistent(ItemStack.OPTIONAL_CODEC.listOf().xmap(Dungeons::container, c -> List.copyOf(c.getItems())))
+		.initializer(() -> new SimpleContainer(SLOTS))
+		.copyOnDeath()
+		.buildAndRegister(Ids.of("artifacts"));
+
+	public static final MenuType<ArtifactMenu> MENU = Registry.register(BuiltInRegistries.MENU, Ids.of("artifacts"),
+		new MenuType<>(ArtifactMenu::new, FeatureFlags.VANILLA_SET));
+
+	/** Taste B oder Knopf im Inventar: Client bittet den Server, das Artefakt-Fenster zu öffnen. */
+	public record OpenPayload() implements CustomPacketPayload {
+		public static final Type<OpenPayload> TYPE = new Type<>(Ids.of("open_artifacts"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, OpenPayload> CODEC = StreamCodec.unit(new OpenPayload());
+
+		@Override
+		public Type<OpenPayload> type() {
+			return TYPE;
+		}
+	}
+
+	public static SimpleContainer worn(ServerPlayer player) {
+		return player.getAttachedOrCreate(WORN);
+	}
+
+	public static void init() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("dungeons"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 2)
+			.title(Component.translatable("itemGroup.lostchapters.dungeons"))
+			.icon(() -> new ItemStack(AMULET_OF_LIFE))
+			.displayItems((params, out) -> CREATIVE.forEach(out::accept))
+			.build());
+
+		PayloadTypeRegistry.serverboundPlay().register(OpenPayload.TYPE, OpenPayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(OpenPayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ArtifactMenu(id, inv, worn(player)), Component.translatable("container.lostchapters.artifacts")));
+		});
+
+		// Jede Sekunde: getragene Artefakte wirken, abgelegte hören auf.
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 20 != 0) return;
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				SimpleContainer worn = worn(player);
+				for (ArtifactItem artifact : ARTIFACTS) artifact.apply(player, player.isAlive() && worn.hasAnyMatching(s -> s.is(artifact)));
+			}
+		});
+
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (!(entity instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel level)) return;
+			if (level.getGameRules().get(GameRules.KEEP_INVENTORY)) return;
+			SimpleContainer worn = worn(player);
+			Containers.dropContents(level, player, worn);
+			worn.clearContent();
+		});
+	}
+
+	static SimpleContainer container(List<ItemStack> stacks) {
+		SimpleContainer c = new SimpleContainer(SLOTS);
+		for (int i = 0; i < Math.min(SLOTS, stacks.size()); i++) c.setItem(i, stacks.get(i));
+		return c;
+	}
+
+	private static ArtifactItem.Mod mod(Holder<Attribute> attribute, double amount, Operation op) {
+		return new ArtifactItem.Mod(attribute, amount, op);
+	}
+
+	private static ArtifactItem artifact(String name, Rarity rarity, ArtifactItem.Kind kind, Holder<MobEffect> effect, ArtifactItem.Mod... mods) {
+		ArtifactItem item = (ArtifactItem) register(name, p -> new ArtifactItem(p, kind, effect, mods), new Item.Properties().rarity(rarity));
+		ARTIFACTS.add(item);
+		return item;
+	}
+
+	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Ids.of(name));
+		Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(props.setId(key)));
+		CREATIVE.add(item);
+		return item;
+	}
+}

@@ -1,0 +1,118 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:ring_of_strength",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:ring_of_haste",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:ring_of_fortune",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:amulet_of_life",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:amulet_of_the_deep",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:amulet_of_embers",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:feather_belt",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:giants_belt",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:talisman_of_healing",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 10,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 8
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 6,
+          "modifier": {
+            "type": "minecraft:enchant_with_levels",
+            "levels": 30
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 8,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 5,
+              "max": 10
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "lostchapters:dungeon/vault"
+}

@@ -33,7 +33,7 @@ final class CoastStructures {
 	private final Vec3i size;
 	private final Random random;
 
-	private CoastStructures(MinecraftServer server, BlockPos origin, Vec3i size, long seed) {
+	CoastStructures(MinecraftServer server, BlockPos origin, Vec3i size, long seed) {
 		this.server = server;
 		this.origin = origin;
 		this.size = size;
@@ -106,7 +106,7 @@ final class CoastStructures {
 		for (int i = 0; z1 + i + 1 <= z2 - i - 1; i++) this.fill(x, y + i, z1 + i + 1, x, y + i, z2 - i - 1, block);
 	}
 
-	private void save(String name) {
+	void save(String name) {
 		ServerLevel level = this.server.overworld();
 		StructureTemplate template = StructureTemplate.createFromWorld(level, this.origin, this.size, "Lost Chapters", true, List.of(Blocks.STRUCTURE_VOID));
 		Path file = FabricLoader.getInstance().getGameDir().resolve("../../../src/main/resources/data/lostchapters/structure/" + name + ".nbt").normalize();
