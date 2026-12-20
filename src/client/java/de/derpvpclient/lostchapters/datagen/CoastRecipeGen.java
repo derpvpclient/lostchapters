@@ -1,0 +1,59 @@
+package de.derpvpclient.lostchapters.datagen;
+
+import static de.derpvpclient.lostchapters.coast.CoastBlocks.*;
+
+import de.derpvpclient.lostchapters.coast.CoastFamilies;
+import de.derpvpclient.lostchapters.coast.CoastItems;
+import de.derpvpclient.lostchapters.coast.CoastTags;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.ItemLike;
+
+/** Rezepte von Kapitel 2. */
+public class CoastRecipeGen extends FabricRecipeProvider {
+	public CoastRecipeGen(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		super(output, registries);
+	}
+
+	@Override
+	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+		return new RecipeProvider(recipes, advancements) {
+			@Override
+			public void buildRecipes() {
+				CoastFamilies.ALL.forEach(f -> generateRecipes(f, FeatureFlags.VANILLA_SET));
+				planksFromLog(DRIFTWOOD.planks, CoastTags.DRIFTWOOD_LOGS_ITEM, 4);
+				planksFromLog(TAMARISK.planks, CoastTags.TAMARISK_LOGS_ITEM, 4);
+				for (WoodSet w : new WoodSet[] {DRIFTWOOD, TAMARISK}) {
+					woodFromLogs(w.wood, w.log);
+					woodFromLogs(w.strippedWood, w.strippedLog);
+				}
+				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, CHALK_BRICKS, CHALK);
+				for (ItemLike r : new ItemLike[] {CHALK_STAIRS, CHALK_WALL, CHALK_BRICKS, CHALK_BRICK_STAIRS, CHALK_BRICK_WALL, CHISELED_CHALK_BRICKS})
+					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, r, CHALK);
+				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, CHALK_SLAB, CHALK, 2);
+				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, CHALK_BRICK_SLAB, CHALK, 2);
+				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, REED_THATCH, BEACH_GRASS);
+				nineBlockStorageRecipes(RecipeCategory.MISC, CoastItems.SALT, RecipeCategory.BUILDING_BLOCKS, SALT_BLOCK);
+				oreSmelting(List.of(SALT_ORE, DEEPSLATE_SALT_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, CoastItems.SALT, 0.2f, 200, "salt");
+				shapeless(RecipeCategory.MISC, Items.DYE.purple()).requires(SEA_LAVENDER).group("purple_dye")
+					.unlockedBy("has_sea_lavender", has(SEA_LAVENDER)).save(this.output, "lostchapters:purple_dye_from_sea_lavender");
+			}
+		};
+	}
+
+	@Override
+	public String getName() {
+		return "Lost Chapters Küste: Rezepte";
+	}
+}

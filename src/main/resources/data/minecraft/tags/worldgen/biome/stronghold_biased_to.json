@@ -3,6 +3,9 @@
   "values": [
     "lostchapters:raised_bog",
     "lostchapters:alder_carr",
-    "lostchapters:bog_lake"
+    "lostchapters:bog_lake",
+    "lostchapters:tidal_flats",
+    "lostchapters:salt_marsh",
+    "lostchapters:chalk_cliffs"
   ]
 }

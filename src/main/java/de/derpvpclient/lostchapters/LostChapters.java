@@ -14,6 +14,7 @@ public class LostChapters implements ModInitializer {
 		ModEntities.init();
 		ModItems.init();
 		ModSetup.init();
+		de.derpvpclient.lostchapters.coast.CoastSetup.init();
 		LOG.info("Lost Chapters geladen");
 	}
 }

@@ -1,0 +1,69 @@
+package de.derpvpclient.lostchapters.coast;
+
+import de.derpvpclient.lostchapters.Ids;
+import java.util.HashMap;
+import java.util.Map;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
+
+/** Einstieg für Kapitel 2: Die Küste. Wird aus LostChapters.onInitialize aufgerufen. */
+public final class CoastSetup {
+	private CoastSetup() {}
+
+	public static final Map<Block, Block> STRIPPING = new HashMap<>();
+
+	public static void init() {
+		CoastBlocks.init();
+		CoastItems.init();
+		for (CoastBlocks.WoodSet w : new CoastBlocks.WoodSet[] {CoastBlocks.DRIFTWOOD, CoastBlocks.TAMARISK}) {
+			STRIPPING.put(w.log, w.strippedLog);
+			STRIPPING.put(w.wood, w.strippedWood);
+			FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
+			for (Block b : w.logs()) fire.add(b, 5, 5);
+			for (Block b : new Block[] {w.planks, w.stairs, w.slab, w.fence, w.fenceGate}) fire.add(b, 5, 20);
+		}
+		FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
+		fire.add(CoastBlocks.TAMARISK_LEAVES, 30, 60);
+		for (Block b : new Block[] {CoastBlocks.REED_THATCH, CoastBlocks.REED_THATCH_STAIRS, CoastBlocks.REED_THATCH_SLAB}) fire.add(b, 60, 20);
+		for (Block b : new Block[] {CoastBlocks.SEA_LAVENDER, CoastBlocks.BEACH_GRASS, CoastBlocks.SAMPHIRE}) fire.add(b, 60, 100);
+
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("coast"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 1)
+			.title(Component.translatable("itemGroup.lostchapters.coast"))
+			.icon(() -> new ItemStack(CoastBlocks.CHALK_BRICKS))
+			.displayItems((params, out) -> CoastBlocks.CREATIVE.forEach(out::accept))
+			.build());
+
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			ItemStack stack = player.getItemInHand(hand);
+			if (!stack.is(ItemTags.AXES)) return InteractionResult.PASS;
+			BlockPos pos = hit.getBlockPos();
+			BlockState state = level.getBlockState(pos);
+			Block stripped = STRIPPING.get(state.getBlock());
+			if (stripped == null) return InteractionResult.PASS;
+			level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0f, 1.0f);
+			if (!level.isClientSide()) {
+				BlockState next = stripped.defaultBlockState().setValue(RotatedPillarBlock.AXIS, state.getValue(RotatedPillarBlock.AXIS));
+				level.setBlock(pos, next, Block.UPDATE_ALL_IMMEDIATE);
+				level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, next));
+				stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+			}
+			return InteractionResult.SUCCESS;
+		});
+	}
+}

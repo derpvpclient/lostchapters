@@ -24,6 +24,7 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 			BlockItemTags.SAPLINGS, BlockItemTags.STAIRS, BlockItemTags.SLABS, BlockItemTags.WALLS, BlockItemTags.DIRT}) {
 			copy(id);
 		}
+		CoastTagGen.items(this::copy);
 		builder(ModTags.PREVENTS_SINKING).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.ModItems.BOG_BOOTS).orElseThrow());
 	}
 }

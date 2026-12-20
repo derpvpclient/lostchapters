@@ -13,6 +13,9 @@ public class LostChaptersDataGen implements DataGeneratorEntrypoint {
 		pack.addProvider(RecipeGen::new);
 		BlockTagGen blocks = pack.addProvider(BlockTagGen::new);
 		pack.addProvider((out, reg) -> new ItemTagGen(out, reg, blocks));
+		pack.addProvider(CoastModelGen::new);
+		pack.addProvider(CoastLootGen::new);
+		pack.addProvider(CoastRecipeGen::new);
 		pack.addProvider(LangGen.German::new);
 		pack.addProvider(LangGen.Austrian::new);
 		pack.addProvider(LangGen.Swiss::new);

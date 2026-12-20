@@ -13,6 +13,7 @@
         "type": "minecraft:sequence",
         "sequence": [
           "lostchapters:bog_surface",
+          "lostchapters:coast_surface",
           "minecraft:overworld/surface"
         ]
       }
