@@ -1,0 +1,129 @@
+// Zeichnet die Texturen für Kapitel 2 (Die Küste).
+// Aufruf: node tools/coast-textures.js [pfad/zur/update-seite.html]
+// Holzsets entstehen aus den Erlen-Texturen, umgefärbt auf eine neue Farbskala (gleicher Stil wie Kapitel 1).
+// Steine, Böden und Pflanzen kommen aus den Pixel-Zeichnungen der Update-Seite.
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+const vm = require('vm');
+
+const TEX = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', 'lostchapters', 'textures');
+const PAGE = process.argv[2] || path.join(__dirname, '..', '..', 'update2-gezeiten', 'index.html');
+
+// ---------- PNG lesen/schreiben (RGBA, 8 Bit) ----------
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc(buf) { let c = 0xffffffff; for (const b of buf) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function chunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const td = Buffer.concat([Buffer.from(type), data]);
+  const c = Buffer.alloc(4); c.writeUInt32BE(crc(td));
+  return Buffer.concat([len, td, c]);
+}
+function writePng(file, w, h, rgba) {
+  const raw = Buffer.alloc((w * 4 + 1) * h);
+  for (let y = 0; y < h; y++) { raw[y * (w * 4 + 1)] = 0; rgba.copy(raw, y * (w * 4 + 1) + 1, y * w * 4, (y + 1) * w * 4); }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
+}
+function readPng(file) {
+  const b = fs.readFileSync(file); let p = 8, w, h, ct, idat = [], plte = null, trns = null;
+  while (p < b.length) {
+    const len = b.readUInt32BE(p), type = b.toString('ascii', p + 4, p + 8), d = b.subarray(p + 8, p + 8 + len);
+    if (type === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); ct = d[9]; if (d[8] !== 8) throw new Error('nur 8 Bit: ' + file); }
+    else if (type === 'PLTE') plte = d; else if (type === 'tRNS') trns = d; else if (type === 'IDAT') idat.push(d);
+    p += 12 + len;
+  }
+  const bpp = { 6: 4, 2: 3, 3: 1, 0: 1, 4: 2 }[ct];
+  const raw = zlib.inflateSync(Buffer.concat(idat)), stride = w * bpp, out = Buffer.alloc(w * h * 4), prev = Buffer.alloc(stride), cur = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let i = 0; i < stride; i++) {
+      const x = raw[y * (stride + 1) + 1 + i], a = i >= bpp ? cur[i - bpp] : 0, up = prev[i], c = i >= bpp ? prev[i - bpp] : 0;
+      let v = x;
+      if (f === 1) v = x + a; else if (f === 2) v = x + up; else if (f === 3) v = x + ((a + up) >> 1);
+      else if (f === 4) { const pp = a + up - c, pa = Math.abs(pp - a), pb = Math.abs(pp - up), pc = Math.abs(pp - c); v = x + (pa <= pb && pa <= pc ? a : pb <= pc ? up : c); }
+      cur[i] = v & 255;
+    }
+    for (let x = 0; x < w; x++) {
+      const o = (y * w + x) * 4, s = x * bpp;
+      if (ct === 6) cur.copy(out, o, s, s + 4);
+      else if (ct === 2) { out[o] = cur[s]; out[o + 1] = cur[s + 1]; out[o + 2] = cur[s + 2]; out[o + 3] = 255; }
+      else if (ct === 3) { const i = cur[s]; out[o] = plte[i * 3]; out[o + 1] = plte[i * 3 + 1]; out[o + 2] = plte[i * 3 + 2]; out[o + 3] = trns && i < trns.length ? trns[i] : 255; }
+      else if (ct === 0) { out[o] = out[o + 1] = out[o + 2] = cur[s]; out[o + 3] = 255; }
+      else if (ct === 4) { out[o] = out[o + 1] = out[o + 2] = cur[s]; out[o + 3] = cur[s + 1]; }
+    }
+    cur.copy(prev);
+  }
+  return { w, h, data: out };
+}
+const hex = c => { if (!c) return null; const m = c.replace('#', ''); const s = m.length === 3 ? m.split('').map(x => x + x).join('') : m; return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)]; };
+
+// ---------- Umfärben: Helligkeit -> Farbskala ----------
+function ramp(stops) { const c = stops.map(hex); return t => { const f = Math.max(0, Math.min(1, t)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), k = f - i; return c[i].map((v, j) => Math.round(v + (c[i + 1][j] - v) * k)); }; }
+function recolor(src, dst, r, keepGreen) {
+  const img = readPng(path.join(TEX, src));
+  const d = Buffer.from(img.data);
+  let lo = 255, hi = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; lo = Math.min(lo, l); hi = Math.max(hi, l); }
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    if (keepGreen && d[i + 1] > d[i] + 12 && d[i + 1] > d[i + 2]) continue; // Blätter am Setzling behalten ihr Grün
+    const l = (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2] - lo) / Math.max(1, hi - lo);
+    const [a, b, c] = r(l); d[i] = a; d[i + 1] = b; d[i + 2] = c;
+  }
+  writePng(path.join(TEX, dst), img.w, img.h, d);
+}
+
+// Treibholz: vom Meer ausgeblichenes Silbergrau. Tamariske: rosa-braunes Holz.
+const WOODS = {
+  driftwood: { bark: ramp(['#3a3934', '#5c5a52', '#7f7b70', '#a29d90', '#c4bfb2']), inner: ramp(['#5e5a50', '#8a857a', '#aea89a', '#cfc9ba', '#e6e1d4']) },
+  tamarisk: { bark: ramp(['#3a2224', '#5a3638', '#764a48', '#8e605a', '#a87a70']), inner: ramp(['#6a3e3c', '#94585a', '#b5737a', '#cf929a', '#e8b6bc']) },
+};
+const WOOD_FILES = [
+  ['block/alder_log.png', 'block/%_log.png', 'bark'], ['block/alder_log_top.png', 'block/%_log_top.png', 'inner'],
+  ['block/stripped_alder_log.png', 'block/stripped_%_log.png', 'inner'], ['block/stripped_alder_log_top.png', 'block/stripped_%_log_top.png', 'inner'],
+  ['block/alder_planks.png', 'block/%_planks.png', 'inner'], ['block/alder_door_bottom.png', 'block/%_door_bottom.png', 'inner'],
+  ['block/alder_door_top.png', 'block/%_door_top.png', 'inner'], ['block/alder_trapdoor.png', 'block/%_trapdoor.png', 'inner'],
+  ['block/alder_sign.png', 'block/%_sign.png', 'inner'], ['block/alder_hanging_sign.png', 'block/%_hanging_sign.png', 'inner'],
+  ['gui/signs/alder.png', 'gui/signs/%.png', 'inner'], ['gui/hanging_signs/alder.png', 'gui/hanging_signs/%.png', 'inner'],
+  ['item/alder_door.png', 'item/%_door.png', 'inner'], ['item/alder_sign.png', 'item/%_sign.png', 'inner'], ['item/alder_hanging_sign.png', 'item/%_hanging_sign.png', 'inner'],
+];
+for (const [name, w] of Object.entries(WOODS)) {
+  for (const [src, dst, part] of WOOD_FILES) if (fs.existsSync(path.join(TEX, src))) recolor(src, dst.replace('%', name), w[part]);
+}
+// Tamariske: Blätter rosa (die Blütenwedel), Setzling mit rosa Spitzen.
+recolor('block/alder_leaves.png', 'block/tamarisk_leaves.png', ramp(['#6a3a52', '#a45a80', '#d08aae', '#eab2cc', '#f8d6e6']));
+recolor('block/alder_sapling.png', 'block/tamarisk_sapling.png', ramp(['#4a2a2c', '#7a4a4c', '#c07a96', '#e8a8c4']));
+
+// ---------- Zeichnungen der Update-Seite ----------
+const html = fs.readFileSync(PAGE, 'utf8');
+const start = html.indexOf('const N=('), endTex = html.indexOf('\n};', html.indexOf('const TEXF={', start)) + 3;
+const upStart = html.indexOf('const UPDATE={'), upEnd = html.indexOf('\n};', upStart) + 3;
+const ctx = { document: { createElement: () => ({ getContext: () => ({}) }) }, Math };
+vm.createContext(ctx);
+vm.runInContext(html.slice(upStart, upEnd).replace('const UPDATE=', 'var UPDATE=') + '\n' + html.slice(start, endTex).replace('const TEXF=', 'var TEXF=').replace('const N=', 'var N=').replace('const pick=', 'var pick='), ctx);
+const { TEXF, UPDATE, N, pick } = ctx;
+function draw(dst, fn, w = 16, h = 16) {
+  const d = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = hex(fn(x, y)); if (c) { const o = (y * w + x) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; } }
+  writePng(path.join(TEX, dst), w, h, d);
+}
+const seedOf = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
+const sprite = n => { const sp = UPDATE.sprites[n], s = seedOf(n); return (x, y) => { const ch = (sp.rows[y] || '')[x]; return !ch || ch === '.' ? null : pick(sp.pal[ch], N(x, y, s)); }; };
+const BLOCKS = {
+  tidal_mud: 'watt', tidal_mud_side: 'wattSide', chalk: 'chalk', flint_nodule: 'flint', chalk_bricks: 'chalkBr', reed_thatch: 'reet',
+  shell_grit: 'schill', salt_block: 'salt', salt_ore: 'saltOre', deepslate_salt_ore: 'saltDeep',
+};
+for (const [file, key] of Object.entries(BLOCKS)) draw('block/' + file + '.png', TEXF[key]);
+// Gemeißelte Kreideziegel: Kreide mit eingeritzter Welle.
+draw('block/chiseled_chalk_bricks.png', (x, y) => {
+  if (x === 0 || y === 0 || x === 15 || y === 15) return '#bdbab0';
+  if (x === 1 || y === 1 || x === 14 || y === 14) return '#f6f5ef';
+  const wave = Math.round(7.5 + 2.2 * Math.sin((x - 2) / 1.9));
+  if (x > 2 && x < 13 && (y === wave || y === wave + 1)) return y === wave ? '#9c9890' : '#b4b0a6';
+  return TEXF.chalk(x, y);
+});
+for (const [file, key] of Object.entries({ samphire: 'queller', sea_lavender: 'flieder', beach_grass: 'hafer' })) draw('block/' + file + '.png', sprite(key));
+draw('item/salt.png', sprite('salt'));
+console.log('Küsten-Texturen geschrieben.');
