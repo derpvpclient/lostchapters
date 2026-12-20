@@ -212,3 +212,63 @@ write(NS, 'worldgen/material_rule/coast_surface', cond(biomeIs(BIOMES), seq(
     cond(depth(48), block(id('chalk'))))),
 )));
 console.log('Küsten-Weltgenerierung geschrieben.');
+
+// ---------- Bauwerke der Küste (Vorlagen aus dem Spieltest "coaststructures") ----------
+const lootItem = (name, weight, min, max, extra) => {
+  const e = { type: 'minecraft:item', name: name.includes(':') ? name : id(name), weight };
+  const mods = [];
+  if (min !== undefined) mods.push({ type: 'minecraft:set_count', count: min === max ? min : { type: 'minecraft:uniform', min, max } });
+  if (extra) mods.push(extra);
+  if (mods.length) e.modifier = mods;
+  return e;
+};
+const enchanted = { type: 'minecraft:enchant_randomly', options: '#minecraft:on_random_loot' };
+const lootPool = (rolls, entries) => ({ rolls, entries });
+const uni = (min, max) => ({ type: 'minecraft:uniform', min, max });
+const coastChest = (name, pools) => write(NS, 'loot_table/chests/' + name, { type: 'minecraft:chest', pools, random_sequence: id('chests/' + name) });
+// Leuchtturm: Vorräte und Werkzeug des Wärters.
+coastChest('lighthouse', [
+  lootPool(uni(3, 6), [lootItem('salted_herring', 15, 1, 4), lootItem('cooked_herring', 12, 2, 5), lootItem('minecraft:candle', 10, 1, 3),
+    lootItem('salt', 12, 2, 6), lootItem('gull_feather', 10, 1, 4), lootItem('minecraft:glowstone_dust', 8, 2, 6), lootItem('minecraft:paper', 8, 1, 4),
+    lootItem('minecraft:compass', 4, 1, 1), lootItem('minecraft:spyglass', 3, 1, 1), lootItem('minecraft:map', 4, 1, 1), lootItem('minecraft:emerald', 5, 1, 3)]),
+  lootPool(1, [lootItem('ghost_lantern', 1, 1, 1), lootItem('minecraft:book', 3, 1, 1, enchanted), { type: 'minecraft:empty', weight: 6 }]),
+]);
+// Fischerkate: Fang, Netze und ein guter Köder.
+coastChest('fisher_hut', [
+  lootPool(uni(3, 7), [lootItem('raw_herring', 20, 2, 6), lootItem('salted_herring', 10, 1, 3), lootItem('minecraft:cod', 12, 1, 4),
+    lootItem('minecraft:string', 12, 2, 6), lootItem('minecraft:kelp', 10, 2, 8), lootItem('salt', 10, 1, 4), lootItem('seashell', 8, 1, 3),
+    lootItem('minecraft:fishing_rod', 4, 1, 1, enchanted), lootItem('minecraft:nautilus_shell', 2, 1, 1), lootItem('driftwood_planks', 8, 2, 6)]),
+]);
+// Warfthof: Hofvorräte.
+coastChest('warft', [
+  lootPool(uni(4, 8), [lootItem('minecraft:wheat', 15, 2, 8), lootItem('minecraft:bread', 12, 1, 4), lootItem('minecraft:white_wool', 10, 1, 4),
+    lootItem('salt', 12, 2, 6), lootItem('goose_down', 10, 1, 4), lootItem('minecraft:potato', 10, 2, 6), lootItem('minecraft:beetroot', 8, 2, 5),
+    lootItem('labskaus', 4, 1, 1), lootItem('roast_goose', 4, 1, 2), lootItem('minecraft:emerald', 5, 1, 2)]),
+  lootPool(1, [lootItem('festive_goose', 1, 1, 1), { type: 'minecraft:empty', weight: 5 }]),
+]);
+// Schmugglerhöhle: was am Zoll vorbei an Land kam.
+coastChest('smugglers_cave', [
+  lootPool(uni(4, 8), [lootItem('salt', 15, 4, 12), lootItem('minecraft:emerald', 12, 2, 6), lootItem('minecraft:gold_ingot', 10, 1, 4),
+    lootItem('minecraft:gunpowder', 10, 2, 6), lootItem('minecraft:sugar', 8, 2, 6), lootItem('minecraft:cocoa_beans', 8, 2, 6),
+    lootItem('minecraft:spyglass', 3, 1, 1), lootItem('minecraft:name_tag', 3, 1, 1), lootItem('minecraft:iron_ingot', 10, 2, 5)]),
+  lootPool(1, [lootItem('minecraft:diamond', 3, 1, 2), lootItem('minecraft:book', 4, 1, 1, enchanted), lootItem('ghost_lantern', 2, 1, 1),
+    lootItem('minecraft:golden_apple', 2, 1, 1), { type: 'minecraft:empty', weight: 4 }]),
+]);
+// sink = wie viele Blöcke die Vorlage unter die Oberfläche reicht.
+const COAST_STRUCTURES = [
+  { name: 'lighthouse', biomes: ['chalk_cliffs'], sink: 4, spacing: 14, separation: 5, salt: 62837201, adapt: 'beard_box' },
+  { name: 'fisher_hut', biomes: ['tidal_flats', 'salt_marsh'], sink: 4, spacing: 14, separation: 5, salt: 62837202, adapt: 'none' },
+  { name: 'warft', biomes: ['salt_marsh'], sink: 3, spacing: 22, separation: 8, salt: 62837203, adapt: 'beard_thin' },
+  { name: 'smugglers_cave', biomes: ['chalk_cliffs'], sink: 13, spacing: 14, separation: 5, salt: 62837204, adapt: 'none' },
+];
+for (const s of COAST_STRUCTURES) {
+  write(NS, 'tags/worldgen/biome/has_structure/' + s.name, { values: s.biomes.map(id) });
+  write(NS, 'worldgen/template_pool/' + s.name, { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+    element_type: 'minecraft:single_pool_element', location: id(s.name), processors: { processors: [] }, projection: 'rigid' } }] });
+  write(NS, 'worldgen/structure/' + s.name, {
+    type: 'minecraft:jigsaw', biomes: '#' + id('has_structure/' + s.name), max_distance_from_center: 80,
+    project_start_to_heightmap: 'WORLD_SURFACE_WG', size: 1, spawn_overrides: {}, start_height: { absolute: -s.sink },
+    start_pool: id(s.name), step: 'surface_structures', terrain_adaptation: s.adapt, use_expansion_hack: false });
+  write(NS, 'worldgen/structure_set/' + s.name, { structures: [{ structure: id(s.name), weight: 1 }],
+    placement: { type: 'minecraft:random_spread', spacing: s.spacing, separation: s.separation, salt: s.salt } });
+}

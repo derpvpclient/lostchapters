@@ -18,6 +18,14 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
+		if ("coaststructures".equals(System.getProperty("lostchapters.test"))) {
+			CoastStructures.build(context);
+			return;
+		}
+		if ("coastplaces".equals(System.getProperty("lostchapters.test"))) {
+			CoastStructures.places(context);
+			return;
+		}
 		if ("coastmobs2".equals(System.getProperty("lostchapters.test"))) {
 			CoastShowcase.mobs2(context);
 			return;
