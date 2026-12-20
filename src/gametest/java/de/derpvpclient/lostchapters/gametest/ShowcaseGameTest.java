@@ -70,6 +70,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			CoastShowcase.tide(context);
 			return;
 		}
+		if ("volcano".equals(System.getProperty("lostchapters.test"))) {
+			VolcanoShowcase.run(context);
+			return;
+		}
 		if ("coast".equals(System.getProperty("lostchapters.test"))) {
 			CoastShowcase.run(context);
 			return;

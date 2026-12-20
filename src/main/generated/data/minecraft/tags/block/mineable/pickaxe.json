@@ -22,6 +22,19 @@
     "lostchapters:chalk_brick_wall",
     "lostchapters:chiseled_chalk_bricks",
     "lostchapters:flint_nodule",
-    "lostchapters:ghost_lantern"
+    "lostchapters:salt_ore",
+    "lostchapters:deepslate_salt_ore",
+    "lostchapters:salt_block",
+    "lostchapters:ghost_lantern",
+    "lostchapters:pumice",
+    "lostchapters:basalt_bricks",
+    "lostchapters:basalt_brick_stairs",
+    "lostchapters:basalt_brick_slab",
+    "lostchapters:basalt_brick_wall",
+    "lostchapters:chiseled_basalt_bricks",
+    "lostchapters:sulfur_ore",
+    "lostchapters:basalt_sulfur_ore",
+    "lostchapters:sulfur_block",
+    "lostchapters:obsidian_glass"
   ]
 }

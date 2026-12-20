@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_hanging_sign_rot_3",
+  "textures": {
+    "all": "lostchapters:block/ember_hanging_sign",
+    "particle": "lostchapters:block/stripped_ember_log"
+  }
+}

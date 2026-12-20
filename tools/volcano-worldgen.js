@@ -1,0 +1,137 @@
+// Weltgenerierung der Vulkaninseln (Aschefelder, Basaltküste, Dampfdschungel).
+// Läuft am Ende von tools/worldgen.js, das auch volcano_surface in die Oberwelt-Regel hängt.
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..', 'src', 'main', 'resources', 'data');
+const VANILLA = path.join(__dirname, '..', '..', 'vanilla', 'data', 'minecraft', 'worldgen');
+const NS = 'lostchapters';
+const id = p => `${NS}:${p}`;
+function write(ns, file, obj) {
+  const f = path.join(ROOT, ns, file + '.json');
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, JSON.stringify(obj, null, 2) + '\n');
+}
+function addToTag(file, values) {
+  const f = path.join(ROOT, 'minecraft', 'tags/worldgen/biome/' + file + '.json');
+  const old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).values : [];
+  write('minecraft', 'tags/worldgen/biome/' + file, { replace: false, values: [...old.filter(v => !values.includes(v)), ...values] });
+}
+const vanilla = file => JSON.parse(fs.readFileSync(path.join(VANILLA, file + '.json'), 'utf8'));
+const feature = (name, obj) => write(NS, 'worldgen/feature/' + name, obj);
+const placed = (name, obj) => write(NS, 'worldgen/placed_feature/' + name, obj);
+const tri = r => ({ type: 'minecraft:trapezoid', max: r, min: -r, plateau: 0 });
+const state = (b, props) => props ? { id: b, properties: props } : { id: b };
+const surface = (...extra) => [...extra, { type: 'minecraft:in_square' }, { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' }];
+
+// ---------- Pflanzen ----------
+function plantPatch(name, st, patches, tries, radius) {
+  feature(name, { type: 'minecraft:simple_block', to_place: st });
+  placed('patch_' + name, { feature: id(name), placement: [
+    { type: 'minecraft:count', count: patches }, { type: 'minecraft:in_square' },
+    { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' },
+    { type: 'minecraft:count', count: tries }, { type: 'minecraft:offset', x: tri(radius), y: tri(2), z: tri(radius) },
+    { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:all_of', predicates: [
+      { type: 'minecraft:matching_block_tag', tag: 'minecraft:air' }, { type: 'minecraft:would_survive', state: { id: st.id } }] } }] });
+}
+plantPatch('fire_lily', state(id('fire_lily')), 2, 12, 5);
+plantPatch('steam_fern', state(id('steam_fern')), 8, 32, 6);
+
+// ---------- Glutbaum: gerader Stamm, flache Schirmkrone ----------
+feature('ember_tree', {
+  type: 'minecraft:tree', below_trunk_provider: 'minecraft:soil_beneath_tree', decorators: [], ignore_vines: true,
+  foliage_placer: { type: 'minecraft:acacia_foliage_placer', offset: 0, radius: 3 },
+  foliage_provider: state(id('ember_leaves'), { distance: '7', persistent: 'false', waterlogged: 'false' }),
+  minimum_size: { type: 'minecraft:two_layers_feature_size', limit: 1, lower_size: 0, upper_size: 2 },
+  trunk_placer: { type: 'minecraft:forking_trunk_placer', base_height: 6, height_rand_a: 2, height_rand_b: 2 },
+  trunk_provider: state(id('ember_log'), { axis: 'y' }),
+});
+const trees = (name, dist) => placed(name, { feature: id('ember_tree'), placement: [
+  { type: 'minecraft:count', count: { type: 'minecraft:weighted_list', distribution: dist } },
+  { type: 'minecraft:in_square' }, { type: 'minecraft:surface_water_depth_filter', max_water_depth: 0 },
+  { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR' }, { type: 'minecraft:biome' },
+  { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:would_survive', state: { id: id('ember_sapling'), properties: { stage: '0' } } } }] });
+trees('trees_ember', [{ data: 3, weight: 3 }, { data: 5, weight: 2 }, { data: 8, weight: 1 }]);
+trees('trees_ember_sparse', [{ data: 0, weight: 6 }, { data: 1, weight: 2 }]);
+
+// ---------- Basaltsäulen, heiße Quellen, Schwefel ----------
+placed('basalt_columns', { feature: 'minecraft:small_basalt_columns', placement: surface({ type: 'minecraft:count', count: 2 }) });
+feature('hot_spring', {
+  type: 'minecraft:lake', barrier: { id: 'minecraft:smooth_basalt' }, can_place_feature: { type: 'minecraft:true' },
+  can_replace_with_air_or_fluid: { type: 'minecraft:not', predicate: { type: 'minecraft:matching_block_tag', tag: 'minecraft:features_cannot_replace' } },
+  can_replace_with_barrier: { type: 'minecraft:not', predicate: { type: 'minecraft:matching_block_tag', tag: 'minecraft:lava_pool_stone_cannot_replace' } },
+  fluid: { id: 'minecraft:water', properties: { level: '0' } },
+});
+placed('hot_springs', { feature: id('hot_spring'), placement: surface({ type: 'minecraft:rarity_filter', chance: 3 }) });
+feature('ore_sulfur', { type: 'minecraft:ore', discard_chance_on_air_exposure: 0.0, size: 8, targets: [
+  { state: { id: id('sulfur_ore') }, target: { predicate_type: 'minecraft:tag_match', tag: 'minecraft:stone_ore_replaceables' } },
+  { state: { id: id('basalt_sulfur_ore') }, target: { predicate_type: 'minecraft:block_match', block: 'minecraft:basalt' } }] });
+placed('ore_sulfur', { feature: id('ore_sulfur'), placement: [{ type: 'minecraft:count', count: 14 }, { type: 'minecraft:in_square' },
+  { type: 'minecraft:height_range', height: { type: 'minecraft:uniform', min_inclusive: { absolute: 0 }, max_inclusive: { absolute: 120 } } }, { type: 'minecraft:biome' }] });
+
+// ---------- Biome ----------
+const OWN_VEG = ['basalt_columns', 'trees_ember', 'trees_ember_sparse', 'patch_fire_lily', 'patch_steam_fern'].map(id);
+function biome(name, base, o) {
+  const b = vanilla('biome/' + base);
+  b.temperature = o.temperature; b.downfall = o.downfall; b.has_precipitation = o.downfall > 0;
+  b.effects = { water_color: o.water, grass_color: o.grass, foliage_color: o.foliage };
+  Object.assign(b.attributes, { 'minecraft:visual/sky_color': o.sky, 'minecraft:visual/fog_color': o.fog, 'minecraft:visual/water_fog_color': o.waterFog });
+  if (o.ash) b.attributes['minecraft:visual/ambient_particles'] = { argument: [{ particle: { type: 'minecraft:white_ash' }, probability: o.ash }], modifier: 'append' };
+  if (o.creatures) b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category.creature = o.creatures;
+  b.features[1] = [...b.features[1].filter(f => f !== 'minecraft:lake_lava_surface'), ...(o.springs ? [id('hot_springs')] : [])];
+  b.features[6] = [...b.features[6], id('ore_sulfur')];
+  b.features[9] = [...OWN_VEG.filter(f => o.vegetation.includes(f)), ...b.features[9].filter(f => !(o.dropVeg || []).includes(f))];
+  const sorted = {};
+  for (const k of Object.keys(b.attributes).sort()) sorted[k] = b.attributes[k];
+  b.attributes = sorted;
+  write(NS, 'worldgen/biome/' + name, b);
+}
+// Aschefelder: graue Ascheebene, Basaltsäulen, einzelne Glutbäume, Asche rieselt aus der Luft.
+biome('ash_fields', 'savanna', { temperature: 1.2, downfall: 0.0, water: '#4a5a5e', waterFog: '#1e2628', grass: '#8a8a6a', foliage: '#6a7050',
+  sky: '#9a9088', fog: '#8a8480', ash: 0.04, creatures: [],
+  vegetation: [id('basalt_columns'), id('trees_ember_sparse'), id('patch_fire_lily')],
+  dropVeg: ['minecraft:trees_savanna', 'minecraft:patch_tall_grass', 'minecraft:patch_grass_savanna', 'minecraft:flower_warm', 'minecraft:patch_pumpkin', 'minecraft:patch_sugar_cane'] });
+// Basaltküste: schwarzer Sand, Basaltfelsen, türkises Wasser.
+biome('basalt_coast', 'beach', { temperature: 0.9, downfall: 0.4, water: '#2ec4c0', waterFog: '#0c4a4a', grass: '#6aa84a', foliage: '#4e8a3a',
+  sky: '#78b4f0', fog: '#c0dcec', vegetation: [id('basalt_columns'), id('patch_steam_fern')], dropVeg: ['minecraft:patch_grass_badlands', 'minecraft:flower_default'] });
+// Dampfdschungel: dichter Glutbaumwald, Farne, heiße Quellen.
+biome('steam_jungle', 'jungle', { temperature: 0.95, downfall: 0.9, water: '#3ab0a0', waterFog: '#0e3a34', grass: '#4aa83a', foliage: '#3a9030',
+  sky: '#8ab0c8', fog: '#d4e0e0', springs: true, vegetation: [id('trees_ember'), id('patch_steam_fern'), id('patch_fire_lily')],
+  dropVeg: ['minecraft:trees_jungle', 'minecraft:bamboo_light', 'minecraft:patch_melon'] });
+
+const BIOMES = ['ash_fields', 'basalt_coast', 'steam_jungle'].map(id);
+write(NS, 'tags/worldgen/biome/is_volcanic', { values: BIOMES });
+for (const t of ['is_overworld', 'has_structure/mineshaft', 'has_structure/ruined_portal_standard']) addToTag(t, BIOMES);
+addToTag('is_beach', [id('basalt_coast')]);
+addToTag('is_jungle', [id('steam_jungle')]);
+
+// ---------- Oberfläche ----------
+const block = s => ({ type: 'minecraft:block', result_state: s });
+const noise = (min, max, then) => ({ type: 'minecraft:condition', if_true: { type: 'minecraft:noise_threshold', noise: 'minecraft:surface', min_threshold: min, max_threshold: max }, then_run: then });
+const cond = (c, then) => ({ type: 'minecraft:condition', if_true: c, then_run: then });
+const seq = (...s) => ({ type: 'minecraft:sequence', sequence: s });
+const biomeIs = list => ({ type: 'minecraft:biome', biome_is: list });
+const depth = range => ({ type: 'minecraft:stone_depth', add_surface_depth: true, offset: 0, secondary_depth_range: range, surface_type: 'floor' });
+const low = { type: 'minecraft:not', invert: { type: 'minecraft:y_above', anchor: { absolute: 65 }, surface_depth_multiplier: 0, add_stone_depth: false } };
+const BASALT = block(state('minecraft:basalt', { axis: 'y' }));
+write(NS, 'worldgen/material_rule/volcano_surface', cond(biomeIs(BIOMES), seq(
+  // Strände und Meeresboden aller Vulkan-Biome: schwarzer Sand.
+  cond(low, cond(depth(3), block(id('black_sand')))),
+  cond(biomeIs([id('ash_fields')]), seq(
+    cond(depth(3), seq(noise(0.35, 10, BASALT), noise(-10, -0.6, block(id('pumice'))), block(id('volcanic_ash')))),
+    cond(depth(30), BASALT))),
+  cond(biomeIs([id('basalt_coast')]), seq(
+    cond('minecraft:on_floor', seq(noise(-0.2, 10, block(id('black_sand'))), BASALT)),
+    cond(depth(4), BASALT))),
+  cond(biomeIs([id('steam_jungle')]), seq(
+    cond('minecraft:on_floor', seq(noise(0.5, 10, block(id('volcanic_ash'))), block('minecraft:grass_block'))),
+    cond('minecraft:under_floor', block('minecraft:dirt')),
+    cond(depth(12), BASALT))),
+)));
+
+// ---------- Der Vulkan ----------
+write(NS, 'tags/worldgen/biome/has_structure/volcano', { values: [id('ash_fields'), id('basalt_coast')] });
+write(NS, 'worldgen/structure/volcano', { type: id('volcano'), biomes: '#' + id('has_structure/volcano'), spawn_overrides: {},
+  step: 'surface_structures', terrain_adaptation: 'none' });
+write(NS, 'worldgen/structure_set/volcano', { structures: [{ structure: id('volcano'), weight: 1 }],
+  placement: { type: 'minecraft:random_spread', spacing: 12, separation: 5, salt: 73921401 } });
+console.log('Vulkan-Weltgenerierung geschrieben.');

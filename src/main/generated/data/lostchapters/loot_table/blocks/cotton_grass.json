@@ -2,27 +2,13 @@
   "type": "minecraft:block",
   "pools": [
     {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "condition": "minecraft:tool/can_shear",
-              "name": "lostchapters:cotton_grass"
-            },
-            {
-              "type": "minecraft:item",
-              "condition": {
-                "type": "minecraft:random_chance",
-                "chance": 0.5
-              },
-              "modifier": {
-                "type": "minecraft:explosion_decay"
-              },
-              "name": "minecraft:string"
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "lostchapters:cotton_grass"
         }
       ],
       "rolls": 1

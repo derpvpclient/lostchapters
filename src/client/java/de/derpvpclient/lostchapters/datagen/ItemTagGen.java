@@ -25,6 +25,7 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 			copy(id);
 		}
 		CoastTagGen.items(this::copy);
+		VolcanoTagGen.items(this::copy);
 		builder(ModTags.PREVENTS_SINKING).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.ModItems.BOG_BOOTS).orElseThrow());
 	}
 }

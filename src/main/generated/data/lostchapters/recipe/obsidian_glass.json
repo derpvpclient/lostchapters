@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    " G ",
+    "GOG",
+    " G "
+  ],
+  "result": {
+    "count": 4,
+    "id": "lostchapters:obsidian_glass"
+  }
+}

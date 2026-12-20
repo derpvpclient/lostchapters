@@ -196,7 +196,7 @@ write(NS, 'worldgen/material_rule/bog_surface', cond(biomeIs(BIOMES), seq(
 // Die Oberflächenregel der Oberwelt bekommt die Moorregel vorangestellt.
 const overworld = JSON.parse(fs.readFileSync(path.join(__dirname, 'overworld_material_rule.json'), 'utf8'));
 for (const step of overworld.sequence) {
-  if (step && step.then_run === 'minecraft:overworld/surface') step.then_run = seq(id('bog_surface'), id('coast_surface'), 'minecraft:overworld/surface');
+  if (step && step.then_run === 'minecraft:overworld/surface') step.then_run = seq(id('bog_surface'), id('coast_surface'), id('volcano_surface'), 'minecraft:overworld/surface');
 }
 write('minecraft', 'worldgen/material_rule/overworld', overworld);
 console.log('Weltgenerierung geschrieben.');
@@ -420,3 +420,4 @@ console.log('Moorvögel geschrieben.');
 
 // Kapitel 2: Die Küste (eigene Datei, hängt sich an die gemeinsamen Tags an).
 require('./coast-worldgen.js');
+require('./volcano-worldgen.js');

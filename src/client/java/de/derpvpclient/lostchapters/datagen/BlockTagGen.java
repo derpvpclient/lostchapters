@@ -60,5 +60,6 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 		tag(BlockTags.SUPPORTS_VEGETATION, PEAT, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL);
 		tag(BlockItemTags.DIRT, PEAT);
 		CoastTagGen.blocks(this::tag, this::tag);
+		VolcanoTagGen.blocks(this::tag, this::tag);
 	}
 }

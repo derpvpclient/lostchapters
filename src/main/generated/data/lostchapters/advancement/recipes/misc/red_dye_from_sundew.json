@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sundew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:sundew"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:red_dye_from_sundew"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sundew"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:red_dye_from_sundew"
+    ]
+  }
+}

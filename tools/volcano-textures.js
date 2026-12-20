@@ -1,0 +1,171 @@
+// Zeichnet die Texturen der Vulkaninseln. Aufruf: node tools/volcano-textures.js
+// Holz und Laub entstehen aus den Erlen-Texturen, Steine und Pflanzen aus umgefärbten Vanilla-Texturen,
+// der Rest wird hier Pixel für Pixel gezeichnet.
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+
+const TEX = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', 'lostchapters', 'textures');
+const VAN = path.join(__dirname, '..', '..', 'vanilla', 'assets', 'minecraft', 'textures');
+
+// ---------- PNG lesen/schreiben (RGBA, 8 Bit) ----------
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc(buf) { let c = 0xffffffff; for (const b of buf) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function chunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const td = Buffer.concat([Buffer.from(type), data]);
+  const c = Buffer.alloc(4); c.writeUInt32BE(crc(td));
+  return Buffer.concat([len, td, c]);
+}
+function writePng(file, w, h, rgba) {
+  const raw = Buffer.alloc((w * 4 + 1) * h);
+  for (let y = 0; y < h; y++) { raw[y * (w * 4 + 1)] = 0; rgba.copy(raw, y * (w * 4 + 1) + 1, y * w * 4, (y + 1) * w * 4); }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
+}
+function readPng(file) {
+  const b = fs.readFileSync(file); let p = 8, w, h, ct, bits, idat = [], plte = null, trns = null;
+  while (p < b.length) {
+    const len = b.readUInt32BE(p), type = b.toString('ascii', p + 4, p + 8), d = b.subarray(p + 8, p + 8 + len);
+    if (type === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); ct = d[9]; bits = d[8]; if (bits !== 8 && ct !== 3 && ct !== 0) throw new Error('nur 8 Bit: ' + file); }
+    else if (type === 'PLTE') plte = d; else if (type === 'tRNS') trns = d; else if (type === 'IDAT') idat.push(d);
+    p += 12 + len;
+  }
+  const bpp = { 6: 4, 2: 3, 3: 1, 0: 1, 4: 2 }[ct];
+  const raw = zlib.inflateSync(Buffer.concat(idat)), stride = bits < 8 ? Math.ceil(w * bits / 8) : w * bpp, out = Buffer.alloc(w * h * 4), prev = Buffer.alloc(stride), cur = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let i = 0; i < stride; i++) {
+      const x = raw[y * (stride + 1) + 1 + i], a = i >= bpp ? cur[i - bpp] : 0, up = prev[i], c = i >= bpp ? prev[i - bpp] : 0;
+      let v = x;
+      if (f === 1) v = x + a; else if (f === 2) v = x + up; else if (f === 3) v = x + ((a + up) >> 1);
+      else if (f === 4) { const pp = a + up - c, pa = Math.abs(pp - a), pb = Math.abs(pp - up), pc = Math.abs(pp - c); v = x + (pa <= pb && pa <= pc ? a : pb <= pc ? up : c); }
+      cur[i] = v & 255;
+    }
+    for (let x = 0; x < w; x++) {
+      const o = (y * w + x) * 4, s = x * bpp;
+      if (bits < 8) { const v = (cur[(x * bits) >> 3] >> (8 - bits - ((x * bits) & 7))) & ((1 << bits) - 1); if (ct === 3) { out[o] = plte[v * 3]; out[o + 1] = plte[v * 3 + 1]; out[o + 2] = plte[v * 3 + 2]; out[o + 3] = trns && v < trns.length ? trns[v] : 255; } else { out[o] = out[o + 1] = out[o + 2] = v * 255 / ((1 << bits) - 1); out[o + 3] = 255; } continue; }
+      if (ct === 6) cur.copy(out, o, s, s + 4);
+      else if (ct === 2) { out[o] = cur[s]; out[o + 1] = cur[s + 1]; out[o + 2] = cur[s + 2]; out[o + 3] = 255; }
+      else if (ct === 3) { const i = cur[s]; out[o] = plte[i * 3]; out[o + 1] = plte[i * 3 + 1]; out[o + 2] = plte[i * 3 + 2]; out[o + 3] = trns && i < trns.length ? trns[i] : 255; }
+      else if (ct === 0) { out[o] = out[o + 1] = out[o + 2] = cur[s]; out[o + 3] = 255; }
+      else if (ct === 4) { out[o] = out[o + 1] = out[o + 2] = cur[s]; out[o + 3] = cur[s + 1]; }
+    }
+    cur.copy(prev);
+  }
+  // Animierte Vanilla-Texturen: nur das erste Bild.
+  return { w, h: Math.min(h, w), data: out.subarray(0, w * Math.min(h, w) * 4) };
+}
+const hex = c => { const m = c.replace('#', ''); return [parseInt(m.slice(0, 2), 16), parseInt(m.slice(2, 4), 16), parseInt(m.slice(4, 6), 16)]; };
+const lumOf = (d, i) => 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+function ramp(stops) { const c = stops.map(hex); return t => { const f = Math.max(0, Math.min(1, t)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), k = f - i; return c[i].map((v, j) => Math.round(v + (c[i + 1][j] - v) * k)); }; }
+const src = s => s.startsWith('vanilla:') ? path.join(VAN, s.slice(8)) : path.join(TEX, s);
+
+/** Färbt eine Textur um: Helligkeit -> Farbskala. keep(r,g,b) = Pixel unverändert lassen. */
+function recolor(from, dst, r, keep) {
+  const img = readPng(src(from)), d = Buffer.from(img.data);
+  let lo = 255, hi = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] && !(keep && keep(d[i], d[i + 1], d[i + 2]))) { const l = lumOf(d, i); lo = Math.min(lo, l); hi = Math.max(hi, l); }
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3] || (keep && keep(d[i], d[i + 1], d[i + 2]))) continue;
+    const [a, b, c] = r((lumOf(d, i) - lo) / Math.max(1, hi - lo)); d[i] = a; d[i + 1] = b; d[i + 2] = c;
+  }
+  writePng(path.join(TEX, dst), img.w, img.h, d);
+  return { w: img.w, h: img.h, data: d };
+}
+// Fester Zufall je Pixel, damit jede Ausführung dieselben Bilder malt.
+const N = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+function draw(dst, fn, w = 16, h = 16) {
+  const d = Buffer.alloc(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = fn(x, y); if (c) { const o = (y * w + x) * 4; const v = typeof c === 'string' ? hex(c) : c; d[o] = v[0]; d[o + 1] = v[1]; d[o + 2] = v[2]; d[o + 3] = v[3] === undefined ? 255 : v[3]; } }
+  writePng(path.join(TEX, dst), w, h, d);
+}
+const isGreen = (r, g, b) => g > r + 10 && g > b;
+const isBrown = (r, g, b) => r > b + 20 && g < r && Math.abs(r - g) < 60 && r < 170;
+
+// ---------- Glutbaum: dunkelrote Rinde, orangerotes Kernholz ----------
+const EMBER = { bark: ramp(['#2a1210', '#4a1c16', '#6a2a1c', '#8a3a22', '#a84e2a']), inner: ramp(['#6a2a14', '#9a421c', '#c45e24', '#e07c34', '#f4a050']) };
+const WOOD_FILES = [
+  ['block/alder_log.png', 'block/ember_log.png', 'bark'], ['block/alder_log_top.png', 'block/ember_log_top.png', 'inner'],
+  ['block/stripped_alder_log.png', 'block/stripped_ember_log.png', 'inner'], ['block/stripped_alder_log_top.png', 'block/stripped_ember_log_top.png', 'inner'],
+  ['block/alder_planks.png', 'block/ember_planks.png', 'inner'], ['block/alder_door_bottom.png', 'block/ember_door_bottom.png', 'inner'],
+  ['block/alder_door_top.png', 'block/ember_door_top.png', 'inner'], ['block/alder_trapdoor.png', 'block/ember_trapdoor.png', 'inner'],
+  ['block/alder_sign.png', 'block/ember_sign.png', 'inner'], ['block/alder_hanging_sign.png', 'block/ember_hanging_sign.png', 'inner'],
+  ['gui/signs/alder.png', 'gui/signs/ember.png', 'inner'], ['gui/hanging_signs/alder.png', 'gui/hanging_signs/ember.png', 'inner'],
+  ['item/alder_door.png', 'item/ember_door.png', 'inner'], ['item/alder_sign.png', 'item/ember_sign.png', 'inner'], ['item/alder_hanging_sign.png', 'item/ember_hanging_sign.png', 'inner'],
+];
+for (const [from, to, part] of WOOD_FILES) if (fs.existsSync(src(from))) recolor(from, to, EMBER[part]);
+// Entity-Schild (Hängeschild-Körper) gibt es auch.
+for (const kind of ['signs', 'signs/hanging']) {
+  const from = `entity/${kind}/alder.png`;
+  if (fs.existsSync(src(from))) recolor(from, `entity/${kind}/ember.png`, EMBER.inner);
+}
+// Laub: sattes Dunkelgrün mit roten Spitzen (wie ein Drachenbaum mit Harztropfen).
+{
+  const leaves = recolor('block/alder_leaves.png', 'block/ember_leaves.png', ramp(['#16301a', '#24502a', '#3a7034', '#5a9040', '#7aa84a']));
+  const d = leaves.data;
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const o = (y * 16 + x) * 4; if (d[o + 3] && N(x, y, 7) < 0.07) { d[o] = 200; d[o + 1] = 52; d[o + 2] = 30; } }
+  writePng(path.join(TEX, 'block/ember_leaves.png'), 16, 16, d);
+}
+recolor('block/alder_sapling.png', 'block/ember_sapling.png', ramp(['#2a1210', '#6a2a1c', '#3a7034', '#7aa84a']));
+
+// ---------- Böden ----------
+recolor('vanilla:block/sand.png', 'block/volcanic_ash.png', ramp(['#4e4b48', '#63605c', '#7a7672', '#8f8b86', '#a6a19b']));
+recolor('vanilla:block/sand.png', 'block/black_sand.png', ramp(['#121214', '#1c1c20', '#26262b', '#323238', '#45454c']));
+// Bims: hellgrau-beige mit vielen kleinen Poren.
+draw('block/pumice.png', (x, y) => {
+  const n = N(x, y, 3), hole = N(x >> 1, y >> 1, 11) < 0.16 && N(x, y, 5) < 0.7;
+  if (hole) return n < 0.5 ? '#7c766c' : '#8a8478';
+  return ['#bdb6a8', '#c8c1b2', '#d2ccbe', '#b2ab9c'][Math.floor(n * 4)];
+});
+
+// ---------- Basaltziegel ----------
+const BASALT = ramp(['#1a1a1e', '#26262c', '#323238', '#40404a', '#55555f']);
+recolor('vanilla:block/stone_bricks.png', 'block/basalt_bricks.png', BASALT);
+recolor('vanilla:block/chiseled_stone_bricks.png', 'block/chiseled_basalt_bricks.png', BASALT);
+
+// ---------- Schwefel ----------
+const SULFUR = ['#8a7a10', '#c8b018', '#e8d42a', '#f6ec6a'];
+function oreOn(base, dst, seed) {
+  const img = readPng(src(base)), d = img.data;
+  draw(dst, (x, y) => {
+    const o = (y * 16 + x) * 4;
+    const blob = N(x >> 1, y >> 1, seed) < 0.22 && N(x, y, seed + 1) < 0.85;
+    if (blob) return SULFUR[Math.floor(N(x, y, seed + 2) * 4)];
+    return [d[o], d[o + 1], d[o + 2]];
+  });
+}
+oreOn('vanilla:block/stone.png', 'block/sulfur_ore.png', 21);
+oreOn('vanilla:block/smooth_basalt.png', 'block/basalt_sulfur_ore.png', 31);
+draw('block/sulfur_block.png', (x, y) => {
+  const edge = x === 0 || y === 0 || x === 15 || y === 15;
+  const n = N(x, y, 41);
+  return edge ? '#b8a014' : SULFUR[1 + Math.floor(n * 3)];
+});
+recolor('vanilla:item/glowstone_dust.png', 'item/sulfur.png', ramp(['#6a5c0c', '#b09a16', '#e0cc28', '#faf080']));
+recolor('vanilla:item/resin_clump.png', 'item/ember_resin.png', ramp(['#4a0c06', '#8a1e0c', '#c83a14', '#f06a24', '#ffb060']));
+
+// ---------- Obsidianglas: dunkelvioletter Rahmen, getönte Scheibe ----------
+draw('block/obsidian_glass.png', (x, y) => {
+  const edge = x === 0 || y === 0 || x === 15 || y === 15;
+  if (edge) return N(x, y, 51) < 0.5 ? [30, 18, 44, 255] : [44, 28, 64, 255];
+  if ((x + y === 6 || x + y === 7) && x > 1 && y > 1) return [120, 90, 170, 150];
+  return [26, 16, 40, 110];
+});
+
+// ---------- Pflanzen ----------
+// Feuerlilie: Blüten orangerot, Stiel bleibt grün.
+recolor('vanilla:block/lily_of_the_valley.png', 'block/fire_lily.png', ramp(['#8a1a08', '#d0400e', '#f07020', '#ffb040']), isGreen);
+recolor('vanilla:block/fern.png', 'block/steam_fern.png', ramp(['#1a3a1a', '#2a5a26', '#3e7a32', '#5a9a3e', '#80b850']));
+
+// ---------- Glutfackel: Stiel wie die Fackel, Flamme kräftiger und röter ----------
+{
+  const img = readPng(src('vanilla:block/torch.png')), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3] || isBrown(d[i], d[i + 1], d[i + 2])) continue;
+    const [a, b, c] = ramp(['#a01808', '#e04010', '#ff8020', '#ffd070'])(lumOf(d, i) / 255); d[i] = a; d[i + 1] = b; d[i + 2] = c;
+  }
+  writePng(path.join(TEX, 'block/ember_torch.png'), img.w, img.h, d);
+}
+console.log('Vulkan-Texturen geschrieben.');

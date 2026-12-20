@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/ember_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/ember_planks"
+    },
+    "type=top": {
+      "model": "lostchapters:block/ember_slab_top"
+    }
+  }
+}

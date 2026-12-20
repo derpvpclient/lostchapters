@@ -1,0 +1,7 @@
+{
+  "type": "lostchapters:volcano",
+  "biomes": "#lostchapters:has_structure/volcano",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

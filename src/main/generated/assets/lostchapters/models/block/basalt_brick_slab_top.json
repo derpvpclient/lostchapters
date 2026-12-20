@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "lostchapters:block/basalt_bricks",
+    "side": "lostchapters:block/basalt_bricks",
+    "top": "lostchapters:block/basalt_bricks"
+  }
+}

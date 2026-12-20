@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:tree",
+  "below_trunk_provider": "minecraft:soil_beneath_tree",
+  "decorators": [],
+  "ignore_vines": true,
+  "foliage_placer": {
+    "type": "minecraft:acacia_foliage_placer",
+    "offset": 0,
+    "radius": 3
+  },
+  "foliage_provider": {
+    "id": "lostchapters:ember_leaves",
+    "properties": {
+      "distance": "7",
+      "persistent": "false",
+      "waterlogged": "false"
+    }
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size",
+    "limit": 1,
+    "lower_size": 0,
+    "upper_size": 2
+  },
+  "trunk_placer": {
+    "type": "minecraft:forking_trunk_placer",
+    "base_height": 6,
+    "height_rand_a": 2,
+    "height_rand_b": 2
+  },
+  "trunk_provider": {
+    "id": "lostchapters:ember_log",
+    "properties": {
+      "axis": "y"
+    }
+  }
+}

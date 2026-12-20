@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "lostchapters:tidal_flats"
+    "lostchapters:tidal_flats",
+    "lostchapters:basalt_coast"
   ]
 }

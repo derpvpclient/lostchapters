@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lostchapters:block/ember_log_top",
+    "side": "lostchapters:block/ember_log"
+  }
+}

@@ -25,6 +25,7 @@ public final class LangGen {
 		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: Das Moor");
 			CoastLang.german(t);
+			VolcanoLang.german(t);
 			DungeonLang.german(t);
 			MonsterLang.german(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates.");
@@ -198,6 +199,7 @@ public final class LangGen {
 		public void generateTranslations(HolderLookup.Provider reg, TranslationBuilder t) {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: The Bog");
 			CoastLang.english(t);
+			VolcanoLang.english(t);
 			DungeonLang.english(t);
 			MonsterLang.english(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "New places for Minecraft, built like real updates.");
