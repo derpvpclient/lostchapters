@@ -169,7 +169,7 @@ final class CoastShowcase {
 				run(server, "summon lostchapters:brent_goose 19.5 " + (BASE - 1) + " 4.5 {PersistenceRequired:1b,Rotation:[200f,0f]}");
 				run(server, "fill -2 " + BASE + " 14 12 " + (BASE + 3) + " 14 lostchapters:chalk_bricks");
 				String[] items = {"raw_herring", "cooked_herring", "raw_goose", "roast_goose", "raw_wader", "cooked_wader", "goose_down",
-					"seal_spawn_egg", "brent_goose_spawn_egg", "oystercatcher_spawn_egg"};
+					"salted_herring", "fish_roll", "labskaus", "festive_goose"};
 				for (int i = 0; i < items.length; i++) {
 					run(server, "summon item_frame " + i + " " + (BASE + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + items[i] + "\",count:1}}");
 				}
@@ -190,6 +190,44 @@ final class CoastShowcase {
 			world.getServer().runOnServer(server -> run(server, "tp @a 18 " + (BASE + 3) + " -3 0 35"));
 			context.waitTicks(60);
 			context.takeScreenshot("coastmobs-5-water");
+		}
+	}
+
+	/** Küche: prüft Rezepte, Hungerwerte und Hering beim Angeln an der Küste. Ergebnis in kitchen-result.txt. ./gradlew runClientGameTest -Ptest=kitchen */
+	static void kitchen(ClientGameTestContext context) {
+		String result;
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
+			context.waitTicks(60);
+			result = world.getServer().computeOnServer(server -> {
+				StringBuilder out = new StringBuilder();
+				var level = server.overworld();
+				for (String r : new String[] {"salted_herring", "fish_roll", "labskaus", "festive_goose", "cooked_herring_from_smelting", "roast_goose_from_campfire_cooking", "cooked_wader_from_smoking"}) {
+					var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", r));
+					out.append("Rezept ").append(r).append(": ").append(level.recipeAccess().byKey(key).isPresent() ? "da" : "FEHLT").append('\n');
+				}
+				for (var item : new net.minecraft.world.item.Item[] {de.derpvpclient.lostchapters.coast.CoastItems.FESTIVE_GOOSE, de.derpvpclient.lostchapters.coast.CoastItems.LABSKAUS,
+					net.minecraft.world.item.Items.GOLDEN_CARROT, net.minecraft.world.item.Items.RABBIT_STEW}) {
+					var food = new net.minecraft.world.item.ItemStack(item).get(net.minecraft.core.component.DataComponents.FOOD);
+					out.append("Essen ").append(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item)).append(": ").append(food.nutrition()).append(" / ").append(food.saturation()).append('\n');
+				}
+				var spot = level.findClosestBiome3d(h -> h.is(de.derpvpclient.lostchapters.coast.CoastBiomes.TIDAL_FLATS), BlockPos.containing(0, 64, 0), 6400, 32, 64).getFirst();
+				var table = server.reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH);
+				for (BlockPos at : new BlockPos[] {spot, BlockPos.ZERO.offset(4000, 64, 4000)}) {
+					java.util.Map<String, Integer> counts = new java.util.TreeMap<>();
+					var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+						.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.atCenterOf(at))
+						.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FISHING_ROD))
+						.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.FISHING);
+					for (int i = 0; i < 400; i++) for (var stack : table.getRandomItems(params)) counts.merge(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), 1, Integer::sum);
+					out.append("Angeln bei ").append(at.toShortString()).append(" (").append(level.getBiome(at).unwrapKey().orElseThrow().identifier().getPath()).append("): ").append(counts).append('\n');
+				}
+				return out.toString();
+			});
+		}
+		try {
+			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("kitchen-result.txt"), result);
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
 		}
 	}
 

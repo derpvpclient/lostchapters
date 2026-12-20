@@ -51,6 +51,14 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
 				}
+				shapeless(RecipeCategory.FOOD, CoastItems.SALTED_HERRING).requires(CoastItems.RAW_HERRING).requires(CoastItems.SALT)
+					.unlockedBy("has_salt", has(CoastItems.SALT)).save(output);
+				shapeless(RecipeCategory.FOOD, CoastItems.FISH_ROLL).requires(Items.BREAD).requires(CoastItems.COOKED_HERRING)
+					.unlockedBy("has_cooked_herring", has(CoastItems.COOKED_HERRING)).save(output);
+				shapeless(RecipeCategory.FOOD, CoastItems.LABSKAUS).requires(CoastItems.SALTED_HERRING).requires(Items.BAKED_POTATO).requires(Items.BEETROOT)
+					.requires(Items.BOWL).unlockedBy("has_salted_herring", has(CoastItems.SALTED_HERRING)).save(output);
+				shapeless(RecipeCategory.FOOD, CoastItems.FESTIVE_GOOSE).requires(CoastItems.ROAST_GOOSE).requires(de.derpvpclient.lostchapters.ModItems.CRANBERRIES)
+					.requires(Items.BAKED_POTATO).requires(CoastItems.SALT).unlockedBy("has_roast_goose", has(CoastItems.ROAST_GOOSE)).save(output);
 				shapeless(RecipeCategory.MISC, Items.DYE.purple()).requires(SEA_LAVENDER).group("purple_dye")
 					.unlockedBy("has_sea_lavender", has(SEA_LAVENDER)).save(this.output, "lostchapters:purple_dye_from_sea_lavender");
 			}

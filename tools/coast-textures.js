@@ -140,6 +140,12 @@ draw('item/roast_goose.png', cook(sprite('goose')));
 draw('item/raw_wader.png', sprite('meat'));
 draw('item/cooked_wader.png', cook(sprite('meat')));
 draw('item/goose_down.png', sprite('down'));
+// Gerichte aus den Zeichnungen der Update-Seite; Salzhering = Hering mit Salzkörnern.
+const herring = sprite('herring');
+draw('item/salted_herring.png', (x, y) => { const c = herring(x, y); return c && N(x, y, 91) > 0.78 ? '#f4f1ea' : c; });
+draw('item/fish_roll.png', sprite('bun'));
+draw('item/labskaus.png', sprite('bowl'));
+draw('item/festive_goose.png', sprite('festgans'));
 // Spawn-Eier im Stil von Vanilla: Ei mit Grundfarbe und Flecken.
 function egg(file, base, spot) {
   const b = ramp([base[0], base[1]]), sp = ramp([spot[0], spot[1]]);

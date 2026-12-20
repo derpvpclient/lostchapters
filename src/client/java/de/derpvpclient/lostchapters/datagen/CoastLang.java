@@ -46,6 +46,13 @@ public final class CoastLang {
 		t.add(CoastItems.RAW_WADER, "Rohes Watvogelfleisch");
 		t.add(CoastItems.COOKED_WADER, "Gebratenes Watvogelfleisch");
 		t.add(CoastItems.GOOSE_DOWN, "Gänsedaune");
+		t.add(CoastItems.SALTED_HERRING, "Salzhering");
+		t.add(CoastItems.FISH_ROLL, "Fischbrötchen");
+		t.add(CoastItems.LABSKAUS, "Labskaus");
+		t.add(CoastItems.FESTIVE_GOOSE, "Festtagsgans");
+		t.add("item.lostchapters.salted_herring.desc", "Hering mit Salz. Sättigt lange.");
+		t.add("item.lostchapters.labskaus.desc", "Salzhering, Ofenkartoffel und Rote Bete. Seemannsessen.");
+		t.add("item.lostchapters.festive_goose.desc", "Gänsebraten mit Moosbeeren. Das stärkste Essen im Spiel.");
 		t.add(CoastItems.SEAL_SPAWN_EGG, "Seehund-Spawn-Ei");
 		t.add(CoastItems.OYSTERCATCHER_SPAWN_EGG, "Austernfischer-Spawn-Ei");
 		t.add(CoastItems.BRENT_GOOSE_SPAWN_EGG, "Ringelgans-Spawn-Ei");
@@ -57,7 +64,7 @@ public final class CoastLang {
 		t.add("block.lostchapters.tidal_mud.desc", "Grauer Schlick aus dem Watt. Man läuft darauf etwas langsamer.");
 		t.add("block.lostchapters.samphire.desc", "Salzige Küstenpflanze. Kann man roh essen.");
 		t.add("block.lostchapters.flint_nodule.desc", "Steckt in der Kreide und gibt Feuerstein.");
-		t.add("item.lostchapters.salt.desc", "Aus Salzerz. Bald zum Pökeln und Würzen.");
+		t.add("item.lostchapters.salt.desc", "Aus Salzerz. Zum Pökeln und Würzen.");
 		t.add("biome.lostchapters.tidal_flats", "Wattenmeer");
 		t.add("biome.lostchapters.salt_marsh", "Salzwiese");
 		t.add("biome.lostchapters.chalk_cliffs", "Kreideklippen");
@@ -101,6 +108,13 @@ public final class CoastLang {
 		t.add(CoastItems.RAW_WADER, "Raw Wader");
 		t.add(CoastItems.COOKED_WADER, "Cooked Wader");
 		t.add(CoastItems.GOOSE_DOWN, "Goose Down");
+		t.add(CoastItems.SALTED_HERRING, "Salted Herring");
+		t.add(CoastItems.FISH_ROLL, "Fish Roll");
+		t.add(CoastItems.LABSKAUS, "Labskaus");
+		t.add(CoastItems.FESTIVE_GOOSE, "Festive Goose");
+		t.add("item.lostchapters.salted_herring.desc", "Herring with salt. Keeps you full for long.");
+		t.add("item.lostchapters.labskaus.desc", "Salted herring, baked potato and beetroot. A sailor\u0027s meal.");
+		t.add("item.lostchapters.festive_goose.desc", "Roast goose with cranberries. The strongest food in the game.");
 		t.add(CoastItems.SEAL_SPAWN_EGG, "Seal Spawn Egg");
 		t.add(CoastItems.OYSTERCATCHER_SPAWN_EGG, "Oystercatcher Spawn Egg");
 		t.add(CoastItems.BRENT_GOOSE_SPAWN_EGG, "Brent Goose Spawn Egg");
@@ -112,7 +126,7 @@ public final class CoastLang {
 		t.add("block.lostchapters.tidal_mud.desc", "Grey mud from the tidal flats. Slows you down a little.");
 		t.add("block.lostchapters.samphire.desc", "Salty coastal plant. Can be eaten raw.");
 		t.add("block.lostchapters.flint_nodule.desc", "Hidden in chalk. Drops flint.");
-		t.add("item.lostchapters.salt.desc", "From salt ore. Soon for curing and seasoning.");
+		t.add("item.lostchapters.salt.desc", "From salt ore. For curing and seasoning.");
 		t.add("biome.lostchapters.tidal_flats", "Tidal Flats");
 		t.add("biome.lostchapters.salt_marsh", "Salt Marsh");
 		t.add("biome.lostchapters.chalk_cliffs", "Chalk Cliffs");

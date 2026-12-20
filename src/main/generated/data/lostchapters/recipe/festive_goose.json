@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:roast_goose",
+    "lostchapters:cranberries",
+    "minecraft:baked_potato",
+    "lostchapters:salt"
+  ],
+  "result": {
+    "id": "lostchapters:festive_goose"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_salted_herring": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:salted_herring"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:labskaus"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_salted_herring"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:labskaus"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_roast_goose": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:roast_goose"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:festive_goose"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_roast_goose"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:festive_goose"
+    ]
+  }
+}

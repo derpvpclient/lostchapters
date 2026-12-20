@@ -51,6 +51,15 @@ public final class CoastSetup {
 			.displayItems((params, out) -> CoastBlocks.CREATIVE.forEach(out::accept))
 			.build());
 
+		// Hering beißt beim Angeln an der Küste an: in Küsten-Biomen ist gut jeder dritte Fisch ein Hering.
+		net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
+			if (!table.is(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH)) return;
+			var origin = context.getOptional(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN);
+			if (origin == null || context.getRandom().nextFloat() >= 0.35F) return;
+			if (!context.getLevel().getBiome(net.minecraft.core.BlockPos.containing(origin)).is(CoastTags.IS_COAST)) return;
+			drops.replaceAll(stack -> new ItemStack(CoastItems.RAW_HERRING, stack.getCount()));
+		});
+
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			ItemStack stack = player.getItemInHand(hand);
 			if (!stack.is(ItemTags.AXES)) return InteractionResult.PASS;

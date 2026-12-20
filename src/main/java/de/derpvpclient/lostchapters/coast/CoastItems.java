@@ -32,6 +32,13 @@ public final class CoastItems {
 	public static final Item RAW_WADER = register("raw_wader", Item::new, new Item.Properties().food(food(2, 0.3f)));
 	public static final Item COOKED_WADER = register("cooked_wader", Item::new, new Item.Properties().food(food(5, 0.6f)));
 	public static final Item GOOSE_DOWN = register("goose_down", Item::new, new Item.Properties());
+	// Küche: aus rohen Zutaten werden Gerichte. Die aufwendigen schlagen Vanilla-Spitzenessen, brauchen aber Küste, Feld und Moor.
+	public static final Item SALTED_HERRING = register("salted_herring", Item::new, new Item.Properties().food(food(6, 0.8f)));
+	public static final Item FISH_ROLL = register("fish_roll", Item::new, new Item.Properties().food(food(8, 0.6f)));
+	public static final Item LABSKAUS = register("labskaus", Item::new,
+		new Item.Properties().stacksTo(1).food(food(12, 0.67f)).usingConvertsTo(net.minecraft.world.item.Items.BOWL));
+	/** Festtagsgans: wird ganz normal gegessen und ist das stärkste Essen im Spiel. */
+	public static final Item FESTIVE_GOOSE = register("festive_goose", Item::new, new Item.Properties().stacksTo(16).food(food(14, 0.65f)));
 	public static final Item SEAL_SPAWN_EGG = register("seal_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAL));
 	public static final Item OYSTERCATCHER_SPAWN_EGG = register("oystercatcher_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.OYSTERCATCHER));
 	public static final Item BRENT_GOOSE_SPAWN_EGG = register("brent_goose_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.BRENT_GOOSE));
