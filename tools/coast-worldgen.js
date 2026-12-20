@@ -286,7 +286,7 @@ write(NS, 'loot_table/archaeology/rungholt', { type: 'minecraft:archaeology', ra
   lootItem('minecraft:bowl', 3), lootItem('minecraft:prismarine_shard', 3), lootItem('minecraft:heart_of_the_sea', 1), lootItem('minecraft:music_disc_13', 1)])] });
 mobLoot('flood_king', [
   lootPool(1, [lootItem('storm_horn', 1)]),
-  lootPool(1, [lootItem('tide_blade', 1)]),
+  lootPool(1, [lootItem('storm_anchor', 1)]),
   lootPool(1, [lootItem('driftwood_log', 1, 4, 8)]),
   lootPool(1, [lootItem('minecraft:nautilus_shell', 1, 1, 3)]),
   lootPool(1, [lootItem('minecraft:heart_of_the_sea', 1, 1, 1)]),

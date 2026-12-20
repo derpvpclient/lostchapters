@@ -49,9 +49,9 @@ public final class CoastItems {
 	public static final Item HERMIT_CRAB_SPAWN_EGG = register("hermit_crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.HERMIT_CRAB));
 	public static final Item LANTERN_MAN_SPAWN_EGG = register("lantern_man_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.LANTERN_MAN));
 	public static final Item STORM_HORN = register("storm_horn", StormHornItem::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
-	/** Gezeitenklinge: Beute vom Flutkönig. Stärker als ein Diamantschwert, wenn man nass ist. */
-	public static final Item TIDE_BLADE = register("tide_blade", TideBladeItem::new,
-		new Item.Properties().sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 3.0F, -2.5F).rarity(net.minecraft.world.item.Rarity.EPIC));
+	/** Sturmanker: Beute vom Flutkönig. Schwer, langsam und hart. */
+	public static final Item STORM_ANCHOR = register("storm_anchor", StormAnchorItem::new,
+		new Item.Properties().sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 5.0F, -3.1F).rarity(net.minecraft.world.item.Rarity.EPIC));
 	public static final Item FLOOD_KING_SPAWN_EGG = register("flood_king_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.FLOOD_KING));
 	public static final Item SEAL_SPAWN_EGG = register("seal_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAL));
 	public static final Item OYSTERCATCHER_SPAWN_EGG = register("oystercatcher_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.OYSTERCATCHER));

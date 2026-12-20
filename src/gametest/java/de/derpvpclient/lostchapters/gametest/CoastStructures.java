@@ -437,7 +437,7 @@ final class CoastStructures {
 				run(server, "summon lostchapters:flood_king 6.5 " + y + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
 				run(server, "summon lostchapters:lantern_man 1.5 " + y + " 3.5 {NoAI:1b,PersistenceRequired:1b,Lit:0b,Rotation:[200f,0f]}");
 				run(server, "summon item_frame 6 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:storm_horn\",count:1}}");
-				run(server, "summon item_frame 7 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:tide_blade\",count:1}}");
+				run(server, "summon item_frame 7 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:storm_anchor\",count:1}}");
 			});
 			context.waitTicks(60);
 			world.getServer().runOnServer(server -> run(server, "tp @a 6.5 " + (y + 3) + " -6 0 8"));

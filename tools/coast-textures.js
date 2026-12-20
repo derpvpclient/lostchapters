@@ -264,6 +264,8 @@ const water = (f, x, y, fw, fh, n) => {
   return toHex(sea(f === 'top' ? 0.85 : Math.max(0, 0.75 - y / (fh + 2) * 0.6) + (n - 0.5) * 0.25));
 };
 const driftKing = (f, x, y, fw, fh, n) => shade((x + y * 2) % 5 === 0 ? '#5d5a52' : '#a29d90', n, 0.25);
+// Rostiger Eisenanker mit Seepocken und Tang.
+const ANCHOR = (f, x, y, fw, fh, n) => n > 0.93 ? '#d8d4c8' : n > 0.72 ? shade('#8a4a22', n, 0.3) : n < 0.08 ? '#3f5a2a' : shade('#4a4c50', n, 0.3);
 entity('flood_king', 128, 64, [
   [0, 0, 12, 14, 8, water],
   [40, 0, 8, 8, 8, (f, x, y, fw, fh, n) => f === 'front' && y >= 2 && y <= 6 && x >= 1 && x <= 6 ? (y === 3 && (x === 2 || x === 5) ? '#f2fbff' : y === 5 && x >= 2 && x <= 5 ? '#061826' : '#0d2c44') : water(f, x, y, fw, fh, n)],
@@ -272,17 +274,20 @@ entity('flood_king', 128, 64, [
   [0, 22, 5, 18, 5, (f, x, y, fw, fh, n) => y >= fh - 3 ? (f === 'bottom' || (x + y) % 2 ? '#e9f7fb' : '#7cc4dc') : water(f, x, y, fw, fh, n)],
   [20, 22, 5, 10, 5, (f, x, y, fw, fh, n) => y >= fh - 2 || f === 'bottom' ? '#dff2f8' : water(f, x, y, fw, fh, n)],
   [40, 22, 14, 3, 3, driftKing],
-  [80, 12, 2, 2, 6, driftKing],
-  [98, 12, 6, 1, 2, (f, x, y, fw, fh, n) => shade('#c9a04a', n, 0.3)],
-  [80, 20, 1, 6, 20, (f, x, y, fw, fh, n) => (f === 'top' || f === 'bottom') ? '#e9f7fb' : y === 0 || y === fh - 1 ? '#e9f7fb' : shade((x + y) % 4 === 0 ? '#7fe0d0' : '#3fb8b0', n, 0.2)]]);
+  [80, 12, 3, 32, 3, ANCHOR], [92, 12, 1, 5, 5, ANCHOR], [92, 22, 3, 3, 3, ANCHOR], [104, 12, 4, 8, 4, ANCHOR], [40, 52, 18, 3, 3, ANCHOR], [40, 58, 22, 3, 3, ANCHOR]]);
 // Gezeitenklinge: breite Meerglas-Klinge mit Schaumkante, Messingparier, Treibholzgriff (diagonal wie Vanilla-Schwerter).
-draw('item/tide_blade.png', (x, y) => {
-  const a = x + y - 15, t = x - y;
-  if (t <= -13 && t >= -15 && Math.abs(a) <= 1) return t === -15 || Math.abs(a) === 1 ? '#8a6a2a' : '#c9a04a';
-  if (t >= -12 && t <= -8 && a === 0) return t % 2 ? '#4a4238' : '#7a7062';
-  if (t >= -7 && t <= -6 && Math.abs(a) <= 2) return Math.abs(a) === 2 ? '#8a6a2a' : '#c9a04a';
-  if (t >= -5 && t <= 11 && Math.abs(a) <= 1) return a === -1 ? '#e9f7fb' : a === 0 ? (t % 5 === 0 ? '#bff4ea' : '#7fe0d0') : '#2f9c98';
-  if (t >= 12 && t <= 13 && a === 0) return '#e9f7fb';
+draw('item/storm_anchor.png', (x, y) => {
+  const n = N(x, y, 77);
+  const iron = (k) => n > 0.78 ? '#a85a26' : k ? '#8a9095' : n < 0.3 ? '#3b3d40' : '#5d6266';
+  const ring = [[7, 0], [8, 0], [6, 1], [9, 1], [6, 2], [9, 2], [7, 3], [8, 3]];
+  if (ring.some(([a, b]) => a === x && b === y)) return y === 0 || x === 6 ? '#8a9095' : '#3b3d40';
+  if ((x === 7 || x === 8) && y >= 4 && y <= 13) return iron(x === 7);
+  if (y === 5 && x >= 3 && x <= 12) return x === 3 || x === 12 ? '#3b3d40' : iron(true);
+  if (y === 14 && x >= 4 && x <= 11) return iron(x < 8);
+  if (y === 13 && (x === 3 || x === 12)) return iron(x < 8);
+  if (y === 12 && (x === 2 || x === 13)) return iron(x < 8);
+  if (y === 11 && (x === 1 || x === 2 || x === 13 || x === 14)) return iron(x < 8);
+  if (y === 10 && (x === 1 || x === 14)) return '#3b3d40';
   return null;
 });
 entity('flood_king_eyes', 128, 64, [[40, 0, 8, 8, 8, (f, x, y) => f === 'front' && y === 3 && (x === 2 || x === 5) ? '#f2fbff' : null]]);

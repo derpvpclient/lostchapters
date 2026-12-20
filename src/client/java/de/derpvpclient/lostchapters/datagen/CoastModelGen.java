@@ -52,7 +52,7 @@ public class CoastModelGen extends FabricModelProvider {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
 		gen.generateFlatItem(CoastBlocks.SAMPHIRE_ITEM, ModelTemplates.FLAT_ITEM);
-		gen.generateFlatItem(CoastItems.TIDE_BLADE, ModelTemplates.FLAT_HANDHELD_ITEM);
+		gen.generateFlatItem(CoastItems.STORM_ANCHOR, ModelTemplates.FLAT_HANDHELD_ITEM);
 	}
 
 	@Override

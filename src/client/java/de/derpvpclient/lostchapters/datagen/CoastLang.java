@@ -60,8 +60,8 @@ public final class CoastLang {
 		t.add("entity.lostchapters.gull", "Möwe");
 		t.add("entity.lostchapters.flood_king", "Der Flutkönig");
 		t.add(CoastItems.STORM_HORN, "Sturmhorn");
-		t.add(CoastItems.TIDE_BLADE, "Gezeitenklinge");
-		t.add("item.lostchapters.tide_blade.desc", "Im Wasser und im Regen stärker. Rechtsklick: Flutwelle.");
+		t.add(CoastItems.STORM_ANCHOR, "Sturmanker");
+		t.add("item.lostchapters.storm_anchor.desc", "Schwer und rostig. Rechtsklick: Strudel und Fontäne. Im Regen stärker.");
 		t.add("item.lostchapters.storm_horn.desc", "Ein Stoß, und die Gezeit kippt.");
 		t.add(CoastItems.FLOOD_KING_SPAWN_EGG, "Flutkönig-Spawn-Ei");
 		t.add("lostchapters.flood_king.flood", "Der Flutkönig holt die Flut!");
@@ -144,8 +144,8 @@ public final class CoastLang {
 		t.add("entity.lostchapters.gull", "Gull");
 		t.add("entity.lostchapters.flood_king", "The Flood King");
 		t.add(CoastItems.STORM_HORN, "Storm Horn");
-		t.add(CoastItems.TIDE_BLADE, "Tide Blade");
-		t.add("item.lostchapters.tide_blade.desc", "Stronger in water and rain. Right-click: tidal wave.");
+		t.add(CoastItems.STORM_ANCHOR, "Storm Anchor");
+		t.add("item.lostchapters.storm_anchor.desc", "Heavy and rusty. Right-click: whirlpool and geyser. Stronger in rain.");
 		t.add("item.lostchapters.storm_horn.desc", "One blast, and the tide turns.");
 		t.add(CoastItems.FLOOD_KING_SPAWN_EGG, "Flood King Spawn Egg");
 		t.add("lostchapters.flood_king.flood", "The Flood King calls the flood!");

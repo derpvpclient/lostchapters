@@ -14,7 +14,8 @@ import net.minecraft.util.Mth;
  * Der Flutkönig, Textur 128x64. Ein gebückter Riese aus Wasser, Treibholz über den Schultern, hinter ihm bricht eine Welle.
  * UV-Felder: Rumpf 0,0 (12x14x8) · Kopf 40,0 (8x8x8) · Treibholzzacken 72,0 (2x5x2) · Welle 80,0 (14x10x0)
  * · Arme 0,22 (5x18x5) · Beine 20,22 (5x10x5) · Schulterholz 40,22 (14x3x3)
- * · Gezeitenklinge in der rechten Hand: Griff 80,12 (2x2x6) · Parierstange 98,12 (6x1x2) · Klinge 80,20 (1x6x20).
+ * · Sturmanker in der rechten Hand: Schaft 80,12 (3x32x3) · Ring 92,12 (1x5x5) · Spitze 92,22 (3x3x3) · Flunken 104,12 (4x8x4)
+ * · Ankerstock 40,52 (18x3x3) · Ankerarme 40,58 (22x3x3).
  */
 public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 	private final ModelPart body;
@@ -24,6 +25,7 @@ public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 	private final ModelPart leftArm;
 	private final ModelPart rightLeg;
 	private final ModelPart leftLeg;
+	private final ModelPart anchor;
 
 	public FloodKingModel(ModelPart root) {
 		super(root);
@@ -34,6 +36,7 @@ public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 		this.leftArm = root.getChild("left_arm");
 		this.rightLeg = root.getChild("right_leg");
 		this.leftLeg = root.getChild("left_leg");
+		this.anchor = this.rightArm.getChild("anchor");
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -53,12 +56,16 @@ public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 			PartPose.offsetAndRotation(0.0F, -13.0F, 1.0F, 0.0F, 0.0F, 0.08F));
 		root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(0, 22).addBox(-2.5F, -2.0F, -2.5F, 5.0F, 18.0F, 5.0F),
 			PartPose.offset(-8.5F, 3.0F, -2.0F));
-		// Die Gezeitenklinge, riesig in seiner Faust: zeigt nach vorn, die Klinge so lang wie er breit ist.
-		PartDefinition blade = root.getChild("right_arm").addOrReplaceChild("blade", CubeListBuilder.create()
-				.texOffs(80, 12).addBox(-1.0F, -1.0F, -3.0F, 2.0F, 2.0F, 6.0F)
-				.texOffs(98, 12).addBox(-3.0F, -0.5F, -5.0F, 6.0F, 1.0F, 2.0F)
-				.texOffs(80, 20).addBox(-0.5F, -3.0F, -25.0F, 1.0F, 6.0F, 20.0F),
-			PartPose.offsetAndRotation(0.0F, 15.0F, -1.0F, -0.25F, 0.0F, 0.0F));
+		// Der Sturmanker, riesig in seiner Faust: aufrecht gehalten, die Ankerarme ragen hoch über seinen Kopf.
+		root.getChild("right_arm").addOrReplaceChild("anchor", CubeListBuilder.create()
+				.texOffs(80, 12).addBox(-1.5F, -26.0F, -1.5F, 3.0F, 32.0F, 3.0F)
+				.texOffs(92, 12).addBox(-0.5F, 6.0F, -2.5F, 1.0F, 5.0F, 5.0F)
+				.texOffs(40, 52).addBox(-9.0F, 1.0F, -1.5F, 18.0F, 3.0F, 3.0F)
+				.texOffs(40, 58).addBox(-11.0F, -28.0F, -1.5F, 22.0F, 3.0F, 3.0F)
+				.texOffs(92, 22).addBox(-1.5F, -31.0F, -1.5F, 3.0F, 3.0F, 3.0F)
+				.texOffs(104, 12).addBox(-13.0F, -30.0F, -2.0F, 4.0F, 8.0F, 4.0F)
+				.texOffs(104, 12).mirror().addBox(9.0F, -30.0F, -2.0F, 4.0F, 8.0F, 4.0F),
+			PartPose.offset(0.0F, 15.0F, -1.0F));
 		root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(0, 22).mirror().addBox(-2.5F, -2.0F, -2.5F, 5.0F, 18.0F, 5.0F),
 			PartPose.offset(8.5F, 3.0F, -2.0F));
 		root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(20, 22).addBox(-2.5F, 0.0F, -2.5F, 5.0F, 10.0F, 5.0F),
@@ -78,7 +85,10 @@ public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 		this.rightLeg.xRot = Mth.cos(pos * 0.45F) * 0.8F * speed;
 		this.leftLeg.xRot = Mth.cos(pos * 0.45F + Mth.PI) * 0.8F * speed;
 		float swing = Mth.cos(pos * 0.45F) * 0.6F * speed;
-		this.rightArm.xRot = -swing;
+		// Der rechte Arm trägt den Anker vor sich her, der Anker bleibt aufrecht.
+		this.rightArm.xRot = -0.55F - swing * 0.2F;
+		this.anchor.xRot = -this.rightArm.xRot - 0.15F;
+		this.anchor.zRot = -0.15F;
 		this.leftArm.xRot = swing;
 		this.rightArm.zRot = 0.15F;
 		this.leftArm.zRot = -0.15F;
@@ -91,6 +101,8 @@ public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 			float arm = t < 0.6F ? -2.8F * (t / 0.6F) : -2.8F + 3.4F * ((t - 0.6F) / 0.4F);
 			this.rightArm.xRot = arm;
 			this.leftArm.xRot = arm;
+			// Beim Schlag kippt der Anker mit dem Arm nach vorn und kracht auf den Boden.
+			this.anchor.xRot = t < 0.6F ? 0.0F : -1.2F * ((t - 0.6F) / 0.4F);
 			this.body.xRot = 0.3F + (t < 0.6F ? -0.25F * t : 0.5F * (t - 0.6F));
 		}
 	}
