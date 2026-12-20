@@ -29,6 +29,8 @@ public final class DungeonClient {
 	private static final KeyMapping OPEN = KeyMappingHelper.registerKeyMapping(
 		new KeyMapping("key.lostchapters.artifacts", InputConstants.KEY_B, KeyMapping.Category.INVENTORY));
 
+	private static boolean jumpWasDown;
+
 	public static void init() {
 		@SuppressWarnings("unchecked")
 		var screens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
@@ -37,6 +39,22 @@ public final class DungeonClient {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (OPEN.consumeClick()) {
 				if (client.player != null) ClientPlayNetworking.send(new Dungeons.OpenPayload());
+			}
+			// Doppelsprung: Sprungtaste neu gedrückt, während man in der Luft ist. Ob der Talisman getragen wird, prüft der Server.
+			boolean down = client.options.keyJump.isDown();
+			var p = client.player;
+			if (down && !jumpWasDown && p != null && !p.onGround() && !p.isInWater() && !p.onClimbable() && !p.getAbilities().flying
+				&& ClientPlayNetworking.canSend(Dungeons.DoubleJumpPayload.TYPE)) ClientPlayNetworking.send(new Dungeons.DoubleJumpPayload());
+			jumpWasDown = down;
+		});
+
+		// Getragene Artefakte am Spieler und an den Bossen sichtbar machen.
+		net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			@SuppressWarnings({"rawtypes", "unchecked"})
+			var parent = (net.minecraft.client.renderer.entity.RenderLayerParent) renderer;
+			if (type == net.minecraft.world.entity.EntityTypes.PLAYER) helper.register(new ArtifactLayer<>(parent, 0, 0, 0));
+			else if (type == de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN || type == de.derpvpclient.lostchapters.coast.CoastEntities.STORM_WARDEN) {
+				helper.register(new ArtifactLayer<>(parent, -10.0F, -4.3F, 0.5F));
 			}
 		});
 

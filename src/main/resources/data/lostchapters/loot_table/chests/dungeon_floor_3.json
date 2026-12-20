@@ -176,7 +176,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lostchapters:amulet_of_life",
+          "name": "lostchapters:ring_of_the_miner",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:ring_of_reach",
           "weight": 1
         },
         {
@@ -191,6 +196,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "lostchapters:fencers_amulet",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
           "name": "lostchapters:feather_belt",
           "weight": 1
         },
@@ -201,12 +211,17 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lostchapters:talisman_of_healing",
+          "name": "lostchapters:climbers_belt",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:talisman_of_shadows",
           "weight": 1
         },
         {
           "type": "minecraft:empty",
-          "weight": 18
+          "weight": 132
         }
       ]
     }

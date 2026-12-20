@@ -24,7 +24,8 @@ const fix = e => e;
 const pool = (rolls, entries) => ({ rolls, entries: entries.map(fix) });
 const table = (type, file, pools) => write('loot_table/' + file, { type, pools, random_sequence: NS + ':' + file });
 
-const ARTIFACTS = ['ring_of_strength', 'ring_of_haste', 'ring_of_fortune', 'amulet_of_life', 'amulet_of_the_deep', 'amulet_of_embers', 'feather_belt', 'giants_belt', 'talisman_of_healing'];
+// Ganz seltene (Amulett des Lebens, Heil- und Wolkentalisman) gibt es nur von Bossen, nicht hier.
+const ARTIFACTS = ['ring_of_strength', 'ring_of_haste', 'ring_of_fortune', 'ring_of_the_miner', 'ring_of_reach', 'amulet_of_the_deep', 'amulet_of_embers', 'fencers_amulet', 'feather_belt', 'giants_belt', 'climbers_belt', 'talisman_of_shadows'];
 const artifacts = weight => ARTIFACTS.map(a => item(NS + ':' + a, weight));
 
 // ---------- Truhen ----------
@@ -45,8 +46,8 @@ table('minecraft:chest', 'chests/dungeon_floor_2', [
   pool(1, [item('minecraft:iron_chestplate', 3, 0, 0, enchantLevels(15)), item('minecraft:iron_sword', 3, 0, 0, enchantLevels(15)),
     item('minecraft:bow', 3, 0, 0, enchantLevels(15)), item('minecraft:book', 4, 0, 0, enchantLevels(20)), item('minecraft:golden_apple', 3),
     { type: 'minecraft:empty', weight: 4 }]),
-  // Artefakt: etwa jede siebte Truhe.
-  pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 54 }]),
+  // Artefakt: etwa jede vierzigste Truhe.
+  pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 468 }]),
 ]);
 table('minecraft:chest', 'chests/dungeon_floor_3', [
   pool({ type: 'minecraft:uniform', min: 4, max: 8 }, [
@@ -55,13 +56,13 @@ table('minecraft:chest', 'chests/dungeon_floor_3', [
     item('minecraft:ender_pearl', 6, 1, 3), item('minecraft:golden_carrot', 10, 3, 6)]),
   pool(1, [item('minecraft:diamond_sword', 3, 0, 0, enchantLevels(25)), item('minecraft:diamond_chestplate', 2, 0, 0, enchantLevels(25)),
     item('minecraft:book', 4, 0, 0, enchantLevels(30)), item('minecraft:enchanted_golden_apple', 1), item('minecraft:golden_apple', 4)]),
-  // Artefakt: etwa jede dritte Truhe.
-  pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 18 }]),
+  // Artefakt: etwa jede zwölfte Truhe.
+  pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 132 }]),
 ]);
 
-// ---------- Tresor ganz unten: immer ein Artefakt, dazu Schätze ----------
+// ---------- Tresor ganz unten: jedes zweite Mal ein Artefakt, dazu Schätze ----------
 table('minecraft:chest', 'dungeon/vault', [
-  pool(1, artifacts(1)),
+  pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 12 }]),
   pool({ type: 'minecraft:uniform', min: 2, max: 3 }, [item('minecraft:diamond', 10, 2, 4), item('minecraft:emerald', 10, 4, 8),
     item('minecraft:enchanted_golden_apple', 2), item('minecraft:book', 6, 0, 0, enchantLevels(30)), item('minecraft:experience_bottle', 8, 5, 10)]),
 ]);

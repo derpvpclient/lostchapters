@@ -24,107 +24,156 @@ function writePng(file, rows, pal) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
 }
-// o = Umriss, m/M/l = Metall dunkel/mittel/hell, g/G/w = Stein dunkel/mittel/Glanz
+// Buchstaben: o Umriss, d/m/M/l Metall dunkel bis Glanzlicht, g/G/h Stein dunkel/mittel/hell, w Funkeln.
+// Eigene Buchstaben je Bild stehen in dessen Palette (b/B Leder, f/F Feder).
 const RING = [
   '................',
-  '................',
-  '......gGGg......',
-  '.....gGwwGg.....',
-  '.....oGGGGo.....',
-  '....mMoggoMm....',
-  '...mMl.oo.lMm...',
-  '..mMl......lMm..',
-  '..mM........Mm..',
-  '..mM........Mm..',
-  '..mMl......lMm..',
-  '...mMl....lMm...',
-  '....mMMllMMm....',
-  '.....mmmmmm.....',
-  '................',
+  '......owwo......',
+  '.....ogGhwo.....',
+  '....ogGGhhGo....',
+  '....odgGGgdo....',
+  '...odmoggomdo...',
+  '..odMo....omdo..',
+  '..oMo......odo..',
+  '.oMlo......omdo.',
+  '.oMlo......omdo.',
+  '..oMo......odo..',
+  '..odMo....omdo..',
+  '...odMMmmMmdo...',
+  '....oodddddo....',
+  '......oooo......',
   '................'];
-const AMULET = [
+const AMULET = pendant => [
+  '.d............d.',
+  '.m............m.',
+  '..d..........d..',
   '..m..........m..',
-  '..M..........M..',
+  '...d........d...',
   '...m........m...',
-  '...M........M...',
-  '....m......m....',
-  '....M......M....',
-  '.....m....m.....',
-  '......mMMm......',
-  '.....oMllMo.....',
-  '....oMgGGgMo....',
-  '....mgGwwGgm....',
-  '....mgGGwGgm....',
-  '....mggGGggm....',
-  '.....mggggm.....',
-  '......mMMm......',
-  '................'];
-const BELT = [
-  '................',
-  '................',
-  '................',
-  '................',
-  '................',
-  'bBBBBBmMMMmBBBBB',
-  'bBbBBBMllM.MbBBb',
-  'BBBBBBMl.MMMBBBB',
-  'BBbBBBMl.lMbBbBB',
-  'bbbbbbMMMMMbbbbb',
-  '................',
-  '................',
-  '................',
-  '................',
-  '................',
-  '................'];
-const CHARM = [
-  '................',
-  '.......mm.......',
-  '......m..m......',
-  '.......mm.......',
-  '.....oooooo.....',
+  '....d......d....',
+  '.....dm..md.....',
+  '......oMMo......',
+  ...pendant];
+const HEART = [
+  '...oo....oo.....',
+  '..ogGo..oGho....',
+  '.ogGGGooGhwho...',
+  '.ogGGGGGGGhho...',
+  '..ogGGGGGGGo....',
+  '...oggGGGgo.....',
+  '.....oggo.......'].map(r => '.' + r.slice(0, 15));
+const DROP = [
+  '......oMMo......',
+  '.....odhwho.....',
+  '....odGhhGdo....',
+  '....oGGGGGgo....',
   '....ogGGGGgo....',
-  '...ogGGwGGGgo...',
-  '...oGGwwwGGGo...',
-  '...oGGGwGGGGo...',
-  '...oGGwGwGGgo...',
-  '...ogGGGGGggo...',
-  '....oggGggggo...',
-  '.....oooooo.....',
-  '................',
-  '................',
-  '................'];
+  '.....oggggo.....',
+  '......oooo......'];
+const FLAME = [
+  '......omMo......',
+  '.....ohwGo......',
+  '....ohGwGGo.....',
+  '....oGGhGGo.....',
+  '....ogGGGgo.....',
+  '.....oggggo.....',
+  '......oooo......'];
+const SWORD = [
+  '......oMMo......',
+  '.....oMlwMo.....',
+  '....oMwGGlMo....',
+  '....oMGhhGMo....',
+  '....omgGGgmo....',
+  '.....ommmmo.....',
+  '......oooo......'];
+const EMPTY = '................';
+const BELT = buckle => [EMPTY, EMPTY, EMPTY, EMPTY, 'oooooooooooooooo', ...buckle, 'oooooooooooooooo', EMPTY, EMPTY, EMPTY, EMPTY];
+const BUCKLE = [
+  'BbBBbBoMMMMMoBbB',
+  'bBBbBBoMoooMoBBb',
+  'BBbBBBoMo.oMbBBB',
+  'bBBBbBoMoooMoBbB',
+  'BbBBBboMMMMMoBBb',
+  'bbbbbbodddddobbb'];
+const FEATHER_BUCKLE = [
+  'BbBBbfFoMMMoBBbB',
+  'bBBbffFoMlMobBBb',
+  'BBbfFFoMoMoBbBBB',
+  'bBfFFoBoMMMobBbB',
+  'BffFoBbBodoBBBBb',
+  'bfFobbbbbbbbbbbb'];
+const ROPE_BUCKLE = [
+  'BbBBbBBoMMMoBbBB',
+  'bBBbBBoMo.oMoBBb',
+  'BBbBBBoMo.oMoBBB',
+  'bBBBbBoMo.oMobBb',
+  'BbBBBbBoMMMoBBBb',
+  'bbbbbbbbodobbbbb'];
+const CHARM = face => [EMPTY, '.......oo.......', '......oMMo......', '.......oo.......', '.....oooooo.....',
+  ...face, '.....oooooo.....', EMPTY, EMPTY, EMPTY, EMPTY].slice(0, 16);
+const RUNE_FACE = [
+  '....ogGGGGgo....',
+  '...ogGGwwGGgo...',
+  '...oGGGwwGGGo...',
+  '...owwwwwwwwo...',
+  '...oGGGwwGGGo...',
+  '...ogGGwwGGgo...'];
+const CLOUD_FACE = [
+  '....ohhhhhho....',
+  '...ohhwwhhhho...',
+  '...ohwwwwhGGo...',
+  '...ohhwwhhhGo...',
+  '...oGhhhhhGGo...',
+  '...ogGGhhGGgo...'];
+const MOON_FACE = [
+  '....ogGGGGgo....',
+  '...ogGGhhhGgo...',
+  '...oGGhwoooGo...',
+  '...oGhwoooGGo...',
+  '...oGGhwoooGo...',
+  '...ogGGhhhGgo...'];
 const KEY = [
-  '................',
-  '................',
-  '..mmmm..........',
-  '.mMllMm.........',
-  '.Ml..lM.........',
-  '.Ml..lM.........',
-  '.mMllMm.........',
-  '..mMMmMm........',
-  '.......Mm.......',
-  '........Mm......',
-  '.........MmM....',
-  '..........Mml...',
-  '.........mMm....',
-  '..........m.....',
-  '................',
-  '................'];
-const GOLD = { o: '4a3410', m: '8a6214', M: 'd9a227', l: 'fbe37a' };
-const SILVER = { o: '3c3f47', m: '6b7280', M: 'aab2bd', l: 'eef2f6' };
-const IRON = { o: '2e2e2e', m: '5a5a5a', M: '8e8e8e', l: 'd0d0d0' };
-const gem = (d, m, w) => ({ g: d, G: m, w });
+  EMPTY,
+  '..oooo..........',
+  '.odMMdo.........',
+  'odMllMdo........',
+  'oMlo.oMo........',
+  'oMo..oMo........',
+  'odMooMdo........',
+  '.odMMdMdo.......',
+  '..oooodMdo......',
+  '.......odMdo....',
+  '........odMdoo..',
+  '.........odMMdo.',
+  '.........oMdoMo.',
+  '........odo.oo..',
+  '.........o......',
+  EMPTY];
+const GOLD = { o: '3a2608', d: '7a5210', m: 'b8861c', M: 'e8b836', l: 'fff0a0' };
+const SILVER = { o: '2c2f36', d: '5a606c', m: '8c94a2', M: 'c4ccd8', l: 'ffffff' };
+const IRON = { o: '1e1e22', d: '44464c', m: '6e7078', M: 'a2a4ac', l: 'dcdee4' };
+const DARK = { o: '0e0c12', d: '2a2632', m: '4a4456', M: '7a7090', l: 'b8acd0' };
+const gem = (g, G, h) => ({ g, G, h, w: 'ffffff' });
 const items = {
-  ring_of_strength: [RING, { ...GOLD, ...gem('7a1010', 'c8302a', 'ff9a8a') }],
-  ring_of_haste: [RING, { ...SILVER, ...gem('1d6b5a', '3fbf9b', 'b4ffe6') }],
-  ring_of_fortune: [RING, { ...GOLD, ...gem('1f6b1f', '45b845', 'c4ffb0') }],
-  amulet_of_life: [AMULET, { ...GOLD, ...gem('7a1030', 'd8325e', 'ffb0c8') }],
-  amulet_of_the_deep: [AMULET, { ...SILVER, ...gem('103a7a', '2f7bd8', 'a8d8ff') }],
-  amulet_of_embers: [AMULET, { ...GOLD, ...gem('8a3a08', 'f07a18', 'ffe08a') }],
-  feather_belt: [BELT, { ...SILVER, b: 'c8c0ae', B: 'efe9dc' }],
-  giants_belt: [BELT, { ...IRON, b: '4a2c14', B: '7a4a24' }],
-  talisman_of_healing: [CHARM, { o: '2e3a2a', m: '8a6214', ...gem('4f6b48', '7fa070', 'f4c2d6') }],
-  dungeon_key: [KEY, { ...IRON, m: '3a3a46', M: '6d6f86', l: 'b9bdd8' }],
+  ring_of_strength: [RING, { ...GOLD, ...gem('6a0c0c', 'c42820', 'ff7a6a') }],
+  ring_of_haste: [RING, { ...SILVER, ...gem('0c5a48', '28b88e', '9cffd8') }],
+  ring_of_fortune: [RING, { ...GOLD, ...gem('125a12', '36a836', 'a6ff8a') }],
+  ring_of_the_miner: [RING, { ...IRON, ...gem('0c3a5a', '2a7cc0', '9ad6ff') }],
+  ring_of_reach: [RING, { ...SILVER, ...gem('3a0c5a', '8a34cc', 'dcaaff') }],
+  amulet_of_life: [AMULET(HEART), { ...GOLD, ...gem('6a0c28', 'd42c5a', 'ffa4c0') }],
+  amulet_of_the_deep: [AMULET(DROP), { ...SILVER, ...gem('0c2c6a', '2a6ed4', 'a4d4ff') }],
+  amulet_of_embers: [AMULET(FLAME), { ...GOLD, ...gem('8a2a04', 'ee6a10', 'ffd870') }],
+  fencers_amulet: [AMULET(SWORD), { ...SILVER, ...gem('5a4a08', 'd4b830', 'fff2a0') }],
+  feather_belt: [BELT(FEATHER_BUCKLE), { ...SILVER, b: '8a6a44', B: 'b08a5c', f: 'd8d4cc', F: 'ffffff' }],
+  giants_belt: [BELT(BUCKLE), { ...GOLD, b: '3e2410', B: '6a3e1c' }],
+  climbers_belt: [BELT(ROPE_BUCKLE), { ...IRON, b: '4a5a22', B: '748a3a' }],
+  talisman_of_healing: [CHARM(RUNE_FACE), { ...GOLD, ...gem('2a5a22', '4e8a3e', '8ac476'), w: 'ffd6e4' }],
+  talisman_of_clouds: [CHARM(CLOUD_FACE), { ...SILVER, ...gem('6a8aa8', '9cb8d4', 'dceaf6') }],
+  talisman_of_shadows: [CHARM(MOON_FACE), { ...DARK, ...gem('16121e', '2e2640', '6a5a8e'), w: 'c8bce8' }],
+  dungeon_key: [KEY, { ...IRON, d: '2e3040', m: '50546e', M: '8a8eb0', l: 'd0d4f0' }],
 };
+for (const [name, [rows]] of Object.entries(items)) {
+  if (rows.length !== 16 || rows.some(r => r.length !== 16)) throw new Error('Bild nicht 16x16: ' + name);
+}
 for (const [name, [rows, pal]] of Object.entries(items)) writePng(path.join(OUT, name + '.png'), rows, pal);
 console.log('Texturen:', Object.keys(items).length);

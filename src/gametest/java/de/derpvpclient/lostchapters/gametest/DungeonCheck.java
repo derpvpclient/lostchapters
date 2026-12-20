@@ -117,18 +117,19 @@ final class DungeonCheck {
 			world.getServer().runOnServer(server -> {
 				ServerPlayer p = server.getPlayerList().getPlayers().get(0);
 				out.append("Mit Artefakten: Leben ").append(p.getAttributeValue(Attributes.MAX_HEALTH))
-					.append(" (soll 24), Angriff ").append(p.getAttributeValue(Attributes.ATTACK_DAMAGE))
-					.append(" (soll 3), Fallschaden x").append(p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER))
-					.append(" (soll 0), Regeneration ").append(p.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION)).append('\n');
+					.append(" (soll 22), Angriff ").append(p.getAttributeValue(Attributes.ATTACK_DAMAGE))
+					.append(" (soll 2), Fallschaden x").append(p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER))
+					.append(" (soll 0.5)\n");
 				Dungeons.worn(p).clearContent();
 			});
 			context.waitTicks(45);
 			world.getServer().runOnServer(server -> {
 				ServerPlayer p = server.getPlayerList().getPlayers().get(0);
 				out.append("Abgelegt: Leben ").append(p.getAttributeValue(Attributes.MAX_HEALTH)).append(", Angriff ").append(p.getAttributeValue(Attributes.ATTACK_DAMAGE))
-					.append(", Regeneration ").append(p.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION)).append('\n');
+					.append('\n');
 				var worn = Dungeons.worn(p);
-				for (int i = 0; i < Dungeons.ARTIFACTS.size() && i < 5; i++) worn.setItem(i, new ItemStack(Dungeons.ARTIFACTS.get(i == 0 ? 3 : i == 3 ? 6 : i == 4 ? 8 : i)));
+				var set = new net.minecraft.world.item.Item[] {Dungeons.AMULET_OF_LIFE, Dungeons.RING_OF_STRENGTH, Dungeons.RING_OF_REACH, Dungeons.CLIMBERS_BELT, Dungeons.TALISMAN_OF_CLOUDS};
+				for (int i = 0; i < set.length; i++) worn.setItem(i, new ItemStack(set[i]));
 				for (var item : Dungeons.CREATIVE) p.getInventory().add(new ItemStack(item));
 				out.append("Artefakte: ");
 				for (var a : Dungeons.ARTIFACTS) out.append(BuiltInRegistries.ITEM.getKey(a).getPath()).append(' ');
@@ -139,6 +140,39 @@ final class DungeonCheck {
 			context.takeScreenshot("dungeon-artifacts-screen");
 			context.runOnClient(client -> out.append("Fenster: ").append(client.gui.screen() == null ? "keins" : client.gui.screen().getClass().getSimpleName()).append('\n'));
 			context.runOnClient(client -> client.gui.setScreen(null));
+			// Sichtbar am Körper: Spieler von vorn, dann beide Bosse mit ihrem Artefakt.
+			world.getServer().runOnServer(server -> {
+				run(server, "fill 108 60 8 122 70 22 air");
+				run(server, "fill 108 59 8 122 59 22 stone_bricks");
+				run(server, "tp @a 113.5 60 13.5 180 10");
+				run(server, "summon lostchapters:bog_warden 109.5 60 18.5 {NoAI:1b,Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:storm_warden 118.5 60 18.5 {NoAI:1b,Rotation:[180f,0f]}");
+				run(server, "time set 6000");
+			});
+			context.waitTicks(40);
+			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+			context.waitTicks(10);
+			context.takeScreenshot("dungeon-worn-player");
+			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+			world.getServer().runOnServer(server -> run(server, "tp @a 114 61 8 0 5"));
+			context.waitTicks(20);
+			context.takeScreenshot("dungeon-worn-bosses");
+			world.getServer().runOnServer(server -> {
+				for (var e : server.overworld().getAllEntities()) {
+					if (e.hasAttached(Dungeons.VISIBLE) && !(e instanceof ServerPlayer)) out.append("Boss trägt: ").append(e.getAttached(Dungeons.VISIBLE)).append('\n');
+				}
+				run(server, "kill @e[type=!player]");
+			});
+			// Doppelsprung: in der Luft fallen lassen, Sprung schicken, Server muss nach oben stoßen.
+			world.getServer().runOnServer(server -> run(server, "gamemode survival @a"));
+			world.getServer().runOnServer(server -> run(server, "tp @a 113.5 200 13.5"));
+			context.waitTicks(6);
+			context.runOnClient(client -> ClientPlayNetworking.send(new Dungeons.DoubleJumpPayload()));
+			context.waitTicks(2);
+			context.runOnClient(client -> out.append("Doppelsprung: Client-Tempo y ").append(client.player.getDeltaMovement().y).append(" (soll > 0)\n"));
+			context.runOnClient(client -> ClientPlayNetworking.send(new Dungeons.DoubleJumpPayload()));
+			context.waitTicks(2);
+			context.runOnClient(client -> out.append("Zweiter Versuch: y ").append(client.player.getDeltaMovement().y).append(" (soll unter 0.42, kein zweiter Stoß)\n"));
 		}
 		try {
 			Files.writeString(FabricLoader.getInstance().getGameDir().resolve("dungeon-result.txt"), out);
