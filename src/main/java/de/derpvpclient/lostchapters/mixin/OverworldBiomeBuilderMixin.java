@@ -21,7 +21,7 @@ abstract class OverworldBiomeBuilderMixin {
 		Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset,
 		ResourceKey<Biome> second, CallbackInfo ci) {
 		// Beim Erzeugen der Daten gibt es die Moor-Biome noch nicht.
-		if (second == Biomes.SWAMP && System.getProperty("fabric-api.datagen") == null) {
+		if (second == Biomes.SWAMP && System.getProperty("fabric-api.datagen") == null && !de.derpvpclient.lostchapters.VanillaRegistryGuard.active()) {
 			ModBiomes.splitSwamp(biomes, continentalness, erosion, weirdness, offset, second);
 			ci.cancel();
 		}
