@@ -11,13 +11,13 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 
 /**
- * Der Flutkönig, Textur 128x64. Ein gebückter Riese aus Wasser, Treibholz über den Schultern, hinter ihm bricht eine Welle.
+ * Der Sturmwächter der Tiefe, Textur 128x64. Ein gebückter Riese aus Wasser, Treibholz über den Schultern, hinter ihm bricht eine Welle.
  * UV-Felder: Rumpf 0,0 (12x14x8) · Kopf 40,0 (8x8x8) · Treibholzzacken 72,0 (2x5x2) · Welle 80,0 (14x10x0)
  * · Arme 0,22 (5x18x5) · Beine 20,22 (5x10x5) · Schulterholz 40,22 (14x3x3)
  * · Sturmanker in der rechten Hand: Schaft 80,12 (3x32x3) · Ring 92,12 (1x5x5) · Spitze 92,22 (3x3x3) · Flunken 104,12 (4x8x4)
  * · Ankerstock 40,52 (18x3x3) · Ankerarme 40,58 (22x3x3).
  */
-public class FloodKingModel extends EntityModel<FloodKingModel.State> {
+public class StormWardenModel extends EntityModel<StormWardenModel.State> {
 	private final ModelPart body;
 	private final ModelPart head;
 	private final ModelPart wave;
@@ -27,7 +27,7 @@ public class FloodKingModel extends EntityModel<FloodKingModel.State> {
 	private final ModelPart leftLeg;
 	private final ModelPart anchor;
 
-	public FloodKingModel(ModelPart root) {
+	public StormWardenModel(ModelPart root) {
 		super(root);
 		this.body = root.getChild("body");
 		this.head = this.body.getChild("head");

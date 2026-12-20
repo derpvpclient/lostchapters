@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "lostchapters:item/flood_king_spawn_egg"
+    "layer0": "lostchapters:item/storm_warden_spawn_egg"
   }
 }

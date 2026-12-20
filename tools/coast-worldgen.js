@@ -273,7 +273,7 @@ for (const s of COAST_STRUCTURES) {
     placement: { type: 'minecraft:random_spread', spacing: s.spacing, separation: s.separation, salt: s.salt } });
 }
 
-// ---------- Rungholt und der Flutkönig ----------
+// ---------- Rungholt und der Sturmwächter ----------
 coastChest('rungholt', [
   lootPool(uni(3, 6), [lootItem('minecraft:gold_ingot', 12, 1, 4), lootItem('minecraft:gold_nugget', 15, 4, 12), lootItem('minecraft:emerald', 12, 2, 5),
     lootItem('salt', 12, 3, 8), lootItem('minecraft:nautilus_shell', 6, 1, 2), lootItem('minecraft:prismarine_shard', 10, 2, 6),
@@ -284,7 +284,7 @@ coastChest('rungholt', [
 write(NS, 'loot_table/archaeology/rungholt', { type: 'minecraft:archaeology', random_sequence: id('archaeology/rungholt'), pools: [lootPool(1, [
   lootItem('minecraft:gold_nugget', 6), lootItem('minecraft:emerald', 3), lootItem('seashell', 5), lootItem('minecraft:brick', 5),
   lootItem('minecraft:bowl', 3), lootItem('minecraft:prismarine_shard', 3), lootItem('minecraft:heart_of_the_sea', 1), lootItem('minecraft:music_disc_13', 1)])] });
-mobLoot('flood_king', [
+mobLoot('storm_warden', [
   lootPool(1, [lootItem('storm_horn', 1)]),
   lootPool(1, [lootItem('storm_anchor', 1)]),
   lootPool(1, [lootItem('driftwood_log', 1, 4, 8)]),

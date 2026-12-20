@@ -424,8 +424,8 @@ final class CoastStructures {
 		b.save("rungholt");
 	}
 
-	/** Testet den Boss: baut eine Kreide-Arena in den Himmel und zeigt den Flutkönig. */
-	static void floodKing(ClientGameTestContext context) {
+	/** Testet den Boss: baut eine Kreide-Arena in den Himmel und zeigt den Sturmwächter. */
+	static void stormWarden(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(40);
 			int y = 200;
@@ -434,7 +434,7 @@ final class CoastStructures {
 					"gamemode spectator @a", "forceload add -16 -16 32 32"}) run(server, c);
 				run(server, "fill -12 " + (y - 1) + " -12 24 " + (y - 1) + " 24 lostchapters:tidal_mud");
 				run(server, "fill -12 " + y + " -12 24 " + (y + 12) + " 24 air");
-				run(server, "summon lostchapters:flood_king 6.5 " + y + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:storm_warden 6.5 " + y + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
 				run(server, "summon lostchapters:lantern_man 1.5 " + y + " 3.5 {NoAI:1b,PersistenceRequired:1b,Lit:0b,Rotation:[200f,0f]}");
 				run(server, "summon item_frame 6 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:storm_horn\",count:1}}");
 				run(server, "summon item_frame 7 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:storm_anchor\",count:1}}");
@@ -442,22 +442,22 @@ final class CoastStructures {
 			context.waitTicks(60);
 			world.getServer().runOnServer(server -> run(server, "tp @a 6.5 " + (y + 3) + " -6 0 8"));
 			context.waitTicks(30);
-			context.takeScreenshot("floodking-1-front");
+			context.takeScreenshot("stormwarden-1-front");
 			world.getServer().runOnServer(server -> run(server, "tp @a 16 " + (y + 2) + " 0 45 0"));
 			context.waitTicks(30);
-			context.takeScreenshot("floodking-2-side");
+			context.takeScreenshot("stormwarden-2-side");
 			world.getServer().runOnServer(server -> {
 				run(server, "time set 18000");
 				run(server, "tp @a 6.5 " + (y + 3) + " -6 0 8");
 			});
 			context.waitTicks(40);
-			context.takeScreenshot("floodking-3-night");
-			// Phasen prüfen: ein zweiter Flutkönig mit KI wird zweimal verwundet, dann wird gezählt.
+			context.takeScreenshot("stormwarden-3-night");
+			// Phasen prüfen: ein zweiter Sturmwächter mit KI wird zweimal verwundet, dann wird gezählt.
 			world.getServer().runOnServer(server -> {
 				run(server, "kill @e[type=!player]");
 				run(server, "difficulty normal");
 				run(server, "fill -10 " + y + " -10 22 " + y + " -10 lostchapters:chalk_bricks");
-				run(server, "summon lostchapters:flood_king 6.5 " + y + " 6.5 {PersistenceRequired:1b,Tags:[\"test_king\"]}");
+				run(server, "summon lostchapters:storm_warden 6.5 " + y + " 6.5 {PersistenceRequired:1b,Tags:[\"test_king\"]}");
 			});
 			context.waitTicks(20);
 			world.getServer().runOnServer(server -> run(server, "damage @e[tag=test_king,limit=1] 120 minecraft:generic"));
@@ -471,7 +471,7 @@ final class CoastStructures {
 				int men = level.getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.LanternMan.class, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 30, y + 10, 30)).size();
 				return "Laternenmänner gerufen: " + men + "\nWasserblöcke nach der Flut: " + water + "\n";
 			});
-			context.takeScreenshot("floodking-4-flood");
+			context.takeScreenshot("stormwarden-4-flood");
 			world.getServer().runOnServer(server -> run(server, "kill @e[tag=test_king]"));
 			context.waitTicks(200);
 			String after = world.getServer().computeOnServer(server -> {
@@ -479,8 +479,29 @@ final class CoastStructures {
 				for (BlockPos p : BlockPos.betweenClosed(-6, y, -6, 19, y + 4, 19)) if (server.overworld().getFluidState(p).isSource()) water++;
 				return "Wasserquellen 10 s nach seinem Tod: " + water + "\n";
 			});
+			// Angriffe: ein Sturmwächter in Phase 1 bekommt eine zähe Zielpuppe in 10 Blöcken Abstand.
+			world.getServer().runOnServer(server -> {
+				run(server, "kill @e[type=!player]");
+				run(server, "time set 6000");
+				run(server, "summon lostchapters:storm_warden 6.5 " + y + " 12.5 {PersistenceRequired:1b,Phase:1,Tags:[\"test_king\"]}");
+				run(server, "summon husk 6.5 " + y + " 2.5 {NoAI:1b,PersistenceRequired:1b,Tags:[\"dummy\"],attributes:[{id:\"max_health\",base:400}],Health:400f}");
+				run(server, "tp @a 18 " + (y + 6) + " 7.5 90 25");
+			});
+			context.waitTicks(5);
+			world.getServer().runOnServer(server -> {
+				var w = server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.StormWarden.class, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 30, y + 10, 30)).getFirst();
+				w.setTarget(server.overworld().getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, w.getBoundingBox().inflate(20)).getFirst());
+			});
+			for (int i = 0; i < 8; i++) {
+				context.waitTicks(25);
+				context.takeScreenshot("stormwarden-5-attack-" + i);
+			}
+			String attacks = world.getServer().computeOnServer(server -> {
+				var husks = server.overworld().getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 30, y + 10, 30));
+				return husks.isEmpty() ? "Zielpuppe: tot\n" : "Zielpuppe: Leben " + husks.getFirst().getHealth() + " von 400, Abstand zum Start " + String.format("%.1f", husks.getFirst().position().distanceTo(new net.minecraft.world.phys.Vec3(6.5, y, 2.5))) + "\n";
+			});
 			try {
-				Files.writeString(FabricLoader.getInstance().getGameDir().resolve("floodking-result.txt"), counts + after);
+				Files.writeString(FabricLoader.getInstance().getGameDir().resolve("stormwarden-result.txt"), counts + after + attacks);
 			} catch (java.io.IOException e) {
 				throw new java.io.UncheckedIOException(e);
 			}

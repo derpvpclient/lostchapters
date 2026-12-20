@@ -65,7 +65,7 @@ public final class CoastSetup {
 			drops.replaceAll(stack -> new ItemStack(CoastItems.RAW_HERRING, stack.getCount()));
 		});
 
-		// Sturmglocke: wer im Rathaus von Rungholt die Glocke läutet, weckt den Flutkönig. Nur bei Ebbe, sonst steht die Halle unter Wasser.
+		// Sturmglocke: wer im Rathaus von Rungholt die Glocke läutet, weckt den Sturmwächter. Nur bei Ebbe, sonst steht die Halle unter Wasser.
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (!(level instanceof net.minecraft.server.level.ServerLevel server) || !level.getBlockState(hit.getBlockPos()).is(net.minecraft.world.level.block.Blocks.BELL)) {
 				return InteractionResult.PASS;
@@ -73,21 +73,21 @@ public final class CoastSetup {
 			BlockPos pos = hit.getBlockPos();
 			var rungholt = server.structureManager().getStructureWithPieceAt(pos, h -> h.is(RUNGHOLT));
 			if (rungholt == null) return InteractionResult.PASS;
-			if (!server.getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.FloodKing.class, new net.minecraft.world.phys.AABB(pos).inflate(48)).isEmpty()) {
+			if (!server.getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.StormWarden.class, new net.minecraft.world.phys.AABB(pos).inflate(48)).isEmpty()) {
 				return InteractionResult.PASS;
 			}
 			if (CoastTides.drop(server) < 3) {
-				player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("lostchapters.flood_king.too_high"));
+				player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("lostchapters.storm_warden.too_high"));
 				return InteractionResult.PASS;
 			}
-			var king = CoastEntities.FLOOD_KING.create(server, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-			if (king == null) return InteractionResult.PASS;
+			var warden = CoastEntities.STORM_WARDEN.create(server, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+			if (warden == null) return InteractionResult.PASS;
 			BlockPos at = pos.relative(hit.getDirection().getOpposite(), 6).atY(pos.getY() - 2);
 			while (!server.getBlockState(at).isAir() && at.getY() < pos.getY() + 4) at = at.above();
-			king.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, player.getYRot() + 180.0F, 0.0F);
-			king.setTarget(player);
-			server.addFreshEntity(king);
-			server.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, king.getX(), king.getY() + 1, king.getZ(), 200, 1.2, 2.0, 1.2, 0.3);
+			warden.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, player.getYRot() + 180.0F, 0.0F);
+			warden.setTarget(player);
+			server.addFreshEntity(warden);
+			server.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, warden.getX(), warden.getY() + 1, warden.getZ(), 200, 1.2, 2.0, 1.2, 0.3);
 			server.playSound(null, pos, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 3.0f, 0.5f);
 			return InteractionResult.PASS;
 		});

@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Sturmanker: die Waffe des Flutkönigs. Ein riesiger, verrosteter Schiffsanker, schwer und langsam, aber hart.
+ * Sturmanker: die Waffe des Sturmwächters. Ein riesiger, verrosteter Schiffsanker, schwer und langsam, aber hart.
  * Im Wasser oder Regen schlägt er noch härter zu. Rechtsklick rammt ihn in den Boden: ein Strudel zieht alle Gegner
  * im Umkreis heran, eine Sekunde später schleudert eine Fontäne sie in die Luft.
  */
@@ -30,7 +30,12 @@ public class StormAnchorItem extends Item {
 	/** Strudel, die gerade laufen: wer, wo, wie lange noch. */
 	private static final List<Whirlpool> ACTIVE = new ArrayList<>();
 
-	private record Whirlpool(ServerLevel level, Player owner, Vec3 center, int[] ticks) {}
+	private record Whirlpool(ServerLevel level, LivingEntity owner, Vec3 center, int[] ticks) {}
+
+	/** Startet einen Strudel; auch der Sturmwächter benutzt ihn. */
+	public static void whirlpool(ServerLevel level, LivingEntity owner, Vec3 center) {
+		ACTIVE.add(new Whirlpool(level, owner, center, new int[] {24}));
+	}
 
 	public StormAnchorItem(Properties properties) {
 		super(properties);
@@ -50,7 +55,7 @@ public class StormAnchorItem extends Item {
 		ItemStack stack = player.getItemInHand(hand);
 		level.playSound(player, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0F, 0.5F);
 		if (level instanceof ServerLevel server) {
-			ACTIVE.add(new Whirlpool(server, player, player.position(), new int[] {24}));
+			whirlpool(server, player, player.position());
 			server.playSound(null, player.blockPosition(), SoundEvents.AMBIENT_UNDERWATER_LOOP_ADDITIONS_ULTRA_RARE, SoundSource.PLAYERS, 2.0F, 0.8F);
 			stack.hurtAndBreak(3, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 		}
@@ -87,7 +92,7 @@ public class StormAnchorItem extends Item {
 		level.playSound(null, net.minecraft.core.BlockPos.containing(c), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 3.0F, 0.5F);
 		for (LivingEntity e : caught) {
 			if (e.distanceToSqr(c) > 9) continue;
-			e.hurtServer(level, w.owner().damageSources().playerAttack(w.owner()), 8.0F);
+			e.hurtServer(level, w.owner() instanceof Player p ? w.owner().damageSources().playerAttack(p) : w.owner().damageSources().mobAttack(w.owner()), 8.0F);
 			e.setDeltaMovement(e.getDeltaMovement().x * 0.2, 1.3, e.getDeltaMovement().z * 0.2);
 			e.needsSync = true;
 		}

@@ -41,23 +41,31 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Der Flutkönig: der Boss von Kapitel 2. Die Sturmflut als Riese aus Wasser und Treibholz, geweckt von der Sturmglocke
+ * Der Sturmwächter der Tiefe: der Boss von Kapitel 2. Die Sturmflut als Riese aus Wasser und Treibholz, geweckt von der Sturmglocke
  * im Rathaus von Rungholt.
  * <ul>
- * <li>Wellenschlag: schlägt beide Arme auf den Boden, eine Welle rollt in gerader Linie auf sein Ziel zu.</li>
+ * <li>Er wechselt zwischen vier Angriffen und kündigt jeden an (Arme hoch):</li>
+ * <li>Wellenschlag: eine Welle rollt in gerader Linie auf sein Ziel zu.</li>
+ * <li>Ankerkette: er wirft die Kette nach einem fernen Gegner und reißt ihn zu sich heran.</li>
+ * <li>Strudel: Wasser kreist um ihn und zieht alle heran, dann schießt eine Fontäne hoch.</li>
+ * <li>Sturmblitze (ab zwei Dritteln Leben): Funken zeigen drei Stellen um sein Ziel, eine Sekunde später schlagen dort Blitze ein.</li>
  * <li>Unter zwei Dritteln Leben ruft er Laternenmänner aus dem Watt.</li>
  * <li>Unter einem Drittel holt er die Flut in die Halle: das Wasser steigt Block für Block. Im Wasser wird er schneller.</li>
  * </ul>
  * Fällt er, läuft das Wasser wieder ab.
  */
-public class FloodKing extends Monster {
+public class StormWarden extends Monster {
 	private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(),
 		BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
 	private static final byte SLAM_EVENT = 64;
-	private int waveCooldown = 80;
-	/** Ticks bis die angekündigte Welle losrollt (Arme oben). */
-	private int waveDelay = -1;
+	private static final int WAVE = 0, CHAIN = 1, WHIRLPOOL = 2, LIGHTNING = 3;
+	private int attackCooldown = 80;
+	/** Ticks bis der angekündigte Angriff losgeht (Arme oben). */
+	private int attackDelay = -1;
+	private int attack = -1;
+	private int lastAttack = -1;
 	private @Nullable Vec3 waveDir;
+	private final List<Vec3> strikes = new ArrayList<>();
 	/** 0 = Anfang, 1 = Laternenmänner gerufen, 2 = Flut. */
 	private int phase;
 	private int floodLevel;
@@ -67,7 +75,7 @@ public class FloodKing extends Monster {
 	/** Clientseitig: Ticks der Schlag-Animation. */
 	public int slamTicks;
 
-	public FloodKing(EntityType<? extends FloodKing> type, Level level) {
+	public StormWarden(EntityType<? extends StormWarden> type, Level level) {
 		super(type, level);
 		this.xpReward = 200;
 		this.setPersistenceRequired();
@@ -115,13 +123,12 @@ public class FloodKing extends Monster {
 		super.customServerAiStep(level);
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 		LivingEntity target = this.getTarget();
-		if (this.waveDelay > 0 && --this.waveDelay == 0 && this.waveDir != null) this.rollWave(level, this.waveDir);
-		if (target != null && target.isAlive() && this.waveDelay <= 0 && --this.waveCooldown <= 0 && this.distanceTo(target) < 16.0F) {
-			this.waveCooldown = this.phase >= 2 ? 70 : 110;
-			this.waveDelay = 12;
-			this.waveDir = new Vec3(target.getX() - this.getX(), 0, target.getZ() - this.getZ()).normalize();
-			level.broadcastEntityEvent(this, SLAM_EVENT);
-			this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 2.0F, 0.6F);
+		if (this.attack == LIGHTNING && this.attackDelay % 3 == 0) {
+			for (Vec3 p : this.strikes) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + 0.2, p.z, 12, 0.7, 0.1, 0.7, 0.05);
+		}
+		if (this.attackDelay > 0 && --this.attackDelay == 0) this.fireAttack(level, target);
+		else if (target != null && target.isAlive() && this.attackDelay <= 0 && --this.attackCooldown <= 0 && this.distanceTo(target) < 24.0F) {
+			this.startAttack(level, target);
 		}
 		float health = this.getHealth() / this.getMaxHealth();
 		if (this.phase == 0 && health < 0.67F) {
@@ -134,13 +141,83 @@ public class FloodKing extends Monster {
 			this.bossEvent.setColor(BossEvent.BossBarColor.PURPLE);
 			this.playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 4.0F, 0.5F);
 			this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.28);
-			for (ServerPlayer p : this.bossEvent.getPlayers()) p.sendOverlayMessage(Component.translatable("lostchapters.flood_king.flood"));
+			for (ServerPlayer p : this.bossEvent.getPlayers()) p.sendOverlayMessage(Component.translatable("lostchapters.storm_warden.flood"));
 		}
 		if (this.phase == 2 && this.floodLevel < 3 && ++this.floodTicks % 60 == 0) this.raiseFlood(level);
 		if (this.isInWater()) {
 			this.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 1, false, false));
 			if (this.tickCount % 40 == 0) this.heal(1.0F);
 		}
+	}
+
+	/** Wählt einen Angriff, der zur Entfernung passt, nie zweimal denselben hintereinander, und kündigt ihn an. */
+	private void startAttack(ServerLevel level, LivingEntity target) {
+		float d = this.distanceTo(target);
+		List<Integer> options = new ArrayList<>();
+		if (d < 14.0F) options.add(WAVE);
+		if (d > 6.0F && this.hasLineOfSight(target)) options.add(CHAIN);
+		if (d < 8.0F) options.add(WHIRLPOOL);
+		if (this.phase >= 1) options.add(LIGHTNING);
+		if (options.size() > 1) options.remove((Integer) this.lastAttack);
+		if (options.isEmpty()) return;
+		this.attack = options.get(this.random.nextInt(options.size()));
+		this.lastAttack = this.attack;
+		this.attackCooldown = this.phase >= 2 ? 50 : 80;
+		this.waveDir = new Vec3(target.getX() - this.getX(), 0, target.getZ() - this.getZ()).normalize();
+		level.broadcastEntityEvent(this, SLAM_EVENT);
+		switch (this.attack) {
+			case WAVE -> { this.attackDelay = 12; this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 2.0F, 0.6F); }
+			case CHAIN -> { this.attackDelay = 10; this.playSound(SoundEvents.ANVIL_LAND, 1.5F, 0.4F); }
+			case WHIRLPOOL -> { this.attackDelay = 8; this.playSound(SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, 3.0F, 0.6F); }
+			default -> {
+				this.attackDelay = 24;
+				this.strikes.clear();
+				this.strikes.add(target.position());
+				for (int i = 0; i < 2; i++) this.strikes.add(target.position().add(this.random.nextInt(7) - 3, 0, this.random.nextInt(7) - 3));
+				this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 2.0F, 1.4F);
+			}
+		}
+	}
+
+	private void fireAttack(ServerLevel level, @Nullable LivingEntity target) {
+		int a = this.attack;
+		this.attack = -1;
+		switch (a) {
+			case WAVE -> { if (this.waveDir != null) this.rollWave(level, this.waveDir); }
+			case CHAIN -> { if (target != null && target.isAlive()) this.chainPull(level, target); }
+			case WHIRLPOOL -> de.derpvpclient.lostchapters.coast.StormAnchorItem.whirlpool(level, this, this.position());
+			case LIGHTNING -> {
+				for (Vec3 p : this.strikes) {
+					var bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+					if (bolt == null) continue;
+					// Nur sichtbar: sonst brennt Rungholt ab. Den Schaden macht er selbst.
+					bolt.setVisualOnly(true);
+					bolt.snapTo(p.x, p.y, p.z);
+					level.addFreshEntity(bolt);
+					for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(p, p).inflate(2.0, 3.0, 2.0), e -> e != this && !(e instanceof LanternMan))) {
+						e.hurtServer(level, this.damageSources().mobAttack(this), 8.0F);
+						e.igniteForSeconds(3.0F);
+					}
+				}
+				this.strikes.clear();
+			}
+			default -> {}
+		}
+	}
+
+	/** Ankerkette: eine Linie aus Gischt bis zum Ziel, dann wird es zu ihm herangerissen. */
+	private void chainPull(ServerLevel level, LivingEntity target) {
+		Vec3 from = this.position().add(0, 2.5, 0), to = target.position().add(0, 1.0, 0);
+		for (int i = 0; i <= 20; i++) {
+			Vec3 p = from.lerp(to, i / 20.0);
+			level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
+			level.sendParticles(ParticleTypes.SPLASH, p.x, p.y, p.z, 2, 0.1, 0.1, 0.1, 0.0);
+		}
+		this.playSound(SoundEvents.FISHING_BOBBER_RETRIEVE, 3.0F, 0.4F);
+		target.hurtServer(level, this.damageSources().mobAttack(this), 4.0F);
+		Vec3 pull = this.position().subtract(target.position()).normalize();
+		target.setDeltaMovement(pull.x * 1.8, 0.55, pull.z * 1.8);
+		target.needsSync = true;
 	}
 
 	/** Die Welle rollt zehn Blöcke weit; wer in ihrem Weg steht, wird getroffen und mitgerissen. */

@@ -254,9 +254,9 @@ entity('lantern_man', 64, 64, [
 // Leuchtschichten: Laternenglas, und für die Zeit ohne Laterne zwei glühende Augen.
 entity('lantern_man_lantern', 64, 64, [[16, 16, 4, 5, 4, (f, x, y, fw, fh) => f !== 'top' && f !== 'bottom' && x > 0 && x < fw - 1 && y > 0 && y < fh - 1 ? (y === 2 ? '#ffffe8' : '#d8ffb0') : null]]);
 entity('lantern_man_eyes', 64, 64, [[20, 0, 6, 6, 6, (f, x, y) => f === 'front' && y === 2 && (x === 1 || x === 4) ? '#e8fff0' : null]]);
-// ---------- Schritt 7: Der Flutkönig ----------
+// ---------- Schritt 7: Der Sturmwächter der Tiefe ----------
 draw('item/storm_horn.png', sprite('horn'));
-egg('flood_king_spawn_egg', ['#123a5a', '#3f86b4'], ['#e8f6ff', '#9fd6f0']);
+egg('storm_warden_spawn_egg', ['#123a5a', '#3f86b4'], ['#e8f6ff', '#9fd6f0']);
 // Wasser: tiefes Blaugrün, nach oben heller, mit Schaumkämmen. Treibholz: silbergrau mit dunklen Rissen.
 const sea = ramp(['#0d2c44', '#1d5a7e', '#3a8db4', '#7cc4dc']);
 const water = (f, x, y, fw, fh, n) => {
@@ -266,7 +266,7 @@ const water = (f, x, y, fw, fh, n) => {
 const driftKing = (f, x, y, fw, fh, n) => shade((x + y * 2) % 5 === 0 ? '#5d5a52' : '#a29d90', n, 0.25);
 // Rostiger Eisenanker mit Seepocken und Tang.
 const ANCHOR = (f, x, y, fw, fh, n) => n > 0.93 ? '#d8d4c8' : n > 0.72 ? shade('#8a4a22', n, 0.3) : n < 0.08 ? '#3f5a2a' : shade('#4a4c50', n, 0.3);
-entity('flood_king', 128, 64, [
+entity('storm_warden', 128, 64, [
   [0, 0, 12, 14, 8, water],
   [40, 0, 8, 8, 8, (f, x, y, fw, fh, n) => f === 'front' && y >= 2 && y <= 6 && x >= 1 && x <= 6 ? (y === 3 && (x === 2 || x === 5) ? '#f2fbff' : y === 5 && x >= 2 && x <= 5 ? '#061826' : '#0d2c44') : water(f, x, y, fw, fh, n)],
   [72, 0, 2, 5, 2, driftKing],
@@ -290,5 +290,34 @@ draw('item/storm_anchor.png', (x, y) => {
   if (y === 10 && (x === 1 || x === 14)) return '#3b3d40';
   return null;
 });
-entity('flood_king_eyes', 128, 64, [[40, 0, 8, 8, 8, (f, x, y) => f === 'front' && y === 3 && (x === 2 || x === 5) ? '#f2fbff' : null]]);
+entity('storm_warden_eyes', 128, 64, [[40, 0, 8, 8, 8, (f, x, y) => f === 'front' && y === 3 && (x === 2 || x === 5) ? '#f2fbff' : null]]);
 console.log('Küsten-Texturen geschrieben.');
+
+// ---------- Bossleiste des Sturmwächters der Tiefe ----------
+// Hintergrund: dunkle Tiefsee mit aufsteigenden Bläschen.
+draw('gui/sprites/boss_bar/storm_warden_background.png', (x, y) => y === 0 || y === 4 ? '#05121c'
+  : (x * 7 + y * 3) % 23 === 0 ? '#1d4a63' : shade('#0b2233', N(x, y, 91), 0.3), 182, 5);
+// Fortschritt: eine Welle, deren Schaumkrone über die Leiste rollt (4 Bilder, animiert).
+function waveBar(file, deep, mid, crest, spark) {
+  draw(file, (x, yy) => {
+    const f = Math.floor(yy / 5), y = yy % 5, top = Math.round(1 + Math.sin((x + f * 3) / 4) * 0.9);
+    if (y === 0 || y === 4) return deep;
+    if (spark && (x * 13 + f * 29) % 61 === 0) return spark;
+    if (y === top) return crest;
+    if (y < top) return mid;
+    return (x + f * 3) % 9 === 0 ? mid : shade(deep, N(x, y, 33), 0.25);
+  }, 182, 20);
+  fs.writeFileSync(path.join(TEX, file + '.mcmeta'), JSON.stringify({ animation: { frametime: 3, width: 182, height: 5 } }, null, 2));
+}
+waveBar('gui/sprites/boss_bar/storm_warden_progress.png', '#1477a8', '#3fb8d8', '#e9f7fb', null);
+waveBar('gui/sprites/boss_bar/storm_warden_progress_flood.png', '#4a1f86', '#7a4ad0', '#d9c8ff', '#fff6a0');
+// Rahmen: rostige Kette oben und unten, an den Enden je ein Anker. Innen frei (196x11, Leiste sitzt bei 7,3).
+draw('gui/sprites/boss_bar/storm_warden_frame.png', (x, y) => {
+  const anchor = ['..#..', '.#.#.', '..#..', '#####', '..#..', '..#..', '..#..', '#.#.#', '.###.'];
+  const ax = x < 7 ? x - 1 : x > 188 ? x - 190 : -1;
+  if (ax >= 0 && ax < 5 && y >= 1 && y < 10) return anchor[y - 1][ax] === '#' ? (ax < 2 ? '#8a9095' : '#5d6266') : null;
+  if (x >= 6 && x <= 189 && (y === 1 || y === 9)) return (x % 4 === 0) ? '#2a2c2e' : (x % 4 === 2 ? '#a85a26' : '#5d6266');
+  if (x >= 6 && x <= 189 && (y === 2 || y === 8)) return '#05121c';
+  if ((x === 6 || x === 189) && y > 1 && y < 9) return '#5d6266';
+  return null;
+}, 196, 11);

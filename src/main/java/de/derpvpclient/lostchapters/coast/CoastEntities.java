@@ -1,7 +1,7 @@
 package de.derpvpclient.lostchapters.coast;
 
 import de.derpvpclient.lostchapters.Ids;
-import de.derpvpclient.lostchapters.coast.entity.FloodKing;
+import de.derpvpclient.lostchapters.coast.entity.StormWarden;
 import de.derpvpclient.lostchapters.coast.entity.BrentGoose;
 import de.derpvpclient.lostchapters.coast.entity.Gull;
 import de.derpvpclient.lostchapters.coast.entity.HermitCrab;
@@ -43,8 +43,8 @@ public final class CoastEntities {
 		EntityType.Builder.of(HermitCrab::new, MobCategory.CREATURE).sized(0.5F, 0.45F).eyeHeight(0.3F).clientTrackingRange(8));
 	public static final EntityType<LanternMan> LANTERN_MAN = register("lantern_man",
 		EntityType.Builder.of(LanternMan::new, MobCategory.MONSTER).sized(0.8F, 2.4F).eyeHeight(2.2F).clientTrackingRange(16));
-	public static final EntityType<FloodKing> FLOOD_KING = register("flood_king",
-		EntityType.Builder.of(FloodKing::new, MobCategory.MONSTER).sized(2.0F, 4.0F).eyeHeight(3.5F).clientTrackingRange(16).fireImmune());
+	public static final EntityType<StormWarden> STORM_WARDEN = register("storm_warden",
+		EntityType.Builder.of(StormWarden::new, MobCategory.MONSTER).sized(2.0F, 4.0F).eyeHeight(3.5F).clientTrackingRange(16).fireImmune());
 
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Ids.of(name));
@@ -63,7 +63,7 @@ public final class CoastEntities {
 		FabricDefaultAttributeRegistry.register(SEAL, Seal.createAttributes());
 		FabricDefaultAttributeRegistry.register(OYSTERCATCHER, Oystercatcher.createAttributes());
 		FabricDefaultAttributeRegistry.register(BRENT_GOOSE, BrentGoose.createAttributes());
-		FabricDefaultAttributeRegistry.register(FLOOD_KING, FloodKing.createAttributes());
+		FabricDefaultAttributeRegistry.register(STORM_WARDEN, StormWarden.createAttributes());
 		FabricDefaultAttributeRegistry.register(GULL, Gull.createAttributes());
 		FabricDefaultAttributeRegistry.register(HERMIT_CRAB, HermitCrab.createAttributes());
 		FabricDefaultAttributeRegistry.register(LANTERN_MAN, LanternMan.createAttributes());

@@ -19,7 +19,7 @@
 		"modmenu": ["de.derpvpclient.lostchapters.LostChaptersModMenu"],
 		"fabric-datagen": ["de.derpvpclient.lostchapters.datagen.LostChaptersDataGen"]
 	},
-	"mixins": ["lostchapters.mixins.json"],
+	"mixins": ["lostchapters.mixins.json", {"config": "lostchapters.client.mixins.json", "environment": "client"}],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4",

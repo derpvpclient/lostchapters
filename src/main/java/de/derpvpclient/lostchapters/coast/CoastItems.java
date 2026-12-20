@@ -49,10 +49,10 @@ public final class CoastItems {
 	public static final Item HERMIT_CRAB_SPAWN_EGG = register("hermit_crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.HERMIT_CRAB));
 	public static final Item LANTERN_MAN_SPAWN_EGG = register("lantern_man_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.LANTERN_MAN));
 	public static final Item STORM_HORN = register("storm_horn", StormHornItem::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
-	/** Sturmanker: Beute vom Flutkönig. Schwer, langsam und hart. */
+	/** Sturmanker: Beute vom Sturmwächter. Schwer, langsam und hart. */
 	public static final Item STORM_ANCHOR = register("storm_anchor", StormAnchorItem::new,
 		new Item.Properties().sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 5.0F, -3.1F).rarity(net.minecraft.world.item.Rarity.EPIC));
-	public static final Item FLOOD_KING_SPAWN_EGG = register("flood_king_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.FLOOD_KING));
+	public static final Item STORM_WARDEN_SPAWN_EGG = register("storm_warden_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.STORM_WARDEN));
 	public static final Item SEAL_SPAWN_EGG = register("seal_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAL));
 	public static final Item OYSTERCATCHER_SPAWN_EGG = register("oystercatcher_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.OYSTERCATCHER));
 	public static final Item BRENT_GOOSE_SPAWN_EGG = register("brent_goose_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.BRENT_GOOSE));
