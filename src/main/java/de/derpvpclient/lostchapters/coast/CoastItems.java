@@ -5,7 +5,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /** Items von Kapitel 2. Ein neues Item = eine Zeile hier, dazu Textur und Name. */
@@ -21,6 +23,22 @@ public final class CoastItems {
 
 	/** Salz: aus Salzerz, pökelt später Fisch und taut Eis. */
 	public static final Item SALT = register("salt", Item::new, new Item.Properties());
+
+	// Tiere und Essen. Werte an Vanilla ausgerichtet: Hering wie Kabeljau, Gans zwischen Hähnchen und Steak, Watvogel wie Kaninchen.
+	public static final Item RAW_HERRING = register("raw_herring", Item::new, new Item.Properties().food(food(2, 0.1f)));
+	public static final Item COOKED_HERRING = register("cooked_herring", Item::new, new Item.Properties().food(food(5, 0.6f)));
+	public static final Item RAW_GOOSE = register("raw_goose", Item::new, new Item.Properties().food(food(3, 0.3f)));
+	public static final Item ROAST_GOOSE = register("roast_goose", Item::new, new Item.Properties().food(food(7, 0.77f)));
+	public static final Item RAW_WADER = register("raw_wader", Item::new, new Item.Properties().food(food(2, 0.3f)));
+	public static final Item COOKED_WADER = register("cooked_wader", Item::new, new Item.Properties().food(food(5, 0.6f)));
+	public static final Item GOOSE_DOWN = register("goose_down", Item::new, new Item.Properties());
+	public static final Item SEAL_SPAWN_EGG = register("seal_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAL));
+	public static final Item OYSTERCATCHER_SPAWN_EGG = register("oystercatcher_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.OYSTERCATCHER));
+	public static final Item BRENT_GOOSE_SPAWN_EGG = register("brent_goose_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.BRENT_GOOSE));
+
+	private static FoodProperties food(int nutrition, float saturation) {
+		return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
+	}
 
 	private static Item door(CoastBlocks.WoodSet w) {
 		return register(w.name + "_door", p -> new DoubleHighBlockItem(w.door, p.useBlockDescriptionPrefix()),

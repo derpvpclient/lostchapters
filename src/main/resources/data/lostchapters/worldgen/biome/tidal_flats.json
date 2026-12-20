@@ -11,7 +11,26 @@
               "weight": 10
             }
           ],
-          "creature": [],
+          "creature": [
+            {
+              "type": "lostchapters:seal",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 8
+            },
+            {
+              "type": "lostchapters:oystercatcher",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 12
+            }
+          ],
           "monster": [
             {
               "type": "minecraft:spider",

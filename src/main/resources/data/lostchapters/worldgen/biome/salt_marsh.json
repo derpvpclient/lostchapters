@@ -13,25 +13,34 @@
           ],
           "creature": [
             {
+              "type": "lostchapters:brent_goose",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 6
+              },
+              "weight": 12
+            },
+            {
+              "type": "lostchapters:oystercatcher",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 3
+              },
+              "weight": 4
+            },
+            {
               "type": "minecraft:sheep",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 2,
                 "max_inclusive": 4
               },
-              "weight": 12
+              "weight": 10
             },
             {
               "type": "minecraft:rabbit",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 2,
-                "max_inclusive": 3
-              },
-              "weight": 6
-            },
-            {
-              "type": "minecraft:cow",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 2,

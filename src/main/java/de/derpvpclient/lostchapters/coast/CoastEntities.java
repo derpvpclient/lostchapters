@@ -1,0 +1,57 @@
+package de.derpvpclient.lostchapters.coast;
+
+import de.derpvpclient.lostchapters.Ids;
+import de.derpvpclient.lostchapters.coast.entity.BrentGoose;
+import de.derpvpclient.lostchapters.coast.entity.Oystercatcher;
+import de.derpvpclient.lostchapters.coast.entity.Seal;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Mobs von Kapitel 2. Ein neuer Mob = Eintrag hier, Modell und Renderer in client/coast, Beute und Spawns in tools/coast-worldgen.js. */
+public final class CoastEntities {
+	private CoastEntities() {}
+
+	public static final EntityType<Seal> SEAL = register("seal",
+		EntityType.Builder.of(Seal::new, MobCategory.CREATURE).sized(1.0F, 0.7F).eyeHeight(0.55F).clientTrackingRange(10));
+	public static final EntityType<Oystercatcher> OYSTERCATCHER = register("oystercatcher",
+		EntityType.Builder.of(Oystercatcher::new, MobCategory.CREATURE).sized(0.4F, 0.6F).eyeHeight(0.5F).clientTrackingRange(10));
+	public static final EntityType<BrentGoose> BRENT_GOOSE = register("brent_goose",
+		EntityType.Builder.of(BrentGoose::new, MobCategory.CREATURE).sized(0.5F, 0.8F).eyeHeight(0.7F).clientTrackingRange(10));
+
+	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Ids.of(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+	}
+
+	/** Küstentiere spawnen auch auf Wattboden, Muschelschill und Sand, nicht nur auf Gras. */
+	public static boolean checkCoastAnimalSpawnRules(EntityType<? extends Animal> type, LevelAccessor level, EntitySpawnReason reason, BlockPos pos,
+		RandomSource random) {
+		var below = level.getBlockState(pos.below());
+		boolean ground = below.is(BlockTags.ANIMALS_SPAWNABLE_ON) || below.is(CoastTags.COAST_PLANTABLE);
+		return ground && (EntitySpawnReason.ignoresLightRequirements(reason) || level.getRawBrightness(pos, 0) > 8);
+	}
+
+	static void init() {
+		FabricDefaultAttributeRegistry.register(SEAL, Seal.createAttributes());
+		FabricDefaultAttributeRegistry.register(OYSTERCATCHER, Oystercatcher.createAttributes());
+		FabricDefaultAttributeRegistry.register(BRENT_GOOSE, BrentGoose.createAttributes());
+		SpawnPlacements.register(SEAL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
+		SpawnPlacements.register(OYSTERCATCHER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
+		SpawnPlacements.register(BRENT_GOOSE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
+	}
+}

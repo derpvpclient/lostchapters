@@ -45,6 +45,12 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, REED_THATCH, BEACH_GRASS);
 				nineBlockStorageRecipes(RecipeCategory.MISC, CoastItems.SALT, RecipeCategory.BUILDING_BLOCKS, SALT_BLOCK);
 				oreSmelting(List.of(SALT_ORE, DEEPSLATE_SALT_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, CoastItems.SALT, 0.2f, 200, "salt");
+				for (var pair : new net.minecraft.world.item.Item[][] {{CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING}, {CoastItems.RAW_GOOSE, CoastItems.ROAST_GOOSE},
+					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}}) {
+					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
+					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
+					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
+				}
 				shapeless(RecipeCategory.MISC, Items.DYE.purple()).requires(SEA_LAVENDER).group("purple_dye")
 					.unlockedBy("has_sea_lavender", has(SEA_LAVENDER)).save(this.output, "lostchapters:purple_dye_from_sea_lavender");
 			}

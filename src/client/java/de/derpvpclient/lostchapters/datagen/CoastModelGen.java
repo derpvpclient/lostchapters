@@ -44,7 +44,11 @@ public class CoastModelGen extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerators gen) {
-		gen.generateFlatItem(CoastItems.SALT, ModelTemplates.FLAT_ITEM);
+		for (var item : new net.minecraft.world.item.Item[] {CoastItems.SALT, CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING, CoastItems.RAW_GOOSE,
+			CoastItems.ROAST_GOOSE, CoastItems.RAW_WADER, CoastItems.COOKED_WADER, CoastItems.GOOSE_DOWN, CoastItems.SEAL_SPAWN_EGG,
+			CoastItems.OYSTERCATCHER_SPAWN_EGG, CoastItems.BRENT_GOOSE_SPAWN_EGG}) {
+			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+		}
 		gen.generateFlatItem(CoastBlocks.SAMPHIRE_ITEM, ModelTemplates.FLAT_ITEM);
 	}
 

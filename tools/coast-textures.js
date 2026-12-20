@@ -126,4 +126,75 @@ draw('block/chiseled_chalk_bricks.png', (x, y) => {
 });
 for (const [file, key] of Object.entries({ samphire: 'queller', sea_lavender: 'flieder', beach_grass: 'hafer' })) draw('block/' + file + '.png', sprite(key));
 draw('item/salt.png', sprite('salt'));
+// ---------- Tiere: Essen, Daunen, Spawn-Eier ----------
+const lum = c => (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255;
+const sat = c => (Math.max(...c) - Math.min(...c)) / 255;
+const toHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+// Gebraten: alles Farbige wird goldbraun, Knochen und Teller bleiben hell.
+const roast = ramp(['#3e1c0c', '#7a3c16', '#b86a2c', '#e2a860']);
+const cook = fn => (x, y) => { const c = hex(fn(x, y)); if (!c) return null; return sat(c) < 0.12 && lum(c) > 0.7 ? toHex(c) : toHex(roast(lum(c) * 1.1)); };
+draw('item/raw_herring.png', sprite('herring'));
+draw('item/cooked_herring.png', cook(sprite('herring')));
+draw('item/raw_goose.png', sprite('goose'));
+draw('item/roast_goose.png', cook(sprite('goose')));
+draw('item/raw_wader.png', sprite('meat'));
+draw('item/cooked_wader.png', cook(sprite('meat')));
+draw('item/goose_down.png', sprite('down'));
+// Spawn-Eier im Stil von Vanilla: Ei mit Grundfarbe und Flecken.
+function egg(file, base, spot) {
+  const b = ramp([base[0], base[1]]), sp = ramp([spot[0], spot[1]]);
+  draw('item/' + file + '.png', (x, y) => {
+    const dx = (x - 7.5) / 5.6, dy = (y - 8.6) / 6.9 + (y < 8 ? (8 - y) * 0.012 : 0);
+    const r = dx * dx + dy * dy * (y < 8 ? 1.25 : 1);
+    if (r > 1) return null;
+    if (r > 0.78) return toHex(b(0.05));
+    const n = N(x, y, seedOf(file));
+    if (n > 0.72) return toHex(sp(1 - r));
+    return toHex(b(0.35 + (1 - r) * 0.55 - (x > 8 ? 0.15 : 0)));
+  });
+}
+egg('seal_spawn_egg', ['#4e555b', '#a9b0b6'], ['#2a2e33', '#5d646a']);
+egg('oystercatcher_spawn_egg', ['#141414', '#4a4a4a'], ['#e9e6df', '#ff6a3a']);
+egg('brent_goose_spawn_egg', ['#2e2a26', '#6e665c'], ['#f2f0ea', '#cfcac0']);
+
+// ---------- Tiere: Körper-Texturen ----------
+// Malt Würfel im UV-Schema von Minecraft: oben/unten, dann rechts, vorne, links, hinten.
+function entity(file, w, h, boxes) {
+  const d = Buffer.alloc(w * h * 4);
+  const put = (x, y, col) => { const c = hex(col); if (!c || x < 0 || y < 0 || x >= w || y >= h) return; const o = (y * w + x) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; };
+  for (const [u, v, bw, bh, bd, paint] of boxes) {
+    const faces = [['top', u + bd, v, bw, bd], ['bottom', u + bd + bw, v, bw, bd], ['right', u, v + bd, bd, bh], ['front', u + bd, v + bd, bw, bh],
+      ['left', u + bd + bw, v + bd, bd, bh], ['back', u + 2 * bd + bw, v + bd, bw, bh]];
+    for (const [face, fx, fy, fw, fh] of faces) for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++)
+      put(fx + x, fy + y, paint(face, x, y, fw, fh, N(fx + x, fy + y, seedOf(file))));
+  }
+  writePng(path.join(TEX, 'entity', file + '.png'), w, h, d);
+}
+const shade = (c, n, k = 0.12) => toHex(hex(c).map(v => Math.max(0, Math.min(255, Math.round(v * (1 - k / 2 + n * k))))));
+// Seehund: grau mit dunklen Tupfen, heller Bauch, schwarze Knopfaugen und Schnauze mit Barthaaren.
+const sealFur = (face, x, y, fw, fh, n) => face === 'bottom' ? shade('#c9ccc8', n) : n > 0.86 ? shade('#4f5459', n) : shade('#8b9196', n, 0.18);
+entity('seal', 64, 64, [
+  [0, 0, 10, 7, 14, sealFur], [0, 21, 8, 5, 7, sealFur],
+  [30, 21, 6, 6, 6, (f, x, y, fw, fh, n) => f === 'front' && y === 2 && (x === 1 || x === 4) ? '#111111' : f === 'front' && y === 1 && (x === 1 || x === 4) ? '#2a2a2a' : sealFur(f, x, y, fw, fh, n)],
+  [48, 21, 4, 2, 2, (f, x, y, fw, fh, n) => f === 'front' && y === 0 && (x === 1 || x === 2) ? '#1a1a1a' : f === 'front' && y === 1 ? (x % 2 ? '#d8d8d0' : '#9a9ea2') : shade('#a3a8ac', n)],
+  [0, 33, 2, 1, 4, (f, x, y, fw, fh, n) => shade('#5d6368', n)], [12, 33, 6, 1, 4, (f, x, y, fw, fh, n) => shade('#5d6368', n)]]);
+// Ringelgans: dunkles Graubraun, Kopf und Hals schwarz mit weißem Halsband, weißer Steiß.
+const black = (f, x, y, fw, fh, n) => shade('#1c1b1a', n, 0.3);
+entity('brent_goose', 64, 32, [
+  [0, 0, 6, 5, 9, (f, x, y, fw, fh, n) => f === 'bottom' ? shade('#8d877d', n) : f === 'back' ? '#efede8' : (f === 'left' || f === 'right') && x > fw - 3 && y > 1 ? '#e8e5de' : shade(y > 2 ? '#6e675e' : '#4a443e', n, 0.2)],
+  [30, 0, 2, 6, 2, (f, x, y, fw, fh, n) => f !== 'top' && f !== 'bottom' && y === 1 ? (f === 'back' ? '#1c1b1a' : '#f2f0ea') : black(f, x, y, fw, fh, n)],
+  [38, 0, 3, 3, 4, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 1 && x === 1 ? '#050505' : black(f, x, y, fw, fh, n)],
+  [52, 0, 2, 1, 2, (f, x, y, fw, fh, n) => shade('#262422', n)],
+  [30, 9, 4, 2, 2, (f, x, y, fw, fh, n) => f === 'bottom' || f === 'back' ? '#f2f0ea' : shade('#2a2724', n)],
+  [0, 14, 1, 4, 7, (f, x, y, fw, fh, n) => shade(y === 3 || (f !== 'front' && f !== 'back' && x % 3 === 2 && y > 0) ? '#2e2a26' : '#4e4842', n, 0.2)],
+  [16, 14, 1, 3, 1, black], [20, 14, 2, 0, 2, black]]);
+// Austernfischer: oben schwarz, unten weiß, roter Schnabel und rotes Auge, rosa Beine, weißes Flügelband.
+const pied = (f, x, y, fw, fh, n) => f === 'top' ? shade('#151515', n, 0.3) : f === 'bottom' ? shade('#f4f2ec', n) : y < fh / 2 ? shade('#151515', n, 0.3) : shade('#f4f2ec', n);
+entity('oystercatcher', 64, 32, [
+  [0, 0, 4, 4, 7, pied],
+  [22, 0, 3, 3, 3, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 1 && x === 1 ? '#e2231a' : shade('#151515', n, 0.3)],
+  [34, 0, 1, 1, 4, (f, x, y, fw, fh, n) => shade('#f0521e', n, 0.15)],
+  [44, 0, 3, 1, 3, (f, x, y, fw, fh, n) => f === 'bottom' ? '#f4f2ec' : shade('#151515', n, 0.3)],
+  [0, 11, 1, 3, 6, (f, x, y, fw, fh, n) => y === 1 && f !== 'top' && f !== 'bottom' ? '#f4f2ec' : shade('#151515', n, 0.3)],
+  [14, 11, 1, 5, 1, (f, x, y, fw, fh, n) => shade('#e7959a', n)]]);
 console.log('Küsten-Texturen geschrieben.');

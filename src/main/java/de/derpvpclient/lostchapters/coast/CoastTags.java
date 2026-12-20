@@ -17,5 +17,9 @@ public final class CoastTags {
 	public static final TagKey<Item> DRIFTWOOD_LOGS_ITEM = TagKey.create(Registries.ITEM, Ids.of("driftwood_logs"));
 	public static final TagKey<Block> TAMARISK_LOGS = TagKey.create(Registries.BLOCK, Ids.of("tamarisk_logs"));
 	public static final TagKey<Item> TAMARISK_LOGS_ITEM = TagKey.create(Registries.ITEM, Ids.of("tamarisk_logs"));
+	/** Futter der Küstentiere (Daten in tools/coast-worldgen.js). */
+	public static final TagKey<Item> SEAL_FOOD = TagKey.create(Registries.ITEM, Ids.of("seal_food"));
+	public static final TagKey<Item> GOOSE_FOOD = TagKey.create(Registries.ITEM, Ids.of("goose_food"));
+	public static final TagKey<Item> OYSTERCATCHER_FOOD = TagKey.create(Registries.ITEM, Ids.of("oystercatcher_food"));
 	public static final TagKey<Biome> IS_COAST = TagKey.create(Registries.BIOME, Ids.of("is_coast"));
 }

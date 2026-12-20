@@ -30,6 +30,7 @@ public final class CoastSetup {
 
 	public static void init() {
 		CoastBlocks.init();
+		CoastEntities.init();
 		CoastItems.init();
 		CoastTides.init();
 		for (CoastBlocks.WoodSet w : new CoastBlocks.WoodSet[] {CoastBlocks.DRIFTWOOD, CoastBlocks.TAMARISK}) {

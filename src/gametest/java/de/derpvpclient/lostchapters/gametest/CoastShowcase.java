@@ -148,6 +148,51 @@ final class CoastShowcase {
 		}
 	}
 
+	/** Küstentiere in einer Reihe (ohne KI), dazu Essen in Rahmen und ein Becken. ./gradlew runClientGameTest -Ptest=coastmobs */
+	static void mobs(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			world.getServer().runOnServer(server -> {
+				run(server, "time set 6000");
+				run(server, "weather clear");
+				run(server, "gamerule doMobSpawning false");
+				run(server, "gamemode spectator @a");
+				run(server, "forceload add -8 -8 40 40");
+				run(server, "fill -4 " + (BASE - 1) + " -4 30 " + (BASE - 1) + " 20 lostchapters:tidal_mud");
+				run(server, "fill -4 " + BASE + " -4 30 " + (BASE + 12) + " 20 air");
+				run(server, "fill 14 " + (BASE - 2) + " 0 22 " + (BASE - 1) + " 6 water");
+				String[][] mobs = {{"seal", "0"}, {"seal", "-24000"}, {"brent_goose", "0"}, {"brent_goose", "-24000"}, {"oystercatcher", "0"}, {"oystercatcher", "-24000"}};
+				for (int i = 0; i < mobs.length; i++) {
+					run(server, "summon lostchapters:" + mobs[i][0] + " " + (i * 2 + 0.5) + " " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:" + mobs[i][1] + ",Rotation:[160f,0f]}");
+				}
+				run(server, "summon lostchapters:seal 16.5 " + (BASE - 1) + " 3.5 {PersistenceRequired:1b,Rotation:[120f,0f]}");
+				run(server, "summon lostchapters:brent_goose 19.5 " + (BASE - 1) + " 4.5 {PersistenceRequired:1b,Rotation:[200f,0f]}");
+				run(server, "fill -2 " + BASE + " 14 12 " + (BASE + 3) + " 14 lostchapters:chalk_bricks");
+				String[] items = {"raw_herring", "cooked_herring", "raw_goose", "roast_goose", "raw_wader", "cooked_wader", "goose_down",
+					"seal_spawn_egg", "brent_goose_spawn_egg", "oystercatcher_spawn_egg"};
+				for (int i = 0; i < items.length; i++) {
+					run(server, "summon item_frame " + i + " " + (BASE + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + items[i] + "\",count:1}}");
+				}
+			});
+			context.waitTicks(80);
+			world.getServer().runOnServer(server -> run(server, "tp @a 6 " + (BASE + 2) + " 0 0 15"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs-1-front");
+			world.getServer().runOnServer(server -> run(server, "tp @a 4 " + (BASE + 1) + " 3 0 8"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs-2-close");
+			world.getServer().runOnServer(server -> run(server, "tp @a -2 " + (BASE + 3) + " 10 -120 20"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs-3-side");
+			world.getServer().runOnServer(server -> run(server, "tp @a 5 " + (BASE + 1) + " 9 180 5"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs-4-items");
+			world.getServer().runOnServer(server -> run(server, "tp @a 18 " + (BASE + 3) + " -3 0 35"));
+			context.waitTicks(60);
+			context.takeScreenshot("coastmobs-5-water");
+		}
+	}
+
 	private static void run(MinecraftServer server, String command) {
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
 	}

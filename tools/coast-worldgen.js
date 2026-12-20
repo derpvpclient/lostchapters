@@ -127,16 +127,17 @@ function biome(name, base, o) {
   b.attributes = sorted;
   write(NS, 'worldgen/biome/' + name, b);
 }
+const ownGroup = (type, min, max, weight) => group(id(type), min, max, weight);
 const group = (type, min, max, weight) => ({ type, count: { type: 'minecraft:uniform', min_inclusive: min, max_inclusive: max }, weight });
 // Wattenmeer: weite, graue Schlickebene, silbriges Licht, Tümpel und angespültes Holz.
 biome('tidal_flats', 'beach', { temperature: 0.6, downfall: 0.7, water: '#5e8a8e', waterFog: '#2c4448', grass: '#8ea36c', foliage: '#7a9a5c',
-  sky: '#a9c2d6', fog: '#cdd6da', creatures: [],
+  sky: '#a9c2d6', fog: '#cdd6da', creatures: [ownGroup('seal', 1, 3, 8), ownGroup('oystercatcher', 2, 4, 12)],
   lakes: [id('tidal_pools')], ores: [id('disk_shell_grit'), id('ore_salt')], dropOres: ['minecraft:disk_clay'],
   vegetation: [id('fallen_driftwood'), id('patch_samphire')] });
 // Salzwiese: sattgrün mit lila Strandflieder, rosa Tamarisken und kleinen Prielen.
 biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#4f8a8a', waterFog: '#1f3d3d', grass: '#6fae5a', foliage: '#6a9e54',
   sky: '#8fbce6', fog: '#c6dde6',
-  creatures: [group('minecraft:sheep', 2, 4, 12), group('minecraft:rabbit', 2, 3, 6), group('minecraft:cow', 2, 3, 4)],
+  creatures: [ownGroup('brent_goose', 3, 6, 12), ownGroup('oystercatcher', 2, 3, 4), group('minecraft:sheep', 2, 4, 10), group('minecraft:rabbit', 2, 3, 4)],
   lakes: [id('marsh_creeks')], ores: [id('ore_salt')],
   vegetation: [id('trees_tamarisk'), id('patch_sea_lavender'), id('patch_samphire_sparse')],
   dropVeg: ['minecraft:trees_plains', 'minecraft:patch_pumpkin', 'minecraft:flower_plains'] });
@@ -153,6 +154,27 @@ for (const t of ['is_overworld', 'stronghold_biased_to', 'has_structure/mineshaf
   addToTag(t, BIOMES);
 addToTag('is_beach', [id('tidal_flats')]);
 addToTag('has_structure/village_plains', [id('salt_marsh')]);
+
+// ---------- Tiere: Beute und Futter ----------
+// Fleisch wird gebraten, wenn das Tier brennt; Plünderung gibt mehr (wie beim Huhn aus Kapitel 1).
+const CHICKEN = JSON.parse(fs.readFileSync(path.join(__dirname, 'chicken_loot.json'), 'utf8'));
+const looting = CHICKEN.pools[0].entries[0].modifier[1];
+const smelt = CHICKEN.pools[1].entries[0].modifier[0];
+const drop = (item, min, max, cooked) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item, modifier: [
+  ...(cooked ? [smelt] : []), { type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }, looting] }] });
+const mobLoot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type: 'minecraft:entity', pools, random_sequence: id('entities/' + name) });
+mobLoot('seal', [drop(id('raw_herring'), 1, 3, true)]);
+mobLoot('brent_goose', [drop(id('raw_goose'), 1, 1, true), drop(id('goose_down'), 0, 2)]);
+mobLoot('oystercatcher', [drop(id('raw_wader'), 1, 1, true), drop('minecraft:feather', 0, 2)]);
+// Treibgut, das der Seehund nach dem Füttern aus dem Meer holt.
+const gift = (name, weight, min, max) => ({ type: 'minecraft:item', name, weight,
+  ...(max ? { modifier: [{ type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }] } : {}) });
+write(NS, 'loot_table/gameplay/seal_gift', { type: 'minecraft:gift', random_sequence: id('gameplay/seal_gift'), pools: [{ rolls: 1, entries: [
+  gift(id('driftwood_log'), 40, 1, 3), gift(id('raw_herring'), 25, 2, 4), gift('minecraft:string', 15, 2, 5), gift('minecraft:kelp', 10, 2, 6),
+  gift('minecraft:nautilus_shell', 4), gift('minecraft:compass', 2), gift('minecraft:name_tag', 1)] }] });
+write(NS, 'tags/item/seal_food', { values: [id('raw_herring'), 'minecraft:cod', 'minecraft:salmon'] });
+write(NS, 'tags/item/goose_food', { values: [id('samphire'), 'minecraft:wheat_seeds', 'minecraft:short_grass'] });
+write(NS, 'tags/item/oystercatcher_food', { values: [id('raw_herring'), 'minecraft:cod'] });
 
 // ---------- Oberfläche ----------
 const block = s => ({ type: 'minecraft:block', result_state: s });
