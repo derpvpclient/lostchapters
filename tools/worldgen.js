@@ -63,6 +63,7 @@ const pond = (name, count, rarity) => placed(name, { feature: id('bog_pond'), pl
   { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' }] });
 pond('bog_ponds', 6);
 pond('bog_ponds_rare', 1, 3);
+pond('bog_ponds_few', 3);
 
 // Raseneisenerz knapp unter der Oberfläche, Torfscheiben unter Wasser.
 feature('ore_bog_iron', { type: 'minecraft:ore', discard_chance_on_air_exposure: 0.3, size: 7, targets: [
@@ -122,9 +123,9 @@ placed('dead_snags', { feature: id('dead_snag'), placement: [{ type: 'minecraft:
 // Bernsteinsee: leuchtende Bernsteinsäulen wachsen aus dem Wasser.
 feature('amber_column', { type: 'minecraft:block_column', direction: 'up', prioritize_tip: true,
   allowed_placement: { type: 'minecraft:any_of', predicates: [{ type: 'minecraft:matching_blocks', blocks: ['minecraft:air', 'minecraft:water'] }] },
-  layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 3, max_inclusive: 8 }, provider: { id: id('amber_block') } },
+  layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 4 }, provider: { id: id('amber_block') } },
     { height: 1, provider: { id: id('amber_lantern') } }] });
-placed('amber_columns', { feature: id('amber_column'), placement: [{ type: 'minecraft:count', count: 6 }, { type: 'minecraft:in_square' },
+placed('amber_columns', { feature: id('amber_column'), placement: [{ type: 'minecraft:rarity_filter', chance: 2 }, { type: 'minecraft:in_square' },
   { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR' },
   { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:matching_fluids', fluids: 'minecraft:water' } }, { type: 'minecraft:biome' }] });
 pond('amber_ponds', 12);
@@ -151,9 +152,9 @@ function biome(name, o) {
 const OWN = ['moss_floor', 'trees_giant_alder', 'trees_stilt_alder', 'trees_alder_carr', 'trees_alder_sparse', 'dead_snags', 'amber_columns', 'patch_cotton_grass_sea', 'patch_cotton_grass', 'patch_cotton_grass_sparse', 'patch_sundew', 'patch_cranberry_bush'].map(id);
 const frogs = { type: 'minecraft:frog', count: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 5 }, weight: 10 };
 const common = ['minecraft:glow_lichen', 'minecraft:patch_grass_normal', 'minecraft:brown_mushroom_swamp', 'minecraft:red_mushroom_swamp', 'minecraft:patch_waterlily'];
-biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#6e64a8', water: '#d98a1a', waterFog: '#6e3c08',
+biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#7a70a8', water: '#4a3520', waterFog: '#1e140a',
   creatures: [{ type: 'minecraft:sheep', count: 4, weight: 8 }, { type: 'minecraft:rabbit', count: 3, weight: 6 }, frogs],
-  lakes: [id('bog_ponds_rare'), id('amber_ponds')],
+  lakes: [id('bog_ponds_few')],
   vegetation: [...common, id('dead_snags'), id('amber_columns'), id('patch_cotton_grass_sea'), id('patch_sundew'), id('patch_cranberry_bush'), 'minecraft:patch_firefly_bush_swamp'] });
 biome('alder_carr', { temperature: 0.6, downfall: 1.0, grass: '#3f6e28', foliage: '#2e5c1c', sky: '#55784a', water: '#24402a', waterFog: '#0f1f12',
   creatures: [{ type: 'minecraft:pig', count: 4, weight: 6 }, { type: 'minecraft:chicken', count: 4, weight: 6 }, frogs],
@@ -339,7 +340,7 @@ console.log('Bauwerke und Schätze geschrieben.');
 
 // ---------- Stimmung: Nebel, Himmel, Klänge ----------
 const MOOD = {
-  raised_bog: { fog: '#8c84c0', sky: '#6e64a8', start: 0.15, end: 0.6, particles: [['minecraft:end_rod', 0.0012], ['minecraft:spore_blossom_air', 0.004]] },
+  raised_bog: { fog: '#9a92c4', sky: '#7a70a8', start: 0.15, end: 0.6, particles: [['minecraft:end_rod', 0.0012], ['minecraft:spore_blossom_air', 0.004]] },
   bog_lake: { fog: '#e0a858', sky: '#f2b866', start: 0.2, end: 0.7, particles: [['minecraft:wax_on', 0.004]] },
   alder_carr: { fog: '#2c4428', sky: '#55784a', start: 0.05, end: 0.35, particles: [['minecraft:firefly', 0.012]] },
 };

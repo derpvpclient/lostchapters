@@ -211,7 +211,7 @@
       ],
       "modifier": "append"
     },
-    "minecraft:visual/fog_color": "#8c84c0",
+    "minecraft:visual/fog_color": "#9a92c4",
     "minecraft:visual/fog_end_distance": {
       "argument": 0.6,
       "modifier": "multiply"
@@ -220,8 +220,8 @@
       "argument": 0.15,
       "modifier": "multiply"
     },
-    "minecraft:visual/sky_color": "#6e64a8",
-    "minecraft:visual/water_fog_color": "#6e3c08",
+    "minecraft:visual/sky_color": "#7a70a8",
+    "minecraft:visual/water_fog_color": "#1e140a",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.85,
       "modifier": "multiply"
@@ -234,7 +234,7 @@
   ],
   "downfall": 0.9,
   "effects": {
-    "water_color": "#d98a1a",
+    "water_color": "#4a3520",
     "foliage_color": "#9a8a48",
     "grass_color": "#c2a65a",
     "dry_foliage_color": "#7b5334"
@@ -243,8 +243,7 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "lostchapters:bog_ponds_rare",
-      "lostchapters:amber_ponds"
+      "lostchapters:bog_ponds_few"
     ],
     [
       "minecraft:amethyst_geode"
