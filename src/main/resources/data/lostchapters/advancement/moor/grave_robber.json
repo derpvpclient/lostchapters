@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "fibula": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:bronze_fibula"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:bronze_fibula"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.grave_robber.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.grave_robber.description"
+    }
+  },
+  "requirements": [
+    [
+      "fibula"
+    ]
+  ],
+  "parent": "lostchapters:moor/barrow"
+}

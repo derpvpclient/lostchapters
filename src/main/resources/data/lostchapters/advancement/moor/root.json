@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "moor": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "#lostchapters:is_moor"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:peat"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.root.description"
+    },
+    "background": "lostchapters:block/peat_bricks",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "moor"
+    ]
+  ]
+}

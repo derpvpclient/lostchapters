@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "tame": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:beaver"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:alder_bark"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.beaver_friend.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.beaver_friend.description"
+    }
+  },
+  "requirements": [
+    [
+      "tame"
+    ]
+  ],
+  "parent": "lostchapters:moor/root"
+}

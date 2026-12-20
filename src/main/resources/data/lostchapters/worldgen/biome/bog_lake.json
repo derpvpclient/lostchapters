@@ -1,5 +1,17 @@
 {
   "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:entity.frog.ambient",
+        "tick_chance": 0.0035
+      },
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
     "minecraft:audio/background_music": {
       "default": {
         "max_delay": 24000,
@@ -127,7 +139,27 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/sky_color": "#8aa8c8",
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.004
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#98a49c",
+    "minecraft:visual/fog_end_distance": {
+      "argument": 0.45,
+      "modifier": "multiply"
+    },
+    "minecraft:visual/fog_start_distance": {
+      "argument": 0.1,
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_color": "#9fb1ba",
     "minecraft:visual/water_fog_color": "#211d10",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.85,

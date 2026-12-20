@@ -283,3 +283,66 @@ for (const s of STRUCTURES) {
 write(NS, 'tags/worldgen/structure/wisp_treasure', { values: [id('barrow'), id('monastery'),
   '#minecraft:on_treasure_maps', '#minecraft:ruined_portal', '#minecraft:abandoned_camp', '#minecraft:shipwreck'] });
 console.log('Bauwerke und Schätze geschrieben.');
+
+// ---------- Stimmung: Nebel, Himmel, Klänge ----------
+const MOOD = {
+  raised_bog: { fog: '#a3a893', sky: '#a7b4bb', start: 0.15, end: 0.55, particle: 'minecraft:spore_blossom_air', p: 0.006 },
+  bog_lake: { fog: '#98a49c', sky: '#9fb1ba', start: 0.1, end: 0.45, particle: 'minecraft:spore_blossom_air', p: 0.004 },
+  alder_carr: { fog: '#8f9a7e', sky: '#9db0a6', start: 0.2, end: 0.6, particle: 'minecraft:firefly', p: 0.0025 },
+};
+for (const [name, m] of Object.entries(MOOD)) {
+  const f = path.join(ROOT, NS, 'worldgen/biome/' + name + '.json');
+  const b = JSON.parse(fs.readFileSync(f, 'utf8'));
+  Object.assign(b.attributes, {
+    'minecraft:visual/fog_color': m.fog,
+    'minecraft:visual/sky_color': m.sky,
+    'minecraft:visual/fog_start_distance': { argument: m.start, modifier: 'multiply' },
+    'minecraft:visual/fog_end_distance': { argument: m.end, modifier: 'multiply' },
+    'minecraft:visual/ambient_particles': { argument: [{ particle: { type: m.particle }, probability: m.p }], modifier: 'append' },
+    'minecraft:audio/ambient_sounds': {
+      additions: { sound: 'minecraft:entity.frog.ambient', tick_chance: 0.0035 },
+      mood: { block_search_extent: 8, offset: 2.0, sound: 'minecraft:ambient.cave', tick_delay: 6000 },
+    },
+  });
+  const sorted = {};
+  for (const k of Object.keys(b.attributes).sort()) sorted[k] = b.attributes[k];
+  b.attributes = sorted;
+  fs.writeFileSync(f, JSON.stringify(b, null, 2) + '\n');
+}
+console.log('Moor-Stimmung geschrieben.');
+
+// ---------- Fortschritte ----------
+// Texte stehen in LangGen unter advancements.lostchapters.<name>.title/.description.
+const where = (pred) => ({ trigger: 'minecraft:location', conditions: { player: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:location': pred } } } });
+const has = (it) => ({ trigger: 'minecraft:inventory_changed', conditions: { items: [{ items: id(it) }] } });
+const eat = (it) => ({ trigger: 'minecraft:consume_item', conditions: { item: { items: id(it) } } });
+const killed = (type) => ({ trigger: 'minecraft:player_killed_entity', conditions: { entity: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:entity_type': id(type) } } } });
+const ADV = [
+  { name: 'root', icon: 'peat', criteria: { moor: where({ biomes: '#' + id('is_moor') }) }, root: true },
+  { name: 'peat_cutter', parent: 'root', icon: 'dried_peat', criteria: { peat: has('peat') } },
+  { name: 'dry_feet', parent: 'peat_cutter', icon: 'bog_boots', criteria: { boots: has('bog_boots') } },
+  { name: 'bog_stew', parent: 'root', icon: 'bog_stew', criteria: { stew: eat('bog_stew') } },
+  { name: 'beaver_friend', parent: 'root', icon: 'alder_bark', criteria: { tame: { trigger: 'minecraft:tame_animal',
+    conditions: { entity: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:entity_type': id('beaver') } } } } } },
+  { name: 'wisp_catcher', parent: 'root', icon: 'wisp_in_a_bottle', criteria: { bottle: has('wisp_in_a_bottle') } },
+  { name: 'all_moors', parent: 'root', icon: 'cotton_grass', frame: 'goal', xp: 50,
+    criteria: Object.fromEntries(['raised_bog', 'alder_carr', 'bog_lake'].map(b => [b, where({ biomes: id(b) })])) },
+  { name: 'barrow', parent: 'root', icon: 'mossy_peat_bricks', criteria: { barrow: where({ structures: id('barrow') }) } },
+  { name: 'grave_robber', parent: 'barrow', icon: 'bronze_fibula', criteria: { fibula: has('bronze_fibula') } },
+  { name: 'monastery', parent: 'grave_robber', icon: 'chiseled_peat_bricks', criteria: { monastery: where({ structures: id('monastery') }) } },
+  { name: 'heart_of_the_bog', parent: 'monastery', icon: 'heart_of_the_bog', frame: 'challenge', xp: 150, criteria: { warden: killed('bog_warden') } },
+];
+for (const a of ADV) {
+  const display = {
+    icon: { id: id(a.icon) },
+    title: { translate: 'advancements.lostchapters.' + a.name + '.title' },
+    description: { translate: 'advancements.lostchapters.' + a.name + '.description' },
+  };
+  if (a.frame) display.frame = a.frame;
+  if (a.root) Object.assign(display, { background: id('block/peat_bricks'), show_toast: true, announce_to_chat: false });
+  const out = { criteria: a.criteria, display, requirements: a.name === 'all_moors' ? Object.keys(a.criteria).map(k => [k]) : [Object.keys(a.criteria)] };
+  if (a.parent) out.parent = id('moor/' + a.parent);
+  if (a.xp) out.rewards = { experience: a.xp };
+  write(NS, 'advancement/moor/' + a.name, out);
+}
+console.log('Fortschritte geschrieben.');

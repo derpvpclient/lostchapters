@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "monastery": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:monastery"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:chiseled_peat_bricks"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.monastery.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.monastery.description"
+    }
+  },
+  "requirements": [
+    [
+      "monastery"
+    ]
+  ],
+  "parent": "lostchapters:moor/grave_robber"
+}

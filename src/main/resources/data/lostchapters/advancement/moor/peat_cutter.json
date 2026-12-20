@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "peat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:peat"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:dried_peat"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.peat_cutter.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.peat_cutter.description"
+    }
+  },
+  "requirements": [
+    [
+      "peat"
+    ]
+  ],
+  "parent": "lostchapters:moor/root"
+}

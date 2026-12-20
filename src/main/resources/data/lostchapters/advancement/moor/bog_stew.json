@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "stew": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:bog_stew"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:bog_stew"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.bog_stew.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.bog_stew.description"
+    }
+  },
+  "requirements": [
+    [
+      "stew"
+    ]
+  ],
+  "parent": "lostchapters:moor/root"
+}

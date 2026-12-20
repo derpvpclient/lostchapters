@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:bog_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:bog_boots"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dry_feet.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dry_feet.description"
+    }
+  },
+  "requirements": [
+    [
+      "boots"
+    ]
+  ],
+  "parent": "lostchapters:moor/peat_cutter"
+}

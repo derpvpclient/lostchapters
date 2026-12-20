@@ -18,6 +18,15 @@ import net.minecraft.client.core.registries.BuiltInClientRegistries;
 public class LostChaptersClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// Kurze Erklärung unter besonderen Items, wenn es einen Text "item.lostchapters.<name>.desc" gibt.
+		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
+			var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+			if (!key.getNamespace().equals("lostchapters")) return;
+			String desc = (stack.getItem() instanceof net.minecraft.world.item.BlockItem ? "block" : "item") + ".lostchapters." + key.getPath() + ".desc";
+			if (net.minecraft.locale.Language.getInstance().has(desc)) {
+				lines.add(1, net.minecraft.network.chat.Component.translatable(desc).withStyle(net.minecraft.ChatFormatting.GRAY));
+			}
+		});
 		ModelLayerRegistry.registerModelLayer(CraneRenderer.LAYER, CraneModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(BeaverRenderer.LAYER, BeaverModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CRANE, CraneRenderer::new);

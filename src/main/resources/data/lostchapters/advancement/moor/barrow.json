@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "barrow": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:barrow"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:mossy_peat_bricks"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.barrow.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.barrow.description"
+    }
+  },
+  "requirements": [
+    [
+      "barrow"
+    ]
+  ],
+  "parent": "lostchapters:moor/root"
+}

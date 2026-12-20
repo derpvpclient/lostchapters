@@ -18,6 +18,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
+		if ("fight".equals(System.getProperty("lostchapters.test"))) {
+			FightCheck.run(context);
+			return;
+		}
 		if ("places".equals(System.getProperty("lostchapters.test"))) {
 			places(context);
 			return;

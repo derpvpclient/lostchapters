@@ -1,0 +1,73 @@
+{
+  "criteria": {
+    "raised_bog": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:raised_bog"
+            }
+          }
+        }
+      }
+    },
+    "alder_carr": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:alder_carr"
+            }
+          }
+        }
+      }
+    },
+    "bog_lake": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:bog_lake"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:cotton_grass"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.all_moors.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.all_moors.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "raised_bog"
+    ],
+    [
+      "alder_carr"
+    ],
+    [
+      "bog_lake"
+    ]
+  ],
+  "parent": "lostchapters:moor/root",
+  "rewards": {
+    "experience": 50
+  }
+}
