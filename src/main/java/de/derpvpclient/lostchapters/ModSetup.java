@@ -30,6 +30,7 @@ public final class ModSetup {
 	);
 
 	static void init() {
+		de.derpvpclient.lostchapters.block.BogSoilBlock.init();
 		// Seltsamer Torf nutzt den Block-Entity-Typ von seltsamem Kies und Sand.
 		net.minecraft.world.level.block.entity.BlockEntityTypes.BRUSHABLE_BLOCK.addValidBlock(ModBlocks.SUSPICIOUS_PEAT);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("moor"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)

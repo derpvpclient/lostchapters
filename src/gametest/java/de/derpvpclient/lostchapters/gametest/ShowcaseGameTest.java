@@ -70,6 +70,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			CoastShowcase.run(context);
 			return;
 		}
+		if ("sink".equals(System.getProperty("lostchapters.test"))) {
+			SinkCheck.run(context);
+			return;
+		}
 		if ("fight".equals(System.getProperty("lostchapters.test"))) {
 			FightCheck.run(context);
 			return;

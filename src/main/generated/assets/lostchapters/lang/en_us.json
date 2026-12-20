@@ -142,6 +142,7 @@
   "block.lostchapters.tidal_mud.desc": "Grey mud from the tidal flats. Slows you down a little.",
   "block.lostchapters.wet_sphagnum_moss": "Wet Sphagnum Moss",
   "container.lostchapters.artifacts": "Artifacts",
+  "effect.lostchapters.sinking": "Sinking",
   "entity.lostchapters.barnacle_zombie": "Barnacle Zombie",
   "entity.lostchapters.beaver": "Beaver",
   "entity.lostchapters.black_grouse": "Black Grouse",

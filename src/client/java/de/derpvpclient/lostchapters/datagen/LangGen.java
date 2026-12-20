@@ -110,6 +110,7 @@ public final class LangGen {
 			t.add(AMBER_LANTERN, "Bernsteinlaterne");
 			t.add(BEAVER_DAM, "Biberdamm");
 			t.add("biome.lostchapters.raised_bog", "Irrlichtmoor");
+			t.add("effect.lostchapters.sinking", "Einsinken");
 			t.add("biome.lostchapters.alder_carr", "Wurzelwald");
 			t.add("biome.lostchapters.bog_lake", "Bernsteinsee");
 		t.add(ModItems.PEAT_BRICK, "Torfziegelstein");
@@ -281,6 +282,7 @@ public final class LangGen {
 			t.add(AMBER_LANTERN, "Amber Lantern");
 			t.add(BEAVER_DAM, "Beaver Dam");
 			t.add("biome.lostchapters.raised_bog", "Wisp Mire");
+			t.add("effect.lostchapters.sinking", "Sinking");
 			t.add("biome.lostchapters.alder_carr", "Rootwood");
 			t.add("biome.lostchapters.bog_lake", "Amber Lake");
 		t.add(ModItems.PEAT_BRICK, "Peat Brick");

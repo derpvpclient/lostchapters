@@ -142,6 +142,7 @@
   "block.lostchapters.tidal_mud.desc": "Grauer Schlick aus dem Watt. Man läuft darauf etwas langsamer.",
   "block.lostchapters.wet_sphagnum_moss": "Nasses Torfmoos",
   "container.lostchapters.artifacts": "Artefakte",
+  "effect.lostchapters.sinking": "Einsinken",
   "entity.lostchapters.barnacle_zombie": "Seepockenleiche",
   "entity.lostchapters.beaver": "Biber",
   "entity.lostchapters.black_grouse": "Birkhuhn",
