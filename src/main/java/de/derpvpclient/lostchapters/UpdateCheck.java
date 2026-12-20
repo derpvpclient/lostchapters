@@ -19,7 +19,7 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 final class UpdateCheck {
 	private static final String MOD_ID = LostChapters.MOD_ID;
-	private static final String SLUG = "lost-chapters";
+	private static final String SLUG = "lostchapters";
 	/** The same release is on both sites. CURSEFORGE_ID stays 0 until the project exists there. */
 	static final String MODRINTH = "https://modrinth.com/mod/" + SLUG;
 	static final String CURSEFORGE = "https://www.curseforge.com/minecraft/mc-mods/" + SLUG;
