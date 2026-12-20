@@ -38,13 +38,19 @@ public class BrentGoose extends CoastBird {
 		this.downTime = this.random.nextInt(6000) + 6000;
 	}
 
+	@Override
+	protected Flight flight() {
+		return new Flight(10, 18, 12.0F, 1200, 6.0);
+	}
+
 	public static AttributeSupplier.Builder createAttributes() {
-		return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 8.0).add(Attributes.MOVEMENT_SPEED, 0.25);
+		return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 8.0).add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.FLYING_SPEED, 0.3);
 	}
 
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.addFlightGoals(1);
 		this.goalSelector.addGoal(1, new PanicGoal(this, 1.4));
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.0, s -> s.is(CoastTags.GOOSE_FOOD), false));

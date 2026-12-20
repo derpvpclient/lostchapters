@@ -56,6 +56,9 @@ public class BrentGooseModel extends EntityModel<CoastBirdState> {
 		float speed = state.walkAnimationSpeed;
 		this.rightLeg.xRot = Mth.cos(pos * 0.6662F) * 1.4F * speed;
 		this.leftLeg.xRot = Mth.cos(pos * 0.6662F + Mth.PI) * 1.4F * speed;
+		// Im Flug die Beine nach hinten anlegen.
+		this.rightLeg.xRot = Mth.lerp(state.flapSpeed, this.rightLeg.xRot, 1.3F);
+		this.leftLeg.xRot = Mth.lerp(state.flapSpeed, this.leftLeg.xRot, 1.3F);
 		this.neck.yRot = state.yRot * Mth.DEG_TO_RAD;
 		this.neck.xRot = state.xRot * Mth.DEG_TO_RAD * 0.5F + Mth.sin(pos * 0.6662F) * 0.1F * speed;
 		float beat = (Mth.sin(state.flap) + 1.0F) * state.flapSpeed;

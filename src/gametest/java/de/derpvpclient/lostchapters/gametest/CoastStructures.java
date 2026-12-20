@@ -588,6 +588,61 @@ final class CoastStructures {
 		}
 	}
 
+	/** Testet das Flugverhalten: Vögel auf einer Sandfläche am Wasser, über 40 Sekunden beobachtet. */
+	static void birds(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			int y = 150;
+			world.getServer().runOnServer(server -> {
+				for (String c : new String[] {"time set 6000", "weather clear", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "forceload add -48 -48 48 48", "gamemode spectator @a"}) run(server, c);
+				run(server, "fill -40 " + (y - 2) + " -40 40 " + (y - 1) + " 40 minecraft:sandstone");
+				for (int dy = 0; dy <= 30; dy += 3) run(server, "fill -40 " + (y + dy) + " -40 40 " + (y + dy + 2) + " 40 air");
+				run(server, "fill 10 " + (y - 1) + " -40 40 " + (y - 1) + " 40 minecraft:water");
+				for (int i = 0; i < 4; i++) {
+					run(server, "summon lostchapters:gull " + (i * 3) + " " + y + " 0");
+					run(server, "summon lostchapters:oystercatcher " + (i * 3) + " " + y + " 6");
+					run(server, "summon lostchapters:brent_goose " + (i * 3) + " " + y + " -6");
+				}
+				run(server, "tp @a -14 " + (y + 6) + " 0 -90 15");
+			});
+			StringBuilder log = new StringBuilder();
+			for (int s = 0; s < 40; s++) {
+				context.waitTicks(20);
+				if (s == 5) world.getServer().runOnServer(server -> run(server, "damage @e[type=lostchapters:brent_goose,limit=1,sort=nearest] 1 minecraft:generic"));
+				if (s % 8 == 7) context.takeScreenshot("coastbirds-" + s);
+				if (s == 20 || s == 30) {
+					// Nah an einen fliegenden Vogel heran.
+					world.getServer().runOnServer(server -> {
+						var fl = server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.CoastBird.class, new net.minecraft.world.phys.AABB(-100, y - 10, -100, 100, y + 60, 100), de.derpvpclient.lostchapters.coast.entity.CoastBird::isFlying);
+						if (!fl.isEmpty()) { var b = fl.getFirst(); run(server, "tp @a " + (b.getX() - 2.5) + " " + (b.getY() + 0.8) + " " + b.getZ() + " -90 15"); }
+					});
+					context.waitTicks(1);
+					context.takeScreenshot("coastbirds-close-" + s);
+					world.getServer().runOnServer(server -> run(server, "tp @a -14 " + (y + 6) + " 0 -90 15"));
+				}
+				int sec = s;
+				log.append((String) world.getServer().computeOnServer(server -> {
+					var birds = server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.CoastBird.class, new net.minecraft.world.phys.AABB(-100, y - 10, -100, 100, y + 60, 100));
+					int air = 0, water = 0;
+					double top = 0;
+					for (var b : birds) {
+						if (b.isFlying()) air++;
+						if (b.isInWater()) water++;
+						top = Math.max(top, b.getY() - y);
+					}
+					StringBuilder pos = new StringBuilder();
+					if (sec % 10 == 9) for (var b : birds) pos.append("  ").append(b.getType().builtInRegistryHolder().key().identifier().getPath()).append(String.format(" %.1f %.1f %.1f", b.getX(), b.getY() - y, b.getZ())).append(b.isFlying() ? " fliegt" : "").append("\n");
+					return pos + "s" + sec + ": " + birds.size() + " Vögel, fliegen " + air + ", im Wasser " + water + ", höchster " + String.format("%.1f", top) + "\n";
+				}));
+			}
+			try {
+				Files.writeString(FabricLoader.getInstance().getGameDir().resolve("coastbirds-result.txt"), log.toString());
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		}
+	}
+
 	// ---------- Spieltests ----------
 
 	/** Baut alle Küsten-Bauwerke und speichert die Vorlagen. */

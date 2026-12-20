@@ -53,6 +53,9 @@ public class OystercatcherModel extends EntityModel<CoastBirdState> {
 		float speed = state.walkAnimationSpeed;
 		this.rightLeg.xRot = Mth.cos(pos * 0.9F) * 1.2F * speed;
 		this.leftLeg.xRot = Mth.cos(pos * 0.9F + Mth.PI) * 1.2F * speed;
+		// Im Flug die Beine nach hinten anlegen.
+		this.rightLeg.xRot = Mth.lerp(state.flapSpeed, this.rightLeg.xRot, 1.3F);
+		this.leftLeg.xRot = Mth.lerp(state.flapSpeed, this.leftLeg.xRot, 1.3F);
 		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		float beat = (Mth.sin(state.flap) + 1.0F) * state.flapSpeed;

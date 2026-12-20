@@ -39,13 +39,19 @@ public class Oystercatcher extends CoastBird {
 		super(type, level);
 	}
 
+	@Override
+	protected Flight flight() {
+		return new Flight(3, 6, 5.0F, 600, 5.0);
+	}
+
 	public static AttributeSupplier.Builder createAttributes() {
-		return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 6.0).add(Attributes.MOVEMENT_SPEED, 0.3);
+		return Animal.createAnimalAttributes().add(Attributes.MAX_HEALTH, 6.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.FLYING_SPEED, 0.35);
 	}
 
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.addFlightGoals(1);
 		this.goalSelector.addGoal(1, new PanicGoal(this, 1.8));
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.0, s -> s.is(CoastTags.OYSTERCATCHER_FOOD), false));

@@ -18,17 +18,20 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
-<<<<<<< HEAD
 		if ("dungeonbuild".equals(System.getProperty("lostchapters.test"))) {
 			DungeonCheck.build(context);
 			return;
 		}
 		if ("dungeon".equals(System.getProperty("lostchapters.test"))) {
 			DungeonCheck.run(context);
-=======
+			return;
+		}
+		if ("coastbirds".equals(System.getProperty("lostchapters.test"))) {
+			CoastStructures.birds(context);
+			return;
+		}
 		if ("coastwood".equals(System.getProperty("lostchapters.test"))) {
 			CoastStructures.wood(context);
->>>>>>> 2ab0d00 (Kapitel 2 Schritt 8: Reuse, Pökelfass und Strandkorb aus Treibholz)
 			return;
 		}
 		if ("stormwarden".equals(System.getProperty("lostchapters.test"))) {
