@@ -53,12 +53,27 @@ public final class CoastItems {
 	public static final Item STORM_ANCHOR = register("storm_anchor", StormAnchorItem::new,
 		new Item.Properties().sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 5.0F, -3.1F).rarity(net.minecraft.world.item.Rarity.EPIC));
 	public static final Item STORM_WARDEN_SPAWN_EGG = register("storm_warden_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.STORM_WARDEN));
+	// Aus den Prielen.
+	public static final Item JELLY = register("jelly", Item::new, new Item.Properties());
+	public static final Item RAW_EEL = register("raw_eel", Item::new, new Item.Properties().food(food(2, 0.2f)));
+	/** Räucheraal: im Räucherofen schneller fertig, sättigt fast wie Steak. */
+	public static final Item SMOKED_EEL = register("smoked_eel", Item::new, new Item.Properties().food(food(7, 0.75f)));
+	public static final Item FIRE_JELLYFISH_BUCKET = bucket("fire_jellyfish_bucket", CoastEntities.FIRE_JELLYFISH);
+	public static final Item SEAHORSE_BUCKET = bucket("seahorse_bucket", CoastEntities.SEAHORSE);
+	public static final Item FIRE_JELLYFISH_SPAWN_EGG = register("fire_jellyfish_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.FIRE_JELLYFISH));
+	public static final Item TIDAL_EEL_SPAWN_EGG = register("tidal_eel_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.TIDAL_EEL));
+	public static final Item SEAHORSE_SPAWN_EGG = register("seahorse_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAHORSE));
 	public static final Item SEAL_SPAWN_EGG = register("seal_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAL));
 	public static final Item OYSTERCATCHER_SPAWN_EGG = register("oystercatcher_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.OYSTERCATCHER));
 	public static final Item BRENT_GOOSE_SPAWN_EGG = register("brent_goose_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.BRENT_GOOSE));
 
 	private static FoodProperties food(int nutrition, float saturation) {
 		return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
+	}
+
+	private static Item bucket(String name, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type) {
+		return register(name, p -> new net.minecraft.world.item.MobBucketItem(type, net.minecraft.world.level.material.Fluids.WATER, net.minecraft.sounds.SoundEvents.BUCKET_EMPTY_FISH, p),
+			new Item.Properties().stacksTo(1).component(net.minecraft.core.component.DataComponents.BUCKET_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY));
 	}
 
 	private static Item door(CoastBlocks.WoodSet w) {

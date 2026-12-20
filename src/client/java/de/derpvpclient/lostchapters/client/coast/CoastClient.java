@@ -32,6 +32,9 @@ public final class CoastClient {
 	public static final ModelLayerLocation STORM_WARDEN = layer("storm_warden");
 	public static final ModelLayerLocation HERMIT_CRAB = layer("hermit_crab");
 	public static final ModelLayerLocation LANTERN_MAN = layer("lantern_man");
+	public static final ModelLayerLocation FIRE_JELLYFISH = layer("fire_jellyfish");
+	public static final ModelLayerLocation TIDAL_EEL = layer("tidal_eel");
+	public static final ModelLayerLocation SEAHORSE = layer("seahorse");
 
 	private static ModelLayerLocation layer(String name) {
 		return new ModelLayerLocation(Ids.of(name), "main");
@@ -46,6 +49,15 @@ public final class CoastClient {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.STORM_WARDEN, StormWardenRenderer::new);
 		ModelLayerRegistry.registerModelLayer(HERMIT_CRAB, HermitCrabModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(LANTERN_MAN, LanternManModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(FIRE_JELLYFISH, TideMobModels.Jellyfish::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(TIDAL_EEL, TideMobModels.Eel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(SEAHORSE, TideMobModels.Seahorse::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.FIRE_JELLYFISH,
+			c -> new SimpleRenderer<>(c, new TideMobModels.Jellyfish(c.bakeLayer(FIRE_JELLYFISH)), "fire_jellyfish", 0.3F, 12));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.TIDAL_EEL,
+			c -> new SimpleRenderer<>(c, new TideMobModels.Eel(c.bakeLayer(TIDAL_EEL)), "tidal_eel", 0.3F, -1));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAHORSE,
+			c -> new SimpleRenderer<>(c, new TideMobModels.Seahorse(c.bakeLayer(SEAHORSE)), "seahorse", 0.15F, -1));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAL, SealRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.GULL,
@@ -56,6 +68,33 @@ public final class CoastClient {
 			c -> new BirdRenderer<Oystercatcher>(c, new OystercatcherModel(c.bakeLayer(OYSTERCATCHER)), "oystercatcher", 0.25F));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.BRENT_GOOSE,
 			c -> new BirdRenderer<BrentGoose>(c, new BrentGooseModel(c.bakeLayer(BRENT_GOOSE)), "brent_goose", 0.35F));
+	}
+
+	/** Renderer ohne eigenen Zustand. glow >= 0 lässt das Tier mit diesem Mindestlicht leuchten (Feuerqualle). */
+	static class SimpleRenderer<T extends net.minecraft.world.entity.Mob> extends MobRenderer<T, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState>> {
+		private final Identifier texture;
+		private final int glow;
+
+		SimpleRenderer(EntityRendererProvider.Context context, EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState> model, String name, float shadow, int glow) {
+			super(context, model, shadow);
+			this.texture = Ids.of("textures/entity/" + name + ".png");
+			this.glow = glow;
+		}
+
+		@Override
+		public Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.LivingEntityRenderState state) {
+			return this.texture;
+		}
+
+		@Override
+		public net.minecraft.client.renderer.entity.state.LivingEntityRenderState createRenderState() {
+			return new net.minecraft.client.renderer.entity.state.LivingEntityRenderState();
+		}
+
+		@Override
+		protected int getBlockLightLevel(T entity, net.minecraft.core.BlockPos pos) {
+			return Math.max(this.glow, super.getBlockLightLevel(entity, pos));
+		}
 	}
 
 	static class BirdRenderer<T extends CoastBird> extends MobRenderer<T, CoastBirdState, EntityModel<CoastBirdState>> {

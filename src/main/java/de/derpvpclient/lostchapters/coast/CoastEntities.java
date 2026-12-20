@@ -9,6 +9,7 @@ import de.derpvpclient.lostchapters.coast.entity.LanternMan;
 import de.derpvpclient.lostchapters.coast.entity.Oystercatcher;
 import de.derpvpclient.lostchapters.coast.entity.Seal;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,6 +47,14 @@ public final class CoastEntities {
 	public static final EntityType<StormWarden> STORM_WARDEN = register("storm_warden",
 		EntityType.Builder.of(StormWarden::new, MobCategory.MONSTER).sized(2.0F, 4.0F).eyeHeight(3.5F).clientTrackingRange(16).fireImmune());
 
+	// Wassermobs der Priele.
+	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.FireJellyfish> FIRE_JELLYFISH = register("fire_jellyfish",
+		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.FireJellyfish::new, MobCategory.WATER_CREATURE).sized(0.7F, 0.7F).eyeHeight(0.35F).clientTrackingRange(8));
+	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.TidalEel> TIDAL_EEL = register("tidal_eel",
+		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.TidalEel::new, MobCategory.WATER_CREATURE).sized(0.5F, 0.4F).eyeHeight(0.2F).clientTrackingRange(8));
+	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.Seahorse> SEAHORSE = register("seahorse",
+		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Seahorse::new, MobCategory.WATER_AMBIENT).sized(0.3F, 0.5F).eyeHeight(0.4F).clientTrackingRange(4));
+
 	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.Seat> SEAT = register("seat",
 		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Seat::new, MobCategory.MISC).sized(0.4F, 0.2F).noSummon().clientTrackingRange(10));
 
@@ -70,6 +79,12 @@ public final class CoastEntities {
 		FabricDefaultAttributeRegistry.register(GULL, Gull.createAttributes());
 		FabricDefaultAttributeRegistry.register(HERMIT_CRAB, HermitCrab.createAttributes());
 		FabricDefaultAttributeRegistry.register(LANTERN_MAN, LanternMan.createAttributes());
+		FabricDefaultAttributeRegistry.register(FIRE_JELLYFISH, de.derpvpclient.lostchapters.coast.entity.FireJellyfish.createAttributes());
+		FabricDefaultAttributeRegistry.register(TIDAL_EEL, de.derpvpclient.lostchapters.coast.entity.TidalEel.createAttributes());
+		FabricDefaultAttributeRegistry.register(SEAHORSE, de.derpvpclient.lostchapters.coast.entity.Seahorse.createAttributes());
+		for (EntityType<? extends net.minecraft.world.entity.animal.fish.WaterAnimal> t : List.of(FIRE_JELLYFISH, TIDAL_EEL, SEAHORSE)) {
+			SpawnPlacements.register(t, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.animal.fish.WaterAnimal::checkSurfaceWaterAnimalSpawnRules);
+		}
 		SpawnPlacements.register(GULL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
 		SpawnPlacements.register(HERMIT_CRAB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
 		SpawnPlacements.register(LANTERN_MAN, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, LanternMan::checkLanternManSpawnRules);

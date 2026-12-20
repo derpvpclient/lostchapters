@@ -356,3 +356,41 @@ draw('block/beach_chair_wicker.png', (x, y) => {
   return shade(up ? '#d8c08a' : '#b49a62', N(x, y, 21), 0.2);
 });
 draw('block/beach_chair_fabric.png', (x, y) => (x >> 1) % 2 === 0 ? shade('#2f6fa8', N(x, y, 22), 0.1) : shade('#f2f0ea', N(x, y, 23), 0.08));
+// ---------- Schritt 9: Wassermobs der Priele ----------
+// Kleine Pixelbilder: jede Zeile ein String, '.' ist leer, Buchstaben stehen in der Palette.
+const art = (rows, pal) => (x, y) => { const ch = (rows[y] || '')[x]; return !ch || ch === '.' ? null : pal[ch]; };
+const FISH = { o: '#3a2a1e', b: '#6b5a3a', g: '#8a7a4e', l: '#b8a46a', y: '#e0cf8a', e: '#111111' };
+const EEL_ROWS = ['', '', '', '', '', '...........oo...', '.........oobbo..', '.......oobggbo..', 'oo...oobgglbo...', 'obo.obggllbo....', '.obobgglbbo.....', '..obgglbo.......', '..oglbbo........', '..oybeo.........', '...ooo..........'];
+draw('item/raw_eel.png', art(EEL_ROWS, FISH));
+draw('item/smoked_eel.png', cook(art(EEL_ROWS, { ...FISH, b: '#7a4a2a', g: '#9a5e30', l: '#c08040', y: '#d8a050' })));
+draw('item/jelly.png', art(['', '', '', '', '.....oooooo.....', '....orrrrrro....', '...orryyrrrro...', '...oryyrrrrro...', '...orrrrrrrro...', '...orrrrrrrro...', '....orrrrrro....', '.....oooooo.....'],
+  { o: '#9a2a10', r: '#f06a2a', y: '#ffd08a' }));
+// Eimer mit Tier: Vanilla-Eimer, das Wasser oben bekommt das Tier.
+function bucket(file, animal) {
+  const img = readPng(path.join(__dirname, '..', '..', 'vanilla', 'assets', 'minecraft', 'textures', 'item', 'water_bucket.png'));
+  draw('item/' + file + '.png', (x, y) => { const a = animal(x, y); if (a) return a; const o = (y * 16 + x) * 4; return img.data[o + 3] ? toHex([img.data[o], img.data[o + 1], img.data[o + 2]]) : null; });
+}
+bucket('fire_jellyfish_bucket', art(['', '', '......ooo.......', '.....orrro......', '.....oyrro......', '......r.r.......'], { o: '#9a2a10', r: '#f06a2a', y: '#ffd08a' }));
+bucket('seahorse_bucket', art(['', '', '.......oo.......', '.....ooyo.......', '.......yo.......', '.......yy.......', '........y.......'], { o: '#c86a1a', y: '#f2b23a' }));
+egg('fire_jellyfish_spawn_egg', ['#a8301a', '#f4783a'], ['#ffd08a', '#fff2cc']);
+egg('tidal_eel_spawn_egg', ['#3a2a1e', '#6b5a3a'], ['#d8c47a', '#efe2a8']);
+egg('seahorse_spawn_egg', ['#c86a1a', '#f2b23a'], ['#fff0c0', '#ffffff']);
+// Feuerqualle: glühender orangeroter Schirm mit hellen Flecken, Fäden rot.
+entity('fire_jellyfish', 64, 32, [
+  [0, 0, 8, 4, 8, (f, x, y, fw, fh, n) => f === 'bottom' ? (x === 0 || y === 0 || x === fw - 1 || y === fh - 1 ? shade('#e04a20', n) : shade('#5a1208', n)) : y === fh - 1 ? '#ffb070' : n > 0.82 ? '#ffd08a' : shade(y < 2 || f === 'top' ? '#f4783a' : '#e04a20', n, 0.2)],
+  [32, 0, 6, 2, 6, (f, x, y, fw, fh, n) => n > 0.75 ? '#ffd08a' : shade('#ff8a48', n, 0.2)],
+  [0, 14, 1, 8, 1, (f, x, y, fw, fh, n) => shade(y % 3 === 0 ? '#ff9a5a' : '#c8301a', n)],
+  [8, 14, 2, 6, 2, (f, x, y, fw, fh, n) => shade('#f8a070', n, 0.2)]]);
+// Prielaal: oben dunkles Olivbraun, Bauch gelblich, schwarze Augen.
+const eel = (f, x, y, fw, fh, n) => f === 'bottom' ? shade('#c8b46a', n) : f === 'top' ? shade('#3a3220', n, 0.25) : y === fh - 1 ? shade('#a8945a', n) : shade('#5a4c30', n, 0.25);
+entity('tidal_eel', 64, 32, [
+  [0, 0, 3, 3, 4, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 0 && x === 1 ? '#0a0a0a' : f === 'front' && y === 2 ? '#2a2218' : eel(f, x, y, fw, fh, n)],
+  [20, 0, 1, 3, 5, (f, x, y, fw, fh, n) => shade('#4a3e26', n, 0.3)],
+  [0, 8, 3, 3, 6, eel]]);
+// Seepferdchen: goldorange mit hellen Ringen, schwarzes Auge.
+const horse = (f, x, y, fw, fh, n) => y % 2 === 0 && f !== 'top' && f !== 'bottom' ? shade('#f8c860', n) : shade('#d8801e', n, 0.2);
+entity('seahorse', 64, 32, [
+  [0, 0, 3, 5, 2, horse],
+  [12, 0, 2, 2, 3, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 0 && x === 1 ? '#0a0a0a' : shade('#e08a24', n)],
+  [24, 0, 1, 1, 2, (f, x, y, fw, fh, n) => shade('#c86a1a', n)],
+  [0, 8, 2, 3, 2, horse], [10, 8, 1, 2, 2, horse], [18, 8, 1, 2, 1, (f, x, y, fw, fh, n) => '#ffe8b0']]);

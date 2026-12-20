@@ -46,7 +46,7 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 				nineBlockStorageRecipes(RecipeCategory.MISC, CoastItems.SALT, RecipeCategory.BUILDING_BLOCKS, SALT_BLOCK);
 				oreSmelting(List.of(SALT_ORE, DEEPSLATE_SALT_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, CoastItems.SALT, 0.2f, 200, "salt");
 				for (var pair : new net.minecraft.world.item.Item[][] {{CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING}, {CoastItems.RAW_GOOSE, CoastItems.ROAST_GOOSE},
-					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}}) {
+					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}, {CoastItems.RAW_EEL, CoastItems.SMOKED_EEL}}) {
 					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
@@ -68,6 +68,9 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 					.pattern("PSP").pattern("PXP").pattern("PSP").unlockedBy("has_salt", has(CoastItems.SALT)).save(output);
 				shaped(RecipeCategory.DECORATIONS, BEACH_CHAIR).define('R', REED_THATCH).define('W', net.minecraft.tags.ItemTags.WOOL).define('P', DRIFTWOOD.planks)
 					.pattern("RRR").pattern("RWR").pattern("PPP").unlockedBy("has_reed_thatch", has(REED_THATCH)).save(output);
+				// Quallenschleim ist Schleim.
+				shapeless(RecipeCategory.MISC, Items.SLIME_BALL).requires(CoastItems.JELLY).requires(CoastItems.JELLY).unlockedBy("has_jelly", has(CoastItems.JELLY))
+					.save(this.output, "lostchapters:slime_ball_from_jelly");
 				// Muschelschalen zermahlen: Knochenmehl. Möwenfedern sind Federn.
 				shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3).requires(CoastItems.SEASHELL).unlockedBy("has_seashell", has(CoastItems.SEASHELL))
 					.save(this.output, "lostchapters:bone_meal_from_seashell");

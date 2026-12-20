@@ -643,6 +643,76 @@ final class CoastStructures {
 		}
 	}
 
+/** Wassermobs: Glasbecken mit Feuerquallen, Prielaalen und Seepferdchen. Erst zuschauen, dann selbst ins Wasser. */
+	static void waterMobs(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			int y = 150;
+			world.getServer().runOnServer(server -> {
+				for (String c : new String[] {"time set 6000", "weather clear", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "forceload add -16 -16 16 16", "gamemode spectator @a", "difficulty normal"}) run(server, c);
+				run(server, "fill -9 " + (y - 2) + " -9 9 " + (y + 8) + " 9 minecraft:glass");
+				run(server, "fill -8 " + y + " -8 8 " + (y + 7) + " 8 minecraft:water");
+				run(server, "fill -8 " + (y - 1) + " -8 8 " + (y - 1) + " 8 minecraft:sand");
+				run(server, "fill -8 " + y + " 2 8 " + y + " 5 minecraft:seagrass");
+				for (int i = 0; i < 3; i++) {
+					run(server, "summon lostchapters:fire_jellyfish " + (i * 3 - 3) + " " + (y + 4) + " -2");
+					run(server, "summon lostchapters:seahorse " + (i * 2 - 2) + " " + (y + 1) + " 3");
+				}
+				run(server, "summon lostchapters:tidal_eel 4 " + (y + 2) + " 0");
+				run(server, "summon lostchapters:tidal_eel -4 " + (y + 2) + " 0");
+				run(server, "tp @a -14 " + (y + 4) + " 0 -90 10");
+			});
+			StringBuilder log = new StringBuilder();
+			for (int s = 0; s < 10; s++) {
+				context.waitTicks(20);
+				if (s % 3 == 2) context.takeScreenshot("watermobs-" + s);
+			}
+			// Nah heran an jedes Tier.
+			for (Class<? extends net.minecraft.world.entity.Mob> type : java.util.List.of(de.derpvpclient.lostchapters.coast.entity.FireJellyfish.class,
+				de.derpvpclient.lostchapters.coast.entity.TidalEel.class, de.derpvpclient.lostchapters.coast.entity.Seahorse.class)) {
+				world.getServer().runOnServer(server -> {
+					var m = server.overworld().getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 20, y + 20, 20)).getFirst();
+					m.setNoAi(true);
+					run(server, "tp @a " + (m.getX() - 1.6) + " " + (m.getY() - 1.0 + m.getBbHeight() / 2) + " " + (m.getZ() + 0.3) + " -90 15");
+				});
+				context.waitTicks(15);
+				context.takeScreenshot("watermobs-close-" + type.getSimpleName());
+				world.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 20, y + 20, 20)).getFirst().setNoAi(false));
+			}
+			// Seepferdchen mit dem Wassereimer fangen.
+			log.append((String) world.getServer().computeOnServer(server -> {
+				var p = server.getPlayerList().getPlayers().getFirst();
+				var horse = server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.Seahorse.class, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 20, y + 20, 20)).getFirst();
+				p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+				var r = net.minecraft.world.entity.Bucketable.bucketMobPickup(p, net.minecraft.world.InteractionHand.MAIN_HAND, horse);
+				return "Eimer: " + r.isPresent() + ", in der Hand " + p.getMainHandItem().getItem() + ", Seepferdchen weg " + horse.isRemoved() + "\n";
+			}));
+			// Jetzt selbst ins Wasser, mitten zwischen Quallen und Aale.
+			world.getServer().runOnServer(server -> {
+				run(server, "gamemode survival @a");
+				run(server, "effect give @a minecraft:water_breathing 60 0 true");
+				run(server, "effect give @a minecraft:resistance 60 1 true");
+				run(server, "tp @a 0 " + (y + 4) + " -2 0 30");
+			});
+			for (int s = 0; s < 12; s++) {
+				context.waitTicks(20);
+				if (s == 4) context.takeScreenshot("watermobs-inside");
+				int sec = s;
+				log.append((String) world.getServer().computeOnServer(server -> {
+					var p = server.getPlayerList().getPlayers().getFirst();
+					long eels = server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.TidalEel.class, p.getBoundingBox().inflate(30), e -> e.getTarget() == p).size();
+					return "s" + sec + ": Leben " + String.format("%.1f", p.getHealth()) + ", Übelkeit " + p.hasEffect(net.minecraft.world.effect.MobEffects.NAUSEA)
+						+ ", Aale mit Ziel Spieler " + eels + ", Höhe " + String.format("%.1f", p.getY() - y) + "\n";
+				}));
+			}
+			try {
+				Files.writeString(FabricLoader.getInstance().getGameDir().resolve("watermobs-result.txt"), log.toString());
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		}
+	}
+
 	// ---------- Spieltests ----------
 
 	/** Baut alle Küsten-Bauwerke und speichert die Vorlagen. */

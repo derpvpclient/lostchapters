@@ -132,6 +132,37 @@
               },
               "weight": 10
             }
+          ],
+          "water_creature": [
+            {
+              "type": "lostchapters:fire_jellyfish",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 6
+            },
+            {
+              "type": "lostchapters:tidal_eel",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 4
+            }
+          ],
+          "water_ambient": [
+            {
+              "type": "lostchapters:seahorse",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 6
+            }
           ]
         }
       },

@@ -120,6 +120,8 @@ function biome(name, base, o) {
   const spawns = b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category;
   spawns.creature = o.creatures;
   if (o.monsters) spawns.monster = [...spawns.monster, ...o.monsters];
+  if (o.waterMobs) spawns.water_creature = [...(spawns.water_creature || []), ...o.waterMobs];
+  if (o.waterAmbient) spawns.water_ambient = [...(spawns.water_ambient || []), ...o.waterAmbient];
   b.features[1] = [...b.features[1].filter(f => f !== 'minecraft:lake_lava_surface'), ...OWN_LAKES.filter(f => o.lakes.includes(f))];
   b.features[6] = [...b.features[6].filter(f => !o.dropOres || !o.dropOres.includes(f)), ...OWN_ORES.filter(f => o.ores.includes(f))];
   b.features[9] = [...OWN_VEG.filter(f => o.vegetation.includes(f)), ...b.features[9].filter(f => !o.dropVeg || !o.dropVeg.includes(f))];
@@ -134,12 +136,14 @@ const group = (type, min, max, weight) => ({ type, count: { type: 'minecraft:uni
 biome('tidal_flats', 'beach', { temperature: 0.6, downfall: 0.7, water: '#5e8a8e', waterFog: '#2c4448', grass: '#8ea36c', foliage: '#7a9a5c',
   sky: '#a9c2d6', fog: '#cdd6da', creatures: [ownGroup('seal', 1, 3, 8), ownGroup('oystercatcher', 2, 4, 12), ownGroup('hermit_crab', 2, 4, 10), ownGroup('gull', 2, 4, 6)],
   monsters: [ownGroup('lantern_man', 1, 1, 15)],
+  waterMobs: [ownGroup('fire_jellyfish', 1, 3, 6), ownGroup('tidal_eel', 1, 1, 4)], waterAmbient: [ownGroup('seahorse', 1, 2, 6)],
   lakes: [id('tidal_pools')], ores: [id('disk_shell_grit'), id('ore_salt')], dropOres: ['minecraft:disk_clay'],
   vegetation: [id('fallen_driftwood'), id('patch_samphire')] });
 // Salzwiese: sattgrün mit lila Strandflieder, rosa Tamarisken und kleinen Prielen.
 biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#4f8a8a', waterFog: '#1f3d3d', grass: '#6fae5a', foliage: '#6a9e54',
   sky: '#8fbce6', fog: '#c6dde6',
   monsters: [ownGroup('lantern_man', 1, 1, 10)],
+  waterMobs: [ownGroup('tidal_eel', 1, 1, 3)], waterAmbient: [ownGroup('seahorse', 1, 3, 10)],
   creatures: [ownGroup('brent_goose', 3, 6, 12), ownGroup('oystercatcher', 2, 3, 4), ownGroup('gull', 2, 3, 4), group('minecraft:sheep', 2, 4, 10), group('minecraft:rabbit', 2, 3, 4)],
   lakes: [id('marsh_creeks')], ores: [id('ore_salt')],
   vegetation: [id('trees_tamarisk'), id('patch_sea_lavender'), id('patch_samphire_sparse')],
@@ -166,6 +170,9 @@ const smelt = CHICKEN.pools[1].entries[0].modifier[0];
 const drop = (item, min, max, cooked) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item, modifier: [
   ...(cooked ? [smelt] : []), { type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }, looting] }] });
 const mobLoot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type: 'minecraft:entity', pools, random_sequence: id('entities/' + name) });
+mobLoot('fire_jellyfish', [drop(id('jelly'), 1, 2, false)]);
+mobLoot('tidal_eel', [drop(id('raw_eel'), 1, 2, true)]);
+mobLoot('seahorse', [{ rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.4 }], entries: [{ type: 'minecraft:item', name: id('seashell') }] }]);
 mobLoot('seal', [drop(id('raw_herring'), 1, 3, true)]);
 mobLoot('brent_goose', [drop(id('raw_goose'), 1, 1, true), drop(id('goose_down'), 0, 2)]);
 mobLoot('oystercatcher', [drop(id('raw_wader'), 1, 1, true), drop('minecraft:feather', 0, 2)]);

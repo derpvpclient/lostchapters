@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_eel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_eel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:smoked_eel_from_smelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_eel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:smoked_eel_from_smelting"
+    ]
+  }
+}

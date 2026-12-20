@@ -30,6 +30,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			DungeonCheck.run(context);
 			return;
 		}
+		if ("watermobs".equals(System.getProperty("lostchapters.test"))) {
+			CoastStructures.waterMobs(context);
+			return;
+		}
 		if ("coastbirds".equals(System.getProperty("lostchapters.test"))) {
 			CoastStructures.birds(context);
 			return;

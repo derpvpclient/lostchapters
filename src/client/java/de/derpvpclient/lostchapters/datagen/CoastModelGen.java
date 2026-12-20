@@ -68,7 +68,8 @@ public class CoastModelGen extends FabricModelProvider {
 		for (var item : new net.minecraft.world.item.Item[] {CoastItems.SALT, CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING, CoastItems.RAW_GOOSE,
 			CoastItems.ROAST_GOOSE, CoastItems.RAW_WADER, CoastItems.COOKED_WADER, CoastItems.GOOSE_DOWN, CoastItems.SALTED_HERRING, CoastItems.FISH_ROLL, CoastItems.LABSKAUS, CoastItems.FESTIVE_GOOSE, CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB, CoastItems.CRAB_SOUP, CoastItems.SEASHELL, CoastItems.GULL_FEATHER,
 			CoastItems.GULL_SPAWN_EGG, CoastItems.STORM_HORN, CoastItems.STORM_WARDEN_SPAWN_EGG, CoastItems.HERMIT_CRAB_SPAWN_EGG, CoastItems.LANTERN_MAN_SPAWN_EGG, CoastItems.SEAL_SPAWN_EGG,
-			CoastItems.OYSTERCATCHER_SPAWN_EGG, CoastItems.BRENT_GOOSE_SPAWN_EGG}) {
+			CoastItems.OYSTERCATCHER_SPAWN_EGG, CoastItems.BRENT_GOOSE_SPAWN_EGG, CoastItems.JELLY, CoastItems.RAW_EEL, CoastItems.SMOKED_EEL,
+			CoastItems.FIRE_JELLYFISH_BUCKET, CoastItems.SEAHORSE_BUCKET, CoastItems.FIRE_JELLYFISH_SPAWN_EGG, CoastItems.TIDAL_EEL_SPAWN_EGG, CoastItems.SEAHORSE_SPAWN_EGG}) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
 		gen.generateFlatItem(CoastBlocks.SAMPHIRE_ITEM, ModelTemplates.FLAT_ITEM);
