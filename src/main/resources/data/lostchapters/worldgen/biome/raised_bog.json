@@ -43,6 +43,15 @@
               "type": "lostchapters:dragonfly",
               "count": {
                 "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 10
+            },
+            {
+              "type": "lostchapters:dragonfly",
+              "count": {
+                "type": "minecraft:uniform",
                 "min_inclusive": 1,
                 "max_inclusive": 3
               },
@@ -77,6 +86,15 @@
                 "max_inclusive": 4
               },
               "weight": 12
+            },
+            {
+              "type": "lostchapters:beaver",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 8
             },
             {
               "type": "lostchapters:bog_schrat",
@@ -203,7 +221,7 @@
       "modifier": "multiply"
     },
     "minecraft:visual/sky_color": "#6e64a8",
-    "minecraft:visual/water_fog_color": "#241f44",
+    "minecraft:visual/water_fog_color": "#6e3c08",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.85,
       "modifier": "multiply"
@@ -216,7 +234,7 @@
   ],
   "downfall": 0.9,
   "effects": {
-    "water_color": "#5a52a0",
+    "water_color": "#d98a1a",
     "foliage_color": "#9a8a48",
     "grass_color": "#c2a65a",
     "dry_foliage_color": "#7b5334"
@@ -225,7 +243,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "lostchapters:bog_ponds_rare"
+      "lostchapters:bog_ponds_rare",
+      "lostchapters:amber_ponds"
     ],
     [
       "minecraft:amethyst_geode"
@@ -276,6 +295,7 @@
     [
       "minecraft:glow_lichen",
       "lostchapters:dead_snags",
+      "lostchapters:amber_columns",
       "lostchapters:patch_cotton_grass_sea",
       "lostchapters:patch_sundew",
       "lostchapters:patch_cranberry_bush",

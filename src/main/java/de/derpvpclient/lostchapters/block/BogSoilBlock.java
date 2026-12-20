@@ -23,6 +23,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BogSoilBlock extends Block {
 	private static final VoxelShape SINKING = Shapes.empty();
+	private static final int STILL_TICKS = 30;
+	/** Pro Wesen: letzter gezählter Tick und Ticks ohne Bewegung. Client und Server zählen getrennt. */
+	private static final java.util.Map<Entity, int[]> STILL = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
 	public BogSoilBlock(Properties properties) {
 		super(properties);
@@ -33,9 +36,18 @@ public class BogSoilBlock extends Block {
 		if (living.getItemBySlot(EquipmentSlot.FEET).is(ModTags.PREVENTS_SINKING)) return true;
 		if (living.getItemBySlot(EquipmentSlot.OFFHAND).is(de.derpvpclient.lostchapters.ModItems.HEART_OF_THE_BOG)) return true;
 		if (living.isSpectator()) return true;
-		// Wer sich bewegt oder springt, bleibt oben.
+		// Wer sich bewegt oder springt, bleibt oben. Einsinken erst nach STILL_TICKS Stillstand,
+		// sonst kippt die Kollision bei langsamem Laufen jeden Tick um und die Kamera wackelt.
 		Vec3 motion = entity.getDeltaMovement();
-		return motion.horizontalDistanceSqr() > 0.0004 || motion.y > 0.05;
+		boolean moving = motion.horizontalDistanceSqr() > 0.0004 || motion.y > 0.05;
+		int[] still = STILL.computeIfAbsent(entity, e -> new int[] {e.tickCount, 0});
+		if (still[0] != entity.tickCount) {
+			still[0] = entity.tickCount;
+			still[1] = moving ? 0 : still[1] + 1;
+		} else if (moving) {
+			still[1] = 0;
+		}
+		return still[1] < STILL_TICKS;
 	}
 
 	@Override

@@ -38,15 +38,6 @@
                 "max_inclusive": 3
               },
               "weight": 8
-            },
-            {
-              "type": "lostchapters:dragonfly",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 2,
-                "max_inclusive": 4
-              },
-              "weight": 14
             }
           ],
           "creature": [
@@ -64,15 +55,6 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 2,
-                "max_inclusive": 3
-              },
-              "weight": 10
-            },
-            {
-              "type": "lostchapters:beaver",
-              "count": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 1,
                 "max_inclusive": 3
               },
               "weight": 10

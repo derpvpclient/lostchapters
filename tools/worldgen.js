@@ -151,10 +151,10 @@ function biome(name, o) {
 const OWN = ['moss_floor', 'trees_giant_alder', 'trees_stilt_alder', 'trees_alder_carr', 'trees_alder_sparse', 'dead_snags', 'amber_columns', 'patch_cotton_grass_sea', 'patch_cotton_grass', 'patch_cotton_grass_sparse', 'patch_sundew', 'patch_cranberry_bush'].map(id);
 const frogs = { type: 'minecraft:frog', count: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 5 }, weight: 10 };
 const common = ['minecraft:glow_lichen', 'minecraft:patch_grass_normal', 'minecraft:brown_mushroom_swamp', 'minecraft:red_mushroom_swamp', 'minecraft:patch_waterlily'];
-biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#6e64a8', water: '#5a52a0', waterFog: '#241f44',
+biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#6e64a8', water: '#d98a1a', waterFog: '#6e3c08',
   creatures: [{ type: 'minecraft:sheep', count: 4, weight: 8 }, { type: 'minecraft:rabbit', count: 3, weight: 6 }, frogs],
-  lakes: [id('bog_ponds_rare')],
-  vegetation: [...common, id('dead_snags'), id('patch_cotton_grass_sea'), id('patch_sundew'), id('patch_cranberry_bush'), 'minecraft:patch_firefly_bush_swamp'] });
+  lakes: [id('bog_ponds_rare'), id('amber_ponds')],
+  vegetation: [...common, id('dead_snags'), id('amber_columns'), id('patch_cotton_grass_sea'), id('patch_sundew'), id('patch_cranberry_bush'), 'minecraft:patch_firefly_bush_swamp'] });
 biome('alder_carr', { temperature: 0.6, downfall: 1.0, grass: '#3f6e28', foliage: '#2e5c1c', sky: '#55784a', water: '#24402a', waterFog: '#0f1f12',
   creatures: [{ type: 'minecraft:pig', count: 4, weight: 6 }, { type: 'minecraft:chicken', count: 4, weight: 6 }, frogs],
   lakes: [],
@@ -226,7 +226,7 @@ function addSpawn(biomeName, category, entry) {
 const group = (type, min, max, weight) => ({ type: id(type), count: { type: 'minecraft:uniform', min_inclusive: min, max_inclusive: max }, weight });
 addSpawn('raised_bog', 'creature', group('crane', 2, 4, 12));
 addSpawn('bog_lake', 'creature', group('crane', 2, 3, 10));
-addSpawn('bog_lake', 'creature', group('beaver', 1, 3, 10));
+addSpawn('raised_bog', 'creature', group('beaver', 1, 3, 8));
 addSpawn('alder_carr', 'creature', group('beaver', 2, 3, 12));
 console.log('Beute und Tiere geschrieben.');
 
@@ -379,7 +379,7 @@ const ADV = [
     conditions: { entity: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:entity_type': id('beaver') } } } } } },
   { name: 'wisp_catcher', parent: 'root', icon: 'wisp_in_a_bottle', criteria: { bottle: has('wisp_in_a_bottle') } },
   { name: 'all_moors', parent: 'root', icon: 'cotton_grass', frame: 'goal', xp: 50,
-    criteria: Object.fromEntries(['raised_bog', 'alder_carr', 'bog_lake'].map(b => [b, where({ biomes: id(b) })])) },
+    criteria: Object.fromEntries(['raised_bog', 'alder_carr'].map(b => [b, where({ biomes: id(b) })])) },
   { name: 'barrow', parent: 'root', icon: 'mossy_peat_bricks', criteria: { barrow: where({ structures: id('barrow') }) } },
   { name: 'grave_robber', parent: 'barrow', icon: 'bronze_fibula', criteria: { fibula: has('bronze_fibula') } },
   { name: 'monastery', parent: 'grave_robber', icon: 'chiseled_peat_bricks', criteria: { monastery: where({ structures: id('monastery') }) } },
@@ -410,7 +410,7 @@ addSpawn('raised_bog', 'creature', group('owl', 1, 2, 6));
 addSpawn('alder_carr', 'creature', group('owl', 1, 2, 8));
 addSpawn('raised_bog', 'creature', group('black_grouse', 2, 4, 12));
 addSpawn('bog_lake', 'creature', group('black_grouse', 1, 3, 5));
-addSpawn('bog_lake', 'ambient', group('dragonfly', 2, 4, 14));
+addSpawn('raised_bog', 'ambient', group('dragonfly', 2, 4, 10));
 addSpawn('alder_carr', 'ambient', group('dragonfly', 1, 3, 6));
 addSpawn('raised_bog', 'ambient', group('dragonfly', 1, 3, 6));
 write(NS, 'frog_variant/moor', { asset_id: id('entity/frog/moor_frog'),

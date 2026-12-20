@@ -188,7 +188,7 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 		StringBuilder result = new StringBuilder();
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
 			context.waitTicks(100);
-			for (String name : new String[] {"raised_bog", "alder_carr", "bog_lake"}) {
+			for (String name : new String[] {"raised_bog", "alder_carr"}) {
 				var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", name));
 				BlockPos found = world.getServer().computeOnServer(server -> {
 					var level = server.overworld();

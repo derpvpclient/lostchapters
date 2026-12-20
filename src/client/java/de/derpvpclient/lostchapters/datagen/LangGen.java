@@ -27,7 +27,7 @@ public final class LangGen {
 			CoastLang.german(t);
 			DungeonLang.german(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates.");
-			t.add("modmenu.descriptionTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates. Jedes Update bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n\u00a72\u2766 \u00a7fDas Moor\n\u00a7a\u2714 \u00a7fIrrlichtmoor, Wurzelwald und Bernsteinsee\u00a77, drei neue Biome\n\u00a76\u2726 \u00a7fIrrlichter, Kraniche und Biber\u00a77, dazu der Moorwächter\n\u00a7e\u2668 \u00a7fErlenholz, Torf und Bernstein\u00a77, Moosbeeren und Moorgerichte\n\u00a7b\u2604 \u00a7fHünengräber und ein vergessenes Moorkloster\n\n\u00a73\u2693 \u00a7fDie Küste\n\u00a7a\u2714 \u00a7fSalzwiese, Watt und Kreideklippen\u00a77, mit echten Gezeiten\n\u00a76\u2726 \u00a7fSeehunde, Möwen und Krebse\u00a77, dazu der Sturmwächter der Tiefe\n\n\u00a78Weitere Updates folgen.");
+			t.add("modmenu.descriptionTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates. Jedes Update bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n\u00a72\u2766 \u00a7fDas Moor\n\u00a7a\u2714 \u00a7fIrrlichtmoor mit Bernsteintümpeln und Wurzelwald\u00a77, zwei neue Biome\n\u00a76\u2726 \u00a7fIrrlichter, Kraniche und Biber\u00a77, dazu der Moorwächter\n\u00a7e\u2668 \u00a7fErlenholz, Torf und Bernstein\u00a77, Moosbeeren und Moorgerichte\n\u00a7b\u2604 \u00a7fHünengräber und ein vergessenes Moorkloster\n\n\u00a73\u2693 \u00a7fDie Küste\n\u00a7a\u2714 \u00a7fSalzwiese, Watt und Kreideklippen\u00a77, mit echten Gezeiten\n\u00a76\u2726 \u00a7fSeehunde, Möwen und Krebse\u00a77, dazu der Sturmwächter der Tiefe\n\n\u00a78Weitere Updates folgen.");
 			t.add("lostchapters.update.message", "v%s auf Modrinth und CurseForge");
 			t.add("lostchapters.update.message.curseforge", "v%s auf CurseForge und Modrinth");
 			t.add(ALDER_LOG, "Erlenstamm");
@@ -85,7 +85,7 @@ public final class LangGen {
 			t.add("advancements.lostchapters.wisp_catcher.title", "Licht in der Flasche");
 			t.add("advancements.lostchapters.wisp_catcher.description", "Fange ein Irrlicht mit einer leeren Flasche");
 			t.add("advancements.lostchapters.all_moors.title", "Moorkenner");
-			t.add("advancements.lostchapters.all_moors.description", "Besuche Irrlichtmoor, Wurzelwald und Bernsteinsee");
+			t.add("advancements.lostchapters.all_moors.description", "Besuche Irrlichtmoor und Wurzelwald");
 			t.add("advancements.lostchapters.barrow.title", "Hier ruht …");
 			t.add("advancements.lostchapters.barrow.description", "Betrete ein Hünengrab");
 			t.add("advancements.lostchapters.grave_robber.title", "Grabräuber");
@@ -197,7 +197,7 @@ public final class LangGen {
 			CoastLang.english(t);
 			DungeonLang.english(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "New places for Minecraft, built like real updates.");
-			t.add("modmenu.descriptionTranslation.lostchapters", "New places for Minecraft, built like real updates. Every update brings its own place with blocks, animals, food and secrets.\n\n\u00a72\u2766 \u00a7fThe Bog\n\u00a7a\u2714 \u00a7fWisp Mire, Rootwood and Amber Lake\u00a77, three new biomes\n\u00a76\u2726 \u00a7fWisps, cranes and beavers\u00a77, and the Bog Warden\n\u00a7e\u2668 \u00a7fAlder wood, peat and amber\u00a77, cranberries and bog dishes\n\u00a7b\u2604 \u00a7fBarrows and a forgotten bog monastery\n\n\u00a73\u2693 \u00a7fThe Coast\n\u00a7a\u2714 \u00a7fSalt marsh, tidal flats and chalk cliffs\u00a77, with real tides\n\u00a76\u2726 \u00a7fSeals, gulls and crabs\u00a77, and the Storm Warden of the Deep\n\n\u00a78More updates to come.");
+			t.add("modmenu.descriptionTranslation.lostchapters", "New places for Minecraft, built like real updates. Every update brings its own place with blocks, animals, food and secrets.\n\n\u00a72\u2766 \u00a7fThe Bog\n\u00a7a\u2714 \u00a7fWisp Mire with amber pools and Rootwood\u00a77, two new biomes\n\u00a76\u2726 \u00a7fWisps, cranes and beavers\u00a77, and the Bog Warden\n\u00a7e\u2668 \u00a7fAlder wood, peat and amber\u00a77, cranberries and bog dishes\n\u00a7b\u2604 \u00a7fBarrows and a forgotten bog monastery\n\n\u00a73\u2693 \u00a7fThe Coast\n\u00a7a\u2714 \u00a7fSalt marsh, tidal flats and chalk cliffs\u00a77, with real tides\n\u00a76\u2726 \u00a7fSeals, gulls and crabs\u00a77, and the Storm Warden of the Deep\n\n\u00a78More updates to come.");
 			t.add("lostchapters.update.message", "v%s on Modrinth and CurseForge");
 			t.add("lostchapters.update.message.curseforge", "v%s on CurseForge and Modrinth");
 			t.add(ALDER_LOG, "Alder Log");
@@ -255,7 +255,7 @@ public final class LangGen {
 			t.add("advancements.lostchapters.wisp_catcher.title", "Light in a Bottle");
 			t.add("advancements.lostchapters.wisp_catcher.description", "Catch a wisp with an empty bottle");
 			t.add("advancements.lostchapters.all_moors.title", "Bog Expert");
-			t.add("advancements.lostchapters.all_moors.description", "Visit the Wisp Mire, the Rootwood and the Amber Lake");
+			t.add("advancements.lostchapters.all_moors.description", "Visit the Wisp Mire and the Rootwood");
 			t.add("advancements.lostchapters.barrow.title", "Here Lies …");
 			t.add("advancements.lostchapters.barrow.description", "Enter a barrow");
 			t.add("advancements.lostchapters.grave_robber.title", "Grave Robber");

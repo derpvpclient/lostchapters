@@ -27,20 +27,6 @@
           }
         }
       }
-    },
-    "bog_lake": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "minecraft:location": {
-              "biomes": "lostchapters:bog_lake"
-            }
-          }
-        }
-      }
     }
   },
   "display": {
@@ -61,9 +47,6 @@
     ],
     [
       "alder_carr"
-    ],
-    [
-      "bog_lake"
     ]
   ],
   "parent": "lostchapters:moor/root",
