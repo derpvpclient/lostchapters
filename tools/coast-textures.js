@@ -254,4 +254,36 @@ entity('lantern_man', 64, 64, [
 // Leuchtschichten: Laternenglas, und für die Zeit ohne Laterne zwei glühende Augen.
 entity('lantern_man_lantern', 64, 64, [[16, 16, 4, 5, 4, (f, x, y, fw, fh) => f !== 'top' && f !== 'bottom' && x > 0 && x < fw - 1 && y > 0 && y < fh - 1 ? (y === 2 ? '#ffffe8' : '#d8ffb0') : null]]);
 entity('lantern_man_eyes', 64, 64, [[20, 0, 6, 6, 6, (f, x, y) => f === 'front' && y === 2 && (x === 1 || x === 4) ? '#e8fff0' : null]]);
+// ---------- Schritt 7: Der Flutkönig ----------
+draw('item/storm_horn.png', sprite('horn'));
+egg('flood_king_spawn_egg', ['#123a5a', '#3f86b4'], ['#e8f6ff', '#9fd6f0']);
+// Wasser: tiefes Blaugrün, nach oben heller, mit Schaumkämmen. Treibholz: silbergrau mit dunklen Rissen.
+const sea = ramp(['#0d2c44', '#1d5a7e', '#3a8db4', '#7cc4dc']);
+const water = (f, x, y, fw, fh, n) => {
+  if ((x * 3 + y * 7) % 11 === 0 && n > 0.45) return '#e9f7fb';
+  return toHex(sea(f === 'top' ? 0.85 : Math.max(0, 0.75 - y / (fh + 2) * 0.6) + (n - 0.5) * 0.25));
+};
+const driftKing = (f, x, y, fw, fh, n) => shade((x + y * 2) % 5 === 0 ? '#5d5a52' : '#a29d90', n, 0.25);
+entity('flood_king', 128, 64, [
+  [0, 0, 12, 14, 8, water],
+  [40, 0, 8, 8, 8, (f, x, y, fw, fh, n) => f === 'front' && y >= 2 && y <= 6 && x >= 1 && x <= 6 ? (y === 3 && (x === 2 || x === 5) ? '#f2fbff' : y === 5 && x >= 2 && x <= 5 ? '#061826' : '#0d2c44') : water(f, x, y, fw, fh, n)],
+  [72, 0, 2, 5, 2, driftKing],
+  [80, 0, 14, 10, 0, (f, x, y, fw, fh, n) => { const crest = Math.round(2 + Math.sin(x * 0.9) * 1.5); return y < crest ? null : y <= crest + 1 ? '#f2fbff' : water(f, x, y, fw, fh, n); }],
+  [0, 22, 5, 18, 5, (f, x, y, fw, fh, n) => y >= fh - 3 ? (f === 'bottom' || (x + y) % 2 ? '#e9f7fb' : '#7cc4dc') : water(f, x, y, fw, fh, n)],
+  [20, 22, 5, 10, 5, (f, x, y, fw, fh, n) => y >= fh - 2 || f === 'bottom' ? '#dff2f8' : water(f, x, y, fw, fh, n)],
+  [40, 22, 14, 3, 3, driftKing],
+  [80, 12, 2, 2, 6, driftKing],
+  [98, 12, 6, 1, 2, (f, x, y, fw, fh, n) => shade('#c9a04a', n, 0.3)],
+  [80, 20, 1, 6, 20, (f, x, y, fw, fh, n) => (f === 'top' || f === 'bottom') ? '#e9f7fb' : y === 0 || y === fh - 1 ? '#e9f7fb' : shade((x + y) % 4 === 0 ? '#7fe0d0' : '#3fb8b0', n, 0.2)]]);
+// Gezeitenklinge: breite Meerglas-Klinge mit Schaumkante, Messingparier, Treibholzgriff (diagonal wie Vanilla-Schwerter).
+draw('item/tide_blade.png', (x, y) => {
+  const a = x + y - 15, t = x - y;
+  if (t <= -13 && t >= -15 && Math.abs(a) <= 1) return t === -15 || Math.abs(a) === 1 ? '#8a6a2a' : '#c9a04a';
+  if (t >= -12 && t <= -8 && a === 0) return t % 2 ? '#4a4238' : '#7a7062';
+  if (t >= -7 && t <= -6 && Math.abs(a) <= 2) return Math.abs(a) === 2 ? '#8a6a2a' : '#c9a04a';
+  if (t >= -5 && t <= 11 && Math.abs(a) <= 1) return a === -1 ? '#e9f7fb' : a === 0 ? (t % 5 === 0 ? '#bff4ea' : '#7fe0d0') : '#2f9c98';
+  if (t >= 12 && t <= 13 && a === 0) return '#e9f7fb';
+  return null;
+});
+entity('flood_king_eyes', 128, 64, [[40, 0, 8, 8, 8, (f, x, y) => f === 'front' && y === 3 && (x === 2 || x === 5) ? '#f2fbff' : null]]);
 console.log('Küsten-Texturen geschrieben.');

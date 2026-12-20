@@ -272,3 +272,32 @@ for (const s of COAST_STRUCTURES) {
   write(NS, 'worldgen/structure_set/' + s.name, { structures: [{ structure: id(s.name), weight: 1 }],
     placement: { type: 'minecraft:random_spread', spacing: s.spacing, separation: s.separation, salt: s.salt } });
 }
+
+// ---------- Rungholt und der Flutkönig ----------
+coastChest('rungholt', [
+  lootPool(uni(3, 6), [lootItem('minecraft:gold_ingot', 12, 1, 4), lootItem('minecraft:gold_nugget', 15, 4, 12), lootItem('minecraft:emerald', 12, 2, 5),
+    lootItem('salt', 12, 3, 8), lootItem('minecraft:nautilus_shell', 6, 1, 2), lootItem('minecraft:prismarine_shard', 10, 2, 6),
+    lootItem('minecraft:bell', 2, 1, 1), lootItem('minecraft:compass', 4, 1, 1), lootItem('minecraft:map', 4, 1, 1)]),
+  lootPool(1, [lootItem('minecraft:heart_of_the_sea', 1, 1, 1), lootItem('minecraft:golden_apple', 3, 1, 1), lootItem('minecraft:book', 5, 1, 1, enchanted),
+    lootItem('minecraft:diamond', 3, 1, 2), { type: 'minecraft:empty', weight: 4 }]),
+]);
+write(NS, 'loot_table/archaeology/rungholt', { type: 'minecraft:archaeology', random_sequence: id('archaeology/rungholt'), pools: [lootPool(1, [
+  lootItem('minecraft:gold_nugget', 6), lootItem('minecraft:emerald', 3), lootItem('seashell', 5), lootItem('minecraft:brick', 5),
+  lootItem('minecraft:bowl', 3), lootItem('minecraft:prismarine_shard', 3), lootItem('minecraft:heart_of_the_sea', 1), lootItem('minecraft:music_disc_13', 1)])] });
+mobLoot('flood_king', [
+  lootPool(1, [lootItem('storm_horn', 1)]),
+  lootPool(1, [lootItem('tide_blade', 1)]),
+  lootPool(1, [lootItem('driftwood_log', 1, 4, 8)]),
+  lootPool(1, [lootItem('minecraft:nautilus_shell', 1, 1, 3)]),
+  lootPool(1, [lootItem('minecraft:heart_of_the_sea', 1, 1, 1)]),
+]);
+write(NS, 'tags/worldgen/biome/has_structure/rungholt', { values: [id('tidal_flats')] });
+write(NS, 'worldgen/template_pool/rungholt', { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+  element_type: 'minecraft:single_pool_element', location: id('rungholt'), processors: { processors: [] }, projection: 'rigid' } }] });
+// Rungholt liegt im Schlick versunken: gemessen vom Meeresboden, nicht von der Wasseroberfläche.
+write(NS, 'worldgen/structure/rungholt', {
+  type: 'minecraft:jigsaw', biomes: '#' + id('has_structure/rungholt'), max_distance_from_center: 80,
+  project_start_to_heightmap: 'OCEAN_FLOOR_WG', size: 1, spawn_overrides: {}, start_height: { absolute: -6 },
+  start_pool: id('rungholt'), step: 'surface_structures', terrain_adaptation: 'none', use_expansion_hack: false });
+write(NS, 'worldgen/structure_set/rungholt', { structures: [{ structure: id('rungholt'), weight: 1 }],
+  placement: { type: 'minecraft:random_spread', spacing: 36, separation: 12, salt: 62837205 } });

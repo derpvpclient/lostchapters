@@ -3,6 +3,7 @@ package de.derpvpclient.lostchapters.client.coast;
 import com.mojang.blaze3d.vertex.PoseStack;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.coast.CoastEntities;
+import de.derpvpclient.lostchapters.coast.entity.FloodKing;
 import de.derpvpclient.lostchapters.coast.entity.BrentGoose;
 import de.derpvpclient.lostchapters.coast.entity.CoastBird;
 import de.derpvpclient.lostchapters.coast.entity.Gull;
@@ -28,6 +29,7 @@ public final class CoastClient {
 	public static final ModelLayerLocation OYSTERCATCHER = layer("oystercatcher");
 	public static final ModelLayerLocation BRENT_GOOSE = layer("brent_goose");
 	public static final ModelLayerLocation GULL = layer("gull");
+	public static final ModelLayerLocation FLOOD_KING = layer("flood_king");
 	public static final ModelLayerLocation HERMIT_CRAB = layer("hermit_crab");
 	public static final ModelLayerLocation LANTERN_MAN = layer("lantern_man");
 
@@ -40,6 +42,8 @@ public final class CoastClient {
 		ModelLayerRegistry.registerModelLayer(OYSTERCATCHER, OystercatcherModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(BRENT_GOOSE, BrentGooseModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(GULL, GullModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(FLOOD_KING, FloodKingModel::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.FLOOD_KING, FloodKingRenderer::new);
 		ModelLayerRegistry.registerModelLayer(HERMIT_CRAB, HermitCrabModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(LANTERN_MAN, LanternManModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAL, SealRenderer::new);
@@ -189,6 +193,43 @@ public final class CoastClient {
 		@Override
 		protected int getBlockLightLevel(LanternMan entity, net.minecraft.core.BlockPos pos) {
 			return entity.isLit() ? 15 : super.getBlockLightLevel(entity, pos);
+		}
+	}
+	/** Der Flutkönig: doppelt so groß wie sein Modell, mit leuchtenden Gischt-Augen. */
+	static class FloodKingRenderer extends MobRenderer<FloodKing, FloodKingModel.State, FloodKingModel> {
+		private static final Identifier TEXTURE = Ids.of("textures/entity/flood_king.png");
+		private static final net.minecraft.client.renderer.rendertype.RenderType EYES =
+			net.minecraft.client.renderer.rendertype.RenderTypes.eyes(Ids.of("textures/entity/flood_king_eyes.png"));
+
+		FloodKingRenderer(EntityRendererProvider.Context context) {
+			super(context, new FloodKingModel(context.bakeLayer(FLOOD_KING)), 1.4F);
+			this.addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this) {
+				@Override
+				public net.minecraft.client.renderer.rendertype.RenderType renderType() {
+					return EYES;
+				}
+			});
+		}
+
+		@Override
+		public Identifier getTextureLocation(FloodKingModel.State state) {
+			return TEXTURE;
+		}
+
+		@Override
+		public FloodKingModel.State createRenderState() {
+			return new FloodKingModel.State();
+		}
+
+		@Override
+		public void extractRenderState(FloodKing entity, FloodKingModel.State state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.slam = entity.slamTicks > 0 ? entity.slamTicks - partialTicks : 0;
+		}
+
+		@Override
+		protected void scale(FloodKingModel.State state, PoseStack poseStack) {
+			poseStack.scale(2.0F, 2.0F, 2.0F);
 		}
 	}
 }

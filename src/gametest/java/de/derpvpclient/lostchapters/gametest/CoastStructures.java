@@ -371,6 +371,122 @@ final class CoastStructures {
 		b.save("smugglers_cave");
 	}
 
+	// ---------- Rungholt ----------
+
+	/** 31 x 14 x 31. Wattboden bei y=5 (reicht 6 Blöcke tief). Versunkene Stadt: Rathaus mit Sturmglocke, Hausreste, Kirchturmstumpf. */
+	static void rungholt(MinecraftServer server, BlockPos origin) {
+		CoastStructures b = new CoastStructures(server, origin, new Vec3i(31, 14, 31), 25);
+		String ruin = "bricks*4 lostchapters:chalk_bricks*3 mud_bricks*2 lostchapters:chalk";
+		String gravel = "suspicious_gravel{LootTable:\"lostchapters:archaeology/rungholt\"}";
+		// Rathaus: tief im Schlick versunken, das Dach längst fort.
+		b.fill(8, 0, 8, 22, 1, 22, "lostchapters:chalk");
+		b.mix(8, 2, 8, 22, 2, 22, "lostchapters:chalk_bricks*4 bricks*3 lostchapters:tidal_mud*3 lostchapters:shell_grit");
+		for (int x = 8; x <= 22; x++) {
+			for (int z = 8; z <= 22; z++) {
+				boolean wall = x == 8 || x == 22 || z == 8 || z == 22;
+				if (wall) {
+					int top = 5 + b.random.nextInt(5);
+					if ((x + z) % 7 == 0) top = 5;
+					b.mix(x, 3, z, x, top, z, ruin);
+				} else {
+					b.fill(x, 3, z, x, 13, z, "air");
+				}
+			}
+		}
+		for (int[] p : new int[][] {{10, 12}, {19, 14}, {12, 19}, {18, 10}, {16, 20}}) b.set(p[0], 2, p[1], gravel);
+		for (int[] c : new int[][] {{11, 11}, {19, 11}, {11, 19}, {19, 19}}) b.mix(c[0], 3, c[1], c[0], 4 + b.random.nextInt(5), c[1], "lostchapters:chalk_bricks*3 lostchapters:chalk");
+		// Eingang von Süden: Stufen hinab.
+		b.fill(14, 3, 22, 16, 6, 22, "air");
+		for (int i = 0; i < 3; i++) b.fill(14, 4 - i, 25 - i, 16, 4 - i, 25 - i, "lostchapters:chalk_brick_stairs[facing=south]");
+		b.fill(14, 5, 23, 16, 9, 25, "air");
+		// Die Sturmglocke.
+		b.set(15, 3, 10, "lostchapters:chiseled_chalk_bricks");
+		b.set(15, 4, 10, "bell[attachment=floor,facing=south]");
+		b.set(13, 3, 10, "lostchapters:chalk_brick_wall");
+		b.set(17, 3, 10, "lostchapters:chalk_brick_wall");
+		b.set(13, 4, 10, "lostchapters:ghost_lantern");
+		b.set(17, 4, 10, "lostchapters:ghost_lantern");
+		b.set(21, 3, 21, chest("north", "rungholt"));
+		// Hausreste, Kirchturmstumpf und Schätze im Schlick.
+		for (int[] h : new int[][] {{1, 1}, {23, 2}, {1, 23}}) {
+			int x0 = h[0], z0 = h[1];
+			b.mix(x0, 4, z0, x0 + 5, 4, z0 + 5, "lostchapters:tidal_mud*3 bricks lostchapters:shell_grit");
+			for (int x = x0; x <= x0 + 5; x++) for (int z = z0; z <= z0 + 5; z++)
+				if ((x == x0 || x == x0 + 5 || z == z0 || z == z0 + 5) && b.chance(0.7)) b.mix(x, 5, z, x, 5 + b.random.nextInt(3), z, ruin);
+			b.set(x0 + 2, 4, z0 + 3, gravel);
+		}
+		b.set(3, 4, 3, chest("south", "rungholt"));
+		b.mix(24, 4, 24, 28, 4, 28, "lostchapters:chalk_bricks");
+		for (int x = 24; x <= 28; x++) for (int z = 24; z <= 28; z++)
+			if (x == 24 || x == 28 || z == 24 || z == 28) b.mix(x, 5, z, x, 8 + b.random.nextInt(5), z, "lostchapters:chalk_bricks*4 lostchapters:chalk");
+		b.fill(25, 5, 25, 27, 13, 27, "air");
+		b.set(26, 4, 26, gravel);
+		b.save("rungholt");
+	}
+
+	/** Testet den Boss: baut eine Kreide-Arena in den Himmel und zeigt den Flutkönig. */
+	static void floodKing(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			int y = 200;
+			world.getServer().runOnServer(server -> {
+				for (String c : new String[] {"time set 6000", "weather clear", "gamerule doMobSpawning false", "gamerule doDaylightCycle false",
+					"gamemode spectator @a", "forceload add -16 -16 32 32"}) run(server, c);
+				run(server, "fill -12 " + (y - 1) + " -12 24 " + (y - 1) + " 24 lostchapters:tidal_mud");
+				run(server, "fill -12 " + y + " -12 24 " + (y + 12) + " 24 air");
+				run(server, "summon lostchapters:flood_king 6.5 " + y + " 6.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:lantern_man 1.5 " + y + " 3.5 {NoAI:1b,PersistenceRequired:1b,Lit:0b,Rotation:[200f,0f]}");
+				run(server, "summon item_frame 6 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:storm_horn\",count:1}}");
+				run(server, "summon item_frame 7 " + (y + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:tide_blade\",count:1}}");
+			});
+			context.waitTicks(60);
+			world.getServer().runOnServer(server -> run(server, "tp @a 6.5 " + (y + 3) + " -6 0 8"));
+			context.waitTicks(30);
+			context.takeScreenshot("floodking-1-front");
+			world.getServer().runOnServer(server -> run(server, "tp @a 16 " + (y + 2) + " 0 45 0"));
+			context.waitTicks(30);
+			context.takeScreenshot("floodking-2-side");
+			world.getServer().runOnServer(server -> {
+				run(server, "time set 18000");
+				run(server, "tp @a 6.5 " + (y + 3) + " -6 0 8");
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("floodking-3-night");
+			// Phasen prüfen: ein zweiter Flutkönig mit KI wird zweimal verwundet, dann wird gezählt.
+			world.getServer().runOnServer(server -> {
+				run(server, "kill @e[type=!player]");
+				run(server, "difficulty normal");
+				run(server, "fill -10 " + y + " -10 22 " + y + " -10 lostchapters:chalk_bricks");
+				run(server, "summon lostchapters:flood_king 6.5 " + y + " 6.5 {PersistenceRequired:1b,Tags:[\"test_king\"]}");
+			});
+			context.waitTicks(20);
+			world.getServer().runOnServer(server -> run(server, "damage @e[tag=test_king,limit=1] 120 minecraft:generic"));
+			context.waitTicks(20);
+			world.getServer().runOnServer(server -> run(server, "damage @e[tag=test_king,limit=1] 110 minecraft:generic"));
+			context.waitTicks(220);
+			String counts = world.getServer().computeOnServer(server -> {
+				var level = server.overworld();
+				int water = 0;
+				for (BlockPos p : BlockPos.betweenClosed(-6, y, -6, 19, y + 4, 19)) if (level.getBlockState(p).is(Blocks.WATER)) water++;
+				int men = level.getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.LanternMan.class, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 30, y + 10, 30)).size();
+				return "Laternenmänner gerufen: " + men + "\nWasserblöcke nach der Flut: " + water + "\n";
+			});
+			context.takeScreenshot("floodking-4-flood");
+			world.getServer().runOnServer(server -> run(server, "kill @e[tag=test_king]"));
+			context.waitTicks(200);
+			String after = world.getServer().computeOnServer(server -> {
+				int water = 0;
+				for (BlockPos p : BlockPos.betweenClosed(-6, y, -6, 19, y + 4, 19)) if (server.overworld().getFluidState(p).isSource()) water++;
+				return "Wasserquellen 10 s nach seinem Tod: " + water + "\n";
+			});
+			try {
+				Files.writeString(FabricLoader.getInstance().getGameDir().resolve("floodking-result.txt"), counts + after);
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		}
+	}
+
 	// ---------- Spieltests ----------
 
 	/** Baut alle Küsten-Bauwerke und speichert die Vorlagen. */
@@ -387,6 +503,7 @@ final class CoastStructures {
 				fisherHut(server, new BlockPos(30, -40, 0));
 				warft(server, new BlockPos(50, -40, 0));
 				smugglersCave(server, new BlockPos(90, -40, 0));
+				rungholt(server, new BlockPos(110, -40, 0));
 			});
 			context.waitTicks(20);
 		}
@@ -400,13 +517,13 @@ final class CoastStructures {
 			world.getServer().runOnServer(server -> {
 				for (String c : new String[] {"time set 6000", "gamerule doDaylightCycle false", "weather clear", "gamemode spectator @a"}) run(server, c);
 			});
-			for (String name : new String[] {"lighthouse", "fisher_hut", "warft", "smugglers_cave"}) {
+			for (String name : new String[] {"rungholt", "lighthouse", "fisher_hut", "warft", "smugglers_cave"}) {
 				var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE,
 					net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", name));
 				BoundingBox box = world.getServer().computeOnServer(server -> {
 					var level = server.overworld();
 					var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getOrThrow(key);
-					BlockPos found = level.findNearestMapStructure(net.minecraft.core.HolderSet.direct(holder), BlockPos.ZERO, 300, false);
+					BlockPos found = level.findNearestMapStructure(net.minecraft.core.HolderSet.direct(holder), BlockPos.ZERO, name.equals("rungholt") ? 600 : 300, false);
 					if (found == null) return null;
 					var start = level.structureManager().getStartForStructure(holder.value(), level.getChunk(found));
 					return start == null || start.getPieces().isEmpty() ? null : start.getPieces().get(0).getBoundingBox();
@@ -420,6 +537,14 @@ final class CoastStructures {
 				world.getServer().runOnServer(server -> run(server, "tp @a " + (box.minX() - 10) + " " + (box.maxY() + 6) + " " + (box.minZ() - 10) + " -45 30"));
 				context.waitTicks(60);
 				context.takeScreenshot("coastplace-" + name + "-2");
+				if (name.equals("rungholt")) {
+					world.getServer().runOnServer(server -> {
+						BlockPos p = findBlock(server, box, "bell");
+						if (p != null) run(server, "tp @a " + (p.getX() + 0.5) + " " + (p.getY() + 3) + " " + (p.getZ() + 11.5) + " 180 15");
+					});
+					context.waitTicks(40);
+					context.takeScreenshot("coastplace-rungholt-hall");
+				}
 				if (name.equals("smugglers_cave") || name.equals("lighthouse")) {
 					world.getServer().runOnServer(server -> {
 						BlockPos p = findBlock(server, box, name.equals("lighthouse") ? "sea_lantern" : "candle");

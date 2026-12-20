@@ -29,16 +29,28 @@ public final class CoastTides {
 	/** Jede Sekunde wird jede vierte Reihe um den Spieler bearbeitet, nach vier Sekunden ist alles gleichmäßig. */
 	private static final int PASSES = 4;
 
+	/** Bis zu dieser Spielzeit ist die Gezeit durch das Sturmhorn gekippt (um einen halben Zyklus verschoben). */
+	private static long flippedUntil;
+
+	/** Kippt die Gezeit für eine Weile: aus Flut wird Ebbe, aus Ebbe Flut. */
+	public static void flip(net.minecraft.server.level.ServerLevel level, int ticks) {
+		flippedUntil = level.getGameTime() + ticks;
+	}
+
+	private static long tideTime(Level level) {
+		return level.getOverworldClockTime() + (level.getGameTime() < flippedUntil ? CYCLE / 2 : 0);
+	}
+
 	/** 0 = Flut, MAX_DROP = tiefste Ebbe. */
 	public static int drop(Level level) {
-		double phase = (level.getOverworldClockTime() % CYCLE) / (double) CYCLE;
+		double phase = (tideTime(level) % CYCLE) / (double) CYCLE;
 		double low = (1 - Math.cos(phase * Math.PI * 2)) / 2;
 		return Mth.floor(low * (MAX_DROP + 0.999));
 	}
 
 	/** Steigt das Wasser gerade? */
 	public static boolean rising(Level level) {
-		return level.getOverworldClockTime() % CYCLE >= CYCLE / 2;
+		return tideTime(level) % CYCLE >= CYCLE / 2;
 	}
 
 	private static Boolean lastRising;
