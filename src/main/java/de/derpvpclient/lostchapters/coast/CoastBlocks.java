@@ -177,6 +177,11 @@ public final class CoastBlocks {
 	}
 
 	// --- Registrierung ---
+	/** Geisterlaterne: Beute vom Laternenmann. Leuchtet kalt und blass, wie eine Laterne. */
+	public static final Block GHOST_LANTERN = register("ghost_lantern", net.minecraft.world.level.block.LanternBlock::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(BlockSoundSets.LANTERN)
+			.lightLevel(s -> 12).noOcclusion().pushReaction(PushReaction.POPPED));
+
 	static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
 		return register(name, factory, props, UnaryOperator.identity());
 	}

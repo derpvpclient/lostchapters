@@ -31,6 +31,15 @@
               "weight": 4
             },
             {
+              "type": "lostchapters:gull",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 3
+              },
+              "weight": 4
+            },
+            {
               "type": "minecraft:sheep",
               "count": {
                 "type": "minecraft:uniform",
@@ -98,6 +107,15 @@
               "type": "minecraft:witch",
               "count": 1,
               "weight": 5
+            },
+            {
+              "type": "lostchapters:lantern_man",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 10
             }
           ],
           "underground_water_creature": [

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gull_feather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:gull_feather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:feather_from_gull_feather"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gull_feather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:feather_from_gull_feather"
+    ]
+  }
+}

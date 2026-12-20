@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "lostchapters:block/ghost_lantern"
+    },
+    "hanging=true": {
+      "model": "lostchapters:block/ghost_lantern_hanging"
+    }
+  }
+}

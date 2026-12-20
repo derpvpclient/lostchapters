@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:gull_feather"
+  ],
+  "result": {
+    "id": "minecraft:feather"
+  }
+}

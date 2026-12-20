@@ -29,6 +29,24 @@
                 "max_inclusive": 4
               },
               "weight": 12
+            },
+            {
+              "type": "lostchapters:hermit_crab",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 10
+            },
+            {
+              "type": "lostchapters:gull",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 6
             }
           ],
           "monster": [
@@ -75,6 +93,15 @@
               "type": "minecraft:witch",
               "count": 1,
               "weight": 5
+            },
+            {
+              "type": "lostchapters:lantern_man",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 15
             }
           ],
           "underground_water_creature": [

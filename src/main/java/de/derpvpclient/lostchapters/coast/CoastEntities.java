@@ -2,6 +2,9 @@ package de.derpvpclient.lostchapters.coast;
 
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.coast.entity.BrentGoose;
+import de.derpvpclient.lostchapters.coast.entity.Gull;
+import de.derpvpclient.lostchapters.coast.entity.HermitCrab;
+import de.derpvpclient.lostchapters.coast.entity.LanternMan;
 import de.derpvpclient.lostchapters.coast.entity.Oystercatcher;
 import de.derpvpclient.lostchapters.coast.entity.Seal;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -33,6 +36,13 @@ public final class CoastEntities {
 	public static final EntityType<BrentGoose> BRENT_GOOSE = register("brent_goose",
 		EntityType.Builder.of(BrentGoose::new, MobCategory.CREATURE).sized(0.5F, 0.8F).eyeHeight(0.7F).clientTrackingRange(10));
 
+	public static final EntityType<Gull> GULL = register("gull",
+		EntityType.Builder.of(Gull::new, MobCategory.CREATURE).sized(0.5F, 0.6F).eyeHeight(0.5F).clientTrackingRange(10));
+	public static final EntityType<HermitCrab> HERMIT_CRAB = register("hermit_crab",
+		EntityType.Builder.of(HermitCrab::new, MobCategory.CREATURE).sized(0.5F, 0.45F).eyeHeight(0.3F).clientTrackingRange(8));
+	public static final EntityType<LanternMan> LANTERN_MAN = register("lantern_man",
+		EntityType.Builder.of(LanternMan::new, MobCategory.MONSTER).sized(0.8F, 2.4F).eyeHeight(2.2F).clientTrackingRange(16));
+
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Ids.of(name));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
@@ -50,6 +60,12 @@ public final class CoastEntities {
 		FabricDefaultAttributeRegistry.register(SEAL, Seal.createAttributes());
 		FabricDefaultAttributeRegistry.register(OYSTERCATCHER, Oystercatcher.createAttributes());
 		FabricDefaultAttributeRegistry.register(BRENT_GOOSE, BrentGoose.createAttributes());
+		FabricDefaultAttributeRegistry.register(GULL, Gull.createAttributes());
+		FabricDefaultAttributeRegistry.register(HERMIT_CRAB, HermitCrab.createAttributes());
+		FabricDefaultAttributeRegistry.register(LANTERN_MAN, LanternMan.createAttributes());
+		SpawnPlacements.register(GULL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
+		SpawnPlacements.register(HERMIT_CRAB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
+		SpawnPlacements.register(LANTERN_MAN, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, LanternMan::checkLanternManSpawnRules);
 		SpawnPlacements.register(SEAL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
 		SpawnPlacements.register(OYSTERCATCHER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
 		SpawnPlacements.register(BRENT_GOOSE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);

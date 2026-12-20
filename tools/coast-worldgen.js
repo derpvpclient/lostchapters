@@ -119,6 +119,7 @@ function biome(name, base, o) {
   });
   const spawns = b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category;
   spawns.creature = o.creatures;
+  if (o.monsters) spawns.monster = [...spawns.monster, ...o.monsters];
   b.features[1] = [...b.features[1].filter(f => f !== 'minecraft:lake_lava_surface'), ...OWN_LAKES.filter(f => o.lakes.includes(f))];
   b.features[6] = [...b.features[6].filter(f => !o.dropOres || !o.dropOres.includes(f)), ...OWN_ORES.filter(f => o.ores.includes(f))];
   b.features[9] = [...OWN_VEG.filter(f => o.vegetation.includes(f)), ...b.features[9].filter(f => !o.dropVeg || !o.dropVeg.includes(f))];
@@ -131,19 +132,21 @@ const ownGroup = (type, min, max, weight) => group(id(type), min, max, weight);
 const group = (type, min, max, weight) => ({ type, count: { type: 'minecraft:uniform', min_inclusive: min, max_inclusive: max }, weight });
 // Wattenmeer: weite, graue Schlickebene, silbriges Licht, Tümpel und angespültes Holz.
 biome('tidal_flats', 'beach', { temperature: 0.6, downfall: 0.7, water: '#5e8a8e', waterFog: '#2c4448', grass: '#8ea36c', foliage: '#7a9a5c',
-  sky: '#a9c2d6', fog: '#cdd6da', creatures: [ownGroup('seal', 1, 3, 8), ownGroup('oystercatcher', 2, 4, 12)],
+  sky: '#a9c2d6', fog: '#cdd6da', creatures: [ownGroup('seal', 1, 3, 8), ownGroup('oystercatcher', 2, 4, 12), ownGroup('hermit_crab', 2, 4, 10), ownGroup('gull', 2, 4, 6)],
+  monsters: [ownGroup('lantern_man', 1, 1, 15)],
   lakes: [id('tidal_pools')], ores: [id('disk_shell_grit'), id('ore_salt')], dropOres: ['minecraft:disk_clay'],
   vegetation: [id('fallen_driftwood'), id('patch_samphire')] });
 // Salzwiese: sattgrün mit lila Strandflieder, rosa Tamarisken und kleinen Prielen.
 biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#4f8a8a', waterFog: '#1f3d3d', grass: '#6fae5a', foliage: '#6a9e54',
   sky: '#8fbce6', fog: '#c6dde6',
-  creatures: [ownGroup('brent_goose', 3, 6, 12), ownGroup('oystercatcher', 2, 3, 4), group('minecraft:sheep', 2, 4, 10), group('minecraft:rabbit', 2, 3, 4)],
+  monsters: [ownGroup('lantern_man', 1, 1, 10)],
+  creatures: [ownGroup('brent_goose', 3, 6, 12), ownGroup('oystercatcher', 2, 3, 4), ownGroup('gull', 2, 3, 4), group('minecraft:sheep', 2, 4, 10), group('minecraft:rabbit', 2, 3, 4)],
   lakes: [id('marsh_creeks')], ores: [id('ore_salt')],
   vegetation: [id('trees_tamarisk'), id('patch_sea_lavender'), id('patch_samphire_sparse')],
   dropVeg: ['minecraft:trees_plains', 'minecraft:patch_pumpkin', 'minecraft:flower_plains'] });
 // Kreideklippen: strahlend weiße Steilküste mit Grasdecke und Feuersteinbändern.
 biome('chalk_cliffs', 'stony_shore', { temperature: 0.55, downfall: 0.6, water: '#3d8ab0', waterFog: '#123a50', grass: '#86b45e', foliage: '#6f9e4c',
-  sky: '#86b8f0', fog: '#d8e6f0', creatures: [group('minecraft:sheep', 2, 3, 6)],
+  sky: '#86b8f0', fog: '#d8e6f0', creatures: [group('minecraft:sheep', 2, 3, 6), ownGroup('gull', 3, 5, 14)],
   lakes: [], ores: [id('ore_salt'), id('ore_flint_nodule')],
   vegetation: [id('patch_beach_grass'), id('patch_sea_lavender_sparse')], dropVeg: ['minecraft:patch_grass_badlands'] });
 
@@ -166,6 +169,12 @@ const mobLoot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type
 mobLoot('seal', [drop(id('raw_herring'), 1, 3, true)]);
 mobLoot('brent_goose', [drop(id('raw_goose'), 1, 1, true), drop(id('goose_down'), 0, 2)]);
 mobLoot('oystercatcher', [drop(id('raw_wader'), 1, 1, true), drop('minecraft:feather', 0, 2)]);
+mobLoot('gull', [drop(id('gull_feather'), 0, 2)]);
+mobLoot('hermit_crab', [drop(id('raw_crab'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.3 }], entries: [{ type: 'minecraft:item', name: id('seashell') }] }]);
+// Laternenmann: Tang immer, seine Geisterlaterne nur selten (öfter mit Plünderung).
+mobLoot('lantern_man', [drop('minecraft:kelp', 2, 5), { rolls: 1, conditions: [{ type: 'minecraft:killed_by_player' },
+  { type: 'minecraft:random_chance_with_enchanted_bonus', enchantment: 'minecraft:looting', unenchanted_chance: 0.15, enchanted_chance: { type: 'minecraft:linear', base: 0.2, per_level_above_first: 0.05 } }],
+  entries: [{ type: 'minecraft:item', name: id('ghost_lantern') }] }]);
 // Treibgut, das der Seehund nach dem Füttern aus dem Meer holt.
 const gift = (name, weight, min, max) => ({ type: 'minecraft:item', name, weight,
   ...(max ? { modifier: [{ type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }] } : {}) });
@@ -174,6 +183,8 @@ write(NS, 'loot_table/gameplay/seal_gift', { type: 'minecraft:gift', random_sequ
   gift('minecraft:nautilus_shell', 4), gift('minecraft:compass', 2), gift('minecraft:name_tag', 1)] }] });
 write(NS, 'tags/item/seal_food', { values: [id('raw_herring'), 'minecraft:cod', 'minecraft:salmon'] });
 write(NS, 'tags/item/goose_food', { values: [id('samphire'), 'minecraft:wheat_seeds', 'minecraft:short_grass'] });
+write(NS, 'tags/item/gull_food', { values: [id('raw_herring'), id('cooked_herring'), 'minecraft:cod', 'minecraft:bread'] });
+write(NS, 'tags/item/crab_food', { values: ['minecraft:kelp', id('samphire')] });
 write(NS, 'tags/item/oystercatcher_food', { values: [id('raw_herring'), 'minecraft:cod'] });
 
 // ---------- Oberfläche ----------

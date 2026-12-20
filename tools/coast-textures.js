@@ -203,4 +203,55 @@ entity('oystercatcher', 64, 32, [
   [44, 0, 3, 1, 3, (f, x, y, fw, fh, n) => f === 'bottom' ? '#f4f2ec' : shade('#151515', n, 0.3)],
   [0, 11, 1, 3, 6, (f, x, y, fw, fh, n) => y === 1 && f !== 'top' && f !== 'bottom' ? '#f4f2ec' : shade('#151515', n, 0.3)],
   [14, 11, 1, 5, 1, (f, x, y, fw, fh, n) => shade('#e7959a', n)]]);
+// ---------- Schritt 5: Möwe, Einsiedlerkrebs, Laternenmann ----------
+draw('item/raw_crab.png', sprite('crabmeat'));
+draw('item/cooked_crab.png', cook(sprite('crabmeat')));
+const soupRamp = ramp(['#5a1c0c', '#a8401c', '#e07a3a', '#f4b27a']);
+const bowl = sprite('bowl');
+draw('item/crab_soup.png', (x, y) => { const c = hex(bowl(x, y)); if (!c) return null; return y < 8 && sat(c) > 0.15 ? toHex(soupRamp(lum(c) * 1.2)) : toHex(c); });
+draw('item/seashell.png', sprite('shell'));
+const feather = sprite('feather');
+draw('item/gull_feather.png', (x, y) => { const c = hex(feather(x, y)); if (!c) return null; return lum(c) > 0.55 ? toHex(c.map(v => Math.round(v * 0.82))) : toHex(c); });
+egg('gull_spawn_egg', ['#8f979e', '#eef0f0'], ['#f2c230', '#3a3a3a']);
+egg('hermit_crab_spawn_egg', ['#a8401c', '#f08a4a'], ['#d8c4a0', '#f4e6c8']);
+egg('lantern_man_spawn_egg', ['#14221f', '#3e5a4c'], ['#c9ffe4', '#fff6a0']);
+// Geisterlaterne: die Vanilla-Laterne in kaltem, blassem Grün.
+recolor('../../../../../../../vanilla/assets/minecraft/textures/block/lantern.png', 'block/ghost_lantern.png', ramp(['#0e1a19', '#26403c', '#4f7d74', '#9fe0c8', '#f0fff8']));
+recolor('../../../../../../../vanilla/assets/minecraft/textures/item/lantern.png', 'item/ghost_lantern.png', ramp(['#0e1a19', '#26403c', '#4f7d74', '#9fe0c8', '#f0fff8']));
+draw('item/samphire.png', sprite('queller'));
+fs.copyFileSync(path.join(__dirname, '..', '..', 'vanilla', 'assets', 'minecraft', 'textures', 'block', 'lantern.png.mcmeta'), path.join(TEX, 'block', 'ghost_lantern.png.mcmeta'));
+// Möwe: silbergrauer Mantel, weißer Kopf und Bauch, gelber Schnabel mit rotem Fleck, schwarze Flügelspitzen.
+const W = '#f3f4f2', GREY = '#a7b0b8';
+entity('gull', 64, 32, [
+  [0, 0, 4, 4, 7, (f, x, y, fw, fh, n) => f === 'top' ? shade(GREY, n) : f === 'bottom' || f === 'back' || f === 'front' ? shade(W, n, 0.06) : y < 2 ? shade(GREY, n) : shade(W, n, 0.06)],
+  [22, 0, 3, 3, 3, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 1 && x === 1 ? '#1a1a1a' : shade(W, n, 0.05)],
+  [34, 0, 1, 1, 2, (f, x, y, fw, fh, n) => f === 'front' || (f !== 'top' && f !== 'bottom' && x === 0 && f === 'right') ? '#d8331f' : '#f2c230'],
+  [44, 0, 3, 1, 3, (f, x, y, fw, fh, n) => shade(W, n, 0.06)],
+  [0, 11, 1, 3, 8, (f, x, y, fw, fh, n) => { const z = f === 'top' || f === 'bottom' ? y : f === 'right' ? fw - 1 - x : x;
+    return z >= 6 ? (z === 7 && y === 1 && f !== 'top' ? '#f3f4f2' : '#1c1c1c') : f === 'bottom' ? shade(W, n) : shade(GREY, n); }],
+  [18, 11, 1, 3, 1, () => '#e5b48a']]);
+// Einsiedlerkrebs: gewundenes Schneckenhaus in Sand und Braun, darunter ein orangeroter Krebs.
+const shellCol = (f, x, y, fw, fh, n) => { const band = (x + y * 2 + (f === 'top' ? 3 : 0)) % 5; return band === 0 ? shade('#7a4a2a', n) : band === 1 ? shade('#b98a5a', n) : shade('#e6d2ae', n, 0.15); };
+const crab = (f, x, y, fw, fh, n) => f === 'bottom' ? shade('#f0b088', n) : shade(n > 0.8 ? '#c8502a' : '#e0643a', n);
+entity('hermit_crab', 64, 32, [
+  [0, 0, 6, 5, 6, shellCol], [24, 0, 3, 3, 3, (f, x, y, fw, fh, n) => shade('#efe2c6', n)],
+  [0, 11, 4, 2, 3, crab],
+  [14, 11, 1, 2, 1, (f, x, y, fw, fh, n) => f === 'top' || y === 0 ? '#101010' : '#e0643a'],
+  [18, 11, 2, 2, 3, (f, x, y, fw, fh, n) => f === 'front' ? '#f2a07a' : crab(f, x, y, fw, fh, n)], [28, 11, 1, 1, 2, crab],
+  [0, 17, 3, 1, 1, (f, x, y, fw, fh, n) => x % 2 ? '#f0a070' : '#d0582e']]);
+// Laternenmann: Treibholz-Gestell, triefend von Tang, darüber eine schwarze Kapuze mit leerem Gesicht.
+const drift = (n) => shade(n > 0.7 ? '#4a4238' : '#6a6052', n, 0.25);
+const kelp = (x, y, n) => shade((x * 7 + Math.floor(y / 3)) % 3 === 0 ? '#2e4a1e' : '#3f6326', n, 0.3);
+const wet = (f, x, y, fw, fh, n) => (x * 5 + 3) % 4 < (y > fh * 0.4 ? 2 : 1) ? kelp(x, y, n) : drift(n);
+entity('lantern_man', 64, 64, [
+  [0, 0, 6, 12, 4, wet],
+  [20, 0, 6, 6, 6, (f, x, y, fw, fh, n) => f === 'front' ? (y >= 1 && y <= 4 && x >= 1 && x <= 4 ? (y === 2 && (x === 1 || x === 4) ? '#2a2a26' : '#060606') : kelp(x, y, n)) : kelp(x, y, n)],
+  [44, 0, 6, 6, 1, (f, x, y, fw, fh, n) => (x * 3 + 1) % 4 === 0 || y < 6 - ((x * 5) % 4) ? kelp(x, y, n) : null],
+  [0, 16, 2, 16, 2, wet], [8, 16, 2, 13, 2, wet],
+  [16, 16, 4, 5, 4, (f, x, y, fw, fh, n) => f === 'top' || f === 'bottom' || x === 0 || x === fw - 1 || y === 0 || y === fh - 1 ? shade('#2c2f2e', n) : '#cfe8a0'],
+  [32, 16, 2, 2, 0, (f, x, y) => y === 0 || x === 0 ? '#2c2f2e' : null],
+  [40, 16, 6, 8, 0, (f, x, y, fw, fh, n) => y < 8 - ((x * 3 + 2) % 5) ? kelp(x, y, n) : null]]);
+// Leuchtschichten: Laternenglas, und für die Zeit ohne Laterne zwei glühende Augen.
+entity('lantern_man_lantern', 64, 64, [[16, 16, 4, 5, 4, (f, x, y, fw, fh) => f !== 'top' && f !== 'bottom' && x > 0 && x < fw - 1 && y > 0 && y < fh - 1 ? (y === 2 ? '#ffffe8' : '#d8ffb0') : null]]);
+entity('lantern_man_eyes', 64, 64, [[20, 0, 6, 6, 6, (f, x, y) => f === 'front' && y === 2 && (x === 1 || x === 4) ? '#e8fff0' : null]]);
 console.log('Küsten-Texturen geschrieben.');

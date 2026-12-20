@@ -32,7 +32,7 @@ public class CoastLootGen extends FabricBlockLootSubProvider {
 		}
 		for (Block b : new Block[] {CoastBlocks.TAMARISK_SAPLING, CoastBlocks.CHALK, CoastBlocks.CHALK_STAIRS, CoastBlocks.CHALK_WALL, CoastBlocks.CHALK_BRICKS,
 			CoastBlocks.CHALK_BRICK_STAIRS, CoastBlocks.CHALK_BRICK_WALL, CoastBlocks.CHISELED_CHALK_BRICKS, CoastBlocks.TIDAL_MUD, CoastBlocks.SHELL_GRIT,
-			CoastBlocks.REED_THATCH, CoastBlocks.REED_THATCH_STAIRS, CoastBlocks.SALT_BLOCK, CoastBlocks.SAMPHIRE, CoastBlocks.SEA_LAVENDER, CoastBlocks.BEACH_GRASS}) {
+			CoastBlocks.REED_THATCH, CoastBlocks.REED_THATCH_STAIRS, CoastBlocks.SALT_BLOCK, CoastBlocks.SAMPHIRE, CoastBlocks.SEA_LAVENDER, CoastBlocks.BEACH_GRASS, CoastBlocks.GHOST_LANTERN}) {
 			dropSelf(b);
 		}
 		for (Block b : new Block[] {CoastBlocks.CHALK_SLAB, CoastBlocks.CHALK_BRICK_SLAB, CoastBlocks.REED_THATCH_SLAB}) add(b, createSlabItemTable(b));

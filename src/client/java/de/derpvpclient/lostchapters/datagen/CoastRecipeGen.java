@@ -46,7 +46,7 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 				nineBlockStorageRecipes(RecipeCategory.MISC, CoastItems.SALT, RecipeCategory.BUILDING_BLOCKS, SALT_BLOCK);
 				oreSmelting(List.of(SALT_ORE, DEEPSLATE_SALT_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, CoastItems.SALT, 0.2f, 200, "salt");
 				for (var pair : new net.minecraft.world.item.Item[][] {{CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING}, {CoastItems.RAW_GOOSE, CoastItems.ROAST_GOOSE},
-					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}}) {
+					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}}) {
 					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
@@ -59,6 +59,13 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 					.requires(Items.BOWL).unlockedBy("has_salted_herring", has(CoastItems.SALTED_HERRING)).save(output);
 				shapeless(RecipeCategory.FOOD, CoastItems.FESTIVE_GOOSE).requires(CoastItems.ROAST_GOOSE).requires(de.derpvpclient.lostchapters.ModItems.CRANBERRIES)
 					.requires(Items.BAKED_POTATO).requires(CoastItems.SALT).unlockedBy("has_roast_goose", has(CoastItems.ROAST_GOOSE)).save(output);
+				shapeless(RecipeCategory.FOOD, CoastItems.CRAB_SOUP).requires(CoastItems.COOKED_CRAB).requires(CoastItems.COOKED_CRAB).requires(Items.KELP)
+					.requires(Items.BOWL).unlockedBy("has_cooked_crab", has(CoastItems.COOKED_CRAB)).save(output);
+				// Muschelschalen zermahlen: Knochenmehl. Möwenfedern sind Federn.
+				shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3).requires(CoastItems.SEASHELL).unlockedBy("has_seashell", has(CoastItems.SEASHELL))
+					.save(this.output, "lostchapters:bone_meal_from_seashell");
+				shapeless(RecipeCategory.MISC, Items.FEATHER).requires(CoastItems.GULL_FEATHER).unlockedBy("has_gull_feather", has(CoastItems.GULL_FEATHER))
+					.save(this.output, "lostchapters:feather_from_gull_feather");
 				shapeless(RecipeCategory.MISC, Items.DYE.purple()).requires(SEA_LAVENDER).group("purple_dye")
 					.unlockedBy("has_sea_lavender", has(SEA_LAVENDER)).save(this.output, "lostchapters:purple_dye_from_sea_lavender");
 			}

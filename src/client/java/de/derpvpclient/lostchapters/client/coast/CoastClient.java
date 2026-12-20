@@ -5,6 +5,9 @@ import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.coast.CoastEntities;
 import de.derpvpclient.lostchapters.coast.entity.BrentGoose;
 import de.derpvpclient.lostchapters.coast.entity.CoastBird;
+import de.derpvpclient.lostchapters.coast.entity.Gull;
+import de.derpvpclient.lostchapters.coast.entity.HermitCrab;
+import de.derpvpclient.lostchapters.coast.entity.LanternMan;
 import de.derpvpclient.lostchapters.coast.entity.Oystercatcher;
 import de.derpvpclient.lostchapters.coast.entity.Seal;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -24,6 +27,9 @@ public final class CoastClient {
 	public static final ModelLayerLocation SEAL = layer("seal");
 	public static final ModelLayerLocation OYSTERCATCHER = layer("oystercatcher");
 	public static final ModelLayerLocation BRENT_GOOSE = layer("brent_goose");
+	public static final ModelLayerLocation GULL = layer("gull");
+	public static final ModelLayerLocation HERMIT_CRAB = layer("hermit_crab");
+	public static final ModelLayerLocation LANTERN_MAN = layer("lantern_man");
 
 	private static ModelLayerLocation layer(String name) {
 		return new ModelLayerLocation(Ids.of(name), "main");
@@ -33,7 +39,14 @@ public final class CoastClient {
 		ModelLayerRegistry.registerModelLayer(SEAL, SealModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(OYSTERCATCHER, OystercatcherModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(BRENT_GOOSE, BrentGooseModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(GULL, GullModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(HERMIT_CRAB, HermitCrabModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(LANTERN_MAN, LanternManModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAL, SealRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.GULL,
+			c -> new BirdRenderer<Gull>(c, new GullModel(c.bakeLayer(GULL)), "gull", 0.25F));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.HERMIT_CRAB, HermitCrabRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.LANTERN_MAN, LanternManRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.OYSTERCATCHER,
 			c -> new BirdRenderer<Oystercatcher>(c, new OystercatcherModel(c.bakeLayer(OYSTERCATCHER)), "oystercatcher", 0.25F));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.BRENT_GOOSE,
@@ -102,4 +115,80 @@ public final class CoastClient {
 		}
 	}
 
+	static class HermitCrabRenderer extends MobRenderer<HermitCrab, HermitCrabModel.State, HermitCrabModel> {
+		private static final Identifier TEXTURE = Ids.of("textures/entity/hermit_crab.png");
+
+		HermitCrabRenderer(EntityRendererProvider.Context context) {
+			super(context, new HermitCrabModel(context.bakeLayer(HERMIT_CRAB)), 0.3F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(HermitCrabModel.State state) {
+			return TEXTURE;
+		}
+
+		@Override
+		public HermitCrabModel.State createRenderState() {
+			return new HermitCrabModel.State();
+		}
+
+		@Override
+		public void extractRenderState(HermitCrab entity, HermitCrabModel.State state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.hiding = entity.hideTicks > 0;
+		}
+
+		@Override
+		protected void scale(HermitCrabModel.State state, PoseStack poseStack) {
+			if (state.isBaby) poseStack.scale(0.5F, 0.5F, 0.5F);
+		}
+	}
+
+	/** Laternenmann: Laterne leuchtet, solange sie brennt; ist sie aus, glühen nur noch seine Augen. */
+	static class LanternManRenderer extends MobRenderer<LanternMan, LanternManModel.State, LanternManModel> {
+		private static final Identifier TEXTURE = Ids.of("textures/entity/lantern_man.png");
+		private static final net.minecraft.client.renderer.rendertype.RenderType LANTERN_GLOW =
+			net.minecraft.client.renderer.rendertype.RenderTypes.eyes(Ids.of("textures/entity/lantern_man_lantern.png"));
+		private static final net.minecraft.client.renderer.rendertype.RenderType EYES_GLOW =
+			net.minecraft.client.renderer.rendertype.RenderTypes.eyes(Ids.of("textures/entity/lantern_man_eyes.png"));
+
+		LanternManRenderer(EntityRendererProvider.Context context) {
+			super(context, new LanternManModel(context.bakeLayer(LANTERN_MAN)), 0.5F);
+			this.addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {
+				@Override
+				public void submit(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector collector, int light, LanternManModel.State state,
+					float yRot, float xRot) {
+					collector.order(1).submitModel(this.getParentModel(), state, poseStack, state.lit ? LANTERN_GLOW : EYES_GLOW, light,
+						net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, state.outlineColor);
+				}
+			});
+		}
+
+		@Override
+		public Identifier getTextureLocation(LanternManModel.State state) {
+			return TEXTURE;
+		}
+
+		@Override
+		public LanternManModel.State createRenderState() {
+			return new LanternManModel.State();
+		}
+
+		@Override
+		public void extractRenderState(LanternMan entity, LanternManModel.State state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.lit = entity.isLit();
+		}
+
+		/** Größer als ein Spieler: über zwei Blöcke hoch. */
+		@Override
+		protected void scale(LanternManModel.State state, PoseStack poseStack) {
+			poseStack.scale(1.25F, 1.25F, 1.25F);
+		}
+
+		@Override
+		protected int getBlockLightLevel(LanternMan entity, net.minecraft.core.BlockPos pos) {
+			return entity.isLit() ? 15 : super.getBlockLightLevel(entity, pos);
+		}
+	}
 }

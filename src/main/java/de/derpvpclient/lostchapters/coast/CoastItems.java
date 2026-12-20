@@ -39,6 +39,15 @@ public final class CoastItems {
 		new Item.Properties().stacksTo(1).food(food(12, 0.67f)).usingConvertsTo(net.minecraft.world.item.Items.BOWL));
 	/** Festtagsgans: wird ganz normal gegessen und ist das stärkste Essen im Spiel. */
 	public static final Item FESTIVE_GOOSE = register("festive_goose", Item::new, new Item.Properties().stacksTo(16).food(food(14, 0.65f)));
+	public static final Item RAW_CRAB = register("raw_crab", Item::new, new Item.Properties().food(food(1, 0.3f)));
+	public static final Item COOKED_CRAB = register("cooked_crab", Item::new, new Item.Properties().food(food(3, 0.6f)));
+	public static final Item CRAB_SOUP = register("crab_soup", Item::new,
+		new Item.Properties().stacksTo(1).food(food(7, 0.6f)).usingConvertsTo(net.minecraft.world.item.Items.BOWL));
+	public static final Item SEASHELL = register("seashell", Item::new, new Item.Properties());
+	public static final Item GULL_FEATHER = register("gull_feather", Item::new, new Item.Properties());
+	public static final Item GULL_SPAWN_EGG = register("gull_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.GULL));
+	public static final Item HERMIT_CRAB_SPAWN_EGG = register("hermit_crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.HERMIT_CRAB));
+	public static final Item LANTERN_MAN_SPAWN_EGG = register("lantern_man_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.LANTERN_MAN));
 	public static final Item SEAL_SPAWN_EGG = register("seal_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAL));
 	public static final Item OYSTERCATCHER_SPAWN_EGG = register("oystercatcher_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.OYSTERCATCHER));
 	public static final Item BRENT_GOOSE_SPAWN_EGG = register("brent_goose_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.BRENT_GOOSE));

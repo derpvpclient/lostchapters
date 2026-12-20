@@ -12,7 +12,7 @@ f7c54ea1db24bd9b7c7962f5dcc2951eb7c428ca data/minecraft/tags/block/ceiling_hangi
 f96b81aec07f91196834370af3eb8bc5bdbab087 data/minecraft/tags/block/logs_that_burn.json
 928b184856767cfd81cadf4af75c8627de232023 data/minecraft/tags/block/mineable/axe.json
 8f94cb518c00498b3f72b462f498e0de1c2e215f data/minecraft/tags/block/mineable/hoe.json
-145ba5bcedbe1aa7b335d05298338e1f562db435 data/minecraft/tags/block/mineable/pickaxe.json
+5a892fd85a6b94a215e5f99a4ddc4956c4e66d08 data/minecraft/tags/block/mineable/pickaxe.json
 58b161cf59cf3f2330ffa0dbe9d3c5ecae6865d7 data/minecraft/tags/block/mineable/shovel.json
 b1c07b7f74794888e8c2607bebe84935c31afc3f data/minecraft/tags/block/planks.json
 ce095cdad282b2e25e4d1d303c6980017fd833a1 data/minecraft/tags/block/saplings.json

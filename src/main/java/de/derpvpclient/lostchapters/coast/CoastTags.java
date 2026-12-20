@@ -21,5 +21,7 @@ public final class CoastTags {
 	public static final TagKey<Item> SEAL_FOOD = TagKey.create(Registries.ITEM, Ids.of("seal_food"));
 	public static final TagKey<Item> GOOSE_FOOD = TagKey.create(Registries.ITEM, Ids.of("goose_food"));
 	public static final TagKey<Item> OYSTERCATCHER_FOOD = TagKey.create(Registries.ITEM, Ids.of("oystercatcher_food"));
+	public static final TagKey<Item> GULL_FOOD = TagKey.create(Registries.ITEM, Ids.of("gull_food"));
+	public static final TagKey<Item> CRAB_FOOD = TagKey.create(Registries.ITEM, Ids.of("crab_food"));
 	public static final TagKey<Biome> IS_COAST = TagKey.create(Registries.BIOME, Ids.of("is_coast"));
 }

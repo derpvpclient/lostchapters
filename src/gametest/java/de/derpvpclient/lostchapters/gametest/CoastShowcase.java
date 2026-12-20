@@ -231,6 +231,48 @@ final class CoastShowcase {
 		}
 	}
 
+	/** Möwe, Einsiedlerkrebs und Laternenmann, bei Tag und bei Nacht. ./gradlew runClientGameTest -Ptest=coastmobs2 */
+	static void mobs2(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			world.getServer().runOnServer(server -> {
+				for (String c : new String[] {"time set 6000", "weather clear", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamemode spectator @a",
+					"forceload add -8 -8 40 40"}) run(server, c);
+				run(server, "fill -4 " + (BASE - 1) + " -4 30 " + (BASE - 1) + " 20 lostchapters:tidal_mud");
+				run(server, "fill -4 " + BASE + " -4 30 " + (BASE + 12) + " 20 air");
+				String[][] mobs = {{"gull", "0"}, {"gull", "-24000"}, {"hermit_crab", "0"}, {"hermit_crab", "-24000"}};
+				for (int i = 0; i < mobs.length; i++) {
+					run(server, "summon lostchapters:" + mobs[i][0] + " " + (i * 1.5 + 0.5) + " " + BASE + " 6.5 {NoAI:1b,PersistenceRequired:1b,Age:" + mobs[i][1] + ",Rotation:[160f,0f]}");
+				}
+				run(server, "summon lostchapters:lantern_man 8.5 " + BASE + " 7.5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:lantern_man 11.5 " + BASE + " 7.5 {NoAI:1b,PersistenceRequired:1b,Lit:0b,Rotation:[160f,0f]}");
+				run(server, "setblock 14 " + BASE + " 7 lostchapters:ghost_lantern");
+				run(server, "fill -2 " + BASE + " 14 12 " + (BASE + 3) + " 14 lostchapters:chalk_bricks");
+				String[] items = {"raw_crab", "cooked_crab", "crab_soup", "seashell", "gull_feather", "ghost_lantern",
+					"gull_spawn_egg", "hermit_crab_spawn_egg", "lantern_man_spawn_egg"};
+				for (int i = 0; i < items.length; i++) {
+					run(server, "summon item_frame " + i + " " + (BASE + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + items[i] + "\",count:1}}");
+				}
+			});
+			context.waitTicks(80);
+			world.getServer().runOnServer(server -> run(server, "tp @a 3 " + (BASE + 1.5) + " 2 -10 25"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs2-1-small");
+			world.getServer().runOnServer(server -> run(server, "tp @a 10 " + (BASE + 2) + " 1 0 10"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs2-2-lanternman");
+			world.getServer().runOnServer(server -> run(server, "tp @a 5 " + (BASE + 1) + " 9 180 5"));
+			context.waitTicks(30);
+			context.takeScreenshot("coastmobs2-3-items");
+			world.getServer().runOnServer(server -> {
+				run(server, "time set 18000");
+				run(server, "tp @a 10 " + (BASE + 2) + " -1 0 8");
+			});
+			context.waitTicks(60);
+			context.takeScreenshot("coastmobs2-4-night");
+		}
+	}
+
 	private static void run(MinecraftServer server, String command) {
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
 	}

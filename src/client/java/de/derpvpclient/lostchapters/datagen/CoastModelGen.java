@@ -30,6 +30,7 @@ public class CoastModelGen extends FabricModelProvider {
 		gen.createTrivialCube(CoastBlocks.FLINT_NODULE);
 		gen.createTrivialCube(CoastBlocks.SHELL_GRIT);
 		gen.createTrivialCube(CoastBlocks.SALT_ORE);
+		gen.createLantern(CoastBlocks.GHOST_LANTERN);
 		gen.createTrivialCube(CoastBlocks.DEEPSLATE_SALT_ORE);
 		gen.createTrivialCube(CoastBlocks.SALT_BLOCK);
 		gen.createTrivialBlock(CoastBlocks.TIDAL_MUD, TexturedModel.createDefault(
@@ -45,7 +46,8 @@ public class CoastModelGen extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerators gen) {
 		for (var item : new net.minecraft.world.item.Item[] {CoastItems.SALT, CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING, CoastItems.RAW_GOOSE,
-			CoastItems.ROAST_GOOSE, CoastItems.RAW_WADER, CoastItems.COOKED_WADER, CoastItems.GOOSE_DOWN, CoastItems.SALTED_HERRING, CoastItems.FISH_ROLL, CoastItems.LABSKAUS, CoastItems.FESTIVE_GOOSE, CoastItems.SEAL_SPAWN_EGG,
+			CoastItems.ROAST_GOOSE, CoastItems.RAW_WADER, CoastItems.COOKED_WADER, CoastItems.GOOSE_DOWN, CoastItems.SALTED_HERRING, CoastItems.FISH_ROLL, CoastItems.LABSKAUS, CoastItems.FESTIVE_GOOSE, CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB, CoastItems.CRAB_SOUP, CoastItems.SEASHELL, CoastItems.GULL_FEATHER,
+			CoastItems.GULL_SPAWN_EGG, CoastItems.HERMIT_CRAB_SPAWN_EGG, CoastItems.LANTERN_MAN_SPAWN_EGG, CoastItems.SEAL_SPAWN_EGG,
 			CoastItems.OYSTERCATCHER_SPAWN_EGG, CoastItems.BRENT_GOOSE_SPAWN_EGG}) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
