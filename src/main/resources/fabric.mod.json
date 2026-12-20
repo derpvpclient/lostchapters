@@ -3,12 +3,12 @@
 	"id": "lostchapters",
 	"version": "${version}",
 	"name": "Lost Chapters",
-	"description": "New chapters for Minecraft, built like real updates. Chapter 1: The Bog.",
+	"description": "New chapters for Minecraft, built like real updates.",
 	"authors": ["derpvpclient"],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/lost-chapters",
-		"issues": "https://github.com/derpvpclient/lost-chapters/issues",
-		"sources": "https://github.com/derpvpclient/lost-chapters"
+		"homepage": "https://modrinth.com/mod/lostchapters",
+		"issues": "https://github.com/derpvpclient/lostchapters/issues",
+		"sources": "https://github.com/derpvpclient/lostchapters"
 	},
 	"license": "MIT",
 	"icon": "assets/lostchapters/icon.png",
@@ -32,8 +32,8 @@
 	"custom": {
 		"modmenu": {
 			"links": {
-				"modmenu.modrinth": "https://modrinth.com/mod/lost-chapters",
-				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/lost-chapters"
+				"modmenu.modrinth": "https://modrinth.com/mod/lostchapters",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/lostchapters"
 			}
 		}
 	}
