@@ -508,6 +508,86 @@ final class CoastStructures {
 		}
 	}
 
+	/** Testet Reuse, Pökelfass und Strandkorb: Bilder und echte Benutzung durch den Spieler. */
+	static void wood(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			int y = 200;
+			world.getServer().runOnServer(server -> {
+				for (String c : new String[] {"time set 6000", "weather clear", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "forceload add -16 -16 16 16"}) run(server, c);
+				run(server, "fill -8 " + (y - 1) + " -8 8 " + (y - 1) + " 8 minecraft:sand");
+				run(server, "fill -8 " + y + " -8 8 " + (y + 6) + " 8 air");
+				run(server, "fill -4 " + (y - 1) + " 2 -2 " + (y - 1) + " 2 minecraft:water");
+				run(server, "setblock -3 " + (y - 1) + " 2 lostchapters:fish_trap[waterlogged=true]");
+				run(server, "setblock -4 " + (y - 1) + " 2 lostchapters:fish_trap[waterlogged=true,full=true]");
+				run(server, "setblock 0 " + y + " 2 lostchapters:brine_barrel");
+				run(server, "setblock 1 " + y + " 2 lostchapters:brine_barrel[brine=4]");
+				run(server, "setblock 3 " + y + " 2 lostchapters:beach_chair[facing=south]");
+				run(server, "setblock 5 " + y + " 2 lostchapters:beach_chair[facing=west]");
+				run(server, "gamemode spectator @a");
+				run(server, "tp @a 1.5 " + (y + 2.5) + " 8 180 20");
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("coastwood-1-overview");
+			String result = world.getServer().computeOnServer(server -> {
+				ServerLevel level = server.overworld();
+				var player = server.getPlayerList().getPlayers().getFirst();
+				run(server, "gamemode survival @a");
+				StringBuilder out = new StringBuilder();
+				// Reuse leeren.
+				BlockPos trap = new BlockPos(-4, y - 1, 2);
+				int before = player.getInventory().countItem(de.derpvpclient.lostchapters.coast.CoastItems.RAW_HERRING);
+				level.getBlockState(trap).useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(trap), net.minecraft.core.Direction.UP, trap, false));
+				int drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(trap).inflate(2)).size();
+				out.append("Reuse geleert: ").append(drops).append(" Beute-Stapel, danach voll=").append(level.getBlockState(trap).getValue(de.derpvpclient.lostchapters.coast.FishTrapBlock.FULL)).append('\n');
+				// Leere Reuse im Wasser füllt sich mit Zufallsticks.
+				BlockPos empty = new BlockPos(-3, y - 1, 2);
+				int ticks = 0;
+				while (!level.getBlockState(empty).getValue(de.derpvpclient.lostchapters.coast.FishTrapBlock.FULL) && ticks < 100) {
+					level.getBlockState(empty).randomTick(level, empty, level.getRandom());
+					ticks++;
+				}
+				out.append("Leere Reuse voll nach ").append(ticks).append(" Zufallsticks\n");
+				// Pökelfass: 1 Salz, dann 5 Heringe.
+				BlockPos barrel = new BlockPos(0, y, 2);
+				var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(barrel), net.minecraft.core.Direction.UP, barrel, false);
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(de.derpvpclient.lostchapters.coast.CoastItems.SALT, 1));
+				level.getBlockState(barrel).useItemOn(player.getMainHandItem(), level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+				out.append("Pökelfass nach Salz: Lake ").append(level.getBlockState(barrel).getValue(de.derpvpclient.lostchapters.coast.BrineBarrelBlock.BRINE)).append('\n');
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(de.derpvpclient.lostchapters.coast.CoastItems.RAW_HERRING, 5));
+				for (int i = 0; i < 5; i++) level.getBlockState(barrel).useItemOn(player.getMainHandItem(), level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+				out.append("Salzheringe: ").append(player.getInventory().countItem(de.derpvpclient.lostchapters.coast.CoastItems.SALTED_HERRING))
+					.append(", roher Hering übrig: ").append(player.getMainHandItem().getCount()).append(", Lake ").append(level.getBlockState(barrel).getValue(de.derpvpclient.lostchapters.coast.BrineBarrelBlock.BRINE)).append('\n');
+				// Strandkorb: hinsetzen.
+				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+				player.teleportTo(3.5, y, 4.5);
+				BlockPos chair = new BlockPos(3, y, 2);
+				level.getBlockState(chair).useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(chair), net.minecraft.core.Direction.SOUTH, chair, false));
+				out.append("Sitzt im Strandkorb: ").append(player.getVehicle() instanceof de.derpvpclient.lostchapters.coast.entity.Seat).append(", Augenhöhe über Boden ")
+					.append(String.format("%.2f", player.getEyeY() - y)).append('\n');
+				return out.toString();
+			});
+			context.waitTicks(20);
+			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+			context.waitTicks(10);
+			context.takeScreenshot("coastwood-2-sitting");
+			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+			String afterDismount = world.getServer().computeOnServer(server -> {
+				var player = server.getPlayerList().getPlayers().getFirst();
+				player.stopRiding();
+				return "";
+			});
+			context.waitTicks(10);
+			String seats = world.getServer().computeOnServer(server -> "Sitze nach dem Aufstehen: " + server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.coast.entity.Seat.class,
+				new net.minecraft.world.phys.AABB(-10, y - 5, -10, 10, y + 10, 10)).size() + "\n");
+			try {
+				Files.writeString(FabricLoader.getInstance().getGameDir().resolve("coastwood-result.txt"), result + afterDismount + seats);
+			} catch (java.io.IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		}
+	}
+
 	// ---------- Spieltests ----------
 
 	/** Baut alle Küsten-Bauwerke und speichert die Vorlagen. */

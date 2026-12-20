@@ -1,5 +1,7 @@
 // 26.4	-999999999-01-01T00:00:00	Lost Chapters/Lost Chapters Küste: Blockbeute
+16fce0e27b7e070d86e0adb4b0976dca357d847a data/lostchapters/loot_table/blocks/beach_chair.json
 4f80c82ae7508f43783697164b0e3147bfdcdbf0 data/lostchapters/loot_table/blocks/beach_grass.json
+ca3e8360968e157413a4943d960cfb1f8074e341 data/lostchapters/loot_table/blocks/brine_barrel.json
 2b52ffd2949fd721c84ceff47dadfa371cc80dfe data/lostchapters/loot_table/blocks/chalk.json
 f2e93d97141b0b8cf1035cdfb3c32d55259e7ad3 data/lostchapters/loot_table/blocks/chalk_brick_slab.json
 ee05f05cc6a6ab37eb9fcd75857ddf402c762953 data/lostchapters/loot_table/blocks/chalk_brick_stairs.json
@@ -23,6 +25,7 @@ a3b91b3d46031245f751f05b103ff56cc7325954 data/lostchapters/loot_table/blocks/dri
 1052c25677bc82e2a03a96c56f98e39f77488c4f data/lostchapters/loot_table/blocks/driftwood_stairs.json
 aae81748a8331d4e117d953f4ca92bfdf06e4617 data/lostchapters/loot_table/blocks/driftwood_trapdoor.json
 338f049fa309484be627c963751a8150003d315a data/lostchapters/loot_table/blocks/driftwood_wood.json
+b2716f3f748a5a4503ae71bdaaa1ec7b96727884 data/lostchapters/loot_table/blocks/fish_trap.json
 5e9d0725db52bca609363202f094b9e5df30201e data/lostchapters/loot_table/blocks/flint_nodule.json
 7f018b1a4dd024922e92ded947cfce51ece31351 data/lostchapters/loot_table/blocks/ghost_lantern.json
 55461b9f11c0b50200169dacef52c66831e78793 data/lostchapters/loot_table/blocks/potted_tamarisk_sapling.json

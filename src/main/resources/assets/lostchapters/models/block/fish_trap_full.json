@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "lostchapters:block/fish_trap_side",
+    "side": "lostchapters:block/fish_trap_side",
+    "top": "lostchapters:block/fish_trap_top",
+    "bottom": "lostchapters:block/driftwood_planks",
+    "catch": "lostchapters:block/fish_trap_catch"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0.5,
+        3
+      ],
+      "to": [
+        13,
+        4,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#catch"
+        },
+        "south": {
+          "texture": "#catch"
+        },
+        "east": {
+          "texture": "#catch"
+        },
+        "west": {
+          "texture": "#catch"
+        },
+        "up": {
+          "texture": "#catch"
+        },
+        "down": {
+          "texture": "#catch"
+        }
+      }
+    }
+  ]
+}

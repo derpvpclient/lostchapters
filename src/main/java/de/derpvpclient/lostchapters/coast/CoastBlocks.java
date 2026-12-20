@@ -182,6 +182,15 @@ public final class CoastBlocks {
 		BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5f).sound(BlockSoundSets.LANTERN)
 			.lightLevel(s -> 12).noOcclusion().pushReaction(PushReaction.POPPED));
 
+	// --- Sachen aus Treibholz ---
+	/** Reuse: fängt im Wasser Fisch und Krebse. */
+	public static final Block FISH_TRAP = register("fish_trap", FishTrapBlock::new,
+		wood(MapColor.COLOR_LIGHT_GRAY).strength(1.0f).noOcclusion().randomTicks(), FUEL_WOOD);
+	/** Pökelfass: Salzlake für Salzhering. */
+	public static final Block BRINE_BARREL = register("brine_barrel", BrineBarrelBlock::new, wood(MapColor.COLOR_LIGHT_GRAY).strength(2.5f), FUEL_WOOD);
+	/** Strandkorb: zum Hineinsetzen. */
+	public static final Block BEACH_CHAIR = register("beach_chair", BeachChairBlock::new, wood(MapColor.SAND).strength(1.5f).noOcclusion(), FUEL_WOOD);
+
 	static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
 		return register(name, factory, props, UnaryOperator.identity());
 	}

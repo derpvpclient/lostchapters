@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "lostchapters:block/beach_chair",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "lostchapters:block/beach_chair"
+    },
+    "facing=south": {
+      "model": "lostchapters:block/beach_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lostchapters:block/beach_chair",
+      "y": 270
+    }
+  }
+}

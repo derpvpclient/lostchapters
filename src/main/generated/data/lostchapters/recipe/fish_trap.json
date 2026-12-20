@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "lostchapters:driftwood_planks",
+    "S": "minecraft:stick",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "STS",
+    "S S",
+    "PPP"
+  ],
+  "result": {
+    "id": "lostchapters:fish_trap"
+  }
+}

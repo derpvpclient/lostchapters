@@ -181,6 +181,10 @@ const gift = (name, weight, min, max) => ({ type: 'minecraft:item', name, weight
 write(NS, 'loot_table/gameplay/seal_gift', { type: 'minecraft:gift', random_sequence: id('gameplay/seal_gift'), pools: [{ rolls: 1, entries: [
   gift(id('driftwood_log'), 40, 1, 3), gift(id('raw_herring'), 25, 2, 4), gift('minecraft:string', 15, 2, 5), gift('minecraft:kelp', 10, 2, 6),
   gift('minecraft:nautilus_shell', 4), gift('minecraft:compass', 2), gift('minecraft:name_tag', 1)] }] });
+// Reuse: was bei Flut hineinschwimmt.
+write(NS, 'loot_table/gameplay/fish_trap', { type: 'minecraft:gift', random_sequence: id('gameplay/fish_trap'), pools: [{ rolls: 1, entries: [
+  gift(id('raw_herring'), 40, 1, 3), gift('minecraft:cod', 20, 1, 2), gift(id('raw_crab'), 18, 1, 2), gift('minecraft:salmon', 8), gift(id('seashell'), 8, 1, 2),
+  gift('minecraft:kelp', 5, 1, 3), gift('minecraft:nautilus_shell', 1)] }] });
 write(NS, 'tags/item/seal_food', { values: [id('raw_herring'), 'minecraft:cod', 'minecraft:salmon'] });
 write(NS, 'tags/item/goose_food', { values: [id('samphire'), 'minecraft:wheat_seeds', 'minecraft:short_grass'] });
 write(NS, 'tags/item/gull_food', { values: [id('raw_herring'), id('cooked_herring'), 'minecraft:cod', 'minecraft:bread'] });

@@ -321,3 +321,38 @@ draw('gui/sprites/boss_bar/storm_warden_frame.png', (x, y) => {
   if ((x === 6 || x === 189) && y > 1 && y < 9) return '#5d6266';
   return null;
 }, 196, 11);
+
+// ---------- Sachen aus Treibholz ----------
+const driftPlank = (x, y, s) => shade(N(x, y, s) > 0.8 ? '#8f8a80' : '#b4ada0', N(x, y, s + 1), 0.25);
+// Reuse: senkrechte Treibholzruten mit Lücken, zwei geflochtene Querbänder.
+draw('block/fish_trap_side.png', (x, y) => {
+  if (y === 0 || y === 15) return null;
+  if (y === 3 || y === 9) return (x + y) % 2 ? '#6a6052' : '#8f8a80';
+  return x % 3 === 0 ? driftPlank(x, y, 5) : null;
+});
+draw('block/fish_trap_top.png', (x, y) => {
+  const r = Math.hypot(x - 7.5, y - 7.5);
+  if (r < 3) return null;
+  return (x % 3 === 0 || y % 3 === 0) ? driftPlank(x, y, 9) : null;
+});
+draw('block/fish_trap_catch.png', (x, y) => {
+  const fish = (cx, cy) => Math.abs(y - cy) <= 1 && x >= cx && x <= cx + 5 || (x === cx + 6 && Math.abs(y - cy) <= 2);
+  if (fish(2, 4) || fish(8, 11)) return x % 2 ? '#c8d4d8' : '#8fa4ac';
+  if (fish(7, 7)) return '#e0643a';
+  return N(x, y, 4) > 0.75 ? '#3f6326' : null;
+});
+// Pökelfass: Treibholzdauben mit zwei Eisenreifen.
+draw('block/brine_barrel_side.png', (x, y) => y === 2 || y === 13 ? (x % 4 === 0 ? '#3b3d40' : '#5d6266') : x % 4 === 3 ? '#6a6052' : driftPlank(x, y, 12));
+draw('block/brine_barrel_bottom.png', (x, y) => y % 4 === 3 ? '#6a6052' : driftPlank(x, y, 14));
+draw('block/brine_barrel_top.png', (x, y) => x === 0 || y === 0 || x === 15 || y === 15 ? '#5d6266' : x % 5 === 4 ? '#6a6052' : (x === 7 && y >= 6 && y <= 9) ? '#3b3d40' : driftPlank(x, y, 16));
+draw('block/brine_barrel_top_brine.png', (x, y) => {
+  if (x === 0 || y === 0 || x === 15 || y === 15) return '#5d6266';
+  if (x === 1 || y === 1 || x === 14 || y === 14) return '#6a6052';
+  return N(x, y, 18) > 0.7 ? '#f2f0ea' : shade('#7fa3a8', N(x, y, 19), 0.2);
+});
+// Strandkorb: geflochtenes Reet, Polster mit blau-weißen Streifen.
+draw('block/beach_chair_wicker.png', (x, y) => {
+  const up = ((x >> 1) + (y >> 1)) % 2 === 0;
+  return shade(up ? '#d8c08a' : '#b49a62', N(x, y, 21), 0.2);
+});
+draw('block/beach_chair_fabric.png', (x, y) => (x >> 1) % 2 === 0 ? shade('#2f6fa8', N(x, y, 22), 0.1) : shade('#f2f0ea', N(x, y, 23), 0.08));

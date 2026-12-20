@@ -47,6 +47,7 @@ public final class CoastClient {
 		ModelLayerRegistry.registerModelLayer(HERMIT_CRAB, HermitCrabModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(LANTERN_MAN, LanternManModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAL, SealRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.GULL,
 			c -> new BirdRenderer<Gull>(c, new GullModel(c.bakeLayer(GULL)), "gull", 0.25F));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.HERMIT_CRAB, HermitCrabRenderer::new);

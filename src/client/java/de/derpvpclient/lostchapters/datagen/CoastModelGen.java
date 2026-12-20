@@ -11,6 +11,9 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.resources.Identifier;
 
 /** Modelle und Blockzustände von Kapitel 2. */
 public class CoastModelGen extends FabricModelProvider {
@@ -31,6 +34,23 @@ public class CoastModelGen extends FabricModelProvider {
 		gen.createTrivialCube(CoastBlocks.SHELL_GRIT);
 		gen.createTrivialCube(CoastBlocks.SALT_ORE);
 		gen.createLantern(CoastBlocks.GHOST_LANTERN);
+		// Reuse und Strandkorb haben handgebaute Modelle (resources/assets/lostchapters/models/block).
+		Identifier trap = net.minecraft.client.data.models.model.ModelLocationUtils.getModelLocation(CoastBlocks.FISH_TRAP);
+		gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(CoastBlocks.FISH_TRAP).with(BlockModelGenerators.createBooleanModelDispatch(
+			de.derpvpclient.lostchapters.coast.FishTrapBlock.FULL, BlockModelGenerators.plainVariant(trap.withSuffix("_full")), BlockModelGenerators.plainVariant(trap))));
+		gen.registerSimpleItemModel(CoastBlocks.FISH_TRAP, trap);
+		Identifier chair = net.minecraft.client.data.models.model.ModelLocationUtils.getModelLocation(CoastBlocks.BEACH_CHAIR);
+		gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(CoastBlocks.BEACH_CHAIR, BlockModelGenerators.plainVariant(chair)).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+		gen.registerSimpleItemModel(CoastBlocks.BEACH_CHAIR, chair);
+		// Pökelfass: Deckel zu, wenn leer; offen mit Lake, wenn gefüllt.
+		Identifier barrelEmpty = ModelTemplates.CUBE_BOTTOM_TOP.create(CoastBlocks.BRINE_BARREL, new TextureMapping()
+			.put(TextureSlot.TOP, TextureMapping.getBlockTexture(CoastBlocks.BRINE_BARREL, "_top")).put(TextureSlot.SIDE, TextureMapping.getBlockTexture(CoastBlocks.BRINE_BARREL, "_side"))
+			.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(CoastBlocks.BRINE_BARREL, "_bottom")), gen.modelOutput);
+		Identifier barrelFull = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(CoastBlocks.BRINE_BARREL, "_brine", new TextureMapping()
+			.put(TextureSlot.TOP, TextureMapping.getBlockTexture(CoastBlocks.BRINE_BARREL, "_top_brine")).put(TextureSlot.SIDE, TextureMapping.getBlockTexture(CoastBlocks.BRINE_BARREL, "_side"))
+			.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(CoastBlocks.BRINE_BARREL, "_bottom")), gen.modelOutput);
+		gen.blockStateOutput.accept(MultiVariantGenerator.dispatch(CoastBlocks.BRINE_BARREL).with(PropertyDispatch.initial(de.derpvpclient.lostchapters.coast.BrineBarrelBlock.BRINE)
+			.generate(b -> BlockModelGenerators.plainVariant(b == 0 ? barrelEmpty : barrelFull))));
 		gen.createTrivialCube(CoastBlocks.DEEPSLATE_SALT_ORE);
 		gen.createTrivialCube(CoastBlocks.SALT_BLOCK);
 		gen.createTrivialBlock(CoastBlocks.TIDAL_MUD, TexturedModel.createDefault(

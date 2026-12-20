@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "brine=0": {
+      "model": "lostchapters:block/brine_barrel"
+    },
+    "brine=1": {
+      "model": "lostchapters:block/brine_barrel_brine"
+    },
+    "brine=2": {
+      "model": "lostchapters:block/brine_barrel_brine"
+    },
+    "brine=3": {
+      "model": "lostchapters:block/brine_barrel_brine"
+    },
+    "brine=4": {
+      "model": "lostchapters:block/brine_barrel_brine"
+    }
+  }
+}

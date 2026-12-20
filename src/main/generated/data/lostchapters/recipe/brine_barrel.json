@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": "lostchapters:driftwood_planks",
+    "S": "lostchapters:driftwood_slab",
+    "X": "lostchapters:salt"
+  },
+  "pattern": [
+    "PSP",
+    "PXP",
+    "PSP"
+  ],
+  "result": {
+    "id": "lostchapters:brine_barrel"
+  }
+}

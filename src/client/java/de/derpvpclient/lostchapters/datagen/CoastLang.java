@@ -60,6 +60,10 @@ public final class CoastLang {
 		t.add("entity.lostchapters.gull", "Möwe");
 		t.add("entity.lostchapters.storm_warden", "Sturmwächter der Tiefe");
 		t.add(CoastItems.STORM_HORN, "Sturmhorn");
+		t.add(de.derpvpclient.lostchapters.coast.CoastBlocks.FISH_TRAP, "Reuse");
+		t.add(de.derpvpclient.lostchapters.coast.CoastBlocks.BRINE_BARREL, "Pökelfass");
+		t.add(de.derpvpclient.lostchapters.coast.CoastBlocks.BEACH_CHAIR, "Strandkorb");
+		t.add("entity.lostchapters.seat", "Sitz");
 		t.add(CoastItems.STORM_ANCHOR, "Sturmanker");
 		t.add("item.lostchapters.storm_anchor.desc", "Schwer und rostig. Rechtsklick: Strudel und Fontäne. Im Regen stärker.");
 		t.add("item.lostchapters.storm_horn.desc", "Ein Stoß, und die Gezeit kippt.");
@@ -144,6 +148,10 @@ public final class CoastLang {
 		t.add("entity.lostchapters.gull", "Gull");
 		t.add("entity.lostchapters.storm_warden", "Storm Warden of the Deep");
 		t.add(CoastItems.STORM_HORN, "Storm Horn");
+		t.add(de.derpvpclient.lostchapters.coast.CoastBlocks.FISH_TRAP, "Fish Trap");
+		t.add(de.derpvpclient.lostchapters.coast.CoastBlocks.BRINE_BARREL, "Brine Barrel");
+		t.add(de.derpvpclient.lostchapters.coast.CoastBlocks.BEACH_CHAIR, "Beach Chair");
+		t.add("entity.lostchapters.seat", "Seat");
 		t.add(CoastItems.STORM_ANCHOR, "Storm Anchor");
 		t.add("item.lostchapters.storm_anchor.desc", "Heavy and rusty. Right-click: whirlpool and geyser. Stronger in rain.");
 		t.add("item.lostchapters.storm_horn.desc", "One blast, and the tide turns.");

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "full=false": {
+      "model": "lostchapters:block/fish_trap"
+    },
+    "full=true": {
+      "model": "lostchapters:block/fish_trap_full"
+    }
+  }
+}

@@ -61,6 +61,13 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 					.requires(Items.BAKED_POTATO).requires(CoastItems.SALT).unlockedBy("has_roast_goose", has(CoastItems.ROAST_GOOSE)).save(output);
 				shapeless(RecipeCategory.FOOD, CoastItems.CRAB_SOUP).requires(CoastItems.COOKED_CRAB).requires(CoastItems.COOKED_CRAB).requires(Items.KELP)
 					.requires(Items.BOWL).unlockedBy("has_cooked_crab", has(CoastItems.COOKED_CRAB)).save(output);
+				// Sachen aus Treibholz.
+				shaped(RecipeCategory.MISC, FISH_TRAP).define('S', Items.STICK).define('T', Items.STRING).define('P', DRIFTWOOD.planks)
+					.pattern("STS").pattern("S S").pattern("PPP").unlockedBy("has_driftwood_planks", has(DRIFTWOOD.planks)).save(output);
+				shaped(RecipeCategory.MISC, BRINE_BARREL).define('P', DRIFTWOOD.planks).define('S', DRIFTWOOD.slab).define('X', CoastItems.SALT)
+					.pattern("PSP").pattern("PXP").pattern("PSP").unlockedBy("has_salt", has(CoastItems.SALT)).save(output);
+				shaped(RecipeCategory.DECORATIONS, BEACH_CHAIR).define('R', REED_THATCH).define('W', net.minecraft.tags.ItemTags.WOOL).define('P', DRIFTWOOD.planks)
+					.pattern("RRR").pattern("RWR").pattern("PPP").unlockedBy("has_reed_thatch", has(REED_THATCH)).save(output);
 				// Muschelschalen zermahlen: Knochenmehl. Möwenfedern sind Federn.
 				shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3).requires(CoastItems.SEASHELL).unlockedBy("has_seashell", has(CoastItems.SEASHELL))
 					.save(this.output, "lostchapters:bone_meal_from_seashell");
