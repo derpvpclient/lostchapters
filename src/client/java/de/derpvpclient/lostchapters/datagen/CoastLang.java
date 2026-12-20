@@ -46,6 +46,8 @@ public final class CoastLang {
 		t.add("biome.lostchapters.tidal_flats", "Wattenmeer");
 		t.add("biome.lostchapters.salt_marsh", "Salzwiese");
 		t.add("biome.lostchapters.chalk_cliffs", "Kreideklippen");
+		t.add("lostchapters.tide.ebb", "Ebbe: Das Wasser läuft ab");
+		t.add("lostchapters.tide.flood", "Flut: Das Wasser kommt zurück");
 	}
 
 	public static void english(TranslationBuilder t) {
@@ -84,6 +86,8 @@ public final class CoastLang {
 		t.add("biome.lostchapters.tidal_flats", "Tidal Flats");
 		t.add("biome.lostchapters.salt_marsh", "Salt Marsh");
 		t.add("biome.lostchapters.chalk_cliffs", "Chalk Cliffs");
+		t.add("lostchapters.tide.ebb", "Low tide: the water is going out");
+		t.add("lostchapters.tide.flood", "High tide: the water is coming back");
 	}
 
 	/** Holznamen: deutsch als Zusammensetzung ("Treibholzbretter"), englisch getrennt. */

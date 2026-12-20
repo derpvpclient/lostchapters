@@ -18,6 +18,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
+		if ("tide".equals(System.getProperty("lostchapters.test"))) {
+			CoastShowcase.tide(context);
+			return;
+		}
 		if ("coast".equals(System.getProperty("lostchapters.test"))) {
 			CoastShowcase.run(context);
 			return;

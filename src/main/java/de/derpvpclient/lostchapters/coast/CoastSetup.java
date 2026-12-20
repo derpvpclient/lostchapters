@@ -31,6 +31,7 @@ public final class CoastSetup {
 	public static void init() {
 		CoastBlocks.init();
 		CoastItems.init();
+		CoastTides.init();
 		for (CoastBlocks.WoodSet w : new CoastBlocks.WoodSet[] {CoastBlocks.DRIFTWOOD, CoastBlocks.TAMARISK}) {
 			STRIPPING.put(w.log, w.strippedLog);
 			STRIPPING.put(w.wood, w.strippedWood);

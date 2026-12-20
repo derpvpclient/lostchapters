@@ -100,6 +100,54 @@ final class CoastShowcase {
 		}
 	}
 
+	/** Gezeiten: sucht ein großes Watt, zeigt es bei Flut und bei Ebbe. ./gradlew runClientGameTest -Ptest=tide */
+	static void tide(ClientGameTestContext context) {
+		StringBuilder result = new StringBuilder();
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
+			context.waitTicks(100);
+			BlockPos spot = world.getServer().computeOnServer(server -> {
+				var level = server.overworld();
+				var resolver = level.getChunkSource().getGenerator().getBiomeSource().createCachingResolver(level.getChunkSource().randomState());
+				BlockPos best = null;
+				int bestCount = 0;
+				for (int x = -3000; x < 3000; x += 64) for (int z = -3000; z < 3000; z += 64) {
+					int count = 0;
+					for (int dx = -48; dx <= 48; dx += 16) for (int dz = -48; dz <= 48; dz += 16)
+						if (resolver.getNoiseBiome((x + dx) >> 2, 15, (z + dz) >> 2).is(de.derpvpclient.lostchapters.coast.CoastBiomes.TIDAL_FLATS)) count++;
+					if (count > bestCount) { bestCount = count; best = new BlockPos(x, 64, z); }
+				}
+				return best;
+			});
+			result.append("watt: ").append(spot).append('\n');
+			if (spot != null) {
+				world.getServer().runOnServer(server -> {
+					run(server, "gamerule doDaylightCycle false");
+					run(server, "weather clear");
+					run(server, "gamemode spectator @a");
+					run(server, "tag @a add lostchapters.tide_watcher");
+					run(server, "time set 0");
+					run(server, "tp @a " + spot.getX() + " 80 " + (spot.getZ() - 30) + " 0 35");
+				});
+				context.waitTicks(600);
+				context.takeScreenshot("tide-1-flood");
+				world.getServer().runOnServer(server -> run(server, "time set 6000"));
+				context.waitTicks(300);
+				context.takeScreenshot("tide-2-ebb");
+				world.getServer().runOnServer(server -> run(server, "tp @a " + spot.getX() + " 66 " + (spot.getZ() - 10) + " 0 20"));
+				context.waitTicks(200);
+				context.takeScreenshot("tide-3-ebb-close");
+				world.getServer().runOnServer(server -> run(server, "time set 12000"));
+				context.waitTicks(300);
+				context.takeScreenshot("tide-4-flood-again");
+			}
+		}
+		try {
+			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("tide-result.txt"), result);
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
 	private static void run(MinecraftServer server, String command) {
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
 	}

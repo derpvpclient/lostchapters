@@ -182,6 +182,8 @@
   "item.lostchapters.wisp_spawn_egg": "Irrlicht-Spawn-Ei",
   "itemGroup.lostchapters.coast": "Lost Chapters: Die Küste",
   "itemGroup.lostchapters.moor": "Lost Chapters: Das Moor",
+  "lostchapters.tide.ebb": "Ebbe: Das Wasser läuft ab",
+  "lostchapters.tide.flood": "Flut: Das Wasser kommt zurück",
   "lostchapters.update.message": "v%s auf Modrinth und CurseForge",
   "lostchapters.update.message.curseforge": "v%s auf CurseForge und Modrinth",
   "modmenu.descriptionTranslation.lostchapters": "Neue Kapitel für Minecraft, gebaut wie echte Updates. Jedes Kapitel bringt eine eigene Gegend mit Blöcken, Tieren, Essen und Geheimnissen.\n\n§2❦ §fKapitel 1: Das Moor\n§a✔ §fIrrlichtmoor, Wurzelwald und Bernsteinsee§7, drei neue Biome\n§6✦ §fIrrlichter, Kraniche und Biber§7, dazu der Moorwächter\n§e♨ §fErlenholz, Torf und Bernstein§7, Moosbeeren und Moorgerichte\n§b☄ §fHünengräber und ein vergessenes Moorkloster\n\n§8Weitere Kapitel folgen.",

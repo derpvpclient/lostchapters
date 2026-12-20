@@ -182,6 +182,8 @@
   "item.lostchapters.wisp_spawn_egg": "Wisp Spawn Egg",
   "itemGroup.lostchapters.coast": "Lost Chapters: The Coast",
   "itemGroup.lostchapters.moor": "Lost Chapters: The Bog",
+  "lostchapters.tide.ebb": "Low tide: the water is going out",
+  "lostchapters.tide.flood": "High tide: the water is coming back",
   "lostchapters.update.message": "v%s on Modrinth and CurseForge",
   "lostchapters.update.message.curseforge": "v%s on CurseForge and Modrinth",
   "modmenu.descriptionTranslation.lostchapters": "New chapters for Minecraft, built like real updates. Every chapter brings its own place with blocks, animals, food and secrets.\n\n§2❦ §fChapter 1: The Bog\n§a✔ §fWisp Mire, Rootwood and Amber Lake§7, three new biomes\n§6✦ §fWisps, cranes and beavers§7, and the Bog Warden\n§e♨ §fAlder wood, peat and amber§7, cranberries and bog dishes\n§b☄ §fBarrows and a forgotten bog monastery\n\n§8More chapters to come.",
