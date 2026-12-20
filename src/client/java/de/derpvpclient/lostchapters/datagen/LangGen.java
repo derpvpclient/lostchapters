@@ -70,7 +70,7 @@ public final class LangGen {
 			t.add("item.lostchapters.alder_bark.desc", "Biber lieben sie. Damit zähmst du sie.");
 			t.add("block.lostchapters.bog_altar.desc", "Lege eine Bronzefibel darauf, um den Moorwächter zu wecken.");
 			t.add("block.lostchapters.bog_soil.desc", "Wer stehen bleibt, sinkt ein. In Bewegung bleiben!");
-			t.add("advancements.lostchapters.root.title", "Kapitel 1: Das Moor");
+			t.add("advancements.lostchapters.root.title", "Ins Moor");
 			t.add("advancements.lostchapters.root.description", "Betrete ein Moor");
 			t.add("advancements.lostchapters.peat_cutter.title", "Torfstecher");
 			t.add("advancements.lostchapters.peat_cutter.description", "Stich Torf");
@@ -222,7 +222,7 @@ public final class LangGen {
 			t.add("item.lostchapters.alder_bark.desc", "Beavers love it. Use it to tame them.");
 			t.add("block.lostchapters.bog_altar.desc", "Place a Bronze Fibula on it to wake the Bog Warden.");
 			t.add("block.lostchapters.bog_soil.desc", "Stand still and you sink. Keep moving!");
-			t.add("advancements.lostchapters.root.title", "Chapter 1: The Bog");
+			t.add("advancements.lostchapters.root.title", "Into the Bog");
 			t.add("advancements.lostchapters.root.description", "Enter a bog");
 			t.add("advancements.lostchapters.peat_cutter.title", "Peat Cutter");
 			t.add("advancements.lostchapters.peat_cutter.description", "Cut some peat");
