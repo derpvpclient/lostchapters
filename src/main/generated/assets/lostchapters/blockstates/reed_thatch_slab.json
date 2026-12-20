@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/reed_thatch_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/reed_thatch"
+    },
+    "type=top": {
+      "model": "lostchapters:block/reed_thatch_slab_top"
+    }
+  }
+}

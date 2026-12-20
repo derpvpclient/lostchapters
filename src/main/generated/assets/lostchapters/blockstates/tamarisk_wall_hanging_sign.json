@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "lostchapters:block/tamarisk_wall_hanging_sign",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "lostchapters:block/tamarisk_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "lostchapters:block/tamarisk_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "lostchapters:block/tamarisk_wall_hanging_sign",
+      "y": 90
+    }
+  }
+}

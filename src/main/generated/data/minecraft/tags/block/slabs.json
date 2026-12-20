@@ -1,6 +1,9 @@
 {
   "values": [
     "lostchapters:peat_brick_slab",
-    "lostchapters:mossy_peat_brick_slab"
+    "lostchapters:mossy_peat_brick_slab",
+    "lostchapters:chalk_slab",
+    "lostchapters:chalk_brick_slab",
+    "lostchapters:reed_thatch_slab"
   ]
 }

@@ -1,5 +1,13 @@
 {
   "values": [
-    "#lostchapters:alder_logs"
+    "#lostchapters:alder_logs",
+    "lostchapters:driftwood_log",
+    "lostchapters:driftwood_wood",
+    "lostchapters:stripped_driftwood_log",
+    "lostchapters:stripped_driftwood_wood",
+    "lostchapters:tamarisk_log",
+    "lostchapters:tamarisk_wood",
+    "lostchapters:stripped_tamarisk_log",
+    "lostchapters:stripped_tamarisk_wood"
   ]
 }

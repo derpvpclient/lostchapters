@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/driftwood_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/driftwood_planks"
+    },
+    "type=top": {
+      "model": "lostchapters:block/driftwood_slab_top"
+    }
+  }
+}

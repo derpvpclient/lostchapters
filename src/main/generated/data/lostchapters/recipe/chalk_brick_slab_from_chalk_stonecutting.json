@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:chalk",
+  "result": {
+    "count": 2,
+    "id": "lostchapters:chalk_brick_slab"
+  }
+}

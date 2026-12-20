@@ -38,7 +38,6 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 					woodFromLogs(w.wood, w.log);
 					woodFromLogs(w.strippedWood, w.strippedLog);
 				}
-				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, CHALK_BRICKS, CHALK);
 				for (ItemLike r : new ItemLike[] {CHALK_STAIRS, CHALK_WALL, CHALK_BRICKS, CHALK_BRICK_STAIRS, CHALK_BRICK_WALL, CHISELED_CHALK_BRICKS})
 					stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, r, CHALK);
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, CHALK_SLAB, CHALK, 2);

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "lostchapters:block/tamarisk_planks",
+    "side": "lostchapters:block/tamarisk_planks",
+    "top": "lostchapters:block/tamarisk_planks"
+  }
+}

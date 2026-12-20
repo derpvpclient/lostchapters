@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lostchapters:block/tamarisk_log_top",
+    "side": "lostchapters:block/tamarisk_log"
+  }
+}

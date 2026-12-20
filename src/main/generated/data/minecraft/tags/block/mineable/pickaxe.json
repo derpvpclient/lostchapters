@@ -11,6 +11,19 @@
     "lostchapters:mossy_peat_brick_slab",
     "lostchapters:mossy_peat_brick_wall",
     "lostchapters:amber_block",
-    "lostchapters:amber_lantern"
+    "lostchapters:amber_lantern",
+    "lostchapters:chalk",
+    "lostchapters:chalk_stairs",
+    "lostchapters:chalk_slab",
+    "lostchapters:chalk_wall",
+    "lostchapters:chalk_bricks",
+    "lostchapters:chalk_brick_stairs",
+    "lostchapters:chalk_brick_slab",
+    "lostchapters:chalk_brick_wall",
+    "lostchapters:chiseled_chalk_bricks",
+    "lostchapters:flint_nodule",
+    "lostchapters:salt_ore",
+    "lostchapters:deepslate_salt_ore",
+    "lostchapters:salt_block"
   ]
 }

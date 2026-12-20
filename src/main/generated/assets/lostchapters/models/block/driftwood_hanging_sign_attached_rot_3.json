@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_attached_hanging_sign_rot_3",
+  "textures": {
+    "all": "lostchapters:block/driftwood_hanging_sign",
+    "particle": "lostchapters:block/stripped_driftwood_log"
+  }
+}

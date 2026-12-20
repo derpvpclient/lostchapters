@@ -1,6 +1,8 @@
 {
   "values": [
     "lostchapters:peat_brick_wall",
-    "lostchapters:mossy_peat_brick_wall"
+    "lostchapters:mossy_peat_brick_wall",
+    "lostchapters:chalk_wall",
+    "lostchapters:chalk_brick_wall"
   ]
 }

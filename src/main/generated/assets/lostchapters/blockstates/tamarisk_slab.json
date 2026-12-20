@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/tamarisk_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/tamarisk_planks"
+    },
+    "type=top": {
+      "model": "lostchapters:block/tamarisk_slab_top"
+    }
+  }
+}

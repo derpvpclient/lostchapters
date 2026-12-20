@@ -3,6 +3,10 @@
     "lostchapters:alder_leaves",
     "lostchapters:sphagnum_moss",
     "lostchapters:wet_sphagnum_moss",
-    "lostchapters:bog_soil"
+    "lostchapters:bog_soil",
+    "lostchapters:tamarisk_leaves",
+    "lostchapters:reed_thatch",
+    "lostchapters:reed_thatch_stairs",
+    "lostchapters:reed_thatch_slab"
   ]
 }

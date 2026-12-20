@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "lostchapters:block/chalk_bricks",
+    "side": "lostchapters:block/chalk_bricks",
+    "top": "lostchapters:block/chalk_bricks"
+  }
+}

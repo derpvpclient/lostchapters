@@ -4,6 +4,8 @@
     "lostchapters:dried_peat",
     "lostchapters:bog_soil",
     "lostchapters:suspicious_peat",
-    "lostchapters:bog_iron_ore"
+    "lostchapters:bog_iron_ore",
+    "lostchapters:tidal_mud",
+    "lostchapters:shell_grit"
   ]
 }

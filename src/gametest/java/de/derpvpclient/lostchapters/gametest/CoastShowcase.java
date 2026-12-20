@@ -1,0 +1,106 @@
+package de.derpvpclient.lostchapters.gametest;
+
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+
+/** Kapitel 2: Ausstellung der Küsten-Blöcke und Bilder der drei Küsten-Biome. ./gradlew runClientGameTest -Ptest=coast */
+final class CoastShowcase {
+	private CoastShowcase() {}
+
+	private static final String[] ROW = {"driftwood_log", "driftwood_wood", "stripped_driftwood_log", "driftwood_planks", "driftwood_stairs", "driftwood_slab",
+		"driftwood_fence", "driftwood_trapdoor", "tamarisk_log", "tamarisk_wood", "stripped_tamarisk_log", "tamarisk_planks", "tamarisk_stairs", "tamarisk_fence",
+		"tamarisk_trapdoor", "tamarisk_leaves", "chalk", "chalk_bricks", "chiseled_chalk_bricks", "chalk_brick_wall", "flint_nodule", "tidal_mud", "shell_grit",
+		"reed_thatch", "reed_thatch_stairs", "salt_ore", "deepslate_salt_ore", "salt_block"};
+	private static final int BASE = 200;
+
+	static void run(ClientGameTestContext context) {
+		StringBuilder result = new StringBuilder();
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
+			context.waitTicks(100);
+			world.getServer().runOnServer(server -> {
+				run(server, "time set 6000");
+				run(server, "gamerule doDaylightCycle false");
+				run(server, "weather clear");
+				run(server, "gamerule doMobSpawning false");
+				run(server, "gamemode spectator @a");
+			});
+			// Wie häufig sind die Küsten-Biome? Stichprobe alle 64 Blöcke in 8000 x 8000 auf Meereshöhe.
+			String shares = world.getServer().computeOnServer(server -> {
+				var level = server.overworld();
+				var resolver = level.getChunkSource().getGenerator().getBiomeSource().createCachingResolver(level.getChunkSource().randomState());
+				java.util.Map<String, Integer> counts = new java.util.TreeMap<>();
+				for (int x = -4000; x < 4000; x += 64) for (int z = -4000; z < 4000; z += 64) {
+					String b = resolver.getNoiseBiome(x >> 2, 63 >> 2, z >> 2).unwrapKey().orElseThrow().identifier().getPath();
+					if (b.contains("beach") || b.contains("shore") || b.equals("tidal_flats") || b.equals("salt_marsh") || b.equals("chalk_cliffs")) counts.merge(b, 1, Integer::sum);
+				}
+				return "Anteile (Stichproben): " + counts + "\n";
+			});
+			result.append(shares);
+			for (String name : new String[] {"tidal_flats", "salt_marsh", "chalk_cliffs"}) {
+				var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
+					net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", name));
+				BlockPos found = world.getServer().computeOnServer(server -> {
+					var hit = server.overworld().findClosestBiome3d(h -> h.is(key), BlockPos.containing(0, 64, 0), 6400, 32, 64);
+					return hit == null ? null : hit.getFirst();
+				});
+				result.append(name).append(": ").append(found).append('\n');
+				if (found == null) continue;
+				world.getServer().runOnServer(server -> run(server, "tp @a " + found.getX() + " 120 " + found.getZ() + " 0 25"));
+				context.waitTicks(260);
+				world.getServer().runOnServer(server -> {
+					int y = server.overworld().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, found.getX(), found.getZ());
+					run(server, "tp @a " + found.getX() + " " + (y + 12) + " " + (found.getZ() - 24) + " 0 25");
+				});
+				context.waitTicks(160);
+				context.takeScreenshot("coast-biome-" + name);
+				world.getServer().runOnServer(server -> {
+					int y = server.overworld().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, found.getX(), found.getZ());
+					run(server, "tp @a " + (found.getX() + 30) + " " + (y + 30) + " " + (found.getZ() + 30) + " 135 35");
+				});
+				context.waitTicks(120);
+				context.takeScreenshot("coast-biome-" + name + "-2");
+			}
+			world.getServer().runOnServer(server -> {
+				run(server, "forceload add -8 -8 40 40");
+				run(server, "tp @a 10 " + (BASE + 5) + " 10");
+				run(server, "fill -4 " + (BASE - 1) + " -4 36 " + (BASE - 1) + " 30 grass_block");
+				run(server, "fill -4 " + BASE + " -4 36 " + (BASE + 20) + " 30 air");
+				for (int i = 0; i < ROW.length; i++) run(server, "setblock " + i + " " + BASE + " 4 lostchapters:" + ROW[i]);
+				String[] plants = {"samphire", "sea_lavender", "beach_grass", "tamarisk_sapling"};
+				for (int i = 0; i < plants.length; i++) {
+					run(server, "setblock " + (i * 2) + " " + (BASE - 1) + " 10 lostchapters:tidal_mud");
+					run(server, "setblock " + (i * 2) + " " + BASE + " 10 lostchapters:" + plants[i]);
+				}
+				run(server, "setblock 10 " + BASE + " 10 lostchapters:driftwood_door");
+				run(server, "setblock 12 " + BASE + " 10 lostchapters:tamarisk_door");
+				run(server, "setblock 14 " + BASE + " 10 lostchapters:driftwood_sign[rotation=8]");
+				run(server, "setblock 16 " + BASE + " 10 lostchapters:tamarisk_sign[rotation=8]");
+				run(server, "setblock 18 " + BASE + " 10 lostchapters:potted_tamarisk_sapling");
+				run(server, "place feature lostchapters:tamarisk 8 " + BASE + " 20");
+				run(server, "place feature lostchapters:tamarisk 16 " + BASE + " 22");
+				run(server, "place feature lostchapters:fallen_driftwood 24 " + BASE + " 20");
+			});
+			context.waitTicks(80);
+			world.getServer().runOnServer(server -> run(server, "tp @a -2 " + (BASE + 2) + " -2 -30 20"));
+			context.waitTicks(40);
+			context.takeScreenshot("coast-1-row-left");
+			world.getServer().runOnServer(server -> run(server, "tp @a 18 " + (BASE + 2) + " -2 20 20"));
+			context.waitTicks(40);
+			context.takeScreenshot("coast-2-row-right");
+			world.getServer().runOnServer(server -> run(server, "tp @a 9 " + (BASE + 3) + " 4 0 25"));
+			context.waitTicks(40);
+			context.takeScreenshot("coast-3-plants-trees");
+		}
+		try {
+			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("coast-result.txt"), result);
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
+	private static void run(MinecraftServer server, String command) {
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
+	}
+}

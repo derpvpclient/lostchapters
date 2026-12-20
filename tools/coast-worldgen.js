@@ -155,7 +155,7 @@ addToTag('is_beach', [id('tidal_flats')]);
 addToTag('has_structure/village_plains', [id('salt_marsh')]);
 
 // ---------- Oberfläche ----------
-const block = s => ({ type: 'minecraft:block', result_state: { Name: s } });
+const block = s => ({ type: 'minecraft:block', result_state: s });
 const noise = (min, max, then) => ({ type: 'minecraft:condition', if_true: { type: 'minecraft:noise_threshold', noise: 'minecraft:surface', min_threshold: min, max_threshold: max }, then_run: then });
 const cond = (c, then) => ({ type: 'minecraft:condition', if_true: c, then_run: then });
 const seq = (...s) => ({ type: 'minecraft:sequence', sequence: s });
@@ -173,8 +173,9 @@ write(NS, 'worldgen/material_rule/coast_surface', cond(biomeIs(BIOMES), seq(
     cond('minecraft:under_floor', block('minecraft:dirt')))),
   // Kreideklippen: Gras nur auf flachen Stellen, sonst weiße Kreide bis tief in den Fels.
   cond(biomeIs([id('chalk_cliffs')]), seq(
-    cond('minecraft:on_floor', cond('minecraft:not_underwater', cond(notSteep, block('minecraft:grass_block')))),
-    cond('minecraft:under_floor', cond(notSteep, noise(-10, 0.2, block('minecraft:dirt')))),
+    // Gras nur auf flachen Stellen und nur in Flecken, damit die Kreide überall hervorleuchtet.
+    cond('minecraft:on_floor', cond('minecraft:not_underwater', cond(notSteep, noise(-0.05, 10, block('minecraft:grass_block'))))),
+    cond('minecraft:under_floor', cond(notSteep, noise(-0.05, 10, block('minecraft:dirt')))),
     cond(depth(48), block(id('chalk'))))),
 )));
 console.log('Küsten-Weltgenerierung geschrieben.');

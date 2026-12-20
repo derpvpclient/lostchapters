@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/chalk_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/chalk"
+    },
+    "type=top": {
+      "model": "lostchapters:block/chalk_slab_top"
+    }
+  }
+}

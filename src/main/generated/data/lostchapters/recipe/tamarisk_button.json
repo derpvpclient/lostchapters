@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "lostchapters:tamarisk_planks"
+  ],
+  "result": {
+    "id": "lostchapters:tamarisk_button"
+  }
+}
