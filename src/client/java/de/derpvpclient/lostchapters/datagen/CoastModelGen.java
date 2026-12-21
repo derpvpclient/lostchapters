@@ -57,6 +57,7 @@ public class CoastModelGen extends FabricModelProvider {
 			CoastItems.ROAST_GOOSE, CoastItems.RAW_WADER, CoastItems.COOKED_WADER, CoastItems.GOOSE_DOWN, CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB, CoastItems.SEASHELL, CoastItems.GULL_FEATHER,
 			CoastItems.GULL_SPAWN_EGG, CoastItems.STORM_HORN, CoastItems.STORM_WARDEN_SPAWN_EGG, CoastItems.HERMIT_CRAB_SPAWN_EGG, CoastItems.LANTERN_MAN_SPAWN_EGG, CoastItems.SEAL_SPAWN_EGG,
 			CoastItems.OYSTERCATCHER_SPAWN_EGG, CoastItems.BRENT_GOOSE_SPAWN_EGG, CoastItems.JELLY, CoastItems.RAW_EEL, CoastItems.SMOKED_EEL,
+			CoastItems.RAW_PIKE, CoastItems.COOKED_PIKE, CoastItems.RAW_CARP, CoastItems.COOKED_CARP, CoastItems.PIKE_BUCKET, CoastItems.CARP_BUCKET, CoastItems.PIKE_SPAWN_EGG, CoastItems.CARP_SPAWN_EGG,
 			CoastItems.RAW_PLAICE, CoastItems.COOKED_PLAICE, CoastItems.HERRING_BUCKET, CoastItems.PLAICE_BUCKET, CoastItems.HERRING_SPAWN_EGG, CoastItems.PLAICE_SPAWN_EGG,
 			CoastItems.FIRE_JELLYFISH_BUCKET, CoastItems.SEAHORSE_BUCKET, CoastItems.FIRE_JELLYFISH_SPAWN_EGG, CoastItems.TIDAL_EEL_SPAWN_EGG, CoastItems.SEAHORSE_SPAWN_EGG}) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);

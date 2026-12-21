@@ -44,7 +44,7 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, CHALK_BRICK_SLAB, CHALK, 2);
 				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, REED_THATCH, BEACH_GRASS);
 				for (var pair : new net.minecraft.world.item.Item[][] {{CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING}, {CoastItems.RAW_GOOSE, CoastItems.ROAST_GOOSE},
-					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}, {CoastItems.RAW_EEL, CoastItems.SMOKED_EEL}, {CoastItems.RAW_PLAICE, CoastItems.COOKED_PLAICE}}) {
+					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}, {CoastItems.RAW_EEL, CoastItems.SMOKED_EEL}, {CoastItems.RAW_PLAICE, CoastItems.COOKED_PLAICE}, {CoastItems.RAW_PIKE, CoastItems.COOKED_PIKE}, {CoastItems.RAW_CARP, CoastItems.COOKED_CARP}}) {
 					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);

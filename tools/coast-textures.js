@@ -402,3 +402,10 @@ bucket('herring_bucket', art(['', '', '.....oo.........', '....obbooo.o....', '.
 bucket('plaice_bucket', art(['', '', '......ooo.......', '....obrbbbo.o...', '....obbbrbbob...', '......ooo.......'], { o: '#3a2e1a', b: '#7a6a48', r: '#f07a28' }));
 egg('herring_spawn_egg', ['#2f6078', '#9ab8c8'], ['#e8f0f4', '#ffffff']);
 egg('plaice_spawn_egg', ['#5a4c32', '#8a7a58'], ['#f07a28', '#ff9a50']);
+// ---------- Süßwasserfische: Hecht (grün, gelbe Flecken) und Karpfen (goldbraun) ----------
+recolor('../../../../../../../vanilla/assets/minecraft/textures/entity/fish/cod.png', 'entity/pike.png', ramp(['#1a2a14', '#34502a', '#5e7e3c', '#a8b86a', '#e0e4b0']));
+recolor('../../../../../../../vanilla/assets/minecraft/textures/entity/fish/cod.png', 'entity/carp.png', ramp(['#3a2a10', '#6e5020', '#a87e34', '#d8b05a', '#f4dc98']));
+bucket('pike_bucket', art(['', '', '.....oo.........', '....ogyggo.o....', '....ollllgog....', '.....oooooo.o...'], { o: '#1a2a14', g: '#34502a', y: '#c8c060', l: '#a8b86a' }));
+bucket('carp_bucket', art(['', '', '.....ooo........', '....obbbbo.o....', '....ollllbob....', '.....oooooo.o...'], { o: '#3a2a10', b: '#a87e34', l: '#f4dc98' }));
+egg('pike_spawn_egg', ['#34502a', '#5e7e3c'], ['#c8c060', '#e0e4b0']);
+egg('carp_spawn_egg', ['#a87e34', '#d8b05a'], ['#6e5020', '#3a2a10']);

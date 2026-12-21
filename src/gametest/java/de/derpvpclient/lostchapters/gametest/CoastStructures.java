@@ -649,6 +649,8 @@ final class CoastStructures {
 				for (int i = 0; i < 5; i++) run(server, "summon lostchapters:herring " + (i - 2) + " " + (y + 5) + " 5");
 				run(server, "summon lostchapters:plaice 2 " + y + " -5");
 				run(server, "summon lostchapters:plaice -2 " + y + " -6");
+				run(server, "summon lostchapters:pike -5 " + (y + 3) + " 2");
+				run(server, "summon lostchapters:carp -5 " + (y + 2) + " -2");
 				run(server, "summon lostchapters:tidal_eel 4 " + (y + 2) + " 0");
 				run(server, "summon lostchapters:tidal_eel -4 " + (y + 2) + " 0");
 				run(server, "tp @a -14 " + (y + 4) + " 0 -90 10");
@@ -661,7 +663,8 @@ final class CoastStructures {
 			// Nah heran an jedes Tier.
 			for (Class<? extends net.minecraft.world.entity.Mob> type : java.util.List.of(de.derpvpclient.lostchapters.coast.entity.FireJellyfish.class,
 				de.derpvpclient.lostchapters.coast.entity.TidalEel.class, de.derpvpclient.lostchapters.coast.entity.Seahorse.class,
-				de.derpvpclient.lostchapters.coast.entity.Herring.class, de.derpvpclient.lostchapters.coast.entity.Plaice.class)) {
+				de.derpvpclient.lostchapters.coast.entity.Herring.class, de.derpvpclient.lostchapters.coast.entity.Plaice.class,
+				de.derpvpclient.lostchapters.coast.entity.Pike.class, de.derpvpclient.lostchapters.coast.entity.Carp.class)) {
 				world.getServer().runOnServer(server -> {
 					var m = server.overworld().getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 20, y + 20, 20)).getFirst();
 					m.setNoAi(true);

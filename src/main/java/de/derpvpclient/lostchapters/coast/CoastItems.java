@@ -52,6 +52,14 @@ public final class CoastItems {
 	public static final Item SEAHORSE_BUCKET = bucket("seahorse_bucket", CoastEntities.SEAHORSE);
 	public static final Item RAW_PLAICE = register("raw_plaice", Item::new, new Item.Properties().food(food(2, 0.1f)));
 	public static final Item COOKED_PLAICE = register("cooked_plaice", Item::new, new Item.Properties().food(food(6, 0.6f)));
+	public static final Item RAW_PIKE = register("raw_pike", Item::new, new Item.Properties().food(food(2, 0.1f)));
+	public static final Item COOKED_PIKE = register("cooked_pike", Item::new, new Item.Properties().food(food(6, 0.8f)));
+	public static final Item RAW_CARP = register("raw_carp", Item::new, new Item.Properties().food(food(2, 0.1f)));
+	public static final Item COOKED_CARP = register("cooked_carp", Item::new, new Item.Properties().food(food(5, 0.6f)));
+	public static final Item PIKE_BUCKET = bucket("pike_bucket", CoastEntities.PIKE);
+	public static final Item CARP_BUCKET = bucket("carp_bucket", CoastEntities.CARP);
+	public static final Item PIKE_SPAWN_EGG = register("pike_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.PIKE));
+	public static final Item CARP_SPAWN_EGG = register("carp_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.CARP));
 	public static final Item HERRING_BUCKET = bucket("herring_bucket", CoastEntities.HERRING);
 	public static final Item PLAICE_BUCKET = bucket("plaice_bucket", CoastEntities.PLAICE);
 	public static final Item HERRING_SPAWN_EGG = register("herring_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.HERRING));

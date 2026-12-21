@@ -60,6 +60,10 @@ public final class CoastClient {
 		ModelLayerRegistry.registerModelLayer(PLAICE, TideMobModels.Plaice::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.PLAICE,
 			c -> new SimpleRenderer<>(c, new TideMobModels.Plaice(c.bakeLayer(PLAICE)), "plaice", 0.3F, -1));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.PIKE,
+			c -> new SimpleRenderer<>(c, new net.minecraft.client.model.animal.fish.CodModel(c.bakeLayer(net.minecraft.client.model.geom.ModelLayers.COD)), "pike", 0.3F, -1));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.CARP,
+			c -> new SimpleRenderer<>(c, new net.minecraft.client.model.animal.fish.CodModel(c.bakeLayer(net.minecraft.client.model.geom.ModelLayers.COD)), "carp", 0.3F, -1));
 		// Hering: Körperbau wie der Vanilla-Kabeljau, nur schlanker gefärbt.
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.HERRING,
 			c -> new SimpleRenderer<>(c, new net.minecraft.client.model.animal.fish.CodModel(c.bakeLayer(net.minecraft.client.model.geom.ModelLayers.COD)), "herring", 0.25F, -1));

@@ -125,6 +125,22 @@ module.exports = (draw, hex, toHex, TEXF) => {
     : tone(p === 'fin' ? ['#4a3e26', '#5e5034', '#746444'] : ['#5a4c32', '#74644a', '#8e7e5e', '#a89878'], light, x, y, 51), () => '#221a0c');
   sprite('cooked_plaice', plaicePart, (p, x, y, light) => plaiceEye(x, y) ? '#2a1206' : tone(p === 'fin' ? ['#6a3212', '#8a4818', '#a8622a'] : ['#8a4818', '#b06a2a', '#d0904a', '#eab872'], light, x, y, 51), () => '#2e1406');
 
+  // ---------- Hecht und Karpfen: Fisch schräg, Kopf unten links wie beim Hering ----------
+  const lenFish = (len, fat) => (x, y) => {
+    const u = ((x - 7.5) + (8.5 - y)) / Math.SQRT2, v = ((x - 7.5) - (8.5 - y)) / Math.SQRT2;
+    if (u > -len && u < len - 1.5 && Math.abs(v) < fat * Math.sqrt(Math.max(0, 1 - (u / len) ** 2))) return 'body';
+    if (u >= len - 1.8 && u < len + 1.6 && Math.abs(v) < (u - len + 2.4) * 0.9) return 'fin';
+    return null;
+  };
+  const fishEye = (x, y, ex, ey) => Math.floor(x) === ex && Math.floor(y) === ey;
+  const pike = lenFish(7.2, 1.9), carp = lenFish(5.8, 3.1);
+  sprite('raw_pike', pike, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#101010' : p === 'body' && (Math.floor(x) + Math.floor(y)) % 3 === 0 && light >= 0.3 ? '#c8c060'
+    : tone(light < 0.3 ? ['#a8b86a', '#c8d090'] : ['#2a4420', '#3e5e2e', '#5e7e3c'], light, x, y, 53), () => '#101a0c');
+  sprite('cooked_pike', pike, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#2a1206' : tone(['#7a4416', '#a2642a', '#c88a48', '#e8b878'], light, x, y, 53), () => '#2e1406');
+  sprite('raw_carp', carp, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#101010' : p === 'body' && (Math.floor(x) * 2 + Math.floor(y)) % 4 === 0 ? '#6e5020'
+    : tone(['#8a6428', '#a87e34', '#d0a450', '#ecc878'], light, x, y, 55), () => '#2a1c08');
+  sprite('cooked_carp', carp, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#2a1206' : tone(['#6a3a12', '#94582a', '#bc7e42', '#e0aa6a'], light, x, y, 55), () => '#2a1206');
+
   // ---------- Blöcke ----------
   // Muschelschill: sandiger Grund voller kleiner Schalenstücke, kachelt nahtlos.
   const frags = [];

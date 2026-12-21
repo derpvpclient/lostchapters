@@ -169,6 +169,8 @@ mobLoot('tidal_eel', [drop(id('raw_eel'), 1, 2, true)]);
 mobLoot('seahorse', [{ rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.4 }], entries: [{ type: 'minecraft:item', name: id('seashell') }] }]);
 mobLoot('herring', [drop(id('raw_herring'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.05 }], entries: [{ type: 'minecraft:item', name: 'minecraft:bone_meal' }] }]);
 mobLoot('plaice', [drop(id('raw_plaice'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.05 }], entries: [{ type: 'minecraft:item', name: 'minecraft:bone_meal' }] }]);
+mobLoot('pike', [drop(id('raw_pike'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.05 }], entries: [{ type: 'minecraft:item', name: 'minecraft:bone_meal' }] }]);
+mobLoot('carp', [drop(id('raw_carp'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.05 }], entries: [{ type: 'minecraft:item', name: 'minecraft:bone_meal' }] }]);
 mobLoot('seal', [drop(id('raw_herring'), 1, 3, true)]);
 mobLoot('brent_goose', [drop(id('raw_goose'), 1, 1, true), drop(id('goose_down'), 0, 2)]);
 mobLoot('oystercatcher', [drop(id('raw_wader'), 1, 1, true), drop('minecraft:feather', 0, 2)]);

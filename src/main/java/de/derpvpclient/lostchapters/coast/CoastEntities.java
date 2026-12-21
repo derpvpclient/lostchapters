@@ -60,6 +60,10 @@ public final class CoastEntities {
 		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Herring::new, MobCategory.WATER_AMBIENT).sized(0.5F, 0.3F).eyeHeight(0.15F).clientTrackingRange(4));
 	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.Plaice> PLAICE = register("plaice",
 		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Plaice::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.2F).eyeHeight(0.1F).clientTrackingRange(4));
+	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.Pike> PIKE = register("pike",
+		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Pike::new, MobCategory.WATER_AMBIENT).sized(0.7F, 0.35F).eyeHeight(0.17F).clientTrackingRange(4));
+	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.Carp> CARP = register("carp",
+		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Carp::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.4F).eyeHeight(0.2F).clientTrackingRange(4));
 
 	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.Seat> SEAT = register("seat",
 		EntityType.Builder.of(de.derpvpclient.lostchapters.coast.entity.Seat::new, MobCategory.MISC).sized(0.4F, 0.2F).noSummon().clientTrackingRange(10));
@@ -89,8 +93,10 @@ public final class CoastEntities {
 		FabricDefaultAttributeRegistry.register(TIDAL_EEL, de.derpvpclient.lostchapters.coast.entity.TidalEel.createAttributes());
 		FabricDefaultAttributeRegistry.register(HERRING, net.minecraft.world.entity.animal.fish.AbstractFish.createAttributes());
 		FabricDefaultAttributeRegistry.register(PLAICE, net.minecraft.world.entity.animal.fish.AbstractFish.createAttributes());
+		FabricDefaultAttributeRegistry.register(PIKE, net.minecraft.world.entity.animal.fish.AbstractFish.createAttributes());
+		FabricDefaultAttributeRegistry.register(CARP, net.minecraft.world.entity.animal.fish.AbstractFish.createAttributes());
 		FabricDefaultAttributeRegistry.register(SEAHORSE, de.derpvpclient.lostchapters.coast.entity.Seahorse.createAttributes());
-		for (EntityType<? extends net.minecraft.world.entity.animal.fish.WaterAnimal> t : List.of(FIRE_JELLYFISH, TIDAL_EEL, SEAHORSE, HERRING, PLAICE)) {
+		for (EntityType<? extends net.minecraft.world.entity.animal.fish.WaterAnimal> t : List.of(FIRE_JELLYFISH, TIDAL_EEL, SEAHORSE, HERRING, PLAICE, PIKE, CARP)) {
 			SpawnPlacements.register(t, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.animal.fish.WaterAnimal::checkSurfaceWaterAnimalSpawnRules);
 		}
 		// Küstentiere auch in passenden Vanilla-Biomen: Strände, Steilküsten, Meere, Flüsse und Sümpfe.
@@ -103,6 +109,10 @@ public final class CoastEntities {
 		addSpawns(MobCategory.WATER_AMBIENT, PLAICE, 8, 1, 2, net.minecraft.world.level.biome.Biomes.OCEAN, net.minecraft.world.level.biome.Biomes.COLD_OCEAN, net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN, net.minecraft.world.level.biome.Biomes.BEACH);
 		addSpawns(MobCategory.WATER_AMBIENT, SEAHORSE, 6, 1, 2, net.minecraft.world.level.biome.Biomes.WARM_OCEAN, net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN);
 		addSpawns(MobCategory.WATER_CREATURE, FIRE_JELLYFISH, 3, 1, 3, net.minecraft.world.level.biome.Biomes.WARM_OCEAN, net.minecraft.world.level.biome.Biomes.LUKEWARM_OCEAN, net.minecraft.world.level.biome.Biomes.OCEAN);
+		addSpawns(MobCategory.WATER_AMBIENT, PIKE, 5, 1, 1, net.minecraft.world.level.biome.Biomes.RIVER, net.minecraft.world.level.biome.Biomes.SWAMP, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("bog_lake")), net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("alder_carr")));
+		addSpawns(MobCategory.WATER_AMBIENT, CARP, 8, 1, 3, net.minecraft.world.level.biome.Biomes.RIVER, net.minecraft.world.level.biome.Biomes.SWAMP, net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("bog_lake")), net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("raised_bog")));
+		addSpawns(MobCategory.WATER_AMBIENT, HERRING, 10, 3, 6, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("tidal_flats")), net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("salt_marsh")), net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("chalk_cliffs")));
+		addSpawns(MobCategory.WATER_CREATURE, TIDAL_EEL, 2, 1, 1, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("bog_lake")), net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, de.derpvpclient.lostchapters.Ids.of("alder_carr")));
 		addSpawns(MobCategory.WATER_CREATURE, TIDAL_EEL, 3, 1, 1, net.minecraft.world.level.biome.Biomes.RIVER, net.minecraft.world.level.biome.Biomes.SWAMP, net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP);
 		SpawnPlacements.register(GULL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
 		SpawnPlacements.register(HERMIT_CRAB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CoastEntities::checkCoastAnimalSpawnRules);
