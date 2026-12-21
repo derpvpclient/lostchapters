@@ -421,3 +421,4 @@ console.log('Moorvögel geschrieben.');
 // Kapitel 2: Die Küste (eigene Datei, hängt sich an die gemeinsamen Tags an).
 require('./coast-worldgen.js');
 require('./volcano-worldgen.js');
+require('./beta-worldgen.js');

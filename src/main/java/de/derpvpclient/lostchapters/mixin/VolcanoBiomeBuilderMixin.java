@@ -22,6 +22,7 @@ abstract class VolcanoBiomeBuilderMixin {
 		ResourceKey<Biome> second, CallbackInfo ci) {
 		// Beim Erzeugen der Daten gibt es die Vulkan-Biome noch nicht.
 		if (System.getProperty("fabric-api.datagen") != null || VanillaRegistryGuard.active()) return;
-		if (VolcanoBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)) ci.cancel();
+		if (VolcanoBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
+			|| de.derpvpclient.lostchapters.beta.BetaBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)) ci.cancel();
 	}
 }

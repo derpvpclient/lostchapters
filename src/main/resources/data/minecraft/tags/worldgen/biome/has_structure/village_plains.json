@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "lostchapters:salt_marsh"
+    "lostchapters:salt_marsh",
+    "lostchapters:beta_land"
   ]
 }

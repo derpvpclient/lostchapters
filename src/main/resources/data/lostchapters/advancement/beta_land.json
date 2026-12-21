@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "beta": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:beta_land"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.beta_land.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.beta_land.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "beta"
+    ]
+  ]
+}

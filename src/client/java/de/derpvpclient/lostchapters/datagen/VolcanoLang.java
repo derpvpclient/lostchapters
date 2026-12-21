@@ -75,6 +75,9 @@ public final class VolcanoLang {
 		t.add(VolcanoItems.MAGMA_HAMMER, "Magmahammer");
 		t.add("item.lostchapters.magma_hammer.desc", "Setzt Getroffene in Brand. Rechtsklick: Glut-Druckwelle.");
 		t.add("lostchapters.crater_lord.rage", "Der Kraterfürst brodelt vor Wut!");
+		t.add("biome.lostchapters.beta_land", "Beta-Land");
+		t.add("advancements.lostchapters.beta_land.title", "Wie damals");
+		t.add("advancements.lostchapters.beta_land.description", "Finde das seltene Beta-Land");
 		t.add("biome.lostchapters.ash_fields", "Aschefelder");
 		t.add("biome.lostchapters.basalt_coast", "Basaltküste");
 		t.add("biome.lostchapters.steam_jungle", "Dampfdschungel");
@@ -145,6 +148,9 @@ public final class VolcanoLang {
 		t.add(VolcanoItems.MAGMA_HAMMER, "Magma Hammer");
 		t.add("item.lostchapters.magma_hammer.desc", "Sets targets on fire. Right-click: ember shockwave.");
 		t.add("lostchapters.crater_lord.rage", "The Crater Lord seethes with rage!");
+		t.add("biome.lostchapters.beta_land", "Beta Lands");
+		t.add("advancements.lostchapters.beta_land.title", "Like Back Then");
+		t.add("advancements.lostchapters.beta_land.description", "Find the rare Beta Lands");
 		t.add("biome.lostchapters.ash_fields", "Ash Fields");
 		t.add("biome.lostchapters.basalt_coast", "Basalt Coast");
 		t.add("biome.lostchapters.steam_jungle", "Steam Jungle");
