@@ -35,7 +35,7 @@ public abstract class CoastBird extends Animal {
 	}
 
 	/** Wie die Art fliegt: Höhe über dem Boden, Kreisradius, wie oft sie von selbst abhebt (1 in n Ticks), ob sie vor Spielern auffliegt. */
-	protected record Flight(int minHeight, int maxHeight, float radius, int takeOffChance, double shyDistance) {}
+	public record Flight(int minHeight, int maxHeight, float radius, int takeOffChance, double shyDistance) {}
 
 	protected abstract Flight flight();
 

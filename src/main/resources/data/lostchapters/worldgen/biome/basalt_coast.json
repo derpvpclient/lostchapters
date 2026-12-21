@@ -13,13 +13,31 @@
           ],
           "creature": [
             {
+              "type": "lostchapters:flamingo",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 6
+              },
+              "weight": 10
+            },
+            {
+              "type": "lostchapters:lava_crab",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 3
+              },
+              "weight": 8
+            },
+            {
               "type": "minecraft:turtle",
               "count": {
                 "type": "minecraft:uniform",
-                "max_inclusive": 5,
-                "min_inclusive": 2
+                "min_inclusive": 2,
+                "max_inclusive": 5
               },
-              "weight": 5
+              "weight": 3
             }
           ],
           "monster": [

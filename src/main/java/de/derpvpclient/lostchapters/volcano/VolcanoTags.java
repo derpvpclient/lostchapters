@@ -15,5 +15,8 @@ public final class VolcanoTags {
 	public static final TagKey<Block> VOLCANO_PLANTABLE = TagKey.create(Registries.BLOCK, Ids.of("volcano_plantable"));
 	public static final TagKey<Block> EMBER_LOGS = TagKey.create(Registries.BLOCK, Ids.of("ember_logs"));
 	public static final TagKey<Item> EMBER_LOGS_ITEM = TagKey.create(Registries.ITEM, Ids.of("ember_logs"));
+	public static final TagKey<Item> FLAMINGO_FOOD = TagKey.create(Registries.ITEM, Ids.of("flamingo_food"));
+	public static final TagKey<Item> LAVA_CRAB_FOOD = TagKey.create(Registries.ITEM, Ids.of("lava_crab_food"));
+	public static final TagKey<Item> MONITOR_FOOD = TagKey.create(Registries.ITEM, Ids.of("monitor_food"));
 	public static final TagKey<Biome> IS_VOLCANIC = TagKey.create(Registries.BIOME, Ids.of("is_volcanic"));
 }

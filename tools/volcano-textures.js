@@ -169,3 +169,66 @@ recolor('vanilla:block/fern.png', 'block/steam_fern.png', ramp(['#1a3a1a', '#2a5
   writePng(path.join(TEX, 'block/ember_torch.png'), img.w, img.h, d);
 }
 console.log('Vulkan-Texturen geschrieben.');
+
+// ---------- Tiere ----------
+// Malt ein Quader-Netz wie CubeListBuilder es erwartet: oben/unten, dann Seiten. pick(face, x, y) liefert die Farbe.
+function boxes(dst, w, h, list) {
+  const d = Buffer.alloc(w * h * 4);
+  const put = (x, y, c) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const o = (y * w + x) * 4, v = hex(c); d[o] = v[0]; d[o + 1] = v[1]; d[o + 2] = v[2]; d[o + 3] = 255; };
+  for (const [u, v, bw, bh, bd, pick] of list) {
+    const face = (fx, fy, fw, fh, name) => { for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) put(fx + x, fy + y, pick(name, x, y, fw, fh)); };
+    face(u + bd, v, bw, bd, 'top'); face(u + bd + bw, v, bw, bd, 'bottom');
+    face(u, v + bd, bd, bh, 'side'); face(u + bd, v + bd, bw, bh, 'front'); face(u + bd + bw, v + bd, bd, bh, 'side'); face(u + 2 * bd + bw, v + bd, bw, bh, 'back');
+  }
+  writePng(path.join(TEX, dst), w, h, d);
+}
+const shade = (cols, seed) => (f, x, y) => cols[Math.floor(N(x, y, seed) * cols.length)];
+const PINK = ['#f07a9a', '#f58aa8', '#ea6a8c', '#f698b2'];
+boxes('entity/flamingo.png', 64, 32, [
+  [0, 0, 6, 5, 9, shade(PINK, 1)], [30, 0, 2, 10, 2, shade(PINK, 2)], [38, 0, 3, 3, 4, (f, x, y) => f === 'front' && y === 1 && (x === 0 || x === 2) ? '#202020' : shade(PINK, 3)(f, x, y)],
+  [52, 0, 1, 2, 3, (f, x, y, fw) => (f === 'side' ? x < 1 : f === 'front') ? '#1a1a1a' : '#f4d8d0'],
+  [0, 14, 1, 4, 8, (f, x, y, fw, fh) => (f === 'side' && x <= 1) || (f !== 'side' && y >= fh - 1) ? '#1a1a1a' : shade(['#e85a80', '#f07a9a', '#d84a70'], 4)(f, x, y)],
+  [20, 14, 1, 14, 1, (f, x, y) => y === 13 ? '#8a2a3a' : '#c8506a'], [40, 14, 4, 1, 3, shade(['#d84a70', '#1a1a1a'], 5)],
+]);
+const SCALE = ['#2a2624', '#33302c', '#3e3934', '#26221f'];
+const scales = seed => (f, x, y) => N(x, y, seed + 9) < 0.08 ? (N(x, y, seed) < 0.5 ? '#e0601a' : '#f0902a') : f === 'bottom' ? '#6a5a48' : shade(SCALE, seed)(f, x, y);
+boxes('entity/monitor_lizard.png', 64, 32, [
+  [0, 0, 6, 4, 12, scales(11)], [36, 0, 4, 3, 5, (f, x, y) => f === 'side' && y === 0 && x === 1 ? '#f0c020' : f === 'front' && y === 2 ? '#1a1614' : scales(12)(f, x, y)],
+  [0, 16, 2, 2, 12, scales(13)], [30, 16, 2, 3, 2, (f, x, y, fw, fh) => y === fh - 1 ? '#a89070' : scales(14)(f, x, y)],
+]);
+// Lavakrebs: Einsiedlerkrebs-Netz, umgefärbt: dunkler Basaltpanzer mit Glutadern, Körper glühend rot.
+recolor('entity/hermit_crab.png', 'entity/lava_crab.png', ramp(['#1a1210', '#3a1a12', '#8a2410', '#d8501a', '#ffb040']));
+
+// ---------- Essen und Spawn-Eier ----------
+recolor('vanilla:item/chicken.png', 'item/raw_flamingo.png', ramp(['#8a3048', '#d0607a', '#f090a8', '#ffd0dc']));
+recolor('vanilla:item/cooked_chicken.png', 'item/cooked_flamingo.png', ramp(['#5a2414', '#a0502a', '#d08048', '#f0b070']));
+recolor('vanilla:item/mutton.png', 'item/raw_monitor.png', ramp(['#5a1a1a', '#a03a3a', '#d87070', '#f0b0a0']));
+recolor('vanilla:item/cooked_mutton.png', 'item/monitor_steak.png', ramp(['#3a1a0c', '#7a3a18', '#b06a30', '#e0a060']));
+recolor('vanilla:item/rabbit_stew.png', 'item/island_stew.png', ramp(['#3a1a0c', '#8a3a18', '#d06a28', '#f0a050', '#ffe0a0']));
+draw('item/lava_crab_claw.png', (x, y) => {
+  const dx = x - 9, dy = y - 6, r = dx * dx * 0.8 + dy * dy;
+  if (r < 22 && !(x > 9 && y > 4 && y < 8)) return r < 8 ? '#ff9040' : N(x, y, 61) < 0.3 ? '#3a1a12' : '#d8501a';
+  if (x >= 3 && x <= 7 && y >= 9 && y <= 13 && Math.abs((x - 3) - (y - 9)) <= 1) return '#f4d8b0';
+  return null;
+});
+draw('item/ember_skewer.png', (x, y) => {
+  if (x + y === 15 && x >= 1) return x < 4 ? '#6a4a2a' : '#8a6a3a';
+  const chunk = [[5, 10, '#b06a30'], [8, 7, '#d08048'], [11, 4, '#d8501a']].find(([cx, cy]) => Math.abs(x - cx) + Math.abs(y - cy) <= 2);
+  return chunk ? (N(x, y, 71) < 0.3 ? '#3a1a0c' : chunk[2]) : null;
+});
+const toHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+function egg(file, base, spot, seed) {
+  const b = ramp([base[0], base[1]]), sp = ramp([spot[0], spot[1]]);
+  draw('item/' + file + '.png', (x, y) => {
+    const dx = (x - 7.5) / 5.6, dy = (y - 8.6) / 6.9 + (y < 8 ? (8 - y) * 0.012 : 0);
+    const r = dx * dx + dy * dy * (y < 8 ? 1.25 : 1);
+    if (r > 1) return null;
+    if (r > 0.78) return toHex(b(0.05));
+    if (N(x, y, seed) > 0.72) return toHex(sp(1 - r));
+    return toHex(b(0.35 + (1 - r) * 0.55 - (x > 8 ? 0.15 : 0)));
+  });
+}
+egg('flamingo_spawn_egg', ['#c84a70', '#f698b2'], ['#1a1a1a', '#3a3a3a'], 81);
+egg('lava_crab_spawn_egg', ['#1a1210', '#3a2a24'], ['#d8501a', '#ffb040'], 82);
+egg('monitor_lizard_spawn_egg', ['#26221f', '#4a4440'], ['#e0601a', '#f0c020'], 83);
+console.log('Vulkan-Tiere gemalt.');

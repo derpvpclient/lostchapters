@@ -104,6 +104,17 @@ final class VolcanoShowcase {
 			world.getServer().runOnServer(server -> run(server, "tp @a 9 " + (BASE + 3) + " 4 0 25"));
 			context.waitTicks(40);
 			context.takeScreenshot("volcano-3-plants-trees");
+			world.getServer().runOnServer(server -> {
+				run(server, "fill 22 " + (BASE - 1) + " 4 24 " + (BASE - 1) + " 6 lava");
+				run(server, "summon lostchapters:flamingo 18 " + BASE + " 8 {NoAI:1b,Rotation:[160f,0f]}");
+				run(server, "summon lostchapters:flamingo 20 " + BASE + " 9 {NoAI:1b,Rotation:[200f,0f]}");
+				run(server, "summon lostchapters:monitor_lizard 16 " + BASE + " 6 {NoAI:1b,Rotation:[220f,0f]}");
+				run(server, "summon lostchapters:lava_crab 23 " + BASE + " 5 {NoAI:1b,Rotation:[180f,0f]}");
+				run(server, "summon lostchapters:lava_crab 21 " + BASE + " 7 {NoAI:1b,Rotation:[150f,0f]}");
+				run(server, "tp @a 19 " + (BASE + 2) + " 0 0 25");
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("volcano-4-animals");
 		}
 		try {
 			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("volcano-result.txt"), result);

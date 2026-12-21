@@ -68,6 +68,22 @@ feature('ore_sulfur', { type: 'minecraft:ore', discard_chance_on_air_exposure: 0
 placed('ore_sulfur', { feature: id('ore_sulfur'), placement: [{ type: 'minecraft:count', count: 14 }, { type: 'minecraft:in_square' },
   { type: 'minecraft:height_range', height: { type: 'minecraft:uniform', min_inclusive: { absolute: 0 }, max_inclusive: { absolute: 120 } } }, { type: 'minecraft:biome' }] });
 
+// ---------- Tiere: Spawngruppen, Beute, Futter ----------
+const group = (type, min, max, weight) => ({ type, count: { type: 'minecraft:uniform', min_inclusive: min, max_inclusive: max }, weight });
+const own = (t, min, max, w) => group(id(t), min, max, w);
+const CHICKEN = JSON.parse(fs.readFileSync(path.join(__dirname, 'chicken_loot.json'), 'utf8'));
+const looting = CHICKEN.pools[0].entries[0].modifier[1];
+const smelt = CHICKEN.pools[1].entries[0].modifier[0];
+const drop = (item, min, max, cooked) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item, modifier: [
+  { type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }, looting, ...(cooked ? [smelt] : [])] }] });
+const mobLoot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type: 'minecraft:entity', pools, random_sequence: id('entities/' + name) });
+mobLoot('flamingo', [drop(id('raw_flamingo'), 1, 1, true), drop('minecraft:feather', 0, 2)]);
+mobLoot('lava_crab', [drop(id('lava_crab_claw'), 1, 2), drop('minecraft:magma_cream', 0, 1)]);
+mobLoot('monitor_lizard', [drop(id('raw_monitor'), 1, 2, true), drop('minecraft:leather', 0, 1)]);
+write(NS, 'tags/item/flamingo_food', { values: ['minecraft:cod', 'minecraft:salmon', 'minecraft:kelp'] });
+write(NS, 'tags/item/lava_crab_food', { values: ['minecraft:magma_cream', id('fire_lily')] });
+write(NS, 'tags/item/monitor_food', { values: ['minecraft:egg', 'minecraft:chicken', id('raw_flamingo')] });
+
 // ---------- Biome ----------
 const OWN_VEG = ['basalt_columns', 'trees_ember', 'trees_ember_sparse', 'patch_fire_lily', 'patch_steam_fern'].map(id);
 function biome(name, base, o) {
@@ -87,15 +103,15 @@ function biome(name, base, o) {
 }
 // Aschefelder: graue Ascheebene, Basaltsäulen, einzelne Glutbäume, Asche rieselt aus der Luft.
 biome('ash_fields', 'savanna', { temperature: 1.2, downfall: 0.0, water: '#4a5a5e', waterFog: '#1e2628', grass: '#8a8a6a', foliage: '#6a7050',
-  sky: '#9a9088', fog: '#8a8480', ash: 0.04, creatures: [],
+  sky: '#9a9088', fog: '#8a8480', ash: 0.04, creatures: [own('monitor_lizard', 1, 2, 8), own('lava_crab', 2, 3, 6)],
   vegetation: [id('basalt_columns'), id('trees_ember_sparse'), id('patch_fire_lily')],
   dropVeg: ['minecraft:trees_savanna', 'minecraft:patch_tall_grass', 'minecraft:patch_grass_savanna', 'minecraft:flower_warm', 'minecraft:patch_pumpkin', 'minecraft:patch_sugar_cane'] });
 // Basaltküste: schwarzer Sand, Basaltfelsen, türkises Wasser.
 biome('basalt_coast', 'beach', { temperature: 0.9, downfall: 0.4, water: '#2ec4c0', waterFog: '#0c4a4a', grass: '#6aa84a', foliage: '#4e8a3a',
-  sky: '#78b4f0', fog: '#c0dcec', vegetation: [id('basalt_columns'), id('patch_steam_fern')], dropVeg: ['minecraft:patch_grass_badlands', 'minecraft:flower_default'] });
+  sky: '#78b4f0', fog: '#c0dcec', creatures: [own('flamingo', 3, 6, 10), own('lava_crab', 2, 3, 8), group('minecraft:turtle', 2, 5, 3)], vegetation: [id('basalt_columns'), id('patch_steam_fern')], dropVeg: ['minecraft:patch_grass_badlands', 'minecraft:flower_default'] });
 // Dampfdschungel: dichter Glutbaumwald, Farne, heiße Quellen.
 biome('steam_jungle', 'jungle', { temperature: 0.95, downfall: 0.9, water: '#3ab0a0', waterFog: '#0e3a34', grass: '#4aa83a', foliage: '#3a9030',
-  sky: '#8ab0c8', fog: '#d4e0e0', springs: true, vegetation: [id('trees_ember'), id('patch_steam_fern'), id('patch_fire_lily')],
+  sky: '#8ab0c8', fog: '#d4e0e0', springs: true, creatures: [own('flamingo', 2, 4, 6), own('monitor_lizard', 1, 2, 10), group('minecraft:parrot', 1, 2, 6), group('minecraft:chicken', 2, 4, 6)], vegetation: [id('trees_ember'), id('patch_steam_fern'), id('patch_fire_lily')],
   dropVeg: ['minecraft:trees_jungle', 'minecraft:bamboo_light', 'minecraft:patch_melon'] });
 
 const BIOMES = ['ash_fields', 'basalt_coast', 'steam_jungle'].map(id);

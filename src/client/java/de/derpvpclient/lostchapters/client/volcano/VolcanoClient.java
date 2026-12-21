@@ -1,0 +1,61 @@
+package de.derpvpclient.lostchapters.client.volcano;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import de.derpvpclient.lostchapters.Ids;
+import de.derpvpclient.lostchapters.client.coast.CoastClient;
+import de.derpvpclient.lostchapters.volcano.VolcanoEntities;
+import de.derpvpclient.lostchapters.volcano.entity.Flamingo;
+import de.derpvpclient.lostchapters.volcano.entity.Monitor;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.Identifier;
+
+/** Client-Teil der Vulkaninseln: Modelle und Renderer der Inseltiere. Wird aus LostChaptersClient aufgerufen. */
+public final class VolcanoClient {
+	private VolcanoClient() {}
+
+	public static final ModelLayerLocation FLAMINGO = new ModelLayerLocation(Ids.of("flamingo"), "main");
+	public static final ModelLayerLocation MONITOR = new ModelLayerLocation(Ids.of("monitor_lizard"), "main");
+
+	public static void init() {
+		ModelLayerRegistry.registerModelLayer(FLAMINGO, FlamingoModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(MONITOR, MonitorModel::createBodyLayer);
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.FLAMINGO,
+			c -> new CoastClient.BirdRenderer<Flamingo>(c, new FlamingoModel(c.bakeLayer(FLAMINGO)), "flamingo", 0.4F));
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.LAVA_CRAB,
+			c -> new CoastClient.HermitCrabRenderer(c, "lava_crab"));
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.MONITOR, MonitorRenderer::new);
+	}
+
+	static class MonitorRenderer extends MobRenderer<Monitor, MonitorModel.State, MonitorModel> {
+		private static final Identifier TEXTURE = Ids.of("textures/entity/monitor_lizard.png");
+
+		MonitorRenderer(EntityRendererProvider.Context context) {
+			super(context, new MonitorModel(context.bakeLayer(MONITOR)), 0.5F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(MonitorModel.State state) {
+			return TEXTURE;
+		}
+
+		@Override
+		public MonitorModel.State createRenderState() {
+			return new MonitorModel.State();
+		}
+
+		@Override
+		public void extractRenderState(Monitor entity, MonitorModel.State state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.basking = entity.baskTicks > 0;
+		}
+
+		@Override
+		protected void scale(MonitorModel.State state, PoseStack poseStack) {
+			if (state.isBaby) poseStack.scale(0.5F, 0.5F, 0.5F);
+		}
+	}
+}

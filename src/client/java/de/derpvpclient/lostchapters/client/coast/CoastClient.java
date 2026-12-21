@@ -112,10 +112,10 @@ public final class CoastClient {
 		}
 	}
 
-	static class BirdRenderer<T extends CoastBird> extends MobRenderer<T, CoastBirdState, EntityModel<CoastBirdState>> {
+	public static class BirdRenderer<T extends CoastBird> extends MobRenderer<T, CoastBirdState, EntityModel<CoastBirdState>> {
 		private final Identifier texture;
 
-		BirdRenderer(EntityRendererProvider.Context context, EntityModel<CoastBirdState> model, String name, float shadow) {
+		public BirdRenderer(EntityRendererProvider.Context context, EntityModel<CoastBirdState> model, String name, float shadow) {
 			super(context, model, shadow);
 			this.texture = Ids.of("textures/entity/" + name + ".png");
 		}
@@ -174,16 +174,21 @@ public final class CoastClient {
 		}
 	}
 
-	static class HermitCrabRenderer extends MobRenderer<HermitCrab, HermitCrabModel.State, HermitCrabModel> {
-		private static final Identifier TEXTURE = Ids.of("textures/entity/hermit_crab.png");
+	public static class HermitCrabRenderer extends MobRenderer<HermitCrab, HermitCrabModel.State, HermitCrabModel> {
+		private final Identifier texture;
 
 		HermitCrabRenderer(EntityRendererProvider.Context context) {
+			this(context, "hermit_crab");
+		}
+
+		public HermitCrabRenderer(EntityRendererProvider.Context context, String name) {
 			super(context, new HermitCrabModel(context.bakeLayer(HERMIT_CRAB)), 0.3F);
+			this.texture = Ids.of("textures/entity/" + name + ".png");
 		}
 
 		@Override
 		public Identifier getTextureLocation(HermitCrabModel.State state) {
-			return TEXTURE;
+			return this.texture;
 		}
 
 		@Override

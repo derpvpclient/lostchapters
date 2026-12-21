@@ -29,6 +29,7 @@ public final class VolcanoSetup {
 
 	public static void init() {
 		VolcanoBlocks.init();
+		VolcanoEntities.init();
 		VolcanoItems.init();
 		VolcanoStructure.init();
 		VolcanoEruptions.init();

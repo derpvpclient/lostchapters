@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_monitor_steak": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:monitor_steak"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:island_stew"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_monitor_steak"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:island_stew"
+    ]
+  }
+}

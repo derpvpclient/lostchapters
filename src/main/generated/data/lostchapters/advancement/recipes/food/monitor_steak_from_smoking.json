@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_monitor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_monitor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:monitor_steak_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_monitor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:monitor_steak_from_smoking"
+    ]
+  }
+}
