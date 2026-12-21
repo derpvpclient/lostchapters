@@ -55,6 +55,14 @@ public final class CoastSetup {
 			.icon(() -> new ItemStack(CoastBlocks.CHALK_BRICKS))
 			.displayItems((params, out) -> CoastBlocks.CREATIVE.forEach(out::accept))
 			.build());
+		// Alles Essbare aus allen Kapiteln in einem Reiter, roh vor gebraten wie im Register.
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("food"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 3)
+			.title(Component.translatable("itemGroup.lostchapters.food"))
+			.icon(() -> new ItemStack(CoastItems.ROAST_GOOSE))
+			.displayItems((params, out) -> BuiltInRegistries.ITEM.forEach(item -> {
+				if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(de.derpvpclient.lostchapters.LostChapters.MOD_ID) && item.components().has(net.minecraft.core.component.DataComponents.FOOD)) out.accept(item);
+			}))
+			.build());
 
 		// Hering beißt beim Angeln an der Küste an: in Küsten-Biomen ist gut jeder dritte Fisch ein Hering.
 		net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {

@@ -192,7 +192,7 @@ final class CoastStructures {
 		b.set(16, 4, 5, "smoker[facing=west]");
 		b.set(12, 4, 4, "crafting_table");
 		b.set(12, 4, 8, "barrel[facing=up]");
-		b.set(13, 4, 8, "lostchapters:salt_block");
+		b.set(13, 4, 8, "white_wool");
 		b.set(16, 4, 8, "candle[candles=2,lit=true]");
 		b.set(14, 6, 6, "lantern[hanging=true]");
 		b.save("lighthouse");
@@ -219,7 +219,7 @@ final class CoastStructures {
 		b.set(8, 8, 4, "glass_pane[north=true,south=true]");
 		b.set(3, 7, 2, chest("south", "fisher_hut"));
 		b.set(4, 7, 2, "barrel[facing=up]");
-		b.set(7, 7, 2, "lostchapters:salt_block");
+		b.set(7, 7, 2, "lostchapters:fish_trap");
 		b.set(7, 7, 3, "cauldron");
 		b.set(3, 7, 5, "lostchapters:driftwood_trapdoor[half=bottom,open=false]");
 		b.set(5, 9, 3, "lantern[hanging=true]");
@@ -296,7 +296,7 @@ final class CoastStructures {
 		b.set(9, floor + 1, 10, "bricks");
 		b.set(9, floor + 2, 10, "campfire[lit=true]");
 		b.set(10, floor + 1, 10, "barrel[facing=up]");
-		b.set(11, floor + 1, 10, "lostchapters:salt_block");
+		b.set(11, floor + 1, 10, "hay_block");
 		b.set(7, floor + 1, 14, "red_bed[part=head,facing=west]");
 		b.set(8, floor + 1, 14, "red_bed[part=foot,facing=west]");
 		b.set(11, floor + 1, 13, "lostchapters:driftwood_fence");
@@ -357,7 +357,7 @@ final class CoastStructures {
 		b.set(3, 1, 6, chest("east", "smugglers_cave"));
 		b.set(11, 1, 9, chest("west", "smugglers_cave"));
 		for (int[] p : new int[][] {{3, 1, 8}, {3, 1, 9}, {3, 2, 9}, {4, 1, 10}, {10, 1, 4}, {11, 1, 5}}) b.set(p[0], p[1], p[2], "barrel[facing=up]");
-		for (int[] p : new int[][] {{10, 1, 10}, {11, 1, 10}, {11, 2, 10}, {10, 1, 11}}) b.set(p[0], p[1], p[2], "lostchapters:salt_block");
+		for (int[] p : new int[][] {{10, 1, 10}, {11, 1, 10}, {11, 2, 10}, {10, 1, 11}}) b.set(p[0], p[1], p[2], "white_wool");
 		b.fill(6, 1, 10, 8, 1, 10, PLANKS);
 		b.set(7, 2, 10, "candle[candles=3,lit=true]");
 		b.set(6, 2, 10, "lostchapters:driftwood_pressure_plate");
@@ -520,8 +520,6 @@ final class CoastStructures {
 				run(server, "fill -4 " + (y - 1) + " 2 -2 " + (y - 1) + " 2 minecraft:water");
 				run(server, "setblock -3 " + (y - 1) + " 2 lostchapters:fish_trap[waterlogged=true]");
 				run(server, "setblock -4 " + (y - 1) + " 2 lostchapters:fish_trap[waterlogged=true,full=true]");
-				run(server, "setblock 0 " + y + " 2 lostchapters:brine_barrel");
-				run(server, "setblock 1 " + y + " 2 lostchapters:brine_barrel[brine=4]");
 				run(server, "setblock 3 " + y + " 2 lostchapters:beach_chair[facing=south]");
 				run(server, "setblock 5 " + y + " 2 lostchapters:beach_chair[facing=west]");
 				run(server, "gamemode spectator @a");
@@ -548,16 +546,6 @@ final class CoastStructures {
 					ticks++;
 				}
 				out.append("Leere Reuse voll nach ").append(ticks).append(" Zufallsticks\n");
-				// Pökelfass: 1 Salz, dann 5 Heringe.
-				BlockPos barrel = new BlockPos(0, y, 2);
-				var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(barrel), net.minecraft.core.Direction.UP, barrel, false);
-				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(de.derpvpclient.lostchapters.coast.CoastItems.SALT, 1));
-				level.getBlockState(barrel).useItemOn(player.getMainHandItem(), level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
-				out.append("Pökelfass nach Salz: Lake ").append(level.getBlockState(barrel).getValue(de.derpvpclient.lostchapters.coast.BrineBarrelBlock.BRINE)).append('\n');
-				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(de.derpvpclient.lostchapters.coast.CoastItems.RAW_HERRING, 5));
-				for (int i = 0; i < 5; i++) level.getBlockState(barrel).useItemOn(player.getMainHandItem(), level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
-				out.append("Salzheringe: ").append(player.getInventory().countItem(de.derpvpclient.lostchapters.coast.CoastItems.SALTED_HERRING))
-					.append(", roher Hering übrig: ").append(player.getMainHandItem().getCount()).append(", Lake ").append(level.getBlockState(barrel).getValue(de.derpvpclient.lostchapters.coast.BrineBarrelBlock.BRINE)).append('\n');
 				// Strandkorb: hinsetzen.
 				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
 				player.teleportTo(3.5, y, 4.5);
@@ -658,6 +646,9 @@ final class CoastStructures {
 					run(server, "summon lostchapters:fire_jellyfish " + (i * 3 - 3) + " " + (y + 4) + " -2");
 					run(server, "summon lostchapters:seahorse " + (i * 2 - 2) + " " + (y + 1) + " 3");
 				}
+				for (int i = 0; i < 5; i++) run(server, "summon lostchapters:herring " + (i - 2) + " " + (y + 5) + " 5");
+				run(server, "summon lostchapters:plaice 2 " + y + " -5");
+				run(server, "summon lostchapters:plaice -2 " + y + " -6");
 				run(server, "summon lostchapters:tidal_eel 4 " + (y + 2) + " 0");
 				run(server, "summon lostchapters:tidal_eel -4 " + (y + 2) + " 0");
 				run(server, "tp @a -14 " + (y + 4) + " 0 -90 10");
@@ -669,7 +660,8 @@ final class CoastStructures {
 			}
 			// Nah heran an jedes Tier.
 			for (Class<? extends net.minecraft.world.entity.Mob> type : java.util.List.of(de.derpvpclient.lostchapters.coast.entity.FireJellyfish.class,
-				de.derpvpclient.lostchapters.coast.entity.TidalEel.class, de.derpvpclient.lostchapters.coast.entity.Seahorse.class)) {
+				de.derpvpclient.lostchapters.coast.entity.TidalEel.class, de.derpvpclient.lostchapters.coast.entity.Seahorse.class,
+				de.derpvpclient.lostchapters.coast.entity.Herring.class, de.derpvpclient.lostchapters.coast.entity.Plaice.class)) {
 				world.getServer().runOnServer(server -> {
 					var m = server.overworld().getEntitiesOfClass(type, new net.minecraft.world.phys.AABB(-20, y - 5, -20, 20, y + 20, 20)).getFirst();
 					m.setNoAi(true);

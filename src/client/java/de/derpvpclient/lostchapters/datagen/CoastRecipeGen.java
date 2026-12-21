@@ -43,29 +43,15 @@ public class CoastRecipeGen extends FabricRecipeProvider {
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, CHALK_SLAB, CHALK, 2);
 				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, CHALK_BRICK_SLAB, CHALK, 2);
 				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, REED_THATCH, BEACH_GRASS);
-				nineBlockStorageRecipes(RecipeCategory.MISC, CoastItems.SALT, RecipeCategory.BUILDING_BLOCKS, SALT_BLOCK);
-				oreSmelting(List.of(SALT_ORE, DEEPSLATE_SALT_ORE), RecipeCategory.MISC, CookingBookCategory.MISC, CoastItems.SALT, 0.2f, 200, "salt");
 				for (var pair : new net.minecraft.world.item.Item[][] {{CoastItems.RAW_HERRING, CoastItems.COOKED_HERRING}, {CoastItems.RAW_GOOSE, CoastItems.ROAST_GOOSE},
-					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}, {CoastItems.RAW_EEL, CoastItems.SMOKED_EEL}}) {
+					{CoastItems.RAW_WADER, CoastItems.COOKED_WADER}, {CoastItems.RAW_CRAB, CoastItems.COOKED_CRAB}, {CoastItems.RAW_EEL, CoastItems.SMOKED_EEL}, {CoastItems.RAW_PLAICE, CoastItems.COOKED_PLAICE}}) {
 					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
 				}
-				shapeless(RecipeCategory.FOOD, CoastItems.SALTED_HERRING).requires(CoastItems.RAW_HERRING).requires(CoastItems.SALT)
-					.unlockedBy("has_salt", has(CoastItems.SALT)).save(output);
-				shapeless(RecipeCategory.FOOD, CoastItems.FISH_ROLL).requires(Items.BREAD).requires(CoastItems.COOKED_HERRING)
-					.unlockedBy("has_cooked_herring", has(CoastItems.COOKED_HERRING)).save(output);
-				shapeless(RecipeCategory.FOOD, CoastItems.LABSKAUS).requires(CoastItems.SALTED_HERRING).requires(Items.BAKED_POTATO).requires(Items.BEETROOT)
-					.requires(Items.BOWL).unlockedBy("has_salted_herring", has(CoastItems.SALTED_HERRING)).save(output);
-				shapeless(RecipeCategory.FOOD, CoastItems.FESTIVE_GOOSE).requires(CoastItems.ROAST_GOOSE).requires(de.derpvpclient.lostchapters.ModItems.CRANBERRIES)
-					.requires(Items.BAKED_POTATO).requires(CoastItems.SALT).unlockedBy("has_roast_goose", has(CoastItems.ROAST_GOOSE)).save(output);
-				shapeless(RecipeCategory.FOOD, CoastItems.CRAB_SOUP).requires(CoastItems.COOKED_CRAB).requires(CoastItems.COOKED_CRAB).requires(Items.KELP)
-					.requires(Items.BOWL).unlockedBy("has_cooked_crab", has(CoastItems.COOKED_CRAB)).save(output);
 				// Sachen aus Treibholz.
 				shaped(RecipeCategory.MISC, FISH_TRAP).define('S', Items.STICK).define('T', Items.STRING).define('P', DRIFTWOOD.planks)
 					.pattern("STS").pattern("S S").pattern("PPP").unlockedBy("has_driftwood_planks", has(DRIFTWOOD.planks)).save(output);
-				shaped(RecipeCategory.MISC, BRINE_BARREL).define('P', DRIFTWOOD.planks).define('S', DRIFTWOOD.slab).define('X', CoastItems.SALT)
-					.pattern("PSP").pattern("PXP").pattern("PSP").unlockedBy("has_salt", has(CoastItems.SALT)).save(output);
 				shaped(RecipeCategory.DECORATIONS, BEACH_CHAIR).define('R', REED_THATCH).define('W', net.minecraft.tags.ItemTags.WOOL).define('P', DRIFTWOOD.planks)
 					.pattern("RRR").pattern("RWR").pattern("PPP").unlockedBy("has_reed_thatch", has(REED_THATCH)).save(output);
 				// Quallenschleim ist Schleim.

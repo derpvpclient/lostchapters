@@ -55,21 +55,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lostchapters:salt",
-          "weight": 12,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 6
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "lostchapters:goose_down",
           "weight": 10,
           "modifier": [
@@ -115,17 +100,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lostchapters:labskaus",
-          "weight": 4,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "lostchapters:roast_goose",
           "weight": 4,
           "modifier": [
@@ -161,18 +135,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lostchapters:festive_goose",
+          "name": "lostchapters:roast_goose",
           "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_count",
-              "count": 1
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         },
         {
           "type": "minecraft:empty",
-          "weight": 5
+          "weight": 3
         }
       ]
     }

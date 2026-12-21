@@ -112,8 +112,7 @@ function draw(dst, fn, w = 16, h = 16) {
 const seedOf = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
 const sprite = n => { const sp = UPDATE.sprites[n], s = seedOf(n); return (x, y) => { const ch = (sp.rows[y] || '')[x]; return !ch || ch === '.' ? null : pick(sp.pal[ch], N(x, y, s)); }; };
 const BLOCKS = {
-  tidal_mud: 'watt', tidal_mud_side: 'wattSide', chalk: 'chalk', flint_nodule: 'flint', chalk_bricks: 'chalkBr', reed_thatch: 'reet',
-  shell_grit: 'schill', salt_block: 'salt', salt_ore: 'saltOre', deepslate_salt_ore: 'saltDeep',
+  tidal_mud: 'watt', tidal_mud_side: 'wattSide', chalk: 'chalk', chalk_bricks: 'chalkBr', reed_thatch: 'reet',
 };
 for (const [file, key] of Object.entries(BLOCKS)) draw('block/' + file + '.png', TEXF[key]);
 // Gemeißelte Kreideziegel: Kreide mit eingeritzter Welle.
@@ -133,19 +132,10 @@ const toHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 // Gebraten: alles Farbige wird goldbraun, Knochen und Teller bleiben hell.
 const roast = ramp(['#3e1c0c', '#7a3c16', '#b86a2c', '#e2a860']);
 const cook = fn => (x, y) => { const c = hex(fn(x, y)); if (!c) return null; return sat(c) < 0.12 && lum(c) > 0.7 ? toHex(c) : toHex(roast(lum(c) * 1.1)); };
-draw('item/raw_herring.png', sprite('herring'));
-draw('item/cooked_herring.png', cook(sprite('herring')));
-draw('item/raw_goose.png', sprite('goose'));
-draw('item/roast_goose.png', cook(sprite('goose')));
-draw('item/raw_wader.png', sprite('meat'));
-draw('item/cooked_wader.png', cook(sprite('meat')));
 draw('item/goose_down.png', sprite('down'));
+// Rohes und gebratenes Fleisch: eigene, saubere Bilder.
+require('./coast-sprites')(draw, hex, toHex, TEXF);
 // Gerichte aus den Zeichnungen der Update-Seite; Salzhering = Hering mit Salzkörnern.
-const herring = sprite('herring');
-draw('item/salted_herring.png', (x, y) => { const c = herring(x, y); return c && N(x, y, 91) > 0.78 ? '#f4f1ea' : c; });
-draw('item/fish_roll.png', sprite('bun'));
-draw('item/labskaus.png', sprite('bowl'));
-draw('item/festive_goose.png', sprite('festgans'));
 // Spawn-Eier im Stil von Vanilla: Ei mit Grundfarbe und Flecken.
 function egg(file, base, spot) {
   const b = ramp([base[0], base[1]]), sp = ramp([spot[0], spot[1]]);
@@ -204,11 +194,6 @@ entity('oystercatcher', 64, 32, [
   [0, 11, 1, 3, 6, (f, x, y, fw, fh, n) => y === 1 && f !== 'top' && f !== 'bottom' ? '#f4f2ec' : shade('#151515', n, 0.3)],
   [14, 11, 1, 5, 1, (f, x, y, fw, fh, n) => shade('#e7959a', n)]]);
 // ---------- Schritt 5: Möwe, Einsiedlerkrebs, Laternenmann ----------
-draw('item/raw_crab.png', sprite('crabmeat'));
-draw('item/cooked_crab.png', cook(sprite('crabmeat')));
-const soupRamp = ramp(['#5a1c0c', '#a8401c', '#e07a3a', '#f4b27a']);
-const bowl = sprite('bowl');
-draw('item/crab_soup.png', (x, y) => { const c = hex(bowl(x, y)); if (!c) return null; return y < 8 && sat(c) > 0.15 ? toHex(soupRamp(lum(c) * 1.2)) : toHex(c); });
 draw('item/seashell.png', sprite('shell'));
 const feather = sprite('feather');
 draw('item/gull_feather.png', (x, y) => { const c = hex(feather(x, y)); if (!c) return null; return lum(c) > 0.55 ? toHex(c.map(v => Math.round(v * 0.82))) : toHex(c); });
@@ -275,52 +260,79 @@ entity('storm_warden', 128, 64, [
   [20, 22, 5, 10, 5, (f, x, y, fw, fh, n) => y >= fh - 2 || f === 'bottom' ? '#dff2f8' : water(f, x, y, fw, fh, n)],
   [40, 22, 14, 3, 3, driftKing],
   [80, 12, 3, 32, 3, ANCHOR], [92, 12, 1, 5, 5, ANCHOR], [92, 22, 3, 3, 3, ANCHOR], [104, 12, 4, 8, 4, ANCHOR], [40, 52, 18, 3, 3, ANCHOR], [40, 58, 22, 3, 3, ANCHOR]]);
-// Gezeitenklinge: breite Meerglas-Klinge mit Schaumkante, Messingparier, Treibholzgriff (diagonal wie Vanilla-Schwerter).
-draw('item/storm_anchor.png', (x, y) => {
-  const n = N(x, y, 77);
-  const iron = (k) => n > 0.78 ? '#a85a26' : k ? '#8a9095' : n < 0.3 ? '#3b3d40' : '#5d6266';
-  const ring = [[7, 0], [8, 0], [6, 1], [9, 1], [6, 2], [9, 2], [7, 3], [8, 3]];
-  if (ring.some(([a, b]) => a === x && b === y)) return y === 0 || x === 6 ? '#8a9095' : '#3b3d40';
-  if ((x === 7 || x === 8) && y >= 4 && y <= 13) return iron(x === 7);
-  if (y === 5 && x >= 3 && x <= 12) return x === 3 || x === 12 ? '#3b3d40' : iron(true);
-  if (y === 14 && x >= 4 && x <= 11) return iron(x < 8);
-  if (y === 13 && (x === 3 || x === 12)) return iron(x < 8);
-  if (y === 12 && (x === 2 || x === 13)) return iron(x < 8);
-  if (y === 11 && (x === 1 || x === 2 || x === 13 || x === 14)) return iron(x < 8);
-  if (y === 10 && (x === 1 || x === 14)) return '#3b3d40';
-  return null;
-});
 entity('storm_warden_eyes', 128, 64, [[40, 0, 8, 8, 8, (f, x, y) => f === 'front' && y === 3 && (x === 2 || x === 5) ? '#f2fbff' : null]]);
 console.log('Küsten-Texturen geschrieben.');
 
 // ---------- Bossleiste des Sturmwächters der Tiefe ----------
-// Hintergrund: dunkle Tiefsee mit aufsteigenden Bläschen.
-draw('gui/sprites/boss_bar/storm_warden_background.png', (x, y) => y === 0 || y === 4 ? '#05121c'
-  : (x * 7 + y * 3) % 23 === 0 ? '#1d4a63' : shade('#0b2233', N(x, y, 91), 0.3), 182, 5);
-// Fortschritt: eine Welle, deren Schaumkrone über die Leiste rollt (4 Bilder, animiert).
-function waveBar(file, deep, mid, crest, spark) {
-  draw(file, (x, yy) => {
-    const f = Math.floor(yy / 5), y = yy % 5, top = Math.round(1 + Math.sin((x + f * 3) / 4) * 0.9);
-    if (y === 0 || y === 4) return deep;
-    if (spark && (x * 13 + f * 29) % 61 === 0) return spark;
-    if (y === top) return crest;
-    if (y < top) return mid;
-    return (x + f * 3) % 9 === 0 ? mid : shade(deep, N(x, y, 33), 0.25);
-  }, 182, 20);
-  fs.writeFileSync(path.join(TEX, file + '.mcmeta'), JSON.stringify({ animation: { frametime: 3, width: 182, height: 5 } }, null, 2));
+// Liegt im eingebauten Ressourcenpaket „storm_warden_bar“, das der Mod immer lädt. Doppelte Auflösung (2 Pixel je GUI-Pixel).
+const PACK_TEX = path.join(__dirname, '..', 'src', 'main', 'resources', 'resourcepacks', 'storm_warden_bar', 'assets', 'lostchapters', 'textures', 'gui', 'sprites', 'boss_bar');
+fs.mkdirSync(PACK_TEX, { recursive: true });
+for (const old of ['storm_warden_frame', 'storm_warden_background', 'storm_warden_progress', 'storm_warden_progress_flood'])
+  for (const ext of ['.png', '.png.mcmeta']) fs.rmSync(path.join(TEX, 'gui', 'sprites', 'boss_bar', old + ext), { force: true });
+const drawBar = (file, fn, w, h) => draw(path.relative(TEX, path.join(PACK_TEX, file)), fn, w, h);
+const mix = (a, b, t) => toHex(hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, t)))));
+// Rahmen 220x18 GUI-Pixel (440x36), sitzt bei x-19, y-7. Bronzene Tafel mit Spitzen, Strudel-Medaillons an den Enden, Flossen, Leistenschacht in der Mitte.
+drawBar('storm_warden_frame.png', (px, py) => {
+  const u = (px + 0.5) / 2, v = (py + 0.5) / 2;
+  // Strudel-Medaillons links und rechts.
+  for (const cx of [10, 210]) {
+    const dx = u - cx, dy = v - 9.5, r = Math.hypot(dx, dy);
+    if (r <= 8.6) {
+      if (r > 7.9) return '#120a04';
+      if (r > 6.6) return dy < 0 ? '#e2bc62' : '#8a6024';
+      const a = Math.atan2(dy, dx) * (cx < 100 ? 1 : -1), t = ((a / (Math.PI * 2) + r * 0.16 + 4) % (1 / 3)) * 3;
+      if (r < 1.3) return '#e9f7fb';
+      return t < 0.38 ? mix('#3fb8d8', '#e9f7fb', 1 - r / 6.6) : mix('#06141f', '#14445e', 1 - r / 7);
+    }
+  }
+  // Flossen oben an den Enden (die Mitte bleibt für den Namen frei).
+  for (const fx of [24, 32, 40, 180, 188, 196]) {
+    const k = (u - fx) / 3.2;
+    if (Math.abs(k) < 1 && v > 1 && v < 4 && v > 1 + Math.abs(k + (fx < 100 ? -0.4 : 0.4)) * 3) return v < 2.4 ? '#e2bc62' : '#8a6024';
+  }
+  // Tafel mit spitzen Enden.
+  const e = Math.min(u - 3, 217 - u), hh = Math.min(6, e * 0.8), dy = v - 9.5;
+  if (e <= 0 || Math.abs(dy) > hh + 0.5) return null;
+  if (Math.abs(dy) > hh) return '#120a04';
+  if (Math.abs(dy) > hh - 0.9) return dy < 0 ? '#e2bc62' : '#7a5420';
+  // Schacht der Leiste.
+  if (u > 18.5 && u < 201.5 && v > 6.5 && v < 12.5) {
+    if (u < 19 || u > 201 || v < 7 || v > 12) return dy < 0 ? '#7a5420' : '#e2bc62';
+    return v < 8 ? '#000000' : '#03101a';
+  }
+  // Nieten neben dem Schacht.
+  if (Math.hypot(u - 16.5, dy) < 1 || Math.hypot(u - 203.5, dy) < 1) return Math.hypot(u - 16.2, v - 9.1) < 0.5 || Math.hypot(u - 203.2, v - 9.1) < 0.5 ? '#fff0b8' : '#c89a40';
+  // Tiefsee-Schuppen.
+  const scale = (px % 8 === (Math.floor(py / 4) % 2) * 4) && py % 4 === 0;
+  return scale ? '#2a6a86' : mix('#173f58', '#061520', (dy + 6) / 12);
+}, 440, 36);
+// Fortschritt: 182x5 GUI-Pixel (364x10), 8 Bilder. Brandende Welle mit Schaumkrone, Bläschen, im Flut-Modus violett mit Blitzen.
+function waveBar(file, deep, mid, crest, bolt) {
+  drawBar(file, (x, yy) => {
+    const f = Math.floor(yy / 10), y = yy % 10;
+    const top = 3 + Math.sin((x + f * 6) / 9) * 1.6 + Math.sin((x - f * 5) / 4.5) * 0.6;
+    if (bolt && f % 4 < 2) {
+      const bx = (f * 97 + 40) % 330 + 10, zig = bx + (y % 4 < 2 ? y % 4 : 4 - y % 4) * 2 - 2;
+      if (Math.abs(x - zig) < 1) return bolt;
+      if (Math.abs(x - zig) < 3) return mix(bolt, mid, 0.5);
+    }
+    if ((x * 13 + y * 7 + f * 31) % 113 === 0 && y > top + 1) return crest;
+    if (y < top - 1) return mix(mid, crest, 0.25);
+    if (y < top) return crest;
+    if (y < top + 1) return mix(crest, mid, 0.6);
+    const streak = (x + f * 4 + y * 3) % 23 < 2;
+    return streak ? mix(mid, deep, 0.3) : mix(mid, deep, (y - top) / (10 - top));
+  }, 364, 80);
+  fs.writeFileSync(path.join(PACK_TEX, file + '.mcmeta'), JSON.stringify({ animation: { frametime: 2, width: 364, height: 10 } }, null, 2));
 }
-waveBar('gui/sprites/boss_bar/storm_warden_progress.png', '#1477a8', '#3fb8d8', '#e9f7fb', null);
-waveBar('gui/sprites/boss_bar/storm_warden_progress_flood.png', '#4a1f86', '#7a4ad0', '#d9c8ff', '#fff6a0');
-// Rahmen: rostige Kette oben und unten, an den Enden je ein Anker. Innen frei (196x11, Leiste sitzt bei 7,3).
-draw('gui/sprites/boss_bar/storm_warden_frame.png', (x, y) => {
-  const anchor = ['..#..', '.#.#.', '..#..', '#####', '..#..', '..#..', '..#..', '#.#.#', '.###.'];
-  const ax = x < 7 ? x - 1 : x > 188 ? x - 190 : -1;
-  if (ax >= 0 && ax < 5 && y >= 1 && y < 10) return anchor[y - 1][ax] === '#' ? (ax < 2 ? '#8a9095' : '#5d6266') : null;
-  if (x >= 6 && x <= 189 && (y === 1 || y === 9)) return (x % 4 === 0) ? '#2a2c2e' : (x % 4 === 2 ? '#a85a26' : '#5d6266');
-  if (x >= 6 && x <= 189 && (y === 2 || y === 8)) return '#05121c';
-  if ((x === 6 || x === 189) && y > 1 && y < 9) return '#5d6266';
-  return null;
-}, 196, 11);
+waveBar('storm_warden_progress.png', '#0a3a5c', '#1f9cc8', '#f2fbff', null);
+waveBar('storm_warden_progress_flood.png', '#23083f', '#7a3ad8', '#ecdcff', '#fff6a0');
+// Schaumkrone an der Spitze der Leiste: 5x9 GUI-Pixel (10x18).
+drawBar('storm_warden_tip.png', (x, y) => {
+  const r = Math.hypot((x - 4.5) / 4.6, (y - 8.5) / 8.6);
+  return r > 1 ? null : mix('#ffffff', '#7fd8f0', r * 1.1);
+}, 10, 18);
+fs.writeFileSync(path.join(PACK_TEX, '..', '..', '..', '..', '..', '..', 'pack.mcmeta'), JSON.stringify({ pack: { description: 'Lost Chapters: Bossleiste des Sturmwächters', min_format: [104, 0], max_format: [104, 0] } }, null, 2));
 
 // ---------- Sachen aus Treibholz ----------
 const driftPlank = (x, y, s) => shade(N(x, y, s) > 0.8 ? '#8f8a80' : '#b4ada0', N(x, y, s + 1), 0.25);
@@ -341,15 +353,6 @@ draw('block/fish_trap_catch.png', (x, y) => {
   if (fish(7, 7)) return '#e0643a';
   return N(x, y, 4) > 0.75 ? '#3f6326' : null;
 });
-// Pökelfass: Treibholzdauben mit zwei Eisenreifen.
-draw('block/brine_barrel_side.png', (x, y) => y === 2 || y === 13 ? (x % 4 === 0 ? '#3b3d40' : '#5d6266') : x % 4 === 3 ? '#6a6052' : driftPlank(x, y, 12));
-draw('block/brine_barrel_bottom.png', (x, y) => y % 4 === 3 ? '#6a6052' : driftPlank(x, y, 14));
-draw('block/brine_barrel_top.png', (x, y) => x === 0 || y === 0 || x === 15 || y === 15 ? '#5d6266' : x % 5 === 4 ? '#6a6052' : (x === 7 && y >= 6 && y <= 9) ? '#3b3d40' : driftPlank(x, y, 16));
-draw('block/brine_barrel_top_brine.png', (x, y) => {
-  if (x === 0 || y === 0 || x === 15 || y === 15) return '#5d6266';
-  if (x === 1 || y === 1 || x === 14 || y === 14) return '#6a6052';
-  return N(x, y, 18) > 0.7 ? '#f2f0ea' : shade('#7fa3a8', N(x, y, 19), 0.2);
-});
 // Strandkorb: geflochtenes Reet, Polster mit blau-weißen Streifen.
 draw('block/beach_chair_wicker.png', (x, y) => {
   const up = ((x >> 1) + (y >> 1)) % 2 === 0;
@@ -361,10 +364,6 @@ draw('block/beach_chair_fabric.png', (x, y) => (x >> 1) % 2 === 0 ? shade('#2f6f
 const art = (rows, pal) => (x, y) => { const ch = (rows[y] || '')[x]; return !ch || ch === '.' ? null : pal[ch]; };
 const FISH = { o: '#3a2a1e', b: '#6b5a3a', g: '#8a7a4e', l: '#b8a46a', y: '#e0cf8a', e: '#111111' };
 const EEL_ROWS = ['', '', '', '', '', '...........oo...', '.........oobbo..', '.......oobggbo..', 'oo...oobgglbo...', 'obo.obggllbo....', '.obobgglbbo.....', '..obgglbo.......', '..oglbbo........', '..oybeo.........', '...ooo..........'];
-draw('item/raw_eel.png', art(EEL_ROWS, FISH));
-draw('item/smoked_eel.png', cook(art(EEL_ROWS, { ...FISH, b: '#7a4a2a', g: '#9a5e30', l: '#c08040', y: '#d8a050' })));
-draw('item/jelly.png', art(['', '', '', '', '.....oooooo.....', '....orrrrrro....', '...orryyrrrro...', '...oryyrrrrro...', '...orrrrrrrro...', '...orrrrrrrro...', '....orrrrrro....', '.....oooooo.....'],
-  { o: '#9a2a10', r: '#f06a2a', y: '#ffd08a' }));
 // Eimer mit Tier: Vanilla-Eimer, das Wasser oben bekommt das Tier.
 function bucket(file, animal) {
   const img = readPng(path.join(__dirname, '..', '..', 'vanilla', 'assets', 'minecraft', 'textures', 'item', 'water_bucket.png'));
@@ -394,3 +393,12 @@ entity('seahorse', 64, 32, [
   [12, 0, 2, 2, 3, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 0 && x === 1 ? '#0a0a0a' : shade('#e08a24', n)],
   [24, 0, 1, 1, 2, (f, x, y, fw, fh, n) => shade('#c86a1a', n)],
   [0, 8, 2, 3, 2, horse], [10, 8, 1, 2, 2, horse], [18, 8, 1, 2, 1, (f, x, y, fw, fh, n) => '#ffe8b0']]);
+// ---------- Neue Fische: Hering und Scholle ----------
+recolor('../../../../../../../vanilla/assets/minecraft/textures/entity/fish/cod.png', 'entity/herring.png', ramp(['#16303e', '#2f6078', '#6f9fb4', '#c8d8e0', '#f4f8fa']));
+const plaiceTop = (f, x, y, fw, fh, n) => f === 'bottom' ? shade('#f2efe6', n, 0.08) : (x * 5 + y * 3) % 11 === 0 ? '#f07a28' : shade('#7a6a48', n, 0.25);
+entity('plaice', 64, 32, [[0, 0, 7, 1, 9, plaiceTop], [0, 10, 9, 0, 11, (f, x, y, fw, fh, n) => f === 'bottom' ? '#e8e4d8' : x === 0 || x === fw - 1 || y === 0 || y === fh - 1 ? shade('#5a4c32', n) : plaiceTop(f, x, y, fw, fh, n)],
+  [32, 0, 5, 0, 3, (f, x, y, fw, fh, n) => shade(f === 'bottom' ? '#e8e4d8' : '#5a4c32', n)]]);
+bucket('herring_bucket', art(['', '', '.....oo.........', '....obbooo.o....', '....ossssbob....', '.....oooooo.o...'], { o: '#16303e', b: '#2f6078', s: '#c8d8e0' }));
+bucket('plaice_bucket', art(['', '', '......ooo.......', '....obrbbbo.o...', '....obbbrbbob...', '......ooo.......'], { o: '#3a2e1a', b: '#7a6a48', r: '#f07a28' }));
+egg('herring_spawn_egg', ['#2f6078', '#9ab8c8'], ['#e8f0f4', '#ffffff']);
+egg('plaice_spawn_egg', ['#5a4c32', '#8a7a58'], ['#f07a28', '#ff9a50']);

@@ -62,7 +62,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lostchapters:salt",
+          "name": "minecraft:bone_meal",
           "modifier": [
             {
               "type": "minecraft:set_count",

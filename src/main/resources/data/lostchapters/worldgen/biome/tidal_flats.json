@@ -162,6 +162,24 @@
                 "max_inclusive": 2
               },
               "weight": 6
+            },
+            {
+              "type": "lostchapters:plaice",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 8
+            },
+            {
+              "type": "lostchapters:herring",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 6
+              },
+              "weight": 10
             }
           ]
         }
@@ -227,8 +245,7 @@
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_gravel",
-      "lostchapters:disk_shell_grit",
-      "lostchapters:ore_salt"
+      "lostchapters:disk_shell_grit"
     ],
     [],
     [

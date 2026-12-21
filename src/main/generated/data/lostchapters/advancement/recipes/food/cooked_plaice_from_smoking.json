@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_plaice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_plaice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_plaice_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_plaice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_plaice_from_smoking"
+    ]
+  }
+}

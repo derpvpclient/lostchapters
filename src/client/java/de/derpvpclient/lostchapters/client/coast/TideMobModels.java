@@ -123,4 +123,34 @@ public final class TideMobModels {
 			this.fin.zRot = Mth.sin(state.ageInTicks * 1.2F) * 0.5F;
 		}
 	}
+
+	/** Scholle: flacher Plattfisch, liegt waagerecht. UV: Körper 0,0 (7x1x9) · Saum 0,10 (9x0x11) · Schwanz 32,0 (5x0x3). */
+	public static class Plaice extends EntityModel<LivingEntityRenderState> {
+		private final ModelPart body;
+		private final ModelPart tail;
+
+		public Plaice(ModelPart root) {
+			super(root);
+			this.body = root.getChild("body");
+			this.tail = this.body.getChild("tail");
+		}
+
+		public static LayerDefinition createBodyLayer() {
+			MeshDefinition mesh = new MeshDefinition();
+			PartDefinition root = mesh.getRoot();
+			PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-3.5F, -1.0F, -4.5F, 7.0F, 1.0F, 9.0F)
+				.texOffs(0, 10).addBox(-4.5F, -0.5F, -5.5F, 9.0F, 0.0F, 11.0F), PartPose.offset(0.0F, 23.9F, 0.0F));
+			body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(32, 0).addBox(-2.5F, 0.0F, 0.0F, 5.0F, 0.0F, 3.0F), PartPose.offset(0.0F, -0.5F, 5.5F));
+			return LayerDefinition.create(mesh, 64, 32);
+		}
+
+		@Override
+		public void setupAnim(LivingEntityRenderState state) {
+			super.setupAnim(state);
+			// Plattfische schwimmen mit Wellen des ganzen Körpers: Schwanz und Saum schlagen auf und ab.
+			float beat = Mth.sin(state.ageInTicks * (0.2F + state.walkAnimationSpeed * 0.8F));
+			this.tail.xRot = beat * 0.5F;
+			this.body.xRot = beat * 0.06F;
+		}
+	}
 }

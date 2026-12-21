@@ -55,21 +55,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "lostchapters:salt",
-          "weight": 12,
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:nautilus_shell",
           "weight": 6,
           "modifier": [

@@ -124,22 +124,16 @@ public final class CoastBlocks {
 	public static final Block FLINT_NODULE = register("flint_nodule", p -> new DropExperienceBlock(UniformInt.of(0, 1), p), chalk().strength(1.2f, 3.0f));
 
 	// --- Watt und Strand ---
-	/** Wattboden: grauer Schlick, man läuft etwas langsamer. */
+	/** Wattboden: zäher grauer Schlick, man watet deutlich langsamer und springt schlechter. */
 	public static final Block TIDAL_MUD = register("tidal_mud", Block::new,
-		BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.5f).speedFactor(0.85f).sound(BlockSoundSets.MUD));
-	public static final Block SHELL_GRIT = register("shell_grit", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.5f).speedFactor(0.55f).jumpFactor(0.8f).sound(BlockSoundSets.MUD));
+	/** Muschelschill: rieselt wie Kies, gibt beim Abbauen manchmal eine ganze Muschel. */
+	public static final Block SHELL_GRIT = register("shell_grit", p -> new net.minecraft.world.level.block.ColoredFallingBlock(new net.minecraft.util.ColorRGBA(0xFFD8CBB0), p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.6f).sound(BlockSoundSets.GRAVEL));
 	public static final Block REED_THATCH = register("reed_thatch", Block::new, thatch());
 	public static final Block REED_THATCH_STAIRS = register("reed_thatch_stairs", p -> new StairBlock(REED_THATCH.defaultBlockState(), p), thatch());
 	public static final Block REED_THATCH_SLAB = register("reed_thatch_slab", SlabBlock::new, thatch());
 
-	// --- Salz ---
-	public static final Block SALT_ORE = register("salt_ore", p -> new DropExperienceBlock(UniformInt.of(0, 2), p),
-		BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0f, 3.0f));
-	public static final Block DEEPSLATE_SALT_ORE = register("deepslate_salt_ore", p -> new DropExperienceBlock(UniformInt.of(0, 2), p),
-		BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(4.5f, 3.0f).sound(BlockSoundSets.DEEPSLATE));
-	public static final Block SALT_BLOCK = register("salt_block", Block::new,
-		BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).requiresCorrectToolForDrops().strength(1.0f).sound(BlockSoundSets.CALCITE));
 
 	// --- Pflanzen ---
 	public static final Block SAMPHIRE = registerNoItem("samphire", p -> new CoastPlantBlock(p, 12.0, 10.0), plant(MapColor.PLANT).offsetType(BlockBehaviour.OffsetType.XZ));
@@ -186,8 +180,6 @@ public final class CoastBlocks {
 	/** Reuse: fängt im Wasser Fisch und Krebse. */
 	public static final Block FISH_TRAP = register("fish_trap", FishTrapBlock::new,
 		wood(MapColor.COLOR_LIGHT_GRAY).strength(1.0f).noOcclusion().randomTicks(), FUEL_WOOD);
-	/** Pökelfass: Salzlake für Salzhering. */
-	public static final Block BRINE_BARREL = register("brine_barrel", BrineBarrelBlock::new, wood(MapColor.COLOR_LIGHT_GRAY).strength(2.5f), FUEL_WOOD);
 	/** Strandkorb: zum Hineinsetzen. */
 	public static final Block BEACH_CHAIR = register("beach_chair", BeachChairBlock::new, wood(MapColor.SAND).strength(1.5f).noOcclusion(), FUEL_WOOD);
 

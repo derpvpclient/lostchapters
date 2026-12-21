@@ -31,16 +31,18 @@ public class CoastLootGen extends FabricBlockLootSubProvider {
 			add(w.door, createDoorTable(w.door));
 		}
 		for (Block b : new Block[] {CoastBlocks.TAMARISK_SAPLING, CoastBlocks.CHALK, CoastBlocks.CHALK_STAIRS, CoastBlocks.CHALK_WALL, CoastBlocks.CHALK_BRICKS,
-			CoastBlocks.CHALK_BRICK_STAIRS, CoastBlocks.CHALK_BRICK_WALL, CoastBlocks.CHISELED_CHALK_BRICKS, CoastBlocks.TIDAL_MUD, CoastBlocks.SHELL_GRIT,
-			CoastBlocks.REED_THATCH, CoastBlocks.REED_THATCH_STAIRS, CoastBlocks.SALT_BLOCK, CoastBlocks.SAMPHIRE, CoastBlocks.SEA_LAVENDER, CoastBlocks.BEACH_GRASS, CoastBlocks.GHOST_LANTERN, CoastBlocks.FISH_TRAP, CoastBlocks.BRINE_BARREL, CoastBlocks.BEACH_CHAIR}) {
+			CoastBlocks.CHALK_BRICK_STAIRS, CoastBlocks.CHALK_BRICK_WALL, CoastBlocks.CHISELED_CHALK_BRICKS, CoastBlocks.TIDAL_MUD,
+			CoastBlocks.REED_THATCH, CoastBlocks.REED_THATCH_STAIRS, CoastBlocks.SAMPHIRE, CoastBlocks.SEA_LAVENDER, CoastBlocks.BEACH_GRASS, CoastBlocks.GHOST_LANTERN, CoastBlocks.FISH_TRAP, CoastBlocks.BEACH_CHAIR}) {
 			dropSelf(b);
 		}
 		for (Block b : new Block[] {CoastBlocks.CHALK_SLAB, CoastBlocks.CHALK_BRICK_SLAB, CoastBlocks.REED_THATCH_SLAB}) add(b, createSlabItemTable(b));
 		add(CoastBlocks.TAMARISK_LEAVES, b -> createLeavesDrops(b, CoastBlocks.TAMARISK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
 		dropPottedContents(CoastBlocks.POTTED_TAMARISK_SAPLING);
-		ore(CoastBlocks.SALT_ORE, CoastItems.SALT, 2, 4);
-		ore(CoastBlocks.DEEPSLATE_SALT_ORE, CoastItems.SALT, 2, 4);
 		ore(CoastBlocks.FLINT_NODULE, Items.FLINT, 1, 2);
+		// Muschelschill wie Kies: manchmal eine ganze Muschel.
+		add(CoastBlocks.SHELL_GRIT, b -> createSilkTouchDispatchTable(b, applyExplosionCondition(b, LootItem.lootTableItem(de.derpvpclient.lostchapters.coast.CoastItems.SEASHELL)
+			.when(net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition.bonusLevelFlatChance(this.enchantments.getOrThrow(Enchantments.FORTUNE), 0.15F, 0.25F, 0.4F, 1.0F))
+			.otherwise(LootItem.lootTableItem(b)))));
 	}
 
 	private void ore(Block block, Item drop, int min, int max) {

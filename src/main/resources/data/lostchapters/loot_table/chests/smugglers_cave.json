@@ -10,15 +10,15 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "lostchapters:salt",
-          "weight": 15,
+          "name": "minecraft:leather",
+          "weight": 12,
           "modifier": [
             {
               "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 4,
-                "max": 12
+                "min": 2,
+                "max": 6
               }
             }
           ]

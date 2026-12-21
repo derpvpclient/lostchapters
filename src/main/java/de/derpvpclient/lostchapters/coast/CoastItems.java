@@ -21,8 +21,6 @@ public final class CoastItems {
 	public static final Item TAMARISK_SIGN = sign(CoastBlocks.TAMARISK);
 	public static final Item TAMARISK_HANGING_SIGN = hangingSign(CoastBlocks.TAMARISK);
 
-	/** Salz: aus Salzerz, pökelt später Fisch und taut Eis. */
-	public static final Item SALT = register("salt", Item::new, new Item.Properties());
 
 	// Tiere und Essen. Werte an Vanilla ausgerichtet: Hering wie Kabeljau, Gans zwischen Hähnchen und Steak, Watvogel wie Kaninchen.
 	public static final Item RAW_HERRING = register("raw_herring", Item::new, new Item.Properties().food(food(2, 0.1f)));
@@ -33,16 +31,8 @@ public final class CoastItems {
 	public static final Item COOKED_WADER = register("cooked_wader", Item::new, new Item.Properties().food(food(5, 0.6f)));
 	public static final Item GOOSE_DOWN = register("goose_down", Item::new, new Item.Properties());
 	// Küche: aus rohen Zutaten werden Gerichte. Die aufwendigen schlagen Vanilla-Spitzenessen, brauchen aber Küste, Feld und Moor.
-	public static final Item SALTED_HERRING = register("salted_herring", Item::new, new Item.Properties().food(food(6, 0.8f)));
-	public static final Item FISH_ROLL = register("fish_roll", Item::new, new Item.Properties().food(food(8, 0.6f)));
-	public static final Item LABSKAUS = register("labskaus", Item::new,
-		new Item.Properties().stacksTo(1).food(food(12, 0.67f)).usingConvertsTo(net.minecraft.world.item.Items.BOWL));
-	/** Festtagsgans: wird ganz normal gegessen und ist das stärkste Essen im Spiel. */
-	public static final Item FESTIVE_GOOSE = register("festive_goose", Item::new, new Item.Properties().stacksTo(16).food(food(14, 0.65f)));
 	public static final Item RAW_CRAB = register("raw_crab", Item::new, new Item.Properties().food(food(1, 0.3f)));
 	public static final Item COOKED_CRAB = register("cooked_crab", Item::new, new Item.Properties().food(food(3, 0.6f)));
-	public static final Item CRAB_SOUP = register("crab_soup", Item::new,
-		new Item.Properties().stacksTo(1).food(food(7, 0.6f)).usingConvertsTo(net.minecraft.world.item.Items.BOWL));
 	public static final Item SEASHELL = register("seashell", Item::new, new Item.Properties());
 	public static final Item GULL_FEATHER = register("gull_feather", Item::new, new Item.Properties());
 	public static final Item GULL_SPAWN_EGG = register("gull_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.GULL));
@@ -56,10 +46,16 @@ public final class CoastItems {
 	// Aus den Prielen.
 	public static final Item JELLY = register("jelly", Item::new, new Item.Properties());
 	public static final Item RAW_EEL = register("raw_eel", Item::new, new Item.Properties().food(food(2, 0.2f)));
-	/** Räucheraal: im Räucherofen schneller fertig, sättigt fast wie Steak. */
+	/** Gebratener Aal: sättigt fast wie Steak. */
 	public static final Item SMOKED_EEL = register("smoked_eel", Item::new, new Item.Properties().food(food(7, 0.75f)));
 	public static final Item FIRE_JELLYFISH_BUCKET = bucket("fire_jellyfish_bucket", CoastEntities.FIRE_JELLYFISH);
 	public static final Item SEAHORSE_BUCKET = bucket("seahorse_bucket", CoastEntities.SEAHORSE);
+	public static final Item RAW_PLAICE = register("raw_plaice", Item::new, new Item.Properties().food(food(2, 0.1f)));
+	public static final Item COOKED_PLAICE = register("cooked_plaice", Item::new, new Item.Properties().food(food(6, 0.6f)));
+	public static final Item HERRING_BUCKET = bucket("herring_bucket", CoastEntities.HERRING);
+	public static final Item PLAICE_BUCKET = bucket("plaice_bucket", CoastEntities.PLAICE);
+	public static final Item HERRING_SPAWN_EGG = register("herring_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.HERRING));
+	public static final Item PLAICE_SPAWN_EGG = register("plaice_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.PLAICE));
 	public static final Item FIRE_JELLYFISH_SPAWN_EGG = register("fire_jellyfish_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.FIRE_JELLYFISH));
 	public static final Item TIDAL_EEL_SPAWN_EGG = register("tidal_eel_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.TIDAL_EEL));
 	public static final Item SEAHORSE_SPAWN_EGG = register("seahorse_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(CoastEntities.SEAHORSE));

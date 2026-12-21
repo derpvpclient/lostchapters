@@ -12,7 +12,7 @@ final class CoastShowcase {
 	private static final String[] ROW = {"driftwood_log", "driftwood_wood", "stripped_driftwood_log", "driftwood_planks", "driftwood_stairs", "driftwood_slab",
 		"driftwood_fence", "driftwood_trapdoor", "tamarisk_log", "tamarisk_wood", "stripped_tamarisk_log", "tamarisk_planks", "tamarisk_stairs", "tamarisk_fence",
 		"tamarisk_trapdoor", "tamarisk_leaves", "chalk", "chalk_bricks", "chiseled_chalk_bricks", "chalk_brick_wall", "flint_nodule", "tidal_mud", "shell_grit",
-		"reed_thatch", "reed_thatch_stairs", "salt_ore", "deepslate_salt_ore", "salt_block"};
+		"reed_thatch", "reed_thatch_stairs"};
 	private static final int BASE = 200;
 
 	static void run(ClientGameTestContext context) {
@@ -168,8 +168,7 @@ final class CoastShowcase {
 				run(server, "summon lostchapters:seal 16.5 " + (BASE - 1) + " 3.5 {PersistenceRequired:1b,Rotation:[120f,0f]}");
 				run(server, "summon lostchapters:brent_goose 19.5 " + (BASE - 1) + " 4.5 {PersistenceRequired:1b,Rotation:[200f,0f]}");
 				run(server, "fill -2 " + BASE + " 14 12 " + (BASE + 3) + " 14 lostchapters:chalk_bricks");
-				String[] items = {"raw_herring", "cooked_herring", "raw_goose", "roast_goose", "raw_wader", "cooked_wader", "goose_down",
-					"salted_herring", "fish_roll", "labskaus", "festive_goose"};
+				String[] items = {"raw_herring", "cooked_herring", "raw_goose", "roast_goose", "raw_wader", "cooked_wader", "goose_down"};
 				for (int i = 0; i < items.length; i++) {
 					run(server, "summon item_frame " + i + " " + (BASE + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + items[i] + "\",count:1}}");
 				}
@@ -201,11 +200,11 @@ final class CoastShowcase {
 			result = world.getServer().computeOnServer(server -> {
 				StringBuilder out = new StringBuilder();
 				var level = server.overworld();
-				for (String r : new String[] {"salted_herring", "fish_roll", "labskaus", "festive_goose", "cooked_herring_from_smelting", "roast_goose_from_campfire_cooking", "cooked_wader_from_smoking"}) {
+				for (String r : new String[] {"cooked_herring_from_smelting", "roast_goose_from_campfire_cooking", "cooked_wader_from_smoking"}) {
 					var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", r));
 					out.append("Rezept ").append(r).append(": ").append(level.recipeAccess().byKey(key).isPresent() ? "da" : "FEHLT").append('\n');
 				}
-				for (var item : new net.minecraft.world.item.Item[] {de.derpvpclient.lostchapters.coast.CoastItems.FESTIVE_GOOSE, de.derpvpclient.lostchapters.coast.CoastItems.LABSKAUS,
+				for (var item : new net.minecraft.world.item.Item[] {de.derpvpclient.lostchapters.coast.CoastItems.ROAST_GOOSE, de.derpvpclient.lostchapters.coast.CoastItems.SMOKED_EEL,
 					net.minecraft.world.item.Items.GOLDEN_CARROT, net.minecraft.world.item.Items.RABBIT_STEW}) {
 					var food = new net.minecraft.world.item.ItemStack(item).get(net.minecraft.core.component.DataComponents.FOOD);
 					out.append("Essen ").append(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item)).append(": ").append(food.nutrition()).append(" / ").append(food.saturation()).append('\n');
@@ -248,7 +247,7 @@ final class CoastShowcase {
 				run(server, "summon lostchapters:lantern_man 11.5 " + BASE + " 7.5 {NoAI:1b,PersistenceRequired:1b,Lit:0b,Rotation:[160f,0f]}");
 				run(server, "setblock 14 " + BASE + " 7 lostchapters:ghost_lantern");
 				run(server, "fill -2 " + BASE + " 14 12 " + (BASE + 3) + " 14 lostchapters:chalk_bricks");
-				String[] items = {"raw_crab", "cooked_crab", "crab_soup", "seashell", "gull_feather", "ghost_lantern",
+				String[] items = {"raw_crab", "cooked_crab", "seashell", "gull_feather", "ghost_lantern",
 					"gull_spawn_egg", "hermit_crab_spawn_egg", "lantern_man_spawn_egg"};
 				for (int i = 0; i < items.length; i++) {
 					run(server, "summon item_frame " + i + " " + (BASE + 1) + " 13 {Facing:2b,Fixed:1b,Item:{id:\"lostchapters:" + items[i] + "\",count:1}}");

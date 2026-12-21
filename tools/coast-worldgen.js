@@ -94,12 +94,6 @@ function disk(name, block, targets, rmin, rmax, count) {
     { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR_WG' }, { type: 'minecraft:biome' }] });
 }
 disk('disk_shell_grit', id('shell_grit'), [id('tidal_mud'), 'minecraft:sand', 'minecraft:gravel', 'minecraft:dirt'], 2, 4, 2);
-feature('ore_salt', { type: 'minecraft:ore', discard_chance_on_air_exposure: 0.0, size: 9, targets: [
-  { state: { id: id('salt_ore') }, target: { predicate_type: 'minecraft:tag_match', tag: 'minecraft:stone_ore_replaceables' } },
-  { state: { id: id('deepslate_salt_ore') }, target: { predicate_type: 'minecraft:tag_match', tag: 'minecraft:deepslate_ore_replaceables' } },
-  { state: { id: id('salt_ore') }, target: { predicate_type: 'minecraft:block_match', block: id('chalk') } }] });
-placed('ore_salt', { feature: id('ore_salt'), placement: [{ type: 'minecraft:count', count: 10 }, { type: 'minecraft:in_square' },
-  { type: 'minecraft:height_range', height: { type: 'minecraft:trapezoid', min_inclusive: { absolute: -16 }, max_inclusive: { absolute: 64 } } }, { type: 'minecraft:biome' }] });
 feature('ore_flint_nodule', { type: 'minecraft:ore', discard_chance_on_air_exposure: 0.0, size: 4, targets: [
   { state: { id: id('flint_nodule') }, target: { predicate_type: 'minecraft:block_match', block: id('chalk') } }] });
 placed('ore_flint_nodule', { feature: id('ore_flint_nodule'), placement: [{ type: 'minecraft:count', count: 30 }, { type: 'minecraft:in_square' },
@@ -108,7 +102,7 @@ placed('ore_flint_nodule', { feature: id('ore_flint_nodule'), placement: [{ type
 // ---------- Biome ----------
 // Reihenfolge der eigenen Features ist in allen Küsten-Biomen gleich (sonst meldet Minecraft einen Zyklus).
 const OWN_VEG = ['fallen_driftwood', 'trees_tamarisk', 'patch_sea_lavender', 'patch_sea_lavender_sparse', 'patch_samphire', 'patch_samphire_sparse', 'patch_beach_grass'].map(id);
-const OWN_ORES = ['disk_shell_grit', 'ore_salt', 'ore_flint_nodule'].map(id);
+const OWN_ORES = ['disk_shell_grit', 'ore_flint_nodule'].map(id);
 const OWN_LAKES = ['tidal_pools', 'marsh_creeks'].map(id);
 function biome(name, base, o) {
   const b = vanilla('biome/' + base);
@@ -136,8 +130,8 @@ const group = (type, min, max, weight) => ({ type, count: { type: 'minecraft:uni
 biome('tidal_flats', 'beach', { temperature: 0.6, downfall: 0.7, water: '#5e8a8e', waterFog: '#2c4448', grass: '#8ea36c', foliage: '#7a9a5c',
   sky: '#a9c2d6', fog: '#cdd6da', creatures: [ownGroup('seal', 1, 3, 8), ownGroup('oystercatcher', 2, 4, 12), ownGroup('hermit_crab', 2, 4, 10), ownGroup('gull', 2, 4, 6)],
   monsters: [ownGroup('lantern_man', 1, 1, 15)],
-  waterMobs: [ownGroup('fire_jellyfish', 1, 3, 6), ownGroup('tidal_eel', 1, 1, 4)], waterAmbient: [ownGroup('seahorse', 1, 2, 6)],
-  lakes: [id('tidal_pools')], ores: [id('disk_shell_grit'), id('ore_salt')], dropOres: ['minecraft:disk_clay'],
+  waterMobs: [ownGroup('fire_jellyfish', 1, 3, 6), ownGroup('tidal_eel', 1, 1, 4)], waterAmbient: [ownGroup('seahorse', 1, 2, 6), ownGroup('plaice', 1, 2, 8), ownGroup('herring', 3, 6, 10)],
+  lakes: [id('tidal_pools')], ores: [id('disk_shell_grit')], dropOres: ['minecraft:disk_clay'],
   vegetation: [id('fallen_driftwood'), id('patch_samphire')] });
 // Salzwiese: sattgrün mit lila Strandflieder, rosa Tamarisken und kleinen Prielen.
 biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#4f8a8a', waterFog: '#1f3d3d', grass: '#6fae5a', foliage: '#6a9e54',
@@ -145,13 +139,13 @@ biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#4f8a8
   monsters: [ownGroup('lantern_man', 1, 1, 10)],
   waterMobs: [ownGroup('tidal_eel', 1, 1, 3)], waterAmbient: [ownGroup('seahorse', 1, 3, 10)],
   creatures: [ownGroup('brent_goose', 3, 6, 12), ownGroup('oystercatcher', 2, 3, 4), ownGroup('gull', 2, 3, 4), group('minecraft:sheep', 2, 4, 10), group('minecraft:rabbit', 2, 3, 4)],
-  lakes: [id('marsh_creeks')], ores: [id('ore_salt')],
+  lakes: [id('marsh_creeks')], ores: [],
   vegetation: [id('trees_tamarisk'), id('patch_sea_lavender'), id('patch_samphire_sparse')],
   dropVeg: ['minecraft:trees_plains', 'minecraft:patch_pumpkin', 'minecraft:flower_plains'] });
 // Kreideklippen: strahlend weiße Steilküste mit Grasdecke und Feuersteinbändern.
 biome('chalk_cliffs', 'stony_shore', { temperature: 0.55, downfall: 0.6, water: '#3d8ab0', waterFog: '#123a50', grass: '#86b45e', foliage: '#6f9e4c',
   sky: '#86b8f0', fog: '#d8e6f0', creatures: [group('minecraft:sheep', 2, 3, 6), ownGroup('gull', 3, 5, 14)],
-  lakes: [], ores: [id('ore_salt'), id('ore_flint_nodule')],
+  lakes: [], ores: [id('ore_flint_nodule')],
   vegetation: [id('patch_beach_grass'), id('patch_sea_lavender_sparse')], dropVeg: ['minecraft:patch_grass_badlands'] });
 
 // Biome-Tags.
@@ -173,6 +167,8 @@ const mobLoot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type
 mobLoot('fire_jellyfish', [drop(id('jelly'), 1, 2, false)]);
 mobLoot('tidal_eel', [drop(id('raw_eel'), 1, 2, true)]);
 mobLoot('seahorse', [{ rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.4 }], entries: [{ type: 'minecraft:item', name: id('seashell') }] }]);
+mobLoot('herring', [drop(id('raw_herring'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.05 }], entries: [{ type: 'minecraft:item', name: 'minecraft:bone_meal' }] }]);
+mobLoot('plaice', [drop(id('raw_plaice'), 1, 1, true), { rolls: 1, conditions: [{ type: 'minecraft:random_chance', chance: 0.05 }], entries: [{ type: 'minecraft:item', name: 'minecraft:bone_meal' }] }]);
 mobLoot('seal', [drop(id('raw_herring'), 1, 3, true)]);
 mobLoot('brent_goose', [drop(id('raw_goose'), 1, 1, true), drop(id('goose_down'), 0, 2)]);
 mobLoot('oystercatcher', [drop(id('raw_wader'), 1, 1, true), drop('minecraft:feather', 0, 2)]);
@@ -239,27 +235,27 @@ const uni = (min, max) => ({ type: 'minecraft:uniform', min, max });
 const coastChest = (name, pools) => write(NS, 'loot_table/chests/' + name, { type: 'minecraft:chest', pools, random_sequence: id('chests/' + name) });
 // Leuchtturm: Vorräte und Werkzeug des Wärters.
 coastChest('lighthouse', [
-  lootPool(uni(3, 6), [lootItem('salted_herring', 15, 1, 4), lootItem('cooked_herring', 12, 2, 5), lootItem('minecraft:candle', 10, 1, 3),
-    lootItem('salt', 12, 2, 6), lootItem('gull_feather', 10, 1, 4), lootItem('minecraft:glowstone_dust', 8, 2, 6), lootItem('minecraft:paper', 8, 1, 4),
+  lootPool(uni(3, 6), [lootItem('cooked_herring', 12, 2, 5), lootItem('minecraft:candle', 10, 1, 3),
+    lootItem('gull_feather', 10, 1, 4), lootItem('minecraft:glowstone_dust', 8, 2, 6), lootItem('minecraft:paper', 8, 1, 4),
     lootItem('minecraft:compass', 4, 1, 1), lootItem('minecraft:spyglass', 3, 1, 1), lootItem('minecraft:map', 4, 1, 1), lootItem('minecraft:emerald', 5, 1, 3)]),
   lootPool(1, [lootItem('ghost_lantern', 1, 1, 1), lootItem('minecraft:book', 3, 1, 1, enchanted), { type: 'minecraft:empty', weight: 6 }]),
 ]);
 // Fischerkate: Fang, Netze und ein guter Köder.
 coastChest('fisher_hut', [
-  lootPool(uni(3, 7), [lootItem('raw_herring', 20, 2, 6), lootItem('salted_herring', 10, 1, 3), lootItem('minecraft:cod', 12, 1, 4),
-    lootItem('minecraft:string', 12, 2, 6), lootItem('minecraft:kelp', 10, 2, 8), lootItem('salt', 10, 1, 4), lootItem('seashell', 8, 1, 3),
+  lootPool(uni(3, 7), [lootItem('raw_herring', 20, 2, 6), lootItem('minecraft:cod', 12, 1, 4),
+    lootItem('minecraft:string', 12, 2, 6), lootItem('minecraft:kelp', 10, 2, 8), lootItem('seashell', 8, 1, 3),
     lootItem('minecraft:fishing_rod', 4, 1, 1, enchanted), lootItem('minecraft:nautilus_shell', 2, 1, 1), lootItem('driftwood_planks', 8, 2, 6)]),
 ]);
 // Warfthof: Hofvorräte.
 coastChest('warft', [
   lootPool(uni(4, 8), [lootItem('minecraft:wheat', 15, 2, 8), lootItem('minecraft:bread', 12, 1, 4), lootItem('minecraft:white_wool', 10, 1, 4),
-    lootItem('salt', 12, 2, 6), lootItem('goose_down', 10, 1, 4), lootItem('minecraft:potato', 10, 2, 6), lootItem('minecraft:beetroot', 8, 2, 5),
-    lootItem('labskaus', 4, 1, 1), lootItem('roast_goose', 4, 1, 2), lootItem('minecraft:emerald', 5, 1, 2)]),
-  lootPool(1, [lootItem('festive_goose', 1, 1, 1), { type: 'minecraft:empty', weight: 5 }]),
+    lootItem('goose_down', 10, 1, 4), lootItem('minecraft:potato', 10, 2, 6), lootItem('minecraft:beetroot', 8, 2, 5),
+    lootItem('roast_goose', 4, 1, 2), lootItem('minecraft:emerald', 5, 1, 2)]),
+  lootPool(1, [lootItem('roast_goose', 1, 1, 2), { type: 'minecraft:empty', weight: 3 }]),
 ]);
 // Schmugglerhöhle: was am Zoll vorbei an Land kam.
 coastChest('smugglers_cave', [
-  lootPool(uni(4, 8), [lootItem('salt', 15, 4, 12), lootItem('minecraft:emerald', 12, 2, 6), lootItem('minecraft:gold_ingot', 10, 1, 4),
+  lootPool(uni(4, 8), [lootItem('minecraft:leather', 12, 2, 6), lootItem('minecraft:emerald', 12, 2, 6), lootItem('minecraft:gold_ingot', 10, 1, 4),
     lootItem('minecraft:gunpowder', 10, 2, 6), lootItem('minecraft:sugar', 8, 2, 6), lootItem('minecraft:cocoa_beans', 8, 2, 6),
     lootItem('minecraft:spyglass', 3, 1, 1), lootItem('minecraft:name_tag', 3, 1, 1), lootItem('minecraft:iron_ingot', 10, 2, 5)]),
   lootPool(1, [lootItem('minecraft:diamond', 3, 1, 2), lootItem('minecraft:book', 4, 1, 1, enchanted), lootItem('ghost_lantern', 2, 1, 1),
@@ -287,7 +283,7 @@ for (const s of COAST_STRUCTURES) {
 // ---------- Rungholt und der Sturmwächter ----------
 coastChest('rungholt', [
   lootPool(uni(3, 6), [lootItem('minecraft:gold_ingot', 12, 1, 4), lootItem('minecraft:gold_nugget', 15, 4, 12), lootItem('minecraft:emerald', 12, 2, 5),
-    lootItem('salt', 12, 3, 8), lootItem('minecraft:nautilus_shell', 6, 1, 2), lootItem('minecraft:prismarine_shard', 10, 2, 6),
+    lootItem('minecraft:nautilus_shell', 6, 1, 2), lootItem('minecraft:prismarine_shard', 10, 2, 6),
     lootItem('minecraft:bell', 2, 1, 1), lootItem('minecraft:compass', 4, 1, 1), lootItem('minecraft:map', 4, 1, 1)]),
   lootPool(1, [lootItem('minecraft:heart_of_the_sea', 1, 1, 1), lootItem('minecraft:golden_apple', 3, 1, 1), lootItem('minecraft:book', 5, 1, 1, enchanted),
     lootItem('minecraft:diamond', 3, 1, 2), { type: 'minecraft:empty', weight: 4 }]),

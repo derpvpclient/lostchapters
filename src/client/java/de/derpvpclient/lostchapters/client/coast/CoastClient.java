@@ -35,12 +35,17 @@ public final class CoastClient {
 	public static final ModelLayerLocation FIRE_JELLYFISH = layer("fire_jellyfish");
 	public static final ModelLayerLocation TIDAL_EEL = layer("tidal_eel");
 	public static final ModelLayerLocation SEAHORSE = layer("seahorse");
+	public static final ModelLayerLocation PLAICE = layer("plaice");
 
 	private static ModelLayerLocation layer(String name) {
 		return new ModelLayerLocation(Ids.of(name), "main");
 	}
 
 	public static void init() {
+		// Bossleiste des Sturmwächters: eigenes Paket, das immer an ist und sich nicht abschalten lässt.
+		net.fabricmc.fabric.api.resource.v1.ResourceLoader.registerBuiltinPack(Ids.of("storm_warden_bar"),
+			net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("lostchapters").orElseThrow(),
+			net.minecraft.network.chat.Component.literal("Lost Chapters: Bossleiste"), net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.ALWAYS_ENABLED);
 		ModelLayerRegistry.registerModelLayer(SEAL, SealModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(OYSTERCATCHER, OystercatcherModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(BRENT_GOOSE, BrentGooseModel::createBodyLayer);
@@ -52,6 +57,12 @@ public final class CoastClient {
 		ModelLayerRegistry.registerModelLayer(FIRE_JELLYFISH, TideMobModels.Jellyfish::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(TIDAL_EEL, TideMobModels.Eel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(SEAHORSE, TideMobModels.Seahorse::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(PLAICE, TideMobModels.Plaice::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.PLAICE,
+			c -> new SimpleRenderer<>(c, new TideMobModels.Plaice(c.bakeLayer(PLAICE)), "plaice", 0.3F, -1));
+		// Hering: Körperbau wie der Vanilla-Kabeljau, nur schlanker gefärbt.
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.HERRING,
+			c -> new SimpleRenderer<>(c, new net.minecraft.client.model.animal.fish.CodModel(c.bakeLayer(net.minecraft.client.model.geom.ModelLayers.COD)), "herring", 0.25F, -1));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.FIRE_JELLYFISH,
 			c -> new SimpleRenderer<>(c, new TideMobModels.Jellyfish(c.bakeLayer(FIRE_JELLYFISH)), "fire_jellyfish", 0.3F, 12));
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.TIDAL_EEL,

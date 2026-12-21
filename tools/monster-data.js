@@ -28,7 +28,7 @@ loot('peat_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 
 loot('marsh_gas_creeper', [drop('minecraft:gunpowder', 1, 2), rare(id('bog_amber'), 0.12, 0.04)]);
 loot('raft_spider', [drop('minecraft:string', 0, 2), rare('minecraft:spider_eye', 0.33, 0.1)]);
 loot('barnacle_zombie', [drop('minecraft:rotten_flesh', 0, 2), drop(id('seashell'), 0, 2), rare('minecraft:nautilus_shell', 0.03, 0.02)]);
-loot('salt_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 2), drop(id('salt'), 0, 2)]);
+loot('salt_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 2), drop('minecraft:bone_meal', 0, 2)]);
 loot('kelp_creeper', [drop('minecraft:gunpowder', 0, 2), drop('minecraft:kelp', 1, 3), rare('minecraft:sea_pickle', 0.15, 0.05)]);
 loot('cliff_spider', [drop('minecraft:string', 0, 2), drop('minecraft:flint', 0, 2)]);
 

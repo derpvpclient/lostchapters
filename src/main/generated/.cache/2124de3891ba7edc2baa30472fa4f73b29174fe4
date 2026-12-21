@@ -10,9 +10,9 @@ f7c54ea1db24bd9b7c7962f5dcc2951eb7c428ca data/minecraft/tags/block/ceiling_hangi
 8859a3bf64ad7949d07bc18a800fa7bf77c6fbb6 data/minecraft/tags/block/flower_pots.json
 44549b0cb656690e4b3d0dd1afed1230d73f15a3 data/minecraft/tags/block/leaves.json
 f96b81aec07f91196834370af3eb8bc5bdbab087 data/minecraft/tags/block/logs_that_burn.json
-0e123e146fe3812172b28826e7db9ceebe38b4fd data/minecraft/tags/block/mineable/axe.json
+3640cda42cbb2b4021a26a529e9dac7f734f5f9a data/minecraft/tags/block/mineable/axe.json
 8f94cb518c00498b3f72b462f498e0de1c2e215f data/minecraft/tags/block/mineable/hoe.json
-5a892fd85a6b94a215e5f99a4ddc4956c4e66d08 data/minecraft/tags/block/mineable/pickaxe.json
+0437324f6d24594ab736a1f56c8eaf4268057a41 data/minecraft/tags/block/mineable/pickaxe.json
 58b161cf59cf3f2330ffa0dbe9d3c5ecae6865d7 data/minecraft/tags/block/mineable/shovel.json
 b1c07b7f74794888e8c2607bebe84935c31afc3f data/minecraft/tags/block/planks.json
 ce095cdad282b2e25e4d1d303c6980017fd833a1 data/minecraft/tags/block/saplings.json
