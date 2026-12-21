@@ -51,6 +51,8 @@ public class BogWarden extends Monster {
 		BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10);
 	private int gripCooldown = 100;
 	private int stompCooldown = 160;
+	private int mossCooldown = 60;
+	private int sporeCooldown = 200;
 	/** Wie viele Wellen Moorleichen schon gerufen wurden (0 bis 2). */
 	private int waves;
 	private boolean enraged;
@@ -94,6 +96,14 @@ public class BogWarden extends Monster {
 				this.gripCooldown = this.enraged ? 90 : 140;
 				this.grip(level, target);
 			}
+			if (--this.mossCooldown <= 0 && this.distanceTo(target) > 3.0F && this.distanceTo(target) < 24.0F && this.hasLineOfSight(target)) {
+				this.mossCooldown = this.enraged ? 30 : 55;
+				this.throwMoss(level, target);
+			}
+			if (--this.sporeCooldown <= 0 && this.distanceTo(target) < 10.0F) {
+				this.sporeCooldown = this.enraged ? 160 : 260;
+				this.sporeCloud(level);
+			}
 			if (--this.stompCooldown <= 0 && this.distanceTo(target) < 5.0F) {
 				this.stompCooldown = this.enraged ? 120 : 180;
 				this.stomp(level);
@@ -124,6 +134,36 @@ public class BogWarden extends Monster {
 			level.sendParticles(peat, p.x, p.y + 0.5, p.z, 6, 0.15, 0.15, 0.15, 0.0);
 		}
 		this.playSound(SoundEvents.CREAKING_ATTACK, 2.0F, 0.5F);
+	}
+
+	/** Moos werfen: ein Brocken, wütend drei im Fächer. */
+	private void throwMoss(ServerLevel level, LivingEntity target) {
+		int count = this.enraged ? 3 : 1;
+		for (int i = 0; i < count; i++) {
+			MossClump clump = new MossClump(level, this);
+			clump.setPos(this.getX(), this.getEyeY() - 0.4, this.getZ());
+			double dx = target.getX() - this.getX(), dz = target.getZ() - this.getZ();
+			double dy = target.getY(0.5) - clump.getY();
+			double spread = (i - (count - 1) / 2.0) * 0.25;
+			clump.shoot(dx - dz * spread, dy + Math.sqrt(dx * dx + dz * dz) * 0.18, dz + dx * spread, 1.3F, 2.0F);
+			level.addFreshEntity(clump);
+		}
+		this.playSound(SoundEvents.SLIME_SQUISH, 2.0F, 0.5F);
+	}
+
+	/** Sporenwolke: eine giftige Moorgas-Wolke um den Wächter, die sich langsam ausbreitet. */
+	private void sporeCloud(ServerLevel level) {
+		net.minecraft.world.entity.AreaEffectCloud cloud = new net.minecraft.world.entity.AreaEffectCloud(level, this.getX(), this.getY(), this.getZ());
+		cloud.setOwner(this);
+		cloud.setRadius(2.5F);
+		cloud.setRadiusPerTick(0.03F);
+		cloud.setDuration(120);
+		cloud.setWaitTime(10);
+		cloud.setCustomParticle(ParticleTypes.SPORE_BLOSSOM_AIR);
+		cloud.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
+		cloud.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
+		level.addFreshEntity(cloud);
+		this.playSound(SoundEvents.PUFFER_FISH_BLOW_OUT, 2.0F, 0.5F);
 	}
 
 	/** Stampfen: schleudert alles in der Nähe hoch. */

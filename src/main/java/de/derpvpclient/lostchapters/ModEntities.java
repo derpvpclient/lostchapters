@@ -17,6 +17,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biomes;
 
 /** Alle Mobs. Ein neuer Mob = Eintrag hier, Attribute in init(), Modell und Renderer im Client. */
 public final class ModEntities {
@@ -41,6 +45,9 @@ public final class ModEntities {
 	public static final EntityType<Wisp> WISP = register("wisp",
 		EntityType.Builder.of(Wisp::new, MobCategory.AMBIENT).sized(0.4F, 0.4F).eyeHeight(0.2F).fireImmune().clientTrackingRange(10));
 
+	public static final EntityType<de.derpvpclient.lostchapters.entity.MossClump> MOSS_CLUMP = register("moss_clump",
+		EntityType.Builder.<de.derpvpclient.lostchapters.entity.MossClump>of(de.derpvpclient.lostchapters.entity.MossClump::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(10));
+
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Ids.of(name));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
@@ -63,7 +70,23 @@ public final class ModEntities {
 			net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.monster.Monster::checkMonsterSpawnRules);
 		net.minecraft.world.entity.SpawnPlacements.register(BOG_SCHRAT, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
 			net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.Mob::checkMobSpawnRules);
+		for (EntityType<? extends net.minecraft.world.entity.Mob> animal : java.util.List.of(CRANE, BEAVER, OWL, BLACK_GROUSE)) {
+			net.minecraft.world.entity.SpawnPlacements.register(animal, net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+				net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, net.minecraft.world.entity.Mob::checkMobSpawnRules);
+		}
+		addWildSpawns();
 		net.minecraft.world.entity.SpawnPlacements.register(WISP, net.minecraft.world.entity.SpawnPlacementTypes.NO_RESTRICTIONS,
 			net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Wisp::checkWispSpawnRules);
+	}
+
+	/** Die Moortiere leben auch draußen in passenden Vanilla- und Mod-Biomen, nur seltener als im Moor. */
+	private static void addWildSpawns() {
+		var forest = BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA));
+		var wet = BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP).or(BiomeSelectors.tag(BiomeTags.IS_RIVER));
+		BiomeModifications.addSpawn(forest.and(BiomeSelectors.foundInOverworld()), MobCategory.CREATURE, OWL, 3, 1, 2);
+		BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_TAIGA).or(BiomeSelectors.includeByKey(Biomes.MEADOW, Biomes.CHERRY_GROVE)), MobCategory.CREATURE, BLACK_GROUSE, 4, 2, 3);
+		BiomeModifications.addSpawn(wet, MobCategory.CREATURE, CRANE, 3, 1, 2);
+		BiomeModifications.addSpawn(wet, MobCategory.CREATURE, BEAVER, 4, 1, 2);
+		BiomeModifications.addSpawn(wet, MobCategory.AMBIENT, DRAGONFLY, 6, 2, 4);
 	}
 }

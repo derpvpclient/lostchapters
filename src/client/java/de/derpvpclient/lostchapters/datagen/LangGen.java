@@ -100,6 +100,7 @@ public final class LangGen {
 			t.add(ModItems.HEART_OF_THE_BOG, "Herz des Moores");
 			t.add(ModItems.BOG_WARDEN_SPAWN_EGG, "Moorwächter-Spawn-Ei");
 			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN, "Moorwächter");
+			t.add(de.derpvpclient.lostchapters.ModEntities.MOSS_CLUMP, "Moosbrocken");
 			t.add(SPHAGNUM_MOSS, "Torfmoos");
 			t.add(WET_SPHAGNUM_MOSS, "Nasses Torfmoos");
 			t.add(COTTON_GRASS, "Wollgras");
@@ -272,6 +273,7 @@ public final class LangGen {
 			t.add(ModItems.HEART_OF_THE_BOG, "Heart of the Bog");
 			t.add(ModItems.BOG_WARDEN_SPAWN_EGG, "Bog Warden Spawn Egg");
 			t.add(de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN, "Bog Warden");
+			t.add(de.derpvpclient.lostchapters.ModEntities.MOSS_CLUMP, "Moss Clump");
 			t.add(SPHAGNUM_MOSS, "Sphagnum Moss");
 			t.add(WET_SPHAGNUM_MOSS, "Wet Sphagnum Moss");
 			t.add(COTTON_GRASS, "Cotton Grass");

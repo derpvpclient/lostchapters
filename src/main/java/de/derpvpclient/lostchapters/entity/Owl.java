@@ -80,15 +80,17 @@ public class Owl extends Animal {
 		private final Owl owl;
 
 		NightFlightGoal(Owl owl) {
-			super(owl, 1.0);
+			super(owl, 1.2);
 			this.owl = owl;
 			this.setFlags(java.util.EnumSet.of(Goal.Flag.MOVE));
 		}
 
 		@Override
 		public boolean canUse() {
+			// Nachts fast ständig unterwegs, tagsüber gelegentliche Flüge von Ast zu Ast.
 			boolean night = this.owl.level() instanceof ServerLevel server && !server.isBrightOutside();
-			return (night || this.owl.random.nextInt(8) == 0) && super.canUse();
+			this.setInterval(night ? 10 : 50);
+			return super.canUse();
 		}
 	}
 
