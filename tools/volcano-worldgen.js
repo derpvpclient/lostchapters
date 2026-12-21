@@ -225,7 +225,7 @@ console.log('Vulkan-Bauwerke geschrieben.');
     { name: 'root', icon: 'volcanic_ash', criteria: { island: where({ biomes: '#' + id('is_volcanic') }) }, root: true },
     { name: 'sulfur_nose', parent: 'root', icon: 'sulfur', criteria: { sulfur: has('sulfur') } },
     { name: 'island_cook', parent: 'root', icon: 'monitor_steak', criteria: { steak: eat('monitor_steak') } },
-    { name: 'in_the_middle', parent: 'root', icon: 'magma_block', criteria: { volcano: where({ structures: id('volcano') }) } },
+    { name: 'in_the_middle', parent: 'root', icon: 'minecraft:magma_block', criteria: { volcano: where({ structures: id('volcano') }) } },
     { name: 'explorer_journal', parent: 'root', icon: 'ember_planks', criteria: { station: where({ structures: id('research_station') }) } },
     { name: 'ember_hunter', parent: 'root', icon: 'magma_creeper_spawn_egg', frame: 'goal', xp: 60, all: true,
       criteria: Object.fromEntries(BURNT.map(t => [t, killed(t)])) },
@@ -233,7 +233,7 @@ console.log('Vulkan-Bauwerke geschrieben.');
     { name: 'lord_of_the_crater', parent: 'crater_temple', icon: 'magma_hammer', frame: 'challenge', xp: 150, criteria: { lord: killed('crater_lord') } },
   ];
   for (const a of ADV) {
-    const display = { icon: { id: id(a.icon) }, title: { translate: 'advancements.lostchapters.volcano.' + a.name + '.title' },
+    const display = { icon: { id: a.icon.includes(':') ? a.icon : id(a.icon) }, title: { translate: 'advancements.lostchapters.volcano.' + a.name + '.title' },
       description: { translate: 'advancements.lostchapters.volcano.' + a.name + '.description' } };
     if (a.frame) display.frame = a.frame;
     if (a.root) Object.assign(display, { background: id('block/basalt_bricks'), show_toast: true, announce_to_chat: false });

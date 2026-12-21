@@ -13,9 +13,9 @@ f05099b825e5ef9b78bb37770d982bcd5843ed83 data/minecraft/tags/block/flower_pots.j
 e6f5ff485363cfee24a253b9a2fb549c045d662e data/minecraft/tags/block/leaves.json
 edbde1b4d8469bff135b04cdedf6ab96a1178ea0 data/minecraft/tags/block/logs.json
 f96b81aec07f91196834370af3eb8bc5bdbab087 data/minecraft/tags/block/logs_that_burn.json
-0e123e146fe3812172b28826e7db9ceebe38b4fd data/minecraft/tags/block/mineable/axe.json
+3640cda42cbb2b4021a26a529e9dac7f734f5f9a data/minecraft/tags/block/mineable/axe.json
 f328dadcbce4c7f6851c56d3db93babb14781c9d data/minecraft/tags/block/mineable/hoe.json
-5ae57d0032eca998a05c65c2e8c36e7457197d87 data/minecraft/tags/block/mineable/pickaxe.json
+6215bdcb086a58503eef652c01c1e138e9624a16 data/minecraft/tags/block/mineable/pickaxe.json
 16c5c4cc01bbfa5649dea23f1afbd6da5621d6f4 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 a18dff26411c5e931d520fc3860d5cda9e414ee1 data/minecraft/tags/block/planks.json

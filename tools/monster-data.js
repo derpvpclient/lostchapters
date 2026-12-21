@@ -78,7 +78,7 @@ hunt('monster_hunter', id('monster/coast_guard'), 'minecraft:iron_sword', [...MO
 
 // ---------- Untote ----------
 // Skelette und Zombies verbrennen am Tag (in 26.4 nur über diesen Tag) und nehmen Bann-Schaden.
-const UNDEAD = ["bog_body", "peat_skeleton", "barnacle_zombie", "salt_skeleton"].map(id);
+const UNDEAD = ["bog_body", "peat_skeleton", "barnacle_zombie", "salt_skeleton", "charred_zombie", "ember_skeleton"].map(id);
 write("data/minecraft/tags/entity_type/burn_in_daylight", { replace: false, values: UNDEAD });
 write("data/minecraft/tags/entity_type/undead", { replace: false, values: UNDEAD });
 

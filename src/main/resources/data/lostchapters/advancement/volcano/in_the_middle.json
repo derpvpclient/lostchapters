@@ -17,7 +17,7 @@
   },
   "display": {
     "icon": {
-      "id": "lostchapters:magma_block"
+      "id": "minecraft:magma_block"
     },
     "title": {
       "translate": "advancements.lostchapters.volcano.in_the_middle.title"
