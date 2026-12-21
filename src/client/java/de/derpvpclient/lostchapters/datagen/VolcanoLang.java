@@ -3,6 +3,7 @@ package de.derpvpclient.lostchapters.datagen;
 import static de.derpvpclient.lostchapters.volcano.VolcanoBlocks.*;
 
 import de.derpvpclient.lostchapters.volcano.VolcanoItems;
+import de.derpvpclient.lostchapters.volcano.VolcanoEntities;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder;
 
 /** Namen der Vulkaninseln. Wird aus LangGen (Deutsch und Englisch) mit je einer Zeile aufgerufen. */
@@ -53,6 +54,11 @@ public final class VolcanoLang {
 		t.add(de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters.LAVA_SPIDER, "Lavaspinne");
 		t.add("item.lostchapters.lava_spider_spawn_egg", "Lavaspinne-Spawn-Ei");
 		t.add("entity.lostchapters.charred_explorer", "Verkohlter Forscher");
+		t.add(VolcanoEntities.CRATER_LORD, "Kraterfürst");
+		t.add(VolcanoItems.CRATER_LORD_SPAWN_EGG, "Spawn-Ei: Kraterfürst");
+		t.add(VolcanoItems.MAGMA_HAMMER, "Magmahammer");
+		t.add("item.lostchapters.magma_hammer.desc", "Setzt Getroffene in Brand. Rechtsklick: Glut-Druckwelle.");
+		t.add("lostchapters.crater_lord.rage", "Der Kraterfürst brodelt vor Wut!");
 		t.add("biome.lostchapters.ash_fields", "Aschefelder");
 		t.add("biome.lostchapters.basalt_coast", "Basaltküste");
 		t.add("biome.lostchapters.steam_jungle", "Dampfdschungel");
@@ -102,6 +108,11 @@ public final class VolcanoLang {
 		t.add(de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters.LAVA_SPIDER, "Lava Spider");
 		t.add("item.lostchapters.lava_spider_spawn_egg", "Lava Spider Spawn Egg");
 		t.add("entity.lostchapters.charred_explorer", "Charred Explorer");
+		t.add(VolcanoEntities.CRATER_LORD, "Crater Lord");
+		t.add(VolcanoItems.CRATER_LORD_SPAWN_EGG, "Crater Lord Spawn Egg");
+		t.add(VolcanoItems.MAGMA_HAMMER, "Magma Hammer");
+		t.add("item.lostchapters.magma_hammer.desc", "Sets targets on fire. Right-click: ember shockwave.");
+		t.add("lostchapters.crater_lord.rage", "The Crater Lord seethes with rage!");
 		t.add("biome.lostchapters.ash_fields", "Ash Fields");
 		t.add("biome.lostchapters.basalt_coast", "Basalt Coast");
 		t.add("biome.lostchapters.steam_jungle", "Steam Jungle");

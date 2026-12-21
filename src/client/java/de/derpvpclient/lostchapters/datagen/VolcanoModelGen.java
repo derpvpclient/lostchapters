@@ -36,7 +36,8 @@ public class VolcanoModelGen extends FabricModelProvider {
 		gen.generateFlatItem(VolcanoItems.SULFUR, ModelTemplates.FLAT_ITEM);
 		for (var item : new net.minecraft.world.item.Item[] {VolcanoItems.EMBER_RESIN, VolcanoItems.RAW_FLAMINGO, VolcanoItems.COOKED_FLAMINGO, VolcanoItems.RAW_MONITOR,
 			VolcanoItems.MONITOR_STEAK, VolcanoItems.LAVA_CRAB_CLAW, VolcanoItems.FLAMINGO_SPAWN_EGG,
-			VolcanoItems.LAVA_CRAB_SPAWN_EGG, VolcanoItems.MONITOR_SPAWN_EGG}) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+			VolcanoItems.LAVA_CRAB_SPAWN_EGG, VolcanoItems.MONITOR_SPAWN_EGG, VolcanoItems.CRATER_LORD_SPAWN_EGG}) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+		gen.generateFlatItem(VolcanoItems.MAGMA_HAMMER, ModelTemplates.FLAT_HANDHELD_ITEM);
 		for (String m : new String[] {"charred_zombie", "ember_skeleton", "magma_creeper", "lava_spider"})
 			gen.generateFlatItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(de.derpvpclient.lostchapters.Ids.of(m + "_spawn_egg")), ModelTemplates.FLAT_ITEM);
 	}

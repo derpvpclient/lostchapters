@@ -33,8 +33,8 @@ public class EmberSkeleton extends Skeleton {
 
 	@Override
 	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-		if (this.ashTicks > 0) return false;
-		if (!this.reassembled && amount >= this.getHealth()) {
+		if (this.ashTicks > 0 && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+		if (!this.reassembled && amount >= this.getHealth() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 			// Erster Tod: zerfällt zu Asche statt zu sterben.
 			this.reassembled = true;
 			this.ashTicks = 60;

@@ -32,5 +32,8 @@ public final class VolcanoItems {
 	public static final Item LAVA_CRAB_SPAWN_EGG = VolcanoBlocks.registerItem("lava_crab_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(VolcanoEntities.LAVA_CRAB));
 	public static final Item MONITOR_SPAWN_EGG = VolcanoBlocks.registerItem("monitor_lizard_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(VolcanoEntities.MONITOR));
 
+	public static final Item CRATER_LORD_SPAWN_EGG = VolcanoBlocks.registerItem("crater_lord_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, new Item.Properties().spawns(VolcanoEntities.CRATER_LORD));
+	public static final Item MAGMA_HAMMER = VolcanoBlocks.registerItem("magma_hammer", MagmaHammerItem::new,
+		new Item.Properties().sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 6.0F, -3.2F).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC));
 	static void init() {}
 }

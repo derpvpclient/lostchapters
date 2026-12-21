@@ -141,6 +141,31 @@ final class VolcanoShowcase {
 			});
 			context.waitTicks(40);
 			context.takeScreenshot("volcano-5-monsters");
+			// Kraterfürst: echter Kampf gegen den Spieler (mit Resistenz, damit er überlebt).
+			world.getServer().runOnServer(server -> {
+				run(server, "kill @e[type=!player]");
+				run(server, "difficulty normal");
+				run(server, "gamemode survival @a");
+				run(server, "effect give @a resistance infinite 4 true");
+				run(server, "effect give @a fire_resistance infinite 0 true");
+				run(server, "give @a lostchapters:magma_hammer");
+				run(server, "tp @a 29 " + BASE + " 4 0 10");
+				run(server, "summon lostchapters:crater_lord 29 " + BASE + " 16 {Rotation:[180f,0f]}");
+			});
+			context.waitTicks(160);
+			context.takeScreenshot("volcano-6-boss");
+			String fight = world.getServer().computeOnServer(server -> {
+				var lords = server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.volcano.entity.CraterLord.class, new net.minecraft.world.phys.AABB(0, BASE - 10, -10, 60, BASE + 20, 40));
+				var player = server.getPlayerList().getPlayers().getFirst();
+				run(server, "damage @e[type=lostchapters:crater_lord,limit=1] 200 minecraft:player_attack by @p");
+				return "Boss da: " + !lords.isEmpty() + ", Spieler-Leben nach 8 s: " + player.getHealth();
+			});
+			context.waitTicks(20);
+			String rage = world.getServer().computeOnServer(server -> "Helfer nach Wutphase: "
+				+ server.overworld().getEntitiesOfClass(de.derpvpclient.lostchapters.volcano.monster.MagmaCreeper.class, new net.minecraft.world.phys.AABB(0, BASE - 10, -10, 60, BASE + 20, 40)).size());
+			result.append(fight).append('\n').append(rage).append('\n');
+			context.waitTicks(40);
+			context.takeScreenshot("volcano-7-boss-rage");
 		}
 		try {
 			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("volcano-result.txt"), result);

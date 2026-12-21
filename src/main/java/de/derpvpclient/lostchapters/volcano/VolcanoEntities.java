@@ -34,6 +34,8 @@ public final class VolcanoEntities {
 		EntityType.Builder.of(LavaCrab::new, MobCategory.CREATURE).sized(0.6F, 0.5F).eyeHeight(0.35F).clientTrackingRange(8).fireImmune());
 	public static final EntityType<Monitor> MONITOR = register("monitor_lizard",
 		EntityType.Builder.of(Monitor::new, MobCategory.CREATURE).sized(0.8F, 0.5F).eyeHeight(0.35F).clientTrackingRange(10));
+	public static final EntityType<de.derpvpclient.lostchapters.volcano.entity.CraterLord> CRATER_LORD = register("crater_lord",
+		EntityType.Builder.of(de.derpvpclient.lostchapters.volcano.entity.CraterLord::new, MobCategory.MONSTER).sized(2.0F, 4.0F).eyeHeight(3.5F).clientTrackingRange(16).fireImmune());
 
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Ids.of(name));
@@ -52,6 +54,7 @@ public final class VolcanoEntities {
 		FabricDefaultAttributeRegistry.register(FLAMINGO, Flamingo.createAttributes());
 		FabricDefaultAttributeRegistry.register(LAVA_CRAB, HermitCrab.createAttributes());
 		FabricDefaultAttributeRegistry.register(MONITOR, Monitor.createAttributes());
+		FabricDefaultAttributeRegistry.register(CRATER_LORD, de.derpvpclient.lostchapters.volcano.entity.CraterLord.createAttributes());
 		SpawnPlacements.register(FLAMINGO, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VolcanoEntities::checkIslandAnimalSpawnRules);
 		SpawnPlacements.register(LAVA_CRAB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VolcanoEntities::checkIslandAnimalSpawnRules);
 		SpawnPlacements.register(MONITOR, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, VolcanoEntities::checkIslandAnimalSpawnRules);

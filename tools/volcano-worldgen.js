@@ -89,6 +89,7 @@ mobLoot('charred_zombie', [drop('minecraft:rotten_flesh', 0, 2), drop('minecraft
 mobLoot('ember_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 2), drop('minecraft:blaze_powder', 0, 1)]);
 mobLoot('magma_creeper', [drop('minecraft:gunpowder', 1, 2), drop(id('sulfur'), 0, 2)]);
 mobLoot('lava_spider', [drop('minecraft:string', 0, 2), drop('minecraft:magma_cream', 0, 1)]);
+mobLoot('crater_lord', [{ rolls: 1, entries: [{ type: 'minecraft:item', name: id('magma_hammer') }] }, drop('minecraft:magma_cream', 3, 6), drop(id('sulfur'), 4, 9), drop('minecraft:obsidian', 2, 4)]);
 const MONSTERS = [own('charred_zombie', 2, 4, 90), own('ember_skeleton', 1, 2, 80), own('magma_creeper', 1, 1, 60), own('lava_spider', 1, 2, 70)];
 
 // ---------- Biome ----------

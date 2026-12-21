@@ -226,3 +226,23 @@ egg('flamingo_spawn_egg', ['#c84a70', '#f698b2'], ['#1a1a1a', '#3a3a3a'], 81);
 egg('lava_crab_spawn_egg', ['#1a1210', '#3a2a24'], ['#d8501a', '#ffb040'], 82);
 egg('monitor_lizard_spawn_egg', ['#26221f', '#4a4440'], ['#e0601a', '#f0c020'], 83);
 console.log('Vulkan-Tiere gemalt.');
+
+// ---------- Kraterfürst und Magmahammer ----------
+// Gleiches Modell wie der Sturmwächter, aber Basaltkruste mit Glut statt Wasser.
+const crust = recolor('entity/storm_warden.png', 'entity/crater_lord.png', ramp(['#140c0a', '#2a1c18', '#463430', '#6a4a3a', '#d8501a', '#ffb040']));
+recolor('entity/storm_warden_eyes.png', 'entity/crater_lord_eyes.png', ramp(['#000000', '#d84010', '#ffd060']));
+egg('crater_lord_spawn_egg', ['#1a1210', '#463430'], ['#d8501a', '#ffd060'], 84);
+// Hammer schräg im Bild: Stiel von unten links, Kopf oben rechts aus Basalt mit glühendem Kern.
+draw('item/magma_hammer.png', (x, y) => {
+  const u = (x - y) / Math.SQRT2, v = (x + y) / Math.SQRT2; // u quer, v entlang des Stiels
+  // Kopf: Block quer zum Stiel um (11,4).
+  const hu = (x - 11 - (y - 4)) / Math.SQRT2, hv = (x - 11 + (y - 4)) / Math.SQRT2;
+  if (Math.abs(hu) <= 4.6 && Math.abs(hv) <= 2.2) {
+    if (Math.abs(hu) > 4.0 || Math.abs(hv) > 1.6) return '#140c0a';
+    if (Math.abs(hv) < 0.6 && Math.abs(hu) < 3.4) return N(x, y, 91) > 0.4 ? '#ffb040' : '#f06018';
+    return N(x, y, 92) > 0.5 ? '#3a2c28' : '#4e3e38';
+  }
+  if (Math.abs(u) <= 0.75 && v > 6 && v < 22) return v > 18 ? '#2a1c18' : (N(x, y, 93) > 0.5 ? '#6a3a1e' : '#844c28');
+  return null;
+});
+console.log('Kraterfürst gemalt.');
