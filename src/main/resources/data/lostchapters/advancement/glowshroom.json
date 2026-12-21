@@ -1,0 +1,45 @@
+{
+  "parent": "lostchapters:giant_mushroom_forest",
+  "criteria": {
+    "grow": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "lostchapters:glowshroom"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:bone_meal"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:glowshroom"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.glowshroom.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.glowshroom.description"
+    }
+  },
+  "requirements": [
+    [
+      "grow"
+    ]
+  ]
+}

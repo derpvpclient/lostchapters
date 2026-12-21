@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": "lostchapters:giant_brown_mushroom",
+    "placement": []
+  },
+  "features": [
+    {
+      "chance": 0.35,
+      "feature": {
+        "feature": "lostchapters:giant_red_mushroom",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.4,
+      "feature": {
+        "feature": "lostchapters:giant_glowcap",
+        "placement": []
+      }
+    }
+  ]
+}

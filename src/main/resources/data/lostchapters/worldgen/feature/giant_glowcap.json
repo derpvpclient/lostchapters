@@ -1,0 +1,15 @@
+{
+  "type": "lostchapters:giant_mushroom",
+  "cap": {
+    "id": "lostchapters:glowcap_block",
+    "properties": {
+      "down": "false"
+    }
+  },
+  "glow": {
+    "id": "lostchapters:glowcap_block"
+  },
+  "flat": false,
+  "min_height": 11,
+  "max_height": 19
+}

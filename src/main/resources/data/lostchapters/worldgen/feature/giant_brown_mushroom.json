@@ -1,0 +1,15 @@
+{
+  "type": "lostchapters:giant_mushroom",
+  "cap": {
+    "id": "minecraft:brown_mushroom_block",
+    "properties": {
+      "down": "false"
+    }
+  },
+  "glow": {
+    "id": "minecraft:shroomlight"
+  },
+  "flat": true,
+  "min_height": 10,
+  "max_height": 18
+}

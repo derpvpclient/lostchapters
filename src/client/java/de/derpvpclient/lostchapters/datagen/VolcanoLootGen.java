@@ -37,6 +37,9 @@ public class VolcanoLootGen extends FabricBlockLootSubProvider {
 		dropWhenSilkTouch(OBSIDIAN_GLASS);
 		dropPottedContents(POTTED_EMBER_SAPLING);
 		dropPottedContents(POTTED_FIRE_LILY);
+		dropSelf(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM);
+		dropPottedContents(de.derpvpclient.lostchapters.shroom.ShroomSetup.POTTED_GLOWSHROOM);
+		add(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWCAP_BLOCK, b -> createMushroomBlockDrop(b, de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM));
 		ore(SULFUR_ORE, VolcanoItems.SULFUR, 1, 3);
 		ore(BASALT_SULFUR_ORE, VolcanoItems.SULFUR, 2, 4);
 	}

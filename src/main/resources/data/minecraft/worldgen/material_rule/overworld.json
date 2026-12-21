@@ -15,6 +15,7 @@
           "lostchapters:bog_surface",
           "lostchapters:coast_surface",
           "lostchapters:volcano_surface",
+          "lostchapters:shroom_surface",
           "minecraft:overworld/surface"
         ]
       }

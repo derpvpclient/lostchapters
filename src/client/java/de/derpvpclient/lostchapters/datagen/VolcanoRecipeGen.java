@@ -62,6 +62,8 @@ public class VolcanoRecipeGen extends FabricRecipeProvider {
 					.unlockedBy("has_sundew", has(de.derpvpclient.lostchapters.ModBlocks.SUNDEW)).save(this.output, "lostchapters:red_dye_from_sundew");
 				shapeless(RecipeCategory.MISC, Items.DYE.white()).requires(de.derpvpclient.lostchapters.ModBlocks.COTTON_GRASS).group("white_dye")
 					.unlockedBy("has_cotton_grass", has(de.derpvpclient.lostchapters.ModBlocks.COTTON_GRASS)).save(this.output, "lostchapters:white_dye_from_cotton_grass");
+				shapeless(RecipeCategory.MISC, Items.DYE.lightBlue()).requires(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM).group("light_blue_dye")
+					.unlockedBy("has_glowshroom", has(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM)).save(this.output, "lostchapters:light_blue_dye_from_glowshroom");
 				shapeless(RecipeCategory.MISC, Items.DYE.orange()).requires(FIRE_LILY).group("orange_dye")
 					.unlockedBy("has_fire_lily", has(FIRE_LILY)).save(this.output, "lostchapters:orange_dye_from_fire_lily");
 			}

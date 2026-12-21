@@ -246,3 +246,9 @@ draw('item/magma_hammer.png', (x, y) => {
   return null;
 });
 console.log('Kraterfürst gemalt.');
+
+// ---------- Riesenpilzwald ----------
+// Leuchtpilz-Hut: der rote Pilzhut umgefärbt in leuchtendes Türkis, die weißen Flecken werden hellgelb.
+recolor('vanilla:block/red_mushroom_block.png', 'block/glowcap_block.png', ramp(['#0e3a4a', '#16708a', '#2ab4c8', '#7ff0e8', '#f0ffb0']));
+recolor('vanilla:block/red_mushroom.png', 'block/glowshroom.png', ramp(['#0a2a34', '#1a6a7a', '#38c8d8', '#a0fff0', '#f8ffd0']));
+console.log('Riesenpilzwald gemalt.');

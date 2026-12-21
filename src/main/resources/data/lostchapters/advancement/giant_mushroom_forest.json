@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "forest": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:giant_mushroom_forest"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:red_mushroom_block"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.giant_mushroom_forest.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.giant_mushroom_forest.description"
+    }
+  },
+  "requirements": [
+    [
+      "forest"
+    ]
+  ]
+}

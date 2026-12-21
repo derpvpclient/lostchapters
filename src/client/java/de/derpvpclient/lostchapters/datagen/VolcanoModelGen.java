@@ -25,6 +25,8 @@ public class VolcanoModelGen extends FabricModelProvider {
 		gen.createTrivialBlock(EMBER_LEAVES, TexturedModel.LEAVES);
 		gen.createPlantWithDefaultItem(EMBER_SAPLING, POTTED_EMBER_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 		gen.createPlantWithDefaultItem(FIRE_LILY, POTTED_FIRE_LILY, BlockModelGenerators.PlantType.NOT_TINTED);
+		gen.createPlantWithDefaultItem(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM, de.derpvpclient.lostchapters.shroom.ShroomSetup.POTTED_GLOWSHROOM, BlockModelGenerators.PlantType.NOT_TINTED);
+		gen.createMushroomBlock(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWCAP_BLOCK);
 		gen.createCrossBlockWithDefaultItem(STEAM_FERN, BlockModelGenerators.PlantType.NOT_TINTED);
 		for (var b : new net.minecraft.world.level.block.Block[] {VOLCANIC_ASH, BLACK_SAND, PUMICE, SULFUR_ORE, BASALT_SULFUR_ORE, SULFUR_BLOCK}) gen.createTrivialCube(b);
 		gen.createTrivialBlock(OBSIDIAN_GLASS, TexturedModel.CUBE);
