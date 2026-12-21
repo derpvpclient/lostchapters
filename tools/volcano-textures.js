@@ -204,17 +204,11 @@ recolor('vanilla:item/chicken.png', 'item/raw_flamingo.png', ramp(['#8a3048', '#
 recolor('vanilla:item/cooked_chicken.png', 'item/cooked_flamingo.png', ramp(['#5a2414', '#a0502a', '#d08048', '#f0b070']));
 recolor('vanilla:item/mutton.png', 'item/raw_monitor.png', ramp(['#5a1a1a', '#a03a3a', '#d87070', '#f0b0a0']));
 recolor('vanilla:item/cooked_mutton.png', 'item/monitor_steak.png', ramp(['#3a1a0c', '#7a3a18', '#b06a30', '#e0a060']));
-recolor('vanilla:item/rabbit_stew.png', 'item/island_stew.png', ramp(['#3a1a0c', '#8a3a18', '#d06a28', '#f0a050', '#ffe0a0']));
 draw('item/lava_crab_claw.png', (x, y) => {
   const dx = x - 9, dy = y - 6, r = dx * dx * 0.8 + dy * dy;
   if (r < 22 && !(x > 9 && y > 4 && y < 8)) return r < 8 ? '#ff9040' : N(x, y, 61) < 0.3 ? '#3a1a12' : '#d8501a';
   if (x >= 3 && x <= 7 && y >= 9 && y <= 13 && Math.abs((x - 3) - (y - 9)) <= 1) return '#f4d8b0';
   return null;
-});
-draw('item/ember_skewer.png', (x, y) => {
-  if (x + y === 15 && x >= 1) return x < 4 ? '#6a4a2a' : '#8a6a3a';
-  const chunk = [[5, 10, '#b06a30'], [8, 7, '#d08048'], [11, 4, '#d8501a']].find(([cx, cy]) => Math.abs(x - cx) + Math.abs(y - cy) <= 2);
-  return chunk ? (N(x, y, 71) < 0.3 ? '#3a1a0c' : chunk[2]) : null;
 });
 const toHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 function egg(file, base, spot, seed) {

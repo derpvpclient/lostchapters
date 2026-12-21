@@ -233,7 +233,7 @@ public final class VolcanoBlocks {
 		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
 	}
 
-	static Item registerItem(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
+	public static Item registerItem(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Ids.of(name));
 		Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(props.setId(key)));
 		CREATIVE.add(item);

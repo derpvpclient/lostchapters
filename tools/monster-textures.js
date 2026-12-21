@@ -140,3 +140,18 @@ draw('mob_effect/webbed.png', (x, y) => {
   return spoke || ring ? (r > 7.6 ? '#8a7a58' : '#f4ecd6') : null;
 }, 18, 18);
 console.log('Monster-Texturen geschrieben.');
+
+// ---------- Vulkaninseln: verbrannte Monster ----------
+const CHAR = ramp(['#0e0a08', '#1e1612', '#2e241e', '#463a30', '#5e5044']);
+const glow = n => (n > 0.985 ? '#ffd060' : n > 0.955 ? '#f07020' : null);
+monster('zombie/zombie.png', 'charred_zombie', () => CHAR, (x, y, c, n) => (lum(c) > 0.2 ? glow(n) : null));
+const SLAG = ramp(['#1a0a04', '#4a1c0a', '#8a3a12', '#d8641c', '#ffb050']);
+monster('skeleton/skeleton.png', 'ember_skeleton', () => SLAG, (x, y, c, n) => (n > 0.93 && lum(c) > 0.3 ? '#2a1a12' : null));
+const MAGMA = ramp(['#140806', '#2e120a', '#4a1e10', '#6a2c16', '#8a3a1e']);
+monster('creeper/creeper.png', 'magma_creeper', () => MAGMA, (x, y, c, n) => (lum(c) > 0.25 && (x % 5 === 2 ? n > 0.5 : n > 0.95) ? (n > 0.8 ? '#ffb040' : '#f05a18') : null));
+const LAVA = ramp(['#100604', '#2a0e08', '#4a1a0e', '#6a2414', '#8a3018']);
+monster('spider/spider.png', 'lava_spider', keepRed(LAVA), (x, y, c, n) => (n > 0.9 && lum(c) > 0.2 && !(c[0] > c[1] + 60) ? '#f07020' : null));
+egg('charred_zombie_spawn_egg', ['#0e0a08', '#463a30'], ['#f07020', '#ffd060']);
+egg('ember_skeleton_spawn_egg', ['#4a1c0a', '#d8641c'], ['#2a1a12', '#ffb050']);
+egg('magma_creeper_spawn_egg', ['#2e120a', '#6a2c16'], ['#f05a18', '#ffb040']);
+egg('lava_spider_spawn_egg', ['#2a0e08', '#6a2414'], ['#f07020', '#c0302a']);

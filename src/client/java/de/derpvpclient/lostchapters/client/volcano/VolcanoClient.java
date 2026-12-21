@@ -3,6 +3,8 @@ package de.derpvpclient.lostchapters.client.volcano;
 import com.mojang.blaze3d.vertex.PoseStack;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.client.coast.CoastClient;
+import de.derpvpclient.lostchapters.client.monster.MonsterClient;
+import de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters;
 import de.derpvpclient.lostchapters.volcano.VolcanoEntities;
 import de.derpvpclient.lostchapters.volcano.entity.Flamingo;
 import de.derpvpclient.lostchapters.volcano.entity.Monitor;
@@ -28,6 +30,17 @@ public final class VolcanoClient {
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.LAVA_CRAB,
 			c -> new CoastClient.HermitCrabRenderer(c, "lava_crab"));
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.MONITOR, MonitorRenderer::new);
+		// Verbrannte Monster: Vanilla-Modelle mit eigener Textur.
+		MonsterClient.skeleton(VolcanoMonsters.EMBER_SKELETON, "ember_skeleton");
+		MonsterClient.creeper(VolcanoMonsters.MAGMA_CREEPER, "magma_creeper");
+		MonsterClient.spider(VolcanoMonsters.LAVA_SPIDER, "lava_spider");
+		Identifier zombie = MonsterClient.tex("charred_zombie");
+		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoMonsters.CHARRED_ZOMBIE, c -> new net.minecraft.client.renderer.entity.ZombieRenderer(c) {
+			@Override
+			public Identifier getTextureLocation(net.minecraft.client.renderer.entity.state.ZombieRenderState state) {
+				return zombie;
+			}
+		});
 	}
 
 	static class MonitorRenderer extends MobRenderer<Monitor, MonitorModel.State, MonitorModel> {

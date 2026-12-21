@@ -115,6 +115,13 @@ final class VolcanoShowcase {
 			});
 			context.waitTicks(40);
 			context.takeScreenshot("volcano-4-animals");
+			world.getServer().runOnServer(server -> {
+				String[] mobs = {"charred_zombie", "ember_skeleton", "magma_creeper", "lava_spider"};
+				for (int i = 0; i < mobs.length; i++) run(server, "summon lostchapters:" + mobs[i] + " " + (26 + i * 2) + " " + BASE + " 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}");
+				run(server, "tp @a 29 " + (BASE + 2) + " 8 0 15");
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("volcano-5-monsters");
 		}
 		try {
 			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("volcano-result.txt"), result);

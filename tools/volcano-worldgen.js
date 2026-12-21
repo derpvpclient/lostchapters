@@ -84,6 +84,13 @@ write(NS, 'tags/item/flamingo_food', { values: ['minecraft:cod', 'minecraft:salm
 write(NS, 'tags/item/lava_crab_food', { values: ['minecraft:magma_cream', id('fire_lily')] });
 write(NS, 'tags/item/monitor_food', { values: ['minecraft:egg', 'minecraft:chicken', id('raw_flamingo')] });
 
+// Verbrannte Monster: Beute.
+mobLoot('charred_zombie', [drop('minecraft:rotten_flesh', 0, 2), drop('minecraft:charcoal', 0, 2)]);
+mobLoot('ember_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 2), drop('minecraft:blaze_powder', 0, 1)]);
+mobLoot('magma_creeper', [drop('minecraft:gunpowder', 1, 2), drop(id('sulfur'), 0, 2)]);
+mobLoot('lava_spider', [drop('minecraft:string', 0, 2), drop('minecraft:magma_cream', 0, 1)]);
+const MONSTERS = [own('charred_zombie', 2, 4, 90), own('ember_skeleton', 1, 2, 80), own('magma_creeper', 1, 1, 60), own('lava_spider', 1, 2, 70)];
+
 // ---------- Biome ----------
 const OWN_VEG = ['basalt_columns', 'trees_ember', 'trees_ember_sparse', 'patch_fire_lily', 'patch_steam_fern'].map(id);
 function biome(name, base, o) {
@@ -92,6 +99,9 @@ function biome(name, base, o) {
   b.effects = { water_color: o.water, grass_color: o.grass, foliage_color: o.foliage };
   Object.assign(b.attributes, { 'minecraft:visual/sky_color': o.sky, 'minecraft:visual/fog_color': o.fog, 'minecraft:visual/water_fog_color': o.waterFog });
   if (o.ash) b.attributes['minecraft:visual/ambient_particles'] = { argument: [{ particle: { type: 'minecraft:white_ash' }, probability: o.ash }], modifier: 'append' };
+  // Auf den Inseln ersetzen die verbrannten Monster Zombie, Skelett, Creeper und Spinne.
+  const sp = b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category;
+  sp.monster = [...sp.monster.filter(m => !['minecraft:zombie', 'minecraft:zombie_villager', 'minecraft:skeleton', 'minecraft:creeper', 'minecraft:spider', 'minecraft:husk', 'minecraft:bogged'].includes(m.type)), ...MONSTERS];
   if (o.creatures) b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category.creature = o.creatures;
   b.features[1] = [...b.features[1].filter(f => f !== 'minecraft:lake_lava_surface'), ...(o.springs ? [id('hot_springs')] : [])];
   b.features[6] = [...b.features[6], id('ore_sulfur')];

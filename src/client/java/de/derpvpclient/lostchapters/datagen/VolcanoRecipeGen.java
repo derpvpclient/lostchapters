@@ -51,16 +51,12 @@ public class VolcanoRecipeGen extends FabricRecipeProvider {
 				// Obsidianglas: Obsidian mit Glas umgeben.
 				shaped(RecipeCategory.BUILDING_BLOCKS, OBSIDIAN_GLASS, 4).define('G', Items.GLASS).define('O', Items.OBSIDIAN)
 					.pattern(" G ").pattern("GOG").pattern(" G ").unlockedBy("has_obsidian", has(Items.OBSIDIAN)).save(output);
-				// Inselküche: Fleisch braten, dann Spieß und Eintopf.
+				// Inselküche: Fleisch braten.
 				for (ItemLike[] pair : new ItemLike[][] {{VolcanoItems.RAW_FLAMINGO, VolcanoItems.COOKED_FLAMINGO}, {VolcanoItems.RAW_MONITOR, VolcanoItems.MONITOR_STEAK}}) {
 					simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, pair[0], pair[1], 0.35f);
 					simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, pair[0], pair[1], 0.35f);
 				}
-				shapeless(RecipeCategory.FOOD, VolcanoItems.EMBER_SKEWER, 2).requires(Items.STICK).requires(VolcanoItems.COOKED_FLAMINGO).requires(VolcanoItems.MONITOR_STEAK)
-					.requires(VolcanoItems.LAVA_CRAB_CLAW).unlockedBy("has_lava_crab_claw", has(VolcanoItems.LAVA_CRAB_CLAW)).save(output);
-				shapeless(RecipeCategory.FOOD, VolcanoItems.ISLAND_STEW).requires(Items.BOWL).requires(VolcanoItems.COOKED_FLAMINGO).requires(VolcanoItems.MONITOR_STEAK)
-					.requires(Items.BAKED_POTATO).requires(STEAM_FERN).unlockedBy("has_monitor_steak", has(VolcanoItems.MONITOR_STEAK)).save(output);
 				// Farbstoffe aus den Blumen der Mod.
 				shapeless(RecipeCategory.MISC, Items.DYE.red()).requires(de.derpvpclient.lostchapters.ModBlocks.SUNDEW).group("red_dye")
 					.unlockedBy("has_sundew", has(de.derpvpclient.lostchapters.ModBlocks.SUNDEW)).save(this.output, "lostchapters:red_dye_from_sundew");

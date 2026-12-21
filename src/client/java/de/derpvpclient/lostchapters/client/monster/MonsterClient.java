@@ -35,11 +35,11 @@ public final class MonsterClient {
 		});
 	}
 
-	private static Identifier tex(String name) {
+	public static Identifier tex(String name) {
 		return Ids.of("textures/entity/" + name + ".png");
 	}
 
-	private static void skeleton(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.Skeleton> type, String name) {
+	public static void skeleton(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.skeleton.Skeleton> type, String name) {
 		Identifier t = tex(name);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, c -> new SkeletonRenderer(c) {
 			@Override
@@ -49,7 +49,7 @@ public final class MonsterClient {
 		});
 	}
 
-	private static void creeper(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Creeper> type, String name) {
+	public static void creeper(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Creeper> type, String name) {
 		Identifier t = tex(name);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, c -> new CreeperRenderer(c) {
 			@Override
@@ -59,7 +59,7 @@ public final class MonsterClient {
 		});
 	}
 
-	private static void spider(net.minecraft.world.entity.EntityType<? extends Spider> type, String name) {
+	public static void spider(net.minecraft.world.entity.EntityType<? extends Spider> type, String name) {
 		Identifier t = tex(name);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, c -> new SpiderRenderer<Spider>(c) {
 			@Override
