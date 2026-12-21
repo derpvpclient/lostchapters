@@ -27,6 +27,11 @@ const table = (type, file, pools) => write('loot_table/' + file, { type, pools, 
 // Ganz seltene (Amulett des Lebens, Heil- und Wolkentalisman) gibt es nur von Bossen, nicht hier.
 const ARTIFACTS = ['ring_of_strength', 'ring_of_haste', 'ring_of_fortune', 'ring_of_the_miner', 'ring_of_reach', 'amulet_of_the_deep', 'amulet_of_embers', 'fencers_amulet', 'feather_belt', 'giants_belt', 'climbers_belt', 'talisman_of_shadows'];
 const artifacts = weight => ARTIFACTS.map(a => item(NS + ':' + a, weight));
+// Bücher mit den Feste-Verzauberungen (Stufe 1, im Tresor auch höher).
+const BOOKS = [['vampirism', 2], ['thunderstrike', 2], ['wisdom', 3], ['vitality', 2]];
+const books = (empty, high) => pool(1, [...BOOKS.map(([e, max]) => item('minecraft:book', 1, 0, 0,
+  { type: 'minecraft:set_enchantments', enchantments: { [NS + ':' + e]: high ? { type: 'minecraft:uniform', min: 1, max } : 1 } })),
+  { type: 'minecraft:empty', weight: empty }]);
 
 // ---------- Truhen ----------
 table('minecraft:chest', 'chests/dungeon_floor_1', [
@@ -46,6 +51,7 @@ table('minecraft:chest', 'chests/dungeon_floor_2', [
   pool(1, [item('minecraft:iron_chestplate', 3, 0, 0, enchantLevels(15)), item('minecraft:iron_sword', 3, 0, 0, enchantLevels(15)),
     item('minecraft:bow', 3, 0, 0, enchantLevels(15)), item('minecraft:book', 4, 0, 0, enchantLevels(20)), item('minecraft:golden_apple', 3),
     { type: 'minecraft:empty', weight: 4 }]),
+  books(44, false),
   // Artefakt: etwa jede vierzigste Truhe.
   pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 468 }]),
 ]);
@@ -56,6 +62,7 @@ table('minecraft:chest', 'chests/dungeon_floor_3', [
     item('minecraft:ender_pearl', 6, 1, 3), item('minecraft:golden_carrot', 10, 3, 6)]),
   pool(1, [item('minecraft:diamond_sword', 3, 0, 0, enchantLevels(25)), item('minecraft:diamond_chestplate', 2, 0, 0, enchantLevels(25)),
     item('minecraft:book', 4, 0, 0, enchantLevels(30)), item('minecraft:enchanted_golden_apple', 1), item('minecraft:golden_apple', 4)]),
+  books(16, false),
   // Artefakt: etwa jede zwölfte Truhe.
   pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 132 }]),
 ]);
@@ -63,6 +70,7 @@ table('minecraft:chest', 'chests/dungeon_floor_3', [
 // ---------- Tresor ganz unten: jedes zweite Mal ein Artefakt, dazu Schätze ----------
 table('minecraft:chest', 'dungeon/vault', [
   pool(1, [...artifacts(1), { type: 'minecraft:empty', weight: 12 }]),
+  books(8, true),
   pool({ type: 'minecraft:uniform', min: 2, max: 3 }, [item('minecraft:diamond', 10, 2, 4), item('minecraft:emerald', 10, 4, 8),
     item('minecraft:enchanted_golden_apple', 2), item('minecraft:book', 6, 0, 0, enchantLevels(30)), item('minecraft:experience_bottle', 8, 5, 10)]),
 ]);
@@ -122,9 +130,32 @@ write('worldgen/structure/sunken_keep', {
 write('worldgen/template_pool/sunken_keep', { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
   element_type: 'minecraft:single_pool_element', location: NS + ':sunken_keep', processors: { processors: [] }, projection: 'rigid' } }] });
 write('worldgen/structure_set/sunken_keep', { structures: [{ structure: NS + ':sunken_keep', weight: 1 }],
-  placement: { type: 'minecraft:random_spread', spacing: 36, separation: 12, salt: 73910511 } });
+  placement: { type: 'minecraft:random_spread', spacing: 24, separation: 8, salt: 73910511 } });
 write('tags/worldgen/biome/has_structure/sunken_keep', { values: [
-  '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_hill', '#minecraft:is_savanna', '#minecraft:is_jungle',
-  'minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow', 'minecraft:desert', 'minecraft:snowy_plains', 'minecraft:badlands',
-  NS + ':raised_bog', NS + ':alder_carr', NS + ':salt_marsh', NS + ':chalk_cliffs'] });
+  '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_hill', '#minecraft:is_savanna', '#minecraft:is_jungle', '#minecraft:is_mountain', '#minecraft:is_badlands',
+  'minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow', 'minecraft:desert', 'minecraft:snowy_plains', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:cherry_grove', 'minecraft:ice_spikes', 'minecraft:pale_garden', 'minecraft:dark_forest',
+  NS + ':raised_bog', NS + ':alder_carr', NS + ':salt_marsh', NS + ':chalk_cliffs', NS + ':tidal_flats'] });
 console.log('Dungeon-Daten geschrieben');
+
+// ---------- Verzauberungen: nur in der Versunkenen Feste zu finden, nicht am Zaubertisch ----------
+const lin = (base, per) => ({ type: 'minecraft:linear', base, per_level_above_first: per });
+const enchantment = (name, cfg) => write('enchantment/' + name, {
+  anvil_cost: 4, description: { translate: `enchantment.${NS}.${name}` }, effects: {},
+  min_cost: { base: 20, per_level_above_first: 20 }, max_cost: { base: 60, per_level_above_first: 20 }, weight: 1, ...cfg });
+// Vampirismus: heilt 10 % des Schadens je Stufe. Die Heilung steht im Code (Dungeons.java), hier nur die Verzauberung selbst.
+enchantment('vampirism', { max_level: 2, supported_items: '#minecraft:enchantable/sharp_weapon', slots: ['mainhand'] });
+// Donnerschlag: 5 % je Stufe, dass ein Blitz den Gegner trifft (nur unter freiem Himmel).
+enchantment('thunderstrike', { max_level: 2, supported_items: '#minecraft:enchantable/sharp_weapon', slots: ['mainhand'], effects: {
+  'minecraft:post_attack': [{ affected: 'victim', enchanted: 'attacker',
+    effect: { type: 'minecraft:summon_entity', entity: 'minecraft:lightning_bolt' },
+    requirements: { type: 'minecraft:all_of', terms: [
+      { type: 'minecraft:damage_source_properties', predicate: { is_direct: true } },
+      { type: 'minecraft:random_chance', chance: { type: 'minecraft:enchantment_level', amount: lin(0.05, 0.05) } },
+      { type: 'minecraft:location_check', predicate: { can_see_sky: true } }] } }] } });
+// Weisheit: 25 % mehr Erfahrung von Monstern je Stufe.
+enchantment('wisdom', { max_level: 3, supported_items: '#minecraft:enchantable/sharp_weapon', slots: ['mainhand'], effects: {
+  'minecraft:mob_experience': [{ effect: { type: 'minecraft:multiply', factor: lin(1.25, 0.25) } }] } });
+// Lebenskraft: ein halbes Herz mehr je Stufe, auf dem Brustpanzer.
+enchantment('vitality', { max_level: 2, supported_items: '#minecraft:enchantable/chest_armor', slots: ['chest'], effects: {
+  'minecraft:attributes': [{ id: NS + ':enchantment.vitality', attribute: 'minecraft:max_health', operation: 'add_value', amount: lin(1, 1) }] } });
+console.log('Verzauberungen geschrieben');

@@ -5,15 +5,23 @@
     "#minecraft:is_hill",
     "#minecraft:is_savanna",
     "#minecraft:is_jungle",
+    "#minecraft:is_mountain",
+    "#minecraft:is_badlands",
     "minecraft:plains",
     "minecraft:sunflower_plains",
     "minecraft:meadow",
     "minecraft:desert",
     "minecraft:snowy_plains",
-    "minecraft:badlands",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:cherry_grove",
+    "minecraft:ice_spikes",
+    "minecraft:pale_garden",
+    "minecraft:dark_forest",
     "lostchapters:raised_bog",
     "lostchapters:alder_carr",
     "lostchapters:salt_marsh",
-    "lostchapters:chalk_cliffs"
+    "lostchapters:chalk_cliffs",
+    "lostchapters:tidal_flats"
   ]
 }

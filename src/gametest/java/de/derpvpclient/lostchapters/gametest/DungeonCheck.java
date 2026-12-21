@@ -102,6 +102,11 @@ final class DungeonCheck {
 				world.getServer().runOnServer(server -> run(server, "tp @a " + (ruin.getX() + 0.5) + " " + (ruin.getY() + 6) + " " + (ruin.getZ() - 9.5) + " 0 30"));
 				context.waitTicks(200);
 				context.takeScreenshot("dungeon-ruin");
+				world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
+				world.getServer().runOnServer(server -> run(server, "tp @a " + (ruin.getX() + 0.5) + " " + (ruin.getY() + 30) + " " + (ruin.getZ() - 20.5) + " 0 50"));
+				context.waitTicks(100);
+				context.takeScreenshot("dungeon-ruin-above");
+				world.getServer().runOnServer(server -> run(server, "gamemode creative @a"));
 			}
 
 			// Artefakte: Amulett des Lebens, Ring der Stärke, Federgürtel anlegen und Werte prüfen.
@@ -162,6 +167,31 @@ final class DungeonCheck {
 					if (e.hasAttached(Dungeons.VISIBLE) && !(e instanceof ServerPlayer)) out.append("Boss trägt: ").append(e.getAttached(Dungeons.VISIBLE)).append('\n');
 				}
 				run(server, "kill @e[type=!player]");
+			});
+			// Verzauberungen geladen? Vampirismus heilt beim Schlag.
+			world.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().get(0);
+				var reg = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+				out.append("Verzauberungen: ");
+				for (String n : new String[] {"vampirism", "thunderstrike", "wisdom", "vitality"})
+					out.append(n).append(reg.get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, de.derpvpclient.lostchapters.Ids.of(n))).isPresent() ? " ok " : " FEHLT ");
+				out.append('\n');
+				ItemStack sword = new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+				sword.enchant(reg.getOrThrow(Dungeons.VAMPIRISM), 2);
+				p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sword);
+				p.setHealth(10);
+				var z = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(server.overworld(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				z.setPos(p.getX() + 1, p.getY(), p.getZ());
+				z.setNoAi(true);
+				server.overworld().addFreshEntity(z);
+				p.attack(z);
+				out.append("Vampirismus II: Leben nach Schlag ").append(p.getHealth()).append(" (soll > 10)\n");
+				z.discard();
+			});
+			context.runOnClient(client -> {
+				out.append("Tooltip Ring der Reichweite:\n");
+				for (var line : new ItemStack(Dungeons.RING_OF_REACH).getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(client.level), client.player, net.minecraft.world.item.TooltipFlag.NORMAL))
+					out.append("  ").append(line.getString()).append('\n');
 			});
 			// Doppelsprung: in der Luft fallen lassen, Sprung schicken, Server muss nach oben stoßen.
 			world.getServer().runOnServer(server -> run(server, "gamemode survival @a"));

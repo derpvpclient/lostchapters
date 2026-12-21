@@ -92,6 +92,13 @@ final class DungeonStructure {
 		}
 		b.fill(2, 24, 4, 2, 25, 4, "air");
 		b.set(3, 24, 3, "lantern");
+		// Von oben dezent erkennbar: abgebrochene Säule und Geröll rund um die Ruine.
+		b.mix(0, 24, 0, 0, 29, 0, "mossy_stone_bricks*3 cracked_stone_bricks*2 chiseled_stone_bricks*1");
+		b.set(0, 30, 0, "mossy_stone_brick_slab");
+		for (int[] r : new int[][] {{6, 1}, {5, 6}, {7, 3}, {2, 6}, {6, 5}, {1, 7}, {8, 0}})
+			b.set(r[0], 24, r[1], r[0] % 2 == 0 ? "mossy_cobblestone" : "mossy_stone_brick_slab");
+		b.set(5, 24, 2, "mossy_cobblestone_wall");
+		b.set(3, 24, 6, "cracked_stone_bricks");
 		b.save("sunken_keep");
 	}
 

@@ -94,6 +94,8 @@ public final class Dungeons {
 	/** Ganz seltene Artefakte: nur Bosse tragen sie und lassen sie manchmal fallen. */
 	public static final List<ArtifactItem> BOSS_ARTIFACTS = List.of(AMULET_OF_LIFE, TALISMAN_OF_HEALING, TALISMAN_OF_CLOUDS);
 
+	public static final ResourceKey<net.minecraft.world.item.enchantment.Enchantment> VAMPIRISM = ResourceKey.create(Registries.ENCHANTMENT, Ids.of("vampirism"));
+
 	public static final MenuType<ArtifactMenu> MENU = Registry.register(BuiltInRegistries.MENU, Ids.of("artifacts"),
 		new MenuType<>(ArtifactMenu::new, FeatureFlags.VANILLA_SET));
 
@@ -130,7 +132,15 @@ public final class Dungeons {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("dungeons"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 2)
 			.title(Component.translatable("itemGroup.lostchapters.dungeons"))
 			.icon(() -> new ItemStack(AMULET_OF_LIFE))
-			.displayItems((params, out) -> CREATIVE.forEach(out::accept))
+			.displayItems((params, out) -> {
+				// Sortiert wie im Artefakt-Fenster: Amulette, Ringe, Gürtel, Talismane; dann Schlüssel und die Feste-Verzauberungen.
+				ARTIFACTS.stream().sorted(java.util.Comparator.comparing(a -> a.kind)).forEach(out::accept);
+				out.accept(DUNGEON_KEY);
+				params.holders().lookupOrThrow(Registries.ENCHANTMENT).listElements()
+					.filter(e -> e.key().identifier().getNamespace().equals(de.derpvpclient.lostchapters.LostChapters.MOD_ID))
+					.forEach(e -> out.accept(net.minecraft.world.item.enchantment.EnchantmentHelper.createBook(
+						new net.minecraft.world.item.enchantment.EnchantmentInstance(e, e.value().getMaxLevel()))));
+			})
 			.build());
 
 		PayloadTypeRegistry.serverboundPlay().register(OpenPayload.TYPE, OpenPayload.CODEC);
@@ -173,6 +183,15 @@ public final class Dungeons {
 			if (isBoss(entity) && entity.level() instanceof ServerLevel level && level.getRandom().nextBoolean()) {
 				for (ItemStack stack : entity.getAttachedOrElse(VISIBLE, List.<ItemStack>of())) entity.spawnAtLocation(level, stack.copy());
 			}
+		});
+
+		// Vampirismus: wer mit der Waffe direkt trifft, heilt sich um 10 % des Schadens je Stufe.
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> {
+			if (taken <= 0 || !source.isDirect() || !(source.getEntity() instanceof net.minecraft.world.entity.LivingEntity attacker)) return;
+			var vampirism = entity.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(VAMPIRISM);
+			if (vampirism.isEmpty()) return;
+			int level = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(vampirism.get(), attacker.getMainHandItem());
+			if (level > 0) attacker.heal(taken * 0.1F * level);
 		});
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {

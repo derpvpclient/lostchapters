@@ -32,6 +32,21 @@ public final class DungeonClient {
 	private static boolean jumpWasDown;
 
 	public static void init() {
+		// Tooltip wie bei Vanilla-Rüstung: Sage kursiv, dann "Als Ring getragen:" und die Wirkung in Blau.
+		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
+			if (!(stack.getItem() instanceof de.derpvpclient.lostchapters.dungeon.ArtifactItem artifact)) return;
+			String id = stack.getItem().getDescriptionId();
+			int i = 1;
+			lines.add(i++, Component.translatable(id + ".lore").withStyle(net.minecraft.ChatFormatting.DARK_GRAY, net.minecraft.ChatFormatting.ITALIC));
+			if (Dungeons.BOSS_ARTIFACTS.contains(artifact)) lines.add(i++, Component.translatable("artifact.lostchapters.boss").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+			lines.add(i++, Component.empty());
+			lines.add(i++, Component.translatable("artifact.lostchapters.worn." + artifact.kind.name().toLowerCase(java.util.Locale.ROOT)).withStyle(net.minecraft.ChatFormatting.GRAY));
+			for (String line : Component.translatable(id + ".effect").getString().split("\n")) {
+				lines.add(i++, Component.literal(line).withStyle(net.minecraft.ChatFormatting.BLUE));
+			}
+			lines.add(i, Component.translatable("artifact.lostchapters.hint").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+		});
+
 		@SuppressWarnings("unchecked")
 		var screens = (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
 		MenuScreens.register(screens, Dungeons.MENU, ArtifactScreen::new);
