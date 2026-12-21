@@ -23,7 +23,7 @@ final class BetaShowcase {
 			String shares = world.getServer().computeOnServer(server -> {
 				var level = server.overworld();
 				var resolver = level.getChunkSource().getGenerator().getBiomeSource().createCachingResolver(level.getChunkSource().randomState());
-				int total = 0, beta = 0, plains = 0, shroom = 0, dark = 0;
+				int total = 0, beta = 0, plains = 0, shroom = 0, dark = 0, prehistoric = 0;
 				for (int x = -6000; x < 6000; x += 64) for (int z = -6000; z < 6000; z += 64) {
 					total++;
 					String b = resolver.getNoiseBiome(x >> 2, 63 >> 2, z >> 2).unwrapKey().orElseThrow().identifier().getPath();
@@ -31,15 +31,29 @@ final class BetaShowcase {
 					if (b.equals("plains")) plains++;
 					if (b.equals("giant_mushroom_forest")) shroom++;
 					if (b.equals("dark_forest")) dark++;
+					if (b.equals("prehistoric_valley")) prehistoric++;
 				}
-				return "Stichproben " + total + ": beta_land=" + beta + ", plains=" + plains + ", giant_mushroom_forest=" + shroom + ", dark_forest=" + dark + "\n";
+				return "Stichproben " + total + ": beta_land=" + beta + ", plains=" + plains + ", giant_mushroom_forest=" + shroom + ", dark_forest=" + dark + ", prehistoric_valley=" + prehistoric + "\n";
 			});
 			result.append(shares);
-			for (String name : new String[] {"beta_land", "giant_mushroom_forest"}) {
+			for (String name : new String[] {"beta_land", "giant_mushroom_forest", "prehistoric_valley"}) {
 				var key = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("lostchapters", name));
 				BlockPos found = world.getServer().computeOnServer(server -> {
 					var hit = server.overworld().findClosestBiome3d(h -> h.is(key), BlockPos.containing(0, 64, 0), 8000, 32, 64);
-					return hit == null ? null : hit.getFirst();
+					if (hit == null) return null;
+					// Vom Rand ins Innere: erste Stelle in der Nähe, die rundum 40 Blöcke weit im Biom liegt.
+					var level = server.overworld();
+					var resolver = level.getChunkSource().getGenerator().getBiomeSource().createCachingResolver(level.getChunkSource().randomState());
+					BlockPos h = hit.getFirst();
+					for (int r = 0; r <= 400; r += 16) for (int dx = -r; dx <= r; dx += 16) for (int dz = -r; dz <= r; dz += 16) {
+						if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+						int cx = h.getX() + dx, cz = h.getZ() + dz;
+						boolean inside = true;
+						for (int[] o : new int[][] {{0, 0}, {40, 0}, {-40, 0}, {0, 40}, {0, -40}})
+							inside &= resolver.getNoiseBiome((cx + o[0]) >> 2, 63 >> 2, (cz + o[1]) >> 2).is(key);
+						if (inside) return new BlockPos(cx, 64, cz);
+					}
+					return h;
 				});
 				result.append(name).append(": ").append(found).append('\n');
 				if (found == null) continue;
@@ -48,6 +62,8 @@ final class BetaShowcase {
 				world.getServer().runOnServer(server -> {
 					int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING, found.getX(), found.getZ());
 					run(server, "tp @a " + found.getX() + " " + (y + 8) + " " + (found.getZ() - 20) + " 0 15");
+					if (name.equals("prehistoric_valley"))
+						run(server, "summon lostchapters:meganeura " + found.getX() + " " + (y + 8) + " " + (found.getZ() - 16) + " {NoAI:1b,Rotation:[90f,0f]}");
 				});
 				context.waitTicks(160);
 				context.takeScreenshot(name);

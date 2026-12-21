@@ -39,7 +39,12 @@ public final class VolcanoTagGen {
 			SULFUR_ORE, BASALT_SULFUR_ORE, SULFUR_BLOCK, OBSIDIAN_GLASS);
 		b.tag(BlockTags.NEEDS_DIAMOND_TOOL, OBSIDIAN_GLASS);
 		b.tag(BlockTags.MINEABLE_WITH_SHOVEL, VOLCANIC_ASH, BLACK_SAND);
-		b.tag(BlockTags.MINEABLE_WITH_HOE, EMBER_LEAVES);
+		b.tag(BlockTags.MINEABLE_WITH_HOE, EMBER_LEAVES, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND);
+		s.tag(BlockItemTags.LEAVES, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND);
+		b.tag(BlockTags.MINEABLE_WITH_SHOVEL, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.TAR);
+		b.tag(BlockTags.MINEABLE_WITH_PICKAXE, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.AMBER_ORE);
+		b.tag(BlockTags.MINEABLE_WITH_AXE, de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWCAP_BLOCK);
+		b.tag(BlockTags.FLOWER_POTS, de.derpvpclient.lostchapters.shroom.ShroomSetup.POTTED_GLOWSHROOM);
 		b.tag(BlockTags.SUPPORTS_VEGETATION, VOLCANIC_ASH);
 		b.tag(VolcanoTags.VOLCANO_PLANTABLE, VOLCANIC_ASH, BLACK_SAND, Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.MUD);
 	}

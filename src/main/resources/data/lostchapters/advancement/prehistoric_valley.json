@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "valley": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:prehistoric_valley"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:fern_frond"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.prehistoric_valley.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.prehistoric_valley.description"
+    }
+  },
+  "requirements": [
+    [
+      "valley"
+    ]
+  ]
+}

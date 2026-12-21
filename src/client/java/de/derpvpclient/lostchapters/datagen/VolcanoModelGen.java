@@ -27,6 +27,9 @@ public class VolcanoModelGen extends FabricModelProvider {
 		gen.createPlantWithDefaultItem(FIRE_LILY, POTTED_FIRE_LILY, BlockModelGenerators.PlantType.NOT_TINTED);
 		gen.createPlantWithDefaultItem(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM, de.derpvpclient.lostchapters.shroom.ShroomSetup.POTTED_GLOWSHROOM, BlockModelGenerators.PlantType.NOT_TINTED);
 		gen.createMushroomBlock(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWCAP_BLOCK);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.TAR);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.AMBER_ORE);
+		gen.createTrivialBlock(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND, TexturedModel.LEAVES);
 		gen.createCrossBlockWithDefaultItem(STEAM_FERN, BlockModelGenerators.PlantType.NOT_TINTED);
 		for (var b : new net.minecraft.world.level.block.Block[] {VOLCANIC_ASH, BLACK_SAND, PUMICE, SULFUR_ORE, BASALT_SULFUR_ORE, SULFUR_BLOCK}) gen.createTrivialCube(b);
 		gen.createTrivialBlock(OBSIDIAN_GLASS, TexturedModel.CUBE);
@@ -38,7 +41,7 @@ public class VolcanoModelGen extends FabricModelProvider {
 		gen.generateFlatItem(VolcanoItems.SULFUR, ModelTemplates.FLAT_ITEM);
 		for (var item : new net.minecraft.world.item.Item[] {VolcanoItems.EMBER_RESIN, VolcanoItems.RAW_FLAMINGO, VolcanoItems.COOKED_FLAMINGO, VolcanoItems.RAW_MONITOR,
 			VolcanoItems.MONITOR_STEAK, VolcanoItems.LAVA_CRAB_CLAW, VolcanoItems.FLAMINGO_SPAWN_EGG,
-			VolcanoItems.LAVA_CRAB_SPAWN_EGG, VolcanoItems.MONITOR_SPAWN_EGG, VolcanoItems.CRATER_LORD_SPAWN_EGG}) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+			VolcanoItems.LAVA_CRAB_SPAWN_EGG, VolcanoItems.MONITOR_SPAWN_EGG, VolcanoItems.CRATER_LORD_SPAWN_EGG, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.MEGANEURA_SPAWN_EGG}) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(VolcanoItems.MAGMA_HAMMER, ModelTemplates.FLAT_HANDHELD_ITEM);
 		for (String m : new String[] {"charred_zombie", "ember_skeleton", "magma_creeper", "lava_spider"})
 			gen.generateFlatItem(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(de.derpvpclient.lostchapters.Ids.of(m + "_spawn_egg")), ModelTemplates.FLAT_ITEM);

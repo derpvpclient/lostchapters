@@ -252,3 +252,22 @@ console.log('Kraterfürst gemalt.');
 recolor('vanilla:block/red_mushroom_block.png', 'block/glowcap_block.png', ramp(['#0e3a4a', '#16708a', '#2ab4c8', '#7ff0e8', '#f0ffb0']));
 recolor('vanilla:block/red_mushroom.png', 'block/glowshroom.png', ramp(['#0a2a34', '#1a6a7a', '#38c8d8', '#a0fff0', '#f8ffd0']));
 console.log('Riesenpilzwald gemalt.');
+
+// ---------- Urzeittal ----------
+draw('block/tar.png', (x, y) => {
+  const n = N(x, y, 101), m = N(x >> 2, y >> 2, 102);
+  if (n > 0.97) return '#6a6a78'; // Glanzpunkte
+  return m > 0.6 ? (n > 0.5 ? '#16141a' : '#1e1c24') : (n > 0.5 ? '#0c0b0e' : '#141218');
+});
+recolor('vanilla:block/jungle_leaves.png', 'block/fern_frond.png', ramp(['#123a12', '#1e5a1a', '#2e7a22', '#4a9a2e', '#7ab83a']));
+{
+  const img = readPng(src('vanilla:block/terracotta.png')), d = img.data;
+  draw('block/amber_ore.png', (x, y) => {
+    const o = (y * 16 + x) * 4;
+    if (N(x >> 1, y >> 1, 121) < 0.2 && N(x, y, 122) < 0.85) return N(x, y, 123) > 0.5 ? '#ffb030' : '#d87a10';
+    return [d[o], d[o + 1], d[o + 2]];
+  });
+}
+recolor('entity/dragonfly.png', 'entity/meganeura.png', ramp(['#1a140a', '#3a2c12', '#6a5020', '#9a7a30', '#d0b060']));
+egg('meganeura_spawn_egg', ['#3a2c12', '#9a7a30'], ['#2a6a7a', '#80d0e0'], 131);
+console.log('Urzeittal gemalt.');

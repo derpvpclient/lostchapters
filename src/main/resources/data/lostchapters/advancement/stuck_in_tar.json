@@ -1,0 +1,37 @@
+{
+  "parent": "lostchapters:prehistoric_valley",
+  "criteria": {
+    "tar": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "block": {
+                "blocks": "lostchapters:tar"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:tar"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.stuck_in_tar.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.stuck_in_tar.description"
+    }
+  },
+  "requirements": [
+    [
+      "tar"
+    ]
+  ]
+}

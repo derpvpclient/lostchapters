@@ -24,6 +24,7 @@ abstract class VolcanoBiomeBuilderMixin {
 		if (System.getProperty("fabric-api.datagen") != null || VanillaRegistryGuard.active()) return;
 		if (VolcanoBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
 			|| de.derpvpclient.lostchapters.beta.BetaBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
-			|| de.derpvpclient.lostchapters.shroom.ShroomBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)) ci.cancel();
+			|| de.derpvpclient.lostchapters.shroom.ShroomBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
+			|| de.derpvpclient.lostchapters.prehistoric.PrehistoricBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)) ci.cancel();
 	}
 }

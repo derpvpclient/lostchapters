@@ -1,4 +1,5 @@
 // 26.4	-999999999-01-01T00:00:00	Lost Chapters/Lost Chapters Vulkaninseln: Blockbeute
+0da5a9cdb180d75cdf2eefecafe62926f1f91c1e data/lostchapters/loot_table/blocks/amber_ore.json
 24016c33d9d2c579845576e3dbf33deac6c2fcac data/lostchapters/loot_table/blocks/basalt_brick_slab.json
 a86699f558fedd7a1b2d9ecce994f27b4cedb407 data/lostchapters/loot_table/blocks/basalt_brick_stairs.json
 b38d79b708650ea3b3119139add5c5177837222e data/lostchapters/loot_table/blocks/basalt_brick_wall.json
@@ -22,6 +23,7 @@ b954725b67ac7182772c0da2bb30cee40a0096fd data/lostchapters/loot_table/blocks/emb
 17e29f59f812a8c952208ddf7b99da6f5ec76500 data/lostchapters/loot_table/blocks/ember_torch.json
 2c27d562cd46509cda43f91c21345e219d73b56c data/lostchapters/loot_table/blocks/ember_trapdoor.json
 d26dacabca91a0e042f3f1b09145ec83b462e050 data/lostchapters/loot_table/blocks/ember_wood.json
+c7957b71f4f7c1b3bdad8a44eef0dfc79921cd22 data/lostchapters/loot_table/blocks/fern_frond.json
 5a2fffa2bb7dce59402b0c764c3a89c1d31afc93 data/lostchapters/loot_table/blocks/fire_lily.json
 286763eef2d92578a1e967f7a4f9425965f8ae8a data/lostchapters/loot_table/blocks/glowcap_block.json
 d966159c50838964c824e37eb7f13fc14a2fa466 data/lostchapters/loot_table/blocks/glowshroom.json
@@ -35,4 +37,5 @@ d97842596622942cdfa2ee5934622642c492935f data/lostchapters/loot_table/blocks/str
 cd5d83d21dbed2653282062be56be2a4f53722de data/lostchapters/loot_table/blocks/stripped_ember_wood.json
 736f63848d05ec0728d1d194ed61411d34eda2a6 data/lostchapters/loot_table/blocks/sulfur_block.json
 ea301a7cf9cf0b1b04992e6aec927619b2838985 data/lostchapters/loot_table/blocks/sulfur_ore.json
+624766a0ee3e92195875482d92fcba064922757a data/lostchapters/loot_table/blocks/tar.json
 e7b718ceb143b345853b94bc45dc4de2372fb22c data/lostchapters/loot_table/blocks/volcanic_ash.json

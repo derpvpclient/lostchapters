@@ -1,0 +1,31 @@
+{
+  "parent": "lostchapters:prehistoric_valley",
+  "criteria": {
+    "amber": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:amber_block"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:amber_block"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.amber_hunter.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.amber_hunter.description"
+    }
+  },
+  "requirements": [
+    [
+      "amber"
+    ]
+  ]
+}
