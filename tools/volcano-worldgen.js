@@ -161,3 +161,54 @@ write(NS, 'worldgen/structure/volcano', { type: id('volcano'), biomes: '#' + id(
 write(NS, 'worldgen/structure_set/volcano', { structures: [{ structure: id('volcano'), weight: 1 }],
   placement: { type: 'minecraft:random_spread', spacing: 12, separation: 5, salt: 73921401 } });
 console.log('Vulkan-Weltgenerierung geschrieben.');
+
+// ---------- Bauwerke (Vorlagen aus dem Spieltest "volcanostructures") ----------
+const item = (name, weight, min, max, extra) => {
+  const modifier = [];
+  if (min !== undefined) modifier.push({ type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } });
+  if (extra) modifier.push(extra);
+  return { type: 'minecraft:item', name: name.includes(':') ? name : id(name), weight, ...(modifier.length ? { modifier } : {}) };
+};
+const pool = (rolls, entries) => ({ rolls, entries });
+const uni = (min, max) => ({ type: 'minecraft:uniform', min, max });
+const chest = (name, pools) => write(NS, 'loot_table/chests/' + name, { type: 'minecraft:chest', pools, random_sequence: id('chests/' + name) });
+const enchanted = { type: 'minecraft:enchant_randomly', options: '#minecraft:on_random_loot' };
+// Das Tagebuch des Forschers: was er auf den Inseln gesehen hat, bevor der Vulkan ausbrach.
+const journal = { type: 'minecraft:set_written_book_pages', mode: 'replace_all', pages: [
+  'Tag 1: Schwarzer Sand, heiße Quellen, rosa Vögel. Die Insel ist schöner als jede Karte.',
+  'Tag 9: Der Berg grollt jede Nacht. Im Krater steht ein alter Tempel. Jemand hat ihn für etwas gebaut, das in der Glut wohnt.',
+  'Tag 14: Asche fällt wie Schnee. Etwas Großes hat sich im Krater bewegt. Ich gehe nicht mehr hinauf.'] };
+chest('research_station', [
+  pool(uni(3, 6), [item('sulfur', 12, 2, 6), item('ember_resin', 10, 1, 4), item('minecraft:paper', 8, 2, 5), item('minecraft:compass', 4, 1, 1),
+    item('minecraft:map', 4, 1, 1), item('cooked_flamingo', 8, 1, 3), item('minecraft:glass_bottle', 6, 1, 3), item('minecraft:spyglass', 2, 1, 1)]),
+  pool(1, [{ type: 'minecraft:item', name: 'minecraft:written_book', weight: 1, modifier: [journal,
+    { type: 'minecraft:set_book_cover', title: 'Forschertagebuch', author: 'Unbekannter Forscher' }] }]),
+]);
+chest('sulfur_mine', [
+  pool(uni(3, 7), [item('sulfur', 20, 3, 9), item('minecraft:gunpowder', 10, 2, 5), item('minecraft:iron_ingot', 8, 1, 3), item('minecraft:coal', 10, 2, 6),
+    item('minecraft:iron_pickaxe', 3, 1, 1), item('minecraft:rail', 8, 4, 10), item('ember_torch', 8, 2, 6), item('minecraft:tnt', 2, 1, 2)]),
+]);
+chest('crater_temple', [
+  pool(uni(3, 6), [item('minecraft:gold_ingot', 12, 2, 5), item('minecraft:obsidian', 8, 1, 4), item('minecraft:magma_cream', 10, 1, 3),
+    item('minecraft:blaze_powder', 8, 1, 3), item('obsidian_glass', 6, 2, 4), item('minecraft:diamond', 3, 1, 2), item('minecraft:fire_charge', 8, 1, 4)]),
+  pool(1, [item('minecraft:book', 4, 1, 1, enchanted), item('minecraft:golden_apple', 3, 1, 1), item('minecraft:enchanted_golden_apple', 1, 1, 1), { type: 'minecraft:empty', weight: 4 }]),
+]);
+// sink = wie viele Blöcke die Vorlage unter die Oberfläche reicht.
+const STRUCTURES = [
+  { name: 'research_station', biomes: ['basalt_coast', 'ash_fields'], sink: 1, spacing: 18, separation: 6, salt: 73921402, adapt: 'beard_thin' },
+  { name: 'sulfur_mine', biomes: ['ash_fields', 'basalt_coast'], sink: 10, spacing: 10, separation: 4, salt: 73921403, adapt: 'beard_thin' },
+  { name: 'crater_temple', biomes: ['ash_fields', 'steam_jungle'], sink: 2, spacing: 20, separation: 7, salt: 73921404, adapt: 'beard_box' },
+];
+for (const s of STRUCTURES) {
+  write(NS, 'tags/worldgen/biome/has_structure/' + s.name, { values: s.biomes.map(id) });
+  write(NS, 'worldgen/template_pool/' + s.name, { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+    element_type: 'minecraft:single_pool_element', location: id(s.name), processors: { processors: [] }, projection: 'rigid' } }] });
+  write(NS, 'worldgen/structure/' + s.name, {
+    type: id('dry_jigsaw'), biomes: '#' + id('has_structure/' + s.name), max_distance_from_center: 80,
+    project_start_to_heightmap: 'WORLD_SURFACE_WG', size: 1, spawn_overrides: {}, start_height: { absolute: -s.sink },
+    start_pool: id(s.name), step: 'surface_structures', terrain_adaptation: s.adapt, use_expansion_hack: false });
+  write(NS, 'worldgen/structure_set/' + s.name, { structures: [{ structure: id(s.name), weight: 1 }],
+    placement: { type: 'minecraft:random_spread', spacing: s.spacing, separation: s.separation, salt: s.salt,
+      exclusion_zone: { other_set: id('volcano'), chunk_count: 4 } } });
+}
+console.log('Vulkan-Bauwerke geschrieben.');

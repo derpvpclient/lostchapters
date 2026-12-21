@@ -33,6 +33,7 @@ public final class VolcanoSetup {
 		de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters.init();
 		VolcanoItems.init();
 		VolcanoStructure.init();
+		DryJigsawStructure.init();
 		VolcanoEruptions.init();
 		net.minecraft.world.level.block.entity.BlockEntityTypes.SIGN.addValidBlock(VolcanoBlocks.EMBER.sign);
 		net.minecraft.world.level.block.entity.BlockEntityTypes.SIGN.addValidBlock(VolcanoBlocks.EMBER.wallSign);

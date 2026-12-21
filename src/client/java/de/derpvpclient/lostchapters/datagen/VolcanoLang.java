@@ -52,6 +52,7 @@ public final class VolcanoLang {
 		t.add("item.lostchapters.magma_creeper_spawn_egg", "Magmakriecher-Spawn-Ei");
 		t.add(de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters.LAVA_SPIDER, "Lavaspinne");
 		t.add("item.lostchapters.lava_spider_spawn_egg", "Lavaspinne-Spawn-Ei");
+		t.add("entity.lostchapters.charred_explorer", "Verkohlter Forscher");
 		t.add("biome.lostchapters.ash_fields", "Aschefelder");
 		t.add("biome.lostchapters.basalt_coast", "Basaltküste");
 		t.add("biome.lostchapters.steam_jungle", "Dampfdschungel");
@@ -100,6 +101,7 @@ public final class VolcanoLang {
 		t.add("item.lostchapters.magma_creeper_spawn_egg", "Magma Creeper Spawn Egg");
 		t.add(de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters.LAVA_SPIDER, "Lava Spider");
 		t.add("item.lostchapters.lava_spider_spawn_egg", "Lava Spider Spawn Egg");
+		t.add("entity.lostchapters.charred_explorer", "Charred Explorer");
 		t.add("biome.lostchapters.ash_fields", "Ash Fields");
 		t.add("biome.lostchapters.basalt_coast", "Basalt Coast");
 		t.add("biome.lostchapters.steam_jungle", "Steam Jungle");

@@ -81,6 +81,25 @@ final class VolcanoShowcase {
 				context.waitTicks(120);
 				context.takeScreenshot("volcano-eruption");
 			}
+			for (String name : new String[] {"research_station", "sulfur_mine", "crater_temple"}) {
+				BlockPos at = world.getServer().computeOnServer(server -> {
+					var level = server.overworld();
+					var holder = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
+						.getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath("lostchapters", name)));
+					var hit = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), new BlockPos(-1600, 64, 2400), 150, false);
+					return hit == null ? null : hit.getFirst();
+				});
+				result.append(name).append(": ").append(at).append('\n');
+				if (at == null) continue;
+				world.getServer().runOnServer(server -> run(server, "tp @a " + at.getX() + " 120 " + at.getZ()));
+				context.waitTicks(200);
+				world.getServer().runOnServer(server -> {
+					int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX() + 8, at.getZ() + 8);
+					run(server, "tp @a " + (at.getX() - 10) + " " + (y + 14) + " " + (at.getZ() - 10) + " -45 40");
+				});
+				context.waitTicks(100);
+				context.takeScreenshot("volcano-place-" + name);
+			}
 			world.getServer().runOnServer(server -> {
 				run(server, "forceload add -8 -8 40 40");
 				run(server, "tp @a 10 " + (BASE + 5) + " 10");

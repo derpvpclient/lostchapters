@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:research_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 6,
+    "salt": 73921402,
+    "exclusion_zone": {
+      "other_set": "lostchapters:volcano",
+      "chunk_count": 4
+    }
+  }
+}
