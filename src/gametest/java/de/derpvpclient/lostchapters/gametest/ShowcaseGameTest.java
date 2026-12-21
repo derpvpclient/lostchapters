@@ -46,6 +46,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			CoastStructures.stormWarden(context);
 			return;
 		}
+		if ("sea".equals(System.getProperty("lostchapters.test"))) {
+			SeaShowcase.run(context);
+			return;
+		}
 		if ("beta".equals(System.getProperty("lostchapters.test"))) {
 			BetaShowcase.run(context);
 			return;

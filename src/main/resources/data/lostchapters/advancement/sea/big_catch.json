@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "tuna": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:tuna"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:raw_tuna"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.sea.big_catch.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.sea.big_catch.description"
+    }
+  },
+  "requirements": [
+    [
+      "tuna"
+    ]
+  ]
+}

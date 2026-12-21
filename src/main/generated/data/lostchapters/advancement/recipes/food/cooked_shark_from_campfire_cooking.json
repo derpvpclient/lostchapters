@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_shark": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_shark"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_shark_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_shark"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_shark_from_campfire_cooking"
+    ]
+  }
+}

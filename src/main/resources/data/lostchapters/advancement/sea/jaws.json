@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "shark": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:shark"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:raw_shark"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.sea.jaws.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.sea.jaws.description"
+    }
+  },
+  "requirements": [
+    [
+      "shark"
+    ]
+  ]
+}

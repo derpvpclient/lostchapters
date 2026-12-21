@@ -17,6 +17,7 @@ public class LostChapters implements ModInitializer {
 		de.derpvpclient.lostchapters.coast.CoastSetup.init();
 		de.derpvpclient.lostchapters.volcano.VolcanoSetup.init();
 		de.derpvpclient.lostchapters.shroom.ShroomSetup.init();
+		de.derpvpclient.lostchapters.sea.SeaSetup.init();
 		de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.init();
 		de.derpvpclient.lostchapters.dungeon.Dungeons.init();
 		de.derpvpclient.lostchapters.monster.Monsters.init();

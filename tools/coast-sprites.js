@@ -141,6 +141,22 @@ module.exports = (draw, hex, toHex, TEXF) => {
     : tone(['#8a6428', '#a87e34', '#d0a450', '#ecc878'], light, x, y, 55), () => '#2a1c08');
   sprite('cooked_carp', carp, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#2a1206' : tone(['#6a3a12', '#94582a', '#bc7e42', '#e0aa6a'], light, x, y, 55), () => '#2a1206');
 
+  // ---------- Meer und Fluss: Makrele, Forelle, Wels, Thunfisch, Seeteufel ----------
+  const cookedFish = (shape, seed) => (p, x, y, light) => fishEye(x, y, 4, 11) ? '#2a1206' : tone(['#6a3a12', '#94582a', '#bc7e42', '#e0aa6a'], light, x, y, seed);
+  const mackerel = lenFish(6.8, 1.7), trout = lenFish(6.4, 2.2), catfish = lenFish(7.0, 2.5), tuna = lenFish(7.2, 2.8), angler = lenFish(5.2, 3.4);
+  sprite('raw_mackerel', mackerel, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#101010' : light >= 0.45 && p === 'body' && (Math.floor(x) - Math.floor(y) + 40) % 3 === 0 ? '#16303a'
+    : tone(light < 0.4 ? ['#b8c8cc', '#e0eaec'] : ['#1e5a5a', '#2e7a72', '#4a9a88'], light, x, y, 61), () => '#0c1a1c');
+  sprite('cooked_mackerel', mackerel, cookedFish(mackerel, 61), () => '#2a1206');
+  sprite('raw_trout', trout, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#101010' : p === 'body' && (Math.floor(x) * 3 + Math.floor(y) * 5) % 7 === 0 ? '#2a2a20'
+    : tone(light > 0.35 && light < 0.6 ? ['#d86a6a', '#e88a80'] : ['#6a7a4a', '#8a9a62', '#b0b88a', '#dcdcc0'], light, x, y, 63), () => '#1c2012');
+  sprite('cooked_trout', trout, cookedFish(trout, 63), () => '#2a1206');
+  sprite('raw_catfish', catfish, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#101010' : tone(['#2e2a24', '#46403a', '#625a50', '#8a8274'], light, x, y, 65), () => '#14120e');
+  sprite('cooked_catfish', catfish, cookedFish(catfish, 65), () => '#2a1206');
+  sprite('raw_tuna', tuna, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#101010' : p === 'fin' ? '#e8c020' : tone(light < 0.4 ? ['#a8b0b8', '#d0d8e0'] : ['#14244a', '#20386a', '#34508a'], light, x, y, 67), () => '#0a1020');
+  sprite('cooked_tuna', tuna, cookedFish(tuna, 67), () => '#2a1206');
+  sprite('raw_anglerfish', angler, (p, x, y, light) => fishEye(x, y, 4, 11) ? '#e8e0a0' : tone(['#2a1e16', '#3e2e22', '#5a4434', '#7a604a'], light, x, y, 69), () => '#120c08');
+  sprite('cooked_anglerfish', angler, cookedFish(angler, 69), () => '#2a1206');
+
   // ---------- Blöcke ----------
   // Muschelschill: sandiger Grund voller kleiner Schalenstücke, kachelt nahtlos.
   const frags = [];

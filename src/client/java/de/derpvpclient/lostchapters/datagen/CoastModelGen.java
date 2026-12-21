@@ -62,6 +62,7 @@ public class CoastModelGen extends FabricModelProvider {
 			CoastItems.FIRE_JELLYFISH_BUCKET, CoastItems.SEAHORSE_BUCKET, CoastItems.FIRE_JELLYFISH_SPAWN_EGG, CoastItems.TIDAL_EEL_SPAWN_EGG, CoastItems.SEAHORSE_SPAWN_EGG}) {
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		}
+		for (var item : de.derpvpclient.lostchapters.sea.SeaSetup.ITEMS) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(CoastBlocks.SAMPHIRE_ITEM, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(CoastItems.STORM_ANCHOR, ModelTemplates.FLAT_HANDHELD_ITEM);
 	}

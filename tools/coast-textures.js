@@ -409,3 +409,54 @@ bucket('pike_bucket', art(['', '', '.....oo.........', '....ogyggo.o....', '....
 bucket('carp_bucket', art(['', '', '.....ooo........', '....obbbbo.o....', '....ollllbob....', '.....oooooo.o...'], { o: '#3a2a10', b: '#a87e34', l: '#f4dc98' }));
 egg('pike_spawn_egg', ['#34502a', '#5e7e3c'], ['#c8c060', '#e0e4b0']);
 egg('carp_spawn_egg', ['#a87e34', '#d8b05a'], ['#6e5020', '#3a2a10']);
+// ---------- Meer und Fluss: neue Fische, Mantarochen, Hai, Seeteufel ----------
+const COD = '../../../../../../../vanilla/assets/minecraft/textures/entity/fish/cod.png';
+recolor(COD, 'entity/mackerel.png', ramp(['#0c2a2a', '#1e5a5a', '#3a8a7a', '#b8c8cc', '#eef4f4']));
+recolor(COD, 'entity/trout.png', ramp(['#2a3018', '#5a6a3a', '#c86a62', '#c8c49a', '#f0ecd8']));
+recolor(COD, 'entity/catfish.png', ramp(['#16120e', '#2e2a24', '#4a443a', '#7a7262', '#b0a890']));
+recolor(COD, 'entity/tuna.png', ramp(['#0a1428', '#14244a', '#34508a', '#a8b0b8', '#e8ecf0']));
+const sharkSkin = (f, x, y, fw, fh, n) => f === 'bottom' ? shade('#e8e8e4', n, 0.08) : f === 'top' ? shade('#5a6670', n, 0.2) : y >= fh * 0.6 ? shade('#d8dad6', n, 0.08) : shade('#6a7680', n, 0.2);
+entity('shark', 64, 64, [
+  [0, 0, 6, 6, 14, sharkSkin],
+  [0, 20, 5, 5, 6, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 1 && x === 1 ? '#080808' : f === 'front' && y === fh - 1 ? '#f4f4f0' : sharkSkin(f, x, y, fw, fh, n)],
+  [40, 0, 1, 5, 4, (f, x, y, fw, fh, n) => shade('#56626c', n, 0.2)],
+  [24, 20, 6, 1, 3, (f, x, y, fw, fh, n) => shade(f === 'bottom' ? '#c8cac6' : '#5a6670', n, 0.2)],
+  [24, 24, 6, 1, 3, (f, x, y, fw, fh, n) => shade(f === 'bottom' ? '#c8cac6' : '#5a6670', n, 0.2)],
+  [0, 32, 4, 4, 7, sharkSkin],
+  [24, 32, 1, 10, 4, (f, x, y, fw, fh, n) => shade('#56626c', n, 0.2)]]);
+const manta = (f, x, y, fw, fh, n) => f === 'bottom' ? shade('#f0f0ea', n, 0.06) : f === 'top' ? (n > 0.9 ? '#e8e8e0' : shade('#1c2028', n, 0.25)) : shade('#2a2e36', n, 0.2);
+entity('manta_ray', 64, 32, [[0, 0, 6, 2, 8, manta], [28, 0, 1, 1, 2, manta], [28, 3, 1, 1, 2, manta], [0, 10, 9, 1, 7, manta], [0, 18, 9, 1, 7, manta],
+  [36, 0, 1, 1, 9, (f, x, y, fw, fh, n) => shade('#22262e', n, 0.2)]]);
+const angler = (f, x, y, fw, fh, n) => n > 0.88 ? shade('#5a4434', n) : shade('#2e221a', n, 0.3);
+entity('anglerfish', 64, 32, [
+  [0, 0, 6, 6, 7, (f, x, y, fw, fh, n) => (f === 'left' || f === 'right') && y === 1 && x === 1 ? '#e8e0a0' : angler(f, x, y, fw, fh, n)],
+  [0, 13, 7, 2, 5, (f, x, y, fw, fh, n) => f === 'top' ? (x % 2 === 0 && (y === 0 || x === 0 || x === fw - 1) ? '#f0ecd8' : '#5a1a14') : angler(f, x, y, fw, fh, n)],
+  [26, 0, 1, 5, 1, (f, x, y, fw, fh, n) => shade('#3e2e22', n)],
+  [30, 0, 2, 2, 2, (f, x, y, fw, fh, n) => n > 0.5 ? '#f4ffb0' : '#c8f080'],
+  [26, 13, 1, 5, 4, (f, x, y, fw, fh, n) => shade('#3a2c20', n, 0.2)]]);
+// Leucht-Ebene: nur der Köder, sonst durchsichtig.
+{
+  const d = Buffer.alloc(64 * 32 * 4);
+  for (let y = 0; y < 4; y++) for (let x = 30; x < 38; x++) { const o = (y * 64 + x) * 4; d[o] = 230; d[o + 1] = 255; d[o + 2] = 160; d[o + 3] = 255; }
+  writePng(path.join(TEX, 'entity', 'anglerfish_lure.png'), 64, 32, d);
+}
+// Haisteak: Scheibe mit grauer Haut am Rand.
+for (const [file, meat, skin, out] of [['raw_shark', ['#d89a98', '#ecbcb6', '#f6dcd6'], '#6a7680', '#3a2a2a'], ['cooked_shark', ['#8a4a1a', '#b07034', '#d49a58'], '#4a2a12', '#2a1206']])
+  draw('item/' + file + '.png', (x, y) => {
+    const dx = (x - 7.5) / 6.5, dy = (y - 8) / 5;
+    const r = dx * dx + dy * dy;
+    if (r > 1) return null;
+    if (r > 0.8) return out;
+    if (r > 0.6 || (dy < -0.5 && r > 0.4)) return skin;
+    return meat[Math.min(2, Math.floor(N(x, y, 77) * 2 + (dx + dy < 0 ? 1 : 0)))];
+  });
+bucket('mackerel_bucket', art(['', '', '.....oo.........', '....obsbbo.o....', '....ollllbob....', '.....oooooo.o...'], { o: '#0c2a2a', b: '#2e7a72', s: '#16303a', l: '#e0eaec' }));
+bucket('trout_bucket', art(['', '', '.....oo.........', '....ogrggo.o....', '....ollllgog....', '.....oooooo.o...'], { o: '#2a3018', g: '#8a9a62', r: '#d86a6a', l: '#dcdcc0' }));
+bucket('catfish_bucket', art(['', '', '.....ooo........', '...oobbbbo.o....', '..o.ollllbob....', '.....oooooo.o...'], { o: '#16120e', b: '#4a443a', l: '#8a8274' }));
+egg('mackerel_spawn_egg', ['#1e5a5a', '#3a8a7a'], ['#16303a', '#e0eaec']);
+egg('trout_spawn_egg', ['#8a9a62', '#b0b88a'], ['#d86a6a', '#2a2a20']);
+egg('catfish_spawn_egg', ['#2e2a24', '#4a443a'], ['#8a8274', '#b0a890']);
+egg('tuna_spawn_egg', ['#14244a', '#34508a'], ['#e8c020', '#d0d8e0']);
+egg('manta_ray_spawn_egg', ['#1c2028', '#2a2e36'], ['#f0f0ea', '#ffffff']);
+egg('shark_spawn_egg', ['#5a6670', '#6a7680'], ['#e8e8e4', '#ffffff']);
+egg('anglerfish_spawn_egg', ['#2e221a', '#5a4434'], ['#e8ffa0', '#c8f080']);

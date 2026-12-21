@@ -1,0 +1,33 @@
+{
+  "parent": "lostchapters:sea/jaws",
+  "criteria": {
+    "angler": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:anglerfish"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:glow_ink_sac"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.sea.light_in_the_deep.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.sea.light_in_the_deep.description"
+    }
+  },
+  "requirements": [
+    [
+      "angler"
+    ]
+  ]
+}

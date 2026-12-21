@@ -86,11 +86,11 @@ public final class CoastClient {
 	}
 
 	/** Renderer ohne eigenen Zustand. glow >= 0 lässt das Tier mit diesem Mindestlicht leuchten (Feuerqualle). */
-	static class SimpleRenderer<T extends net.minecraft.world.entity.Mob> extends MobRenderer<T, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState>> {
+	public static class SimpleRenderer<T extends net.minecraft.world.entity.Mob> extends MobRenderer<T, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState>> {
 		private final Identifier texture;
 		private final int glow;
 
-		SimpleRenderer(EntityRendererProvider.Context context, EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState> model, String name, float shadow, int glow) {
+		public SimpleRenderer(EntityRendererProvider.Context context, EntityModel<net.minecraft.client.renderer.entity.state.LivingEntityRenderState> model, String name, float shadow, int glow) {
 			super(context, model, shadow);
 			this.texture = Ids.of("textures/entity/" + name + ".png");
 			this.glow = glow;

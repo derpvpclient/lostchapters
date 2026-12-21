@@ -1,0 +1,74 @@
+{
+  "parent": "lostchapters:sea/big_catch",
+  "criteria": {
+    "mackerel": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:cooked_mackerel"
+        }
+      }
+    },
+    "trout": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:cooked_trout"
+        }
+      }
+    },
+    "catfish": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:cooked_catfish"
+        }
+      }
+    },
+    "tuna": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:cooked_tuna"
+        }
+      }
+    },
+    "anglerfish": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:cooked_anglerfish"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:cooked_trout"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.sea.fish_expert.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.sea.fish_expert.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "mackerel"
+    ],
+    [
+      "trout"
+    ],
+    [
+      "catfish"
+    ],
+    [
+      "tuna"
+    ],
+    [
+      "anglerfish"
+    ]
+  ]
+}

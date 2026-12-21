@@ -424,3 +424,4 @@ require('./volcano-worldgen.js');
 require('./beta-worldgen.js');
 require('./shroom-worldgen.js');
 require('./prehistoric-worldgen.js');
+require('./sea-worldgen.js');
