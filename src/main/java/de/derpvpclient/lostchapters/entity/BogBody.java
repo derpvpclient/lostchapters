@@ -12,8 +12,8 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 
 /**
- * Moorleiche: eine uralte, vom Torf erhaltene Gestalt. Langsamer als ein Zombie, aber zäher, verbrennt nicht in
- * der Sonne (der Torf schützt sie) und wird im Wasser nicht zum Ertrunkenen. Ihr Griff zieht einen ins Moor:
+ * Moorleiche: eine uralte, vom Torf erhaltene Gestalt. Langsamer als ein Zombie, aber zäher, verbrennt wie jeder Zombie
+ * in der Sonne und wird im Wasser nicht zum Ertrunkenen. Ihr Griff zieht einen ins Moor:
  * Wer getroffen wird, ist kurz verlangsamt.
  */
 public class BogBody extends Zombie {
@@ -30,10 +30,6 @@ public class BogBody extends Zombie {
 		return false;
 	}
 
-	@Override
-	protected boolean isSunSensitive() {
-		return false;
-	}
 
 	@Override
 	public boolean doHurtTarget(ServerLevel level, Entity target) {

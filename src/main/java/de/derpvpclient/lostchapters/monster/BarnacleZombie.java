@@ -6,7 +6,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 
-/** Seepockenleiche: vom Meer angespült, mit Seepocken gepanzert. Langsam, zäh, atmet unter Wasser, verbrennt nicht. */
+/** Seepockenleiche: vom Meer angespült, mit Seepocken gepanzert. Langsam, zäh, atmet unter Wasser und verbrennt wie jeder Zombie in der Sonne (Tag minecraft:burn_in_daylight). */
 public class BarnacleZombie extends Zombie {
 	public BarnacleZombie(EntityType<? extends BarnacleZombie> type, Level level) {
 		super(type, level);
@@ -31,8 +31,4 @@ public class BarnacleZombie extends Zombie {
 		return false;
 	}
 
-	@Override
-	protected boolean isSunSensitive() {
-		return false;
-	}
 }

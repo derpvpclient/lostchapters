@@ -32,6 +32,10 @@ final class MonsterCheck {
 				run(server, "fill -5 " + (Y - 4) + " 11 31 " + (Y - 1) + " 24 stone");
 				run(server, "fill -4 " + (Y - 3) + " 12 30 " + (Y - 1) + " 23 water");
 				run(server, "summon lostchapters:raft_spider 13.5 " + Y + " 18.5 {PersistenceRequired:1b,CustomName:'Test'}");
+				// Untote in der Sonne, ein Schwein als Opfer für den Floßspinnen-Biss.
+				for (String u : new String[] {"peat_skeleton", "salt_skeleton", "barnacle_zombie", "bog_body"})
+					run(server, "summon lostchapters:" + u + " -2.5 " + Y + " -2.5 {CustomName:'Sonne',PersistenceRequired:1b}");
+				run(server, "summon pig 24.5 " + Y + " 20.5 {NoAI:1b,CustomName:'Opfer'}");
 				run(server, "summon lostchapters:marsh_gas_creeper 26.5 " + Y + " 8.5 {PersistenceRequired:1b,ignited:1b}");
 			});
 			context.waitTicks(30);
@@ -70,6 +74,15 @@ final class MonsterCheck {
 				out.append("Floßspinne y=").append(String.format("%.2f", e.getY())).append(e.getY() > Y - 0.3 ? " (auf dem Wasser)" : " FALSCH: gesunken").append(", darunter ").append(level.getBlockState(e.blockPosition().below()).getBlock().getName().getString()).append('\n');
 			}
 		}
+		for (var e : level.getAllEntities()) {
+			if ("Sonne".equals(e.getCustomName() == null ? "" : e.getCustomName().getString()))
+				out.append("In der Sonne ").append(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath()).append(": ").append(e.isOnFire() ? "brennt" : "FALSCH: brennt nicht").append('\n');
+		}
+		var pig = level.getEntities(net.minecraft.world.entity.EntityTypes.PIG, p -> true).getFirst();
+		var biter = Monsters.RAFT_SPIDER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		biter.setPos(pig.position());
+		biter.doHurtTarget(level, pig);
+		out.append("Biss der Floßspinne: ").append(pig.hasEffect(Monsters.WEBBED) ? "eingesponnen" : "FEHLT").append('\n');
 		boolean cloud = false;
 		for (var e : level.getAllEntities()) cloud |= e instanceof AreaEffectCloud; // Vanilla-Kriecher ohne Effekte hinterlassen keine Wolke
 		out.append("Gaswolke nach Explosion: ").append(cloud ? "da" : "FEHLT").append('\n');

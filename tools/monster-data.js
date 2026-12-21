@@ -76,6 +76,12 @@ hunt('bog_vermin', id('moor/root'), id('marsh_gas_creeper_spawn_egg'), MOOR, 'ta
 hunt('coast_guard', id('moor/root'), id('salt_skeleton_spawn_egg'), COAST, 'task');
 hunt('monster_hunter', id('monster/coast_guard'), 'minecraft:iron_sword', [...MOOR, ...COAST, 'lantern_man'], 'challenge', 100);
 
+// ---------- Untote ----------
+// Skelette und Zombies verbrennen am Tag (in 26.4 nur über diesen Tag) und nehmen Bann-Schaden.
+const UNDEAD = ["bog_body", "peat_skeleton", "barnacle_zombie", "salt_skeleton"].map(id);
+write("data/minecraft/tags/entity_type/burn_in_daylight", { replace: false, values: UNDEAD });
+write("data/minecraft/tags/entity_type/undead", { replace: false, values: UNDEAD });
+
 // ---------- Item-Modelle der Spawn-Eier ----------
 for (const m of NEW) {
   write(`assets/${NS}/items/${m}_spawn_egg`, { model: { type: 'minecraft:model', model: id(`item/${m}_spawn_egg`) } });

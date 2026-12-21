@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "lostchapters:bog_body",
+    "lostchapters:peat_skeleton",
+    "lostchapters:barnacle_zombie",
+    "lostchapters:salt_skeleton"
+  ]
+}

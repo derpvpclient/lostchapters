@@ -4,11 +4,16 @@ import de.derpvpclient.lostchapters.Ids;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -27,6 +32,12 @@ public final class Monsters {
 	private Monsters() {}
 
 	public static final List<Item> EGGS = new ArrayList<>();
+
+	/** Eingesponnen: der Biss der Floßspinne. Langsamer laufen, kaum springen. */
+	public static final Holder<MobEffect> WEBBED = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Ids.of("webbed"),
+		new MobEffect(MobEffectCategory.HARMFUL, 0xD8C89A) {}
+			.addAttributeModifier(Attributes.MOVEMENT_SPEED, Ids.of("effect.webbed"), -0.35, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+			.addAttributeModifier(Attributes.JUMP_STRENGTH, Ids.of("effect.webbed"), -0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
 	// Moor (die Moorleiche ist dort der Zombie).
 	public static final EntityType<PeatSkeleton> PEAT_SKELETON = register("peat_skeleton",

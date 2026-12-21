@@ -132,4 +132,11 @@ egg('salt_skeleton_spawn_egg', ['#8a96a0', '#eef4f8'], ['#bfe2f2', '#ffffff']);
 egg('kelp_creeper_spawn_egg', ['#0c2418', '#3f7a48'], ['#6b5a24', '#8a7a34']);
 egg('cliff_spider_spawn_egg', ['#a2a29a', '#f4f4ee'], ['#3a3a38', '#c0302a']);
 egg('barnacle_zombie_spawn_egg', ['#2a3a32', '#7a907e'], ['#ddd6c6', '#3e5c78']);
+// Effekt-Symbol „Eingesponnen“: Spinnennetz über hellem Grund, 18x18.
+draw('mob_effect/webbed.png', (x, y) => {
+  const dx = x - 8.5, dy = y - 8.5, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+  if (r > 8.6) return null;
+  const spoke = Math.abs(Math.sin(a * 4)) < 0.22, ring = [3, 5.5, 8].some(k => Math.abs(r - k) < 0.55);
+  return spoke || ring ? (r > 7.6 ? '#8a7a58' : '#f4ecd6') : null;
+}, 18, 18);
 console.log('Monster-Texturen geschrieben.');

@@ -17,6 +17,7 @@ public final class MonsterLang {
 		mob(t, SALT_SKELETON, "Salzskelett", "Salzskelett-Spawn-Ei");
 		mob(t, KELP_CREEPER, "Tangkriecher", "Tangkriecher-Spawn-Ei");
 		mob(t, CLIFF_SPIDER, "Kreidespinne", "Kreidespinnen-Spawn-Ei");
+		t.add(WEBBED.value(), "Eingesponnen");
 		adv(t, "bog_vermin", "Moorgesindel", "Besiege Moorleiche, Torfskelett, Sumpfgaskriecher und Floßspinne");
 		adv(t, "coast_guard", "Küstenwache", "Besiege Seepockenleiche, Salzskelett, Tangkriecher und Kreidespinne");
 		adv(t, "monster_hunter", "Schrecken der Schrecken", "Besiege jedes Monster aus Moor und Küste, auch den Laternenmann");
@@ -30,6 +31,7 @@ public final class MonsterLang {
 		mob(t, SALT_SKELETON, "Salt Skeleton", "Salt Skeleton Spawn Egg");
 		mob(t, KELP_CREEPER, "Kelp Creeper", "Kelp Creeper Spawn Egg");
 		mob(t, CLIFF_SPIDER, "Chalk Spider", "Chalk Spider Spawn Egg");
+		t.add(WEBBED.value(), "Webbed");
 		adv(t, "bog_vermin", "Bog Vermin", "Defeat a Bog Body, Peat Skeleton, Marsh Gas Creeper and Raft Spider");
 		adv(t, "coast_guard", "Coast Guard", "Defeat a Barnacle Zombie, Salt Skeleton, Kelp Creeper and Chalk Spider");
 		adv(t, "monster_hunter", "Terror of Terrors", "Defeat every monster of the bog and the coast, the Lantern Man included");
