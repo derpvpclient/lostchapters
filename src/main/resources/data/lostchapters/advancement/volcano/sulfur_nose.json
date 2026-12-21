@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "sulfur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:sulfur"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:sulfur"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.volcano.sulfur_nose.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.volcano.sulfur_nose.description"
+    }
+  },
+  "requirements": [
+    [
+      "sulfur"
+    ]
+  ],
+  "parent": "lostchapters:volcano/root"
+}

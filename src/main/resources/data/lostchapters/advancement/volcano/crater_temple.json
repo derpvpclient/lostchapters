@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "temple": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:crater_temple"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:chiseled_basalt_bricks"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.volcano.crater_temple.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.volcano.crater_temple.description"
+    }
+  },
+  "requirements": [
+    [
+      "temple"
+    ]
+  ],
+  "parent": "lostchapters:volcano/in_the_middle"
+}

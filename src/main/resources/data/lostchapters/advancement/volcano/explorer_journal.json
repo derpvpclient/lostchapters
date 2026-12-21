@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "station": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:research_station"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:ember_planks"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.volcano.explorer_journal.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.volcano.explorer_journal.description"
+    }
+  },
+  "requirements": [
+    [
+      "station"
+    ]
+  ],
+  "parent": "lostchapters:volcano/root"
+}

@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "steak": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:monitor_steak"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:monitor_steak"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.volcano.island_cook.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.volcano.island_cook.description"
+    }
+  },
+  "requirements": [
+    [
+      "steak"
+    ]
+  ],
+  "parent": "lostchapters:volcano/root"
+}

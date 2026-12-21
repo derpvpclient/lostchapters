@@ -1,0 +1,82 @@
+{
+  "criteria": {
+    "charred_zombie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:charred_zombie"
+          }
+        }
+      }
+    },
+    "ember_skeleton": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:ember_skeleton"
+          }
+        }
+      }
+    },
+    "magma_creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:magma_creeper"
+          }
+        }
+      }
+    },
+    "lava_spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:lava_spider"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:magma_creeper_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.volcano.ember_hunter.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.volcano.ember_hunter.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "charred_zombie"
+    ],
+    [
+      "ember_skeleton"
+    ],
+    [
+      "magma_creeper"
+    ],
+    [
+      "lava_spider"
+    ]
+  ],
+  "parent": "lostchapters:volcano/root",
+  "rewards": {
+    "experience": 60
+  }
+}

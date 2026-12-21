@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "island": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "#lostchapters:is_volcanic"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:volcanic_ash"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.volcano.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.volcano.root.description"
+    },
+    "background": "lostchapters:block/basalt_bricks",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "island"
+    ]
+  ]
+}

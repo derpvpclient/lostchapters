@@ -213,3 +213,34 @@ for (const s of STRUCTURES) {
       exclusion_zone: { other_set: id('volcano'), chunk_count: 4 } } });
 }
 console.log('Vulkan-Bauwerke geschrieben.');
+
+// ---------- Errungenschaften (eigener Reiter) ----------
+{
+  const where = pred => ({ trigger: 'minecraft:location', conditions: { player: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:location': pred } } } });
+  const has = it => ({ trigger: 'minecraft:inventory_changed', conditions: { items: [{ items: it.includes(':') ? it : id(it) }] } });
+  const eat = it => ({ trigger: 'minecraft:consume_item', conditions: { item: { items: id(it) } } });
+  const killed = type => ({ trigger: 'minecraft:player_killed_entity', conditions: { entity: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:entity_type': id(type) } } } });
+  const BURNT = ['charred_zombie', 'ember_skeleton', 'magma_creeper', 'lava_spider'];
+  const ADV = [
+    { name: 'root', icon: 'volcanic_ash', criteria: { island: where({ biomes: '#' + id('is_volcanic') }) }, root: true },
+    { name: 'sulfur_nose', parent: 'root', icon: 'sulfur', criteria: { sulfur: has('sulfur') } },
+    { name: 'island_cook', parent: 'root', icon: 'monitor_steak', criteria: { steak: eat('monitor_steak') } },
+    { name: 'in_the_middle', parent: 'root', icon: 'magma_block', criteria: { volcano: where({ structures: id('volcano') }) } },
+    { name: 'explorer_journal', parent: 'root', icon: 'ember_planks', criteria: { station: where({ structures: id('research_station') }) } },
+    { name: 'ember_hunter', parent: 'root', icon: 'magma_creeper_spawn_egg', frame: 'goal', xp: 60, all: true,
+      criteria: Object.fromEntries(BURNT.map(t => [t, killed(t)])) },
+    { name: 'crater_temple', parent: 'in_the_middle', icon: 'chiseled_basalt_bricks', criteria: { temple: where({ structures: id('crater_temple') }) } },
+    { name: 'lord_of_the_crater', parent: 'crater_temple', icon: 'magma_hammer', frame: 'challenge', xp: 150, criteria: { lord: killed('crater_lord') } },
+  ];
+  for (const a of ADV) {
+    const display = { icon: { id: id(a.icon) }, title: { translate: 'advancements.lostchapters.volcano.' + a.name + '.title' },
+      description: { translate: 'advancements.lostchapters.volcano.' + a.name + '.description' } };
+    if (a.frame) display.frame = a.frame;
+    if (a.root) Object.assign(display, { background: id('block/basalt_bricks'), show_toast: true, announce_to_chat: false });
+    const out = { criteria: a.criteria, display, requirements: a.all ? Object.keys(a.criteria).map(k => [k]) : [Object.keys(a.criteria)] };
+    if (a.parent) out.parent = id('volcano/' + a.parent);
+    if (a.xp) out.rewards = { experience: a.xp };
+    write(NS, 'advancement/volcano/' + a.name, out);
+  }
+  console.log('Vulkan-Errungenschaften geschrieben.');
+}
