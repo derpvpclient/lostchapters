@@ -155,3 +155,8 @@ egg('charred_zombie_spawn_egg', ['#0e0a08', '#463a30'], ['#f07020', '#ffd060']);
 egg('ember_skeleton_spawn_egg', ['#4a1c0a', '#d8641c'], ['#2a1a12', '#ffb050']);
 egg('magma_creeper_spawn_egg', ['#2e120a', '#6a2c16'], ['#f05a18', '#ffb040']);
 egg('lava_spider_spawn_egg', ['#2a0e08', '#6a2414'], ['#f07020', '#c0302a']);
+
+// ---------- Rittergruft: Gruftritter, alte Knochen mit Seelenlicht in den Augen ----------
+const CRYPT = ramp(['#16181e', '#2c3038', '#4a505a', '#7a808a', '#a8acb2']);
+monster('skeleton/skeleton.png', 'crypt_knight', () => CRYPT, (x, y, c) => (x >= 8 && x < 16 && y >= 11 && y <= 13 && lum(c) < 0.3 ? (y === 12 ? '#9cf4ff' : '#2ab8c8') : null));
+egg('crypt_knight_spawn_egg', ['#1e2026', '#6c707a'], ['#2ab8c8', '#9cf4ff']);

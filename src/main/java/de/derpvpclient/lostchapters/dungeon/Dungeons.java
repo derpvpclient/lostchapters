@@ -112,6 +112,7 @@ public final class Dungeons {
 	}
 
 	public static void init() {
+		Crypt.init();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("dungeons"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 2)
 			.title(Component.translatable("itemGroup.lostchapters.dungeons"))
 			.icon(() -> new ItemStack(AMULET_OF_LIFE))
@@ -119,6 +120,7 @@ public final class Dungeons {
 				// Sortiert wie im Artefakt-Fenster: Amulette, Ringe, Gürtel, Talismane; dann Schlüssel und die Feste-Verzauberungen.
 				ARTIFACTS.stream().sorted(java.util.Comparator.comparing(a -> a.kind)).forEach(out::accept);
 				out.accept(DUNGEON_KEY);
+				out.accept(Crypt.KNIGHT_BLADE);
 				params.holders().lookupOrThrow(Registries.ENCHANTMENT).listElements()
 					.filter(e -> e.key().identifier().getNamespace().equals(de.derpvpclient.lostchapters.LostChapters.MOD_ID))
 					.forEach(e -> out.accept(net.minecraft.world.item.enchantment.EnchantmentHelper.createBook(
@@ -181,7 +183,8 @@ public final class Dungeons {
 	}
 
 	private static boolean isBoss(net.minecraft.world.entity.Entity e) {
-		return e instanceof de.derpvpclient.lostchapters.entity.BogWarden || e instanceof de.derpvpclient.lostchapters.coast.entity.StormWarden;
+		return e instanceof de.derpvpclient.lostchapters.entity.BogWarden || e instanceof de.derpvpclient.lostchapters.coast.entity.StormWarden
+			|| e instanceof CryptKnight;
 	}
 
 	public static boolean wears(ServerPlayer player, ArtifactItem artifact) {

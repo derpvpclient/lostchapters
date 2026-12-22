@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:knight_crypt",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 51873022
+  }
+}

@@ -135,6 +135,24 @@ write('tags/worldgen/biome/has_structure/sunken_keep', { values: [
   '#minecraft:is_forest', '#minecraft:is_taiga', '#minecraft:is_hill', '#minecraft:is_savanna', '#minecraft:is_jungle', '#minecraft:is_mountain', '#minecraft:is_badlands',
   'minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow', 'minecraft:desert', 'minecraft:snowy_plains', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:cherry_grove', 'minecraft:ice_spikes', 'minecraft:pale_garden', 'minecraft:dark_forest',
   NS + ':raised_bog', NS + ':alder_carr', NS + ':salt_marsh', NS + ':chalk_cliffs', NS + ':tidal_flats'] });
+
+// ---------- Rittergruft: tief unter der Erde, findet sich beim Höhlenwandern oder Graben ----------
+write('worldgen/structure/knight_crypt', {
+  type: 'minecraft:jigsaw', biomes: '#lostchapters:has_structure/knight_crypt', max_distance_from_center: 80, size: 1, spawn_overrides: {},
+  start_height: { type: 'minecraft:uniform', min_inclusive: { absolute: -44 }, max_inclusive: { absolute: -22 } },
+  start_pool: NS + ':knight_crypt', step: 'underground_structures', terrain_adaptation: 'encapsulate', use_expansion_hack: false });
+write('worldgen/template_pool/knight_crypt', { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+  element_type: 'minecraft:single_pool_element', location: NS + ':knight_crypt', processors: { processors: [] }, projection: 'rigid' } }] });
+write('worldgen/structure_set/knight_crypt', { structures: [{ structure: NS + ':knight_crypt', weight: 1 }],
+  placement: { type: 'minecraft:random_spread', spacing: 32, separation: 12, salt: 51873022 } });
+write('tags/worldgen/biome/has_structure/knight_crypt', { values: ['#minecraft:is_overworld'] });
+// Der Ritter lässt immer seine Klinge fallen, dazu Eisen, Knochen und ein Feste-Buch.
+table('minecraft:entity', 'entities/crypt_knight', [
+  pool(1, [item(NS + ':knight_blade', 1)]),
+  pool(1, [item('minecraft:iron_ingot', 1, 2, 5)]),
+  pool(1, [item('minecraft:bone', 1, 1, 3)]),
+  pool(1, BOOKS.map(([e, max]) => item('minecraft:book', 1, 0, 0,
+    { type: 'minecraft:set_enchantments', enchantments: { [NS + ':' + e]: { type: 'minecraft:uniform', min: 1, max } } })))]);
 console.log('Dungeon-Daten geschrieben');
 
 // ---------- Verzauberungen: nur in der Versunkenen Feste zu finden, nicht am Zaubertisch ----------

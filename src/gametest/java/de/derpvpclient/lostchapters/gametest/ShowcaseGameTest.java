@@ -30,6 +30,14 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			MonsterCheck.run(context);
 			return;
 		}
+		if ("cryptbuild".equals(System.getProperty("lostchapters.test"))) {
+			CryptCheck.build(context);
+			return;
+		}
+		if ("crypt".equals(System.getProperty("lostchapters.test"))) {
+			CryptCheck.run(context);
+			return;
+		}
 		if ("dungeonbuild".equals(System.getProperty("lostchapters.test"))) {
 			DungeonCheck.build(context);
 			return;

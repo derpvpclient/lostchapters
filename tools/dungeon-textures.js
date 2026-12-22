@@ -172,6 +172,20 @@ const items = {
   talisman_of_shadows: [CHARM(MOON_FACE), { ...DARK, ...gem('16121e', '2e2640', '6a5a8e'), w: 'c8bce8' }],
   dungeon_key: [KEY, { ...IRON, d: '2e3040', m: '50546e', M: '8a8eb0', l: 'd0d4f0' }],
 };
+// Ritterklinge: breite Klinge mit blauer Hohlkehle, weit ausladende Parierstange, runder Knauf.
+// Gezeichnet entlang der Diagonale: u = Länge (Griff unten links, Spitze oben rechts), v = Breite.
+items.knight_blade = [Array.from({ length: 16 }, (_, y) => Array.from({ length: 16 }, (_, x) => {
+  const u = x - y, v = x + y - 15;
+  if (u >= -2 && u <= 13) {
+    const w = u >= 11 ? 0 : 1;
+    if (Math.abs(v) <= w) return v < 0 ? 'l' : v > 0 ? 'd' : (u >= 11 ? 'l' : 'f');
+    if (Math.abs(v) === w + 1) return 'o';
+  }
+  if (u >= -4 && u <= -3 && Math.abs(v) <= 4) return Math.abs(v) === 4 ? 'O' : v < 0 ? 'G' : 'g';
+  if (u >= -9 && u <= -5) return v === 0 ? (u % 2 ? 'b' : 'B') : Math.abs(v) === 1 ? 'O' : '.';
+  if (u >= -12 && u <= -10 && Math.abs(v) <= 1) return u === -12 || Math.abs(v) === 1 ? 'O' : 'G';
+  return '.';
+}).join('')), { o: '24262e', l: 'd4d8e2', f: '4a7ab8', d: '6c7080', O: '3a2608', g: 'b8861c', G: 'e8b836', b: '5a3418', B: '7a4a24' }];
 for (const [name, [rows]] of Object.entries(items)) {
   if (rows.length !== 16 || rows.some(r => r.length !== 16)) throw new Error('Bild nicht 16x16: ' + name);
 }
