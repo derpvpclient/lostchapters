@@ -19,9 +19,11 @@ e2ea754030a0deee76fc94449738e673b54fbed8 data/minecraft/tags/block/mineable/hoe.
 b9516247e3fa9cccc6facaed970de3a5eb681a97 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 a18dff26411c5e931d520fc3860d5cda9e414ee1 data/minecraft/tags/block/planks.json
+dc4cfca44218351ff6532a5598cb0192e5c55495 data/minecraft/tags/block/sand.json
 dd8d44ae8782f6faf002c70ac272ac6394528173 data/minecraft/tags/block/saplings.json
 04968fdad644bac44374fc16eff6af648c708d54 data/minecraft/tags/block/slabs.json
 62eda54ec80709855a6587f77ac83e3603c20bdd data/minecraft/tags/block/small_flowers.json
+dc4cfca44218351ff6532a5598cb0192e5c55495 data/minecraft/tags/block/smelts_to_glass.json
 ff2bad6b0c1fddd2b253c38b4282fa5bbefb6c90 data/minecraft/tags/block/stairs.json
 dd4fae139e797ebcd8c90337bc3bb39c8341c10c data/minecraft/tags/block/standing_signs.json
 0159bb6dc35393651564dbb62ecc0ec7ccd9a312 data/minecraft/tags/block/supports_vegetation.json

@@ -60,6 +60,9 @@ public class VolcanoRecipeGen extends FabricRecipeProvider {
 				// Farbstoffe aus den Blumen der Mod.
 				shapeless(RecipeCategory.MISC, Items.DYE.red()).requires(de.derpvpclient.lostchapters.ModBlocks.SUNDEW).group("red_dye")
 					.unlockedBy("has_sundew", has(de.derpvpclient.lostchapters.ModBlocks.SUNDEW)).save(this.output, "lostchapters:red_dye_from_sundew");
+				// Wollgras: aus den Samenhaaren lässt sich ein Faden drehen.
+				shapeless(RecipeCategory.MISC, Items.STRING).requires(de.derpvpclient.lostchapters.ModBlocks.COTTON_GRASS, 3)
+					.unlockedBy("has_cotton_grass", has(de.derpvpclient.lostchapters.ModBlocks.COTTON_GRASS)).save(this.output, "lostchapters:string_from_cotton_grass");
 				shapeless(RecipeCategory.MISC, Items.DYE.white()).requires(de.derpvpclient.lostchapters.ModBlocks.COTTON_GRASS).group("white_dye")
 					.unlockedBy("has_cotton_grass", has(de.derpvpclient.lostchapters.ModBlocks.COTTON_GRASS)).save(this.output, "lostchapters:white_dye_from_cotton_grass");
 				shapeless(RecipeCategory.MISC, Items.DYE.lightBlue()).requires(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM).group("light_blue_dye")

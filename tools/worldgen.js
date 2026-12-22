@@ -152,7 +152,7 @@ function biome(name, o) {
 const OWN = ['moss_floor', 'trees_giant_alder', 'trees_stilt_alder', 'trees_alder_carr', 'trees_alder_sparse', 'dead_snags', 'amber_columns', 'patch_cotton_grass_sea', 'patch_cotton_grass', 'patch_cotton_grass_sparse', 'patch_sundew', 'patch_cranberry_bush'].map(id);
 const frogs = { type: 'minecraft:frog', count: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 5 }, weight: 10 };
 const common = ['minecraft:glow_lichen', 'minecraft:patch_grass_normal', 'minecraft:brown_mushroom_swamp', 'minecraft:red_mushroom_swamp', 'minecraft:patch_waterlily'];
-biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#7a70a8', water: '#4a3520', waterFog: '#1e140a',
+biome('raised_bog', { temperature: 0.5, downfall: 0.9, grass: '#c2a65a', foliage: '#9a8a48', sky: '#8698ad', water: '#4a3520', waterFog: '#1e140a',
   creatures: [{ type: 'minecraft:sheep', count: 4, weight: 8 }, { type: 'minecraft:rabbit', count: 3, weight: 6 }, frogs],
   lakes: [id('bog_ponds_few')],
   vegetation: [...common, id('dead_snags'), id('amber_columns'), id('patch_cotton_grass_sea'), id('patch_sundew'), id('patch_cranberry_bush'), 'minecraft:patch_firefly_bush_swamp'] });
@@ -340,7 +340,7 @@ console.log('Bauwerke und Schätze geschrieben.');
 
 // ---------- Stimmung: Nebel, Himmel, Klänge ----------
 const MOOD = {
-  raised_bog: { fog: '#9a92c4', sky: '#7a70a8', start: 0.15, end: 0.6, particles: [['minecraft:end_rod', 0.0012], ['minecraft:spore_blossom_air', 0.004]] },
+  raised_bog: { fog: '#a6aeb0', sky: '#8698ad', start: 0.15, end: 0.6, particles: [['minecraft:end_rod', 0.0012], ['minecraft:spore_blossom_air', 0.004]] },
   bog_lake: { fog: '#e0a858', sky: '#f2b866', start: 0.2, end: 0.7, particles: [['minecraft:wax_on', 0.004]] },
   alder_carr: { fog: '#2c4428', sky: '#55784a', start: 0.05, end: 0.35, particles: [['minecraft:firefly', 0.012]] },
 };

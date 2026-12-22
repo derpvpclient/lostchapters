@@ -238,7 +238,7 @@
       ],
       "modifier": "append"
     },
-    "minecraft:visual/fog_color": "#9a92c4",
+    "minecraft:visual/fog_color": "#a6aeb0",
     "minecraft:visual/fog_end_distance": {
       "argument": 0.6,
       "modifier": "multiply"
@@ -247,7 +247,7 @@
       "argument": 0.15,
       "modifier": "multiply"
     },
-    "minecraft:visual/sky_color": "#7a70a8",
+    "minecraft:visual/sky_color": "#8698ad",
     "minecraft:visual/water_fog_color": "#1e140a",
     "minecraft:visual/water_fog_end_distance": {
       "argument": 0.85,

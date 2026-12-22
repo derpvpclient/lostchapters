@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:cotton_grass",
+    "lostchapters:cotton_grass",
+    "lostchapters:cotton_grass"
+  ],
+  "result": {
+    "id": "minecraft:string"
+  }
+}

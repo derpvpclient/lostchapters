@@ -10,9 +10,11 @@ e7e8c2cbb683a3ba4faf0a86352c6ada4096f435 data/minecraft/tags/item/fence_gates.js
 4b4fc9a9e48f259e19ae18bd4e49e44d5d0588c2 data/minecraft/tags/item/leaves.json
 f96b81aec07f91196834370af3eb8bc5bdbab087 data/minecraft/tags/item/logs_that_burn.json
 a18dff26411c5e931d520fc3860d5cda9e414ee1 data/minecraft/tags/item/planks.json
+dc4cfca44218351ff6532a5598cb0192e5c55495 data/minecraft/tags/item/sand.json
 dd8d44ae8782f6faf002c70ac272ac6394528173 data/minecraft/tags/item/saplings.json
 dd4fae139e797ebcd8c90337bc3bb39c8341c10c data/minecraft/tags/item/signs.json
 04968fdad644bac44374fc16eff6af648c708d54 data/minecraft/tags/item/slabs.json
+dc4cfca44218351ff6532a5598cb0192e5c55495 data/minecraft/tags/item/smelts_to_glass.json
 ff2bad6b0c1fddd2b253c38b4282fa5bbefb6c90 data/minecraft/tags/item/stairs.json
 3a54b13e04a907e1509e33e404273bc9643c511a data/minecraft/tags/item/walls.json
 a478bb3e3bd8a2e517ccd6c4d9f63861e281a927 data/minecraft/tags/item/wooden_buttons.json

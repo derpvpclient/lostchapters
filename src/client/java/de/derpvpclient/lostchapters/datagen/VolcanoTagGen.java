@@ -39,6 +39,9 @@ public final class VolcanoTagGen {
 			SULFUR_ORE, BASALT_SULFUR_ORE, SULFUR_BLOCK, OBSIDIAN_GLASS);
 		b.tag(BlockTags.NEEDS_DIAMOND_TOOL, OBSIDIAN_GLASS);
 		b.tag(BlockTags.MINEABLE_WITH_SHOVEL, VOLCANIC_ASH, BLACK_SAND);
+		// Schwarzer Sand verhält sich wie Sand: Glas schmelzen, Zuckerrohr und Kaktus tragen.
+		s.tag(BlockItemTags.SAND, BLACK_SAND);
+		s.tag(BlockItemTags.SMELTS_TO_GLASS, BLACK_SAND);
 		b.tag(BlockTags.MINEABLE_WITH_HOE, EMBER_LEAVES, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND);
 		s.tag(BlockItemTags.LEAVES, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND);
 		b.tag(BlockTags.MINEABLE_WITH_SHOVEL, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.TAR);
