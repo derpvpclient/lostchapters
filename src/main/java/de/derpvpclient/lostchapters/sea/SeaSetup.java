@@ -109,10 +109,10 @@ public final class SeaSetup {
 		// Der Seeteufel lebt nur tief unten, wo kein Licht mehr hinkommt.
 		SpawnPlacements.register(ANGLERFISH, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 			(t, level, reason, pos, random) -> pos.getY() < 35 && level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above(8)).is(FluidTags.WATER));
-		spawn(MobCategory.WATER_AMBIENT, MACKEREL, 15, 4, 8, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN);
-		spawn(MobCategory.WATER_AMBIENT, TROUT, 10, 1, 3, Biomes.RIVER, Biomes.FROZEN_RIVER);
-		spawn(MobCategory.WATER_AMBIENT, CATFISH, 4, 1, 1, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.RIVER);
-		spawn(MobCategory.WATER_CREATURE, TUNA, 3, 1, 3, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN);
+		BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.WATER_AMBIENT, MACKEREL, 5, 3, 6);
+		BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.WATER_AMBIENT, TROUT, 4, 1, 3);
+		BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.WATER_AMBIENT, CATFISH, 2, 1, 1);
+		BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld(), MobCategory.WATER_CREATURE, TUNA, 2, 1, 3);
 		spawn(MobCategory.WATER_CREATURE, MANTA_RAY, 2, 1, 2, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
 		spawn(MobCategory.WATER_CREATURE, SHARK, 2, 1, 2, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.WARM_OCEAN);
 		spawn(MobCategory.WATER_CREATURE, ANGLERFISH, 3, 1, 1, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN);

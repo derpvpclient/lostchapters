@@ -63,7 +63,7 @@ public final class VolcanoSetup {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("volcano"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 2)
 			.title(Component.translatable("itemGroup.lostchapters.volcano"))
 			.icon(() -> new ItemStack(VolcanoBlocks.EMBER_SAPLING))
-			.displayItems((params, out) -> VolcanoBlocks.CREATIVE.forEach(out::accept))
+			.displayItems((params, out) -> VolcanoBlocks.CREATIVE.stream().filter(i -> !i.components().has(net.minecraft.core.component.DataComponents.FOOD)).forEach(out::accept))
 			.build());
 
 		// Entrinden. Am Glutbaum fällt dabei manchmal Glutharz ab.

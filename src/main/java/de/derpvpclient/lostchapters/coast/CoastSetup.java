@@ -53,7 +53,7 @@ public final class CoastSetup {
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("coast"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 1)
 			.title(Component.translatable("itemGroup.lostchapters.coast"))
 			.icon(() -> new ItemStack(CoastBlocks.CHALK_BRICKS))
-			.displayItems((params, out) -> CoastBlocks.CREATIVE.forEach(out::accept))
+			.displayItems((params, out) -> CoastBlocks.CREATIVE.stream().filter(i -> !i.components().has(net.minecraft.core.component.DataComponents.FOOD)).forEach(out::accept))
 			.build());
 		// Alles Essbare aus allen Kapiteln in einem Reiter, roh vor gebraten wie im Register.
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("food"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 3)

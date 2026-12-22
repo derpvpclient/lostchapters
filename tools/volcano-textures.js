@@ -200,16 +200,7 @@ boxes('entity/monitor_lizard.png', 64, 32, [
 recolor('entity/hermit_crab.png', 'entity/lava_crab.png', ramp(['#1a1210', '#3a1a12', '#8a2410', '#d8501a', '#ffb040']));
 
 // ---------- Essen und Spawn-Eier ----------
-recolor('vanilla:item/chicken.png', 'item/raw_flamingo.png', ramp(['#8a3048', '#d0607a', '#f090a8', '#ffd0dc']));
-recolor('vanilla:item/cooked_chicken.png', 'item/cooked_flamingo.png', ramp(['#5a2414', '#a0502a', '#d08048', '#f0b070']));
-recolor('vanilla:item/mutton.png', 'item/raw_monitor.png', ramp(['#5a1a1a', '#a03a3a', '#d87070', '#f0b0a0']));
-recolor('vanilla:item/cooked_mutton.png', 'item/monitor_steak.png', ramp(['#3a1a0c', '#7a3a18', '#b06a30', '#e0a060']));
-draw('item/lava_crab_claw.png', (x, y) => {
-  const dx = x - 9, dy = y - 6, r = dx * dx * 0.8 + dy * dy;
-  if (r < 22 && !(x > 9 && y > 4 && y < 8)) return r < 8 ? '#ff9040' : N(x, y, 61) < 0.3 ? '#3a1a12' : '#d8501a';
-  if (x >= 3 && x <= 7 && y >= 9 && y <= 13 && Math.abs((x - 3) - (y - 9)) <= 1) return '#f4d8b0';
-  return null;
-});
+// Essen (Flamingo, Waran, Lavakrebs-Schere) zeichnet tools/food-sprites.js.
 const toHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 function egg(file, base, spot, seed) {
   const b = ramp([base[0], base[1]]), sp = ramp([spot[0], spot[1]]);

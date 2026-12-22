@@ -194,9 +194,26 @@ final class CoastShowcase {
 
 	/** Küche: prüft Rezepte, Hungerwerte und Hering beim Angeln an der Küste. Ergebnis in kitchen-result.txt. ./gradlew runClientGameTest -Ptest=kitchen */
 	static void kitchen(ClientGameTestContext context) {
-		String result;
+		String result, tabs;
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
 			context.waitTicks(60);
+			world.getServer().runOnServer(server -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "gamemode creative @a"));
+			context.waitTicks(5);
+			// Kreativ-Inventar öffnen: lädt den Tooltip-Mixin und baut die Reiter auf.
+			context.runOnClient(mc -> mc.gui.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false)));
+			context.waitTicks(10);
+			tabs = context.computeOnClient(mc -> {
+				StringBuilder sb = new StringBuilder();
+				for (var tab : net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB) {
+					var id = net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab);
+					if (!id.getNamespace().equals("lostchapters")) continue;
+					long food = tab.getDisplayItems().stream().filter(st -> st.has(net.minecraft.core.component.DataComponents.FOOD)).count();
+					sb.append(id.getPath()).append(": ").append(tab.getDisplayItems().size()).append(" Items, davon Essen ").append(food).append("\n");
+				}
+				return sb.toString();
+			});
+			context.takeScreenshot("kitchen-creative");
+			context.runOnClient(mc -> mc.gui.setScreen(null));
 			result = world.getServer().computeOnServer(server -> {
 				StringBuilder out = new StringBuilder();
 				var level = server.overworld();
@@ -224,7 +241,7 @@ final class CoastShowcase {
 			});
 		}
 		try {
-			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("kitchen-result.txt"), result);
+			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("kitchen-result.txt"), tabs + result);
 		} catch (java.io.IOException e) {
 			throw new java.io.UncheckedIOException(e);
 		}

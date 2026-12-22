@@ -38,7 +38,7 @@ public final class ModSetup {
 			.icon(() -> new ItemStack(ModBlocks.PEAT))
 			.displayItems((params, out) -> {
 				ModBlocks.CREATIVE.forEach(out::accept);
-				ModItems.CREATIVE.forEach(out::accept);
+				ModItems.CREATIVE.stream().filter(i -> !i.components().has(net.minecraft.core.component.DataComponents.FOOD)).forEach(out::accept);
 			})
 			.build());
 
