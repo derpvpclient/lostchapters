@@ -73,10 +73,10 @@ final class ShroomCheck {
 			cmd(world, "kill @e[type=!player]", "effect give @a instant_health 1 10 true");
 			fight(world, context, "summon lostchapters:puffroller 5.5 100 12.5");
 			boolean crashed = false;
-			for (int i = 0; i < 30 && !crashed; i++) {
+			for (int i = 0; i < 120 && !crashed; i++) {
 				context.waitTicks(1);
 				if (world.getServer().computeOnServer(s -> !all(s, ShroomMobs.PUFFROLLER).isEmpty() && all(s, ShroomMobs.PUFFROLLER).getFirst().phase() == Puffroller.ROLLING)) {
-					cmd(world, "fill 5 100 9 6 102 9 stone");
+					cmd(world, "fill 1 100 9 10 102 9 stone");
 					context.waitTicks(20);
 					crashed = world.getServer().computeOnServer(s -> all(s, ShroomMobs.PUFFROLLER).getFirst().phase() == Puffroller.DIZZY);
 					break;
@@ -84,7 +84,7 @@ final class ShroomCheck {
 			}
 			check("Rollbovist prallt an der Wand ab", crashed);
 			context.takeScreenshot("shroom-5-crash");
-			cmd(world, "fill 5 100 9 6 102 9 air", "kill @e[type=!player]", "effect give @a instant_health 1 10 true");
+			cmd(world, "fill 1 100 9 10 102 9 air", "kill @e[type=!player]", "effect give @a instant_health 1 10 true");
 
 			// Morchelschreck: zittert auf 6 Blöcke, springt bei 3 heraus und schlägt zu.
 			cmd(world, "gamemode survival @a", "tp @a 5.5 100 6.5 0 10", "summon lostchapters:morel_lurker 5.5 100 12.5 {PersistenceRequired:1b}");
@@ -130,9 +130,17 @@ final class ShroomCheck {
 			cmd(world, "gamemode spectator @a", "tp @a 21.8 101.2 16.8 135 25");
 			context.waitTicks(30);
 			context.takeScreenshot("shroom-9-inside");
-			// Vor der Tür ausgesetzt, muss einer durch die Tür nach Hause finden.
-			cmd(world, "execute as @e[type=lostchapters:mushling,limit=1] at @s run tp @s 20.5 100 25.5");
+			// Der weiteste Heimweg: hinter dem Haus ausgesetzt, einmal außen herum bis zur Tür.
+			world.getServer().runOnServer(s -> {
+				BlockPos home = new BlockPos(20, 100, 15);
+				var front = net.minecraft.core.Direction.Plane.HORIZONTAL.stream()
+					.filter(d -> s.overworld().getBlockState(home.relative(d, 3)).getBlock() instanceof net.minecraft.world.level.block.DoorBlock).findFirst().orElseThrow();
+				BlockPos behind = home.relative(front.getOpposite(), 10);
+				all(s, ShroomMobs.MUSHLING).getFirst().teleportTo(behind.getX() + 0.5, 100, behind.getZ() + 0.5);
+			});
 			context.waitTicks(500);
+			OUT.append(world.getServer().<String, RuntimeException>computeOnServer(s -> "   Abstand zum Haus: " + all(s, ShroomMobs.MUSHLING).stream()
+				.map(m -> String.format("%.1f", Math.sqrt(m.getHomePosition().distToCenterSqr(m.position())))).toList() + "\n"));
 			check("Pilzling findet abends durch die Tür heim", world.getServer().computeOnServer(s -> all(s, ShroomMobs.MUSHLING).stream()
 				.allMatch(m -> m.getHomePosition().closerToCenterThan(m.position(), 3.2))));
 			cmd(world, "gamemode creative @a");

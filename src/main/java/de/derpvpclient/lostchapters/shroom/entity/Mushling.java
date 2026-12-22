@@ -62,6 +62,8 @@ public class Mushling extends AbstractVillager implements Phased {
 	public Mushling(EntityType<? extends Mushling> type, Level level) {
 		super(type, level);
 		this.getNavigation().setCanOpenDoors(true);
+		// Wie beim Dorfbewohner: Um das Haus herum bis zur Tür ist der Weg länger als die üblichen 16 Blöcke.
+		this.getNavigation().setRequiredPathLength(48.0F);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
