@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_mossy_cobblestone"
+  ],
+  "result": {
+    "id": "minecraft:mossy_cobblestone"
+  }
+}

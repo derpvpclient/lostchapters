@@ -1,0 +1,139 @@
+package de.derpvpclient.lostchapters.gametest;
+
+import de.derpvpclient.lostchapters.Ids;
+import de.derpvpclient.lostchapters.beta.BetaBiomes;
+import de.derpvpclient.lostchapters.beta.BetaSetup;
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Spieltest "betalook": Ist im Beta-Land alles auf die alten Blöcke umgestellt, sind Bilder und Klänge da? Ergebnis in betalook-result.txt. */
+final class BetaLookCheck {
+	private BetaLookCheck() {}
+
+	static void run(ClientGameTestContext context) {
+		StringBuilder result = new StringBuilder();
+		context.runOnClient(client -> {
+			for (String s : new String[] {"block.beta_grass", "block.beta_stone", "block.beta_wood", "block.beta_gravel", "block.beta_sand", "entity.player.beta_hurt", "music.beta_land"}) {
+				var event = client.getSoundManager().getSoundEvent(Ids.of(s));
+				if (event == null || event.getWeight() == 0) throw new AssertionError("Klang fehlt: " + s);
+			}
+			// Kämen die Bilder nicht aus Programmer Art, wären sie gleich den heutigen.
+			for (String t : new String[] {"block/%scoal_ore.png", "block/%soak_leaves.png", "entity/%szombie/zombie.png"}) {
+				byte[] old = bytes(client, Ids.of("textures/" + t.formatted("beta/"))), today = bytes(client, net.minecraft.resources.Identifier.withDefaultNamespace("textures/" + t.formatted("")));
+				if (java.util.Arrays.equals(old, today)) throw new AssertionError("Kein altes Bild: " + t);
+			}
+			bytes(client, Ids.of("textures/block/beta/dirt.png"));
+		});
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
+			context.waitTicks(40);
+			BlockPos spot = world.getServer().computeOnServer(server -> {
+				for (String c : new String[] {"time set 6000", "gamerule advance_time false", "weather clear", "gamerule spawn_mobs false", "gamemode spectator @a"}) run(server, c);
+				var level = server.overworld();
+				var resolver = level.getChunkSource().getGenerator().getBiomeSource().createCachingResolver(level.getChunkSource().randomState());
+				// Alle Flecken in 8000 x 8000 Blöcken, Raster 32: Größe und Mitte des größten.
+				int n = 250, step = 32;
+				boolean[][] beta = new boolean[n][n];
+				for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)
+					beta[i][j] = resolver.getNoiseBiome((i - n / 2) * step >> 2, 80 >> 2, (j - n / 2) * step >> 2).is(BetaBiomes.BETA_LAND);
+				Set<Integer> seen = new HashSet<>();
+				java.util.List<Integer> sizes = new java.util.ArrayList<>();
+				BlockPos best = null;
+				int most = 0;
+				for (int s = 0; s < n * n; s++) {
+					if (!beta[s / n][s % n] || !seen.add(s)) continue;
+					var todo = new ArrayDeque<Integer>(java.util.List.of(s));
+					int size = 0, sx = 0, sz = 0;
+					java.util.List<Integer> cells = new java.util.ArrayList<>();
+					while (!todo.isEmpty()) {
+						int c = todo.poll(), x = c / n, z = c % n;
+						size++; sx += x; sz += z;
+						cells.add(c);
+						for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+							int a = x + d[0], b = z + d[1];
+							if (a >= 0 && b >= 0 && a < n && b < n && beta[a][b] && seen.add(a * n + b)) todo.add(a * n + b);
+						}
+					}
+					sizes.add(size);
+					if (size > most) {
+						most = size;
+						final int mx = sx / size, mz = sz / size;
+						int c = cells.stream().min(java.util.Comparator.comparingInt(k -> Math.abs(k / n - mx) + Math.abs(k % n - mz))).orElseThrow();
+						best = new BlockPos((c / n - n / 2) * step, 80, (c % n - n / 2) * step);
+					}
+				}
+				sizes.sort(java.util.Comparator.reverseOrder());
+				result.append("Flecken (je Zelle 32x32): ").append(sizes).append("\nBild bei ").append(best).append('\n');
+				return best;
+			});
+			world.getServer().runOnServer(server -> run(server, "tp @a " + spot.getX() + " 130 " + spot.getZ()));
+			context.waitTicks(240);
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				Map<String, Integer> left = new TreeMap<>(), placed = new TreeMap<>();
+				BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+				for (int x = spot.getX() - 48; x < spot.getX() + 48; x++) for (int z = spot.getZ() - 48; z < spot.getZ() + 48; z++) for (int y = level.getMinY(); y < 160; y++) {
+					Block block = level.getBlockState(pos.set(x, y, z)).getBlock();
+					String name = BuiltInRegistries.BLOCK.getKey(block).toString();
+					if (BetaSetup.OLD.containsValue(block)) placed.merge(name, 1, Integer::sum);
+					else if (!block.defaultBlockState().isAir() && level.getBiome(pos).is(BetaBiomes.BETA_LAND)) left.merge(name, 1, Integer::sum);
+				}
+				result.append("Beta-Blöcke: ").append(placed).append("\nÜbrige Blöcke im Beta-Land: ").append(left).append('\n');
+			});
+			int x = spot.getX(), z = spot.getZ();
+			view(context, world, x, z - 20, 6, "0 12", "betalook-1");
+			view(context, world, x - 34, z - 34, 22, "-45 32", "betalook-2");
+			// Alle Blöcke und Wesen nebeneinander auf einer Wiese.
+			world.getServer().runOnServer(server -> {
+				int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+				run(server, "fill " + (x - 14) + " " + y + " " + (z - 14) + " " + (x + 14) + " " + (y + 14) + " " + (z + 8) + " air");
+				run(server, "fill " + (x - 14) + " " + (y - 1) + " " + (z - 14) + " " + (x + 14) + " " + (y - 1) + " " + (z + 8) + " lostchapters:beta_grass_block");
+				String[] cubes = {"grass_block", "dirt", "stone", "cobblestone", "mossy_cobblestone", "sand", "gravel", "clay", "oak_log", "oak_planks", "oak_leaves[persistent=true]",
+					"coal_ore", "iron_ore", "gold_ore", "redstone_ore", "diamond_ore", "lapis_ore", "pumpkin[facing=north]"};
+				for (int i = 0; i < cubes.length; i++) for (int h = 0; h < 2; h++)
+					run(server, "setblock " + (x + 9 - i % 9 * 2) + " " + (y + (i / 9) * 2 + h) + " " + (z + 6) + " lostchapters:beta_" + cubes[i]);
+				String[] plants = {"rose", "dandelion", "short_grass", "oak_sapling", "brown_mushroom", "red_mushroom"};
+				for (int i = 0; i < plants.length; i++) run(server, "setblock " + (x + 6 - i * 2) + " " + y + " " + (z + 3) + " lostchapters:beta_" + plants[i]);
+				String[] mobs = {"pig", "cow", "sheep", "chicken", "wolf", "zombie", "skeleton", "spider", "creeper", "slime"};
+				for (int i = 0; i < mobs.length; i++)
+					run(server, "summon " + mobs[i] + " " + (x + 9 - i * 2) + ".5 " + y + " " + z + ".5 {NoAI:1b,Age:0,Size:1,Rotation:[180f,0f],equipment:{head:{id:\"minecraft:stone_button\",count:1}}}");
+			});
+			view(context, world, x, z - 10, 3, "0 14", "betalook-3");
+		}
+		try {
+			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("betalook-result.txt"), result);
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
+	private static byte[] bytes(net.minecraft.client.Minecraft client, net.minecraft.resources.Identifier id) {
+		try (var in = client.getResourceManager().getResource(id).orElseThrow().open()) {
+			return in.readAllBytes();
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
+	private static void view(ClientGameTestContext context, TestSingleplayerContext world, int x, int z, int above, String angle, String name) {
+		world.getServer().runOnServer(server -> {
+			int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+			run(server, "tp @a " + x + " " + (y + above) + " " + z + " " + angle);
+		});
+		context.waitTicks(80);
+		context.takeScreenshot(name);
+	}
+
+	private static void run(MinecraftServer server, String command) {
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
+	}
+}

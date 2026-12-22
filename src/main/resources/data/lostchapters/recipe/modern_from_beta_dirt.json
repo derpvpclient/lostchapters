@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_dirt"
+  ],
+  "result": {
+    "id": "minecraft:dirt"
+  }
+}

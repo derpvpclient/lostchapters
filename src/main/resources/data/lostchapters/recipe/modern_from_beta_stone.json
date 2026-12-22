@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_stone"
+  ],
+  "result": {
+    "id": "minecraft:stone"
+  }
+}

@@ -27,6 +27,10 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 		}
 		CoastTagGen.items(this::copy);
 		VolcanoTagGen.items(this::copy);
+		for (var id : BetaTagGen.COPIED) copy(id);
+		var cobble = BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.beta.BetaSetup.COBBLESTONE.asItem()).orElseThrow();
+		builder(ItemTags.STONE_CRAFTING_MATERIALS).add(cobble);
+		builder(ItemTags.STONE_TOOL_MATERIALS).add(cobble);
 		builder(ModTags.PREVENTS_SINKING).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.ModItems.BOG_BOOTS).orElseThrow());
 	}
 }

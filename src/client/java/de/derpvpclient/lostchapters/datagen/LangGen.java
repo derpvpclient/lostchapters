@@ -26,6 +26,7 @@ public final class LangGen {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: Das Moor");
 			CoastLang.german(t);
 			VolcanoLang.german(t);
+			BetaLang.german(t);
 			DungeonLang.german(t);
 			MonsterLang.german(t);
 			ShroomLang.german(t);
@@ -201,6 +202,7 @@ public final class LangGen {
 			t.add("itemGroup.lostchapters.moor", "Lost Chapters: The Bog");
 			CoastLang.english(t);
 			VolcanoLang.english(t);
+			BetaLang.english(t);
 			DungeonLang.english(t);
 			MonsterLang.english(t);
 			ShroomLang.english(t);

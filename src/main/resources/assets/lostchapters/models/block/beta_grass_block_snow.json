@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "particle": "lostchapters:block/beta/dirt",
+    "bottom": "lostchapters:block/beta/dirt",
+    "top": "minecraft:block/snow",
+    "side": "lostchapters:block/beta/grass_block_snow"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "lostchapters:block/beta/carved_pumpkin",
+    "side": "lostchapters:block/beta/pumpkin_side",
+    "top": "lostchapters:block/beta/pumpkin_top"
+  }
+}

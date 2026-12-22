@@ -9,6 +9,11 @@
     "lostchapters:shell_grit",
     "lostchapters:volcanic_ash",
     "lostchapters:black_sand",
-    "lostchapters:tar"
+    "lostchapters:tar",
+    "lostchapters:beta_grass_block",
+    "lostchapters:beta_dirt",
+    "lostchapters:beta_sand",
+    "lostchapters:beta_gravel",
+    "lostchapters:beta_clay"
   ]
 }

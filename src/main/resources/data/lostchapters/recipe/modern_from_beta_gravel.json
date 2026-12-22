@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_gravel"
+  ],
+  "result": {
+    "id": "minecraft:gravel"
+  }
+}

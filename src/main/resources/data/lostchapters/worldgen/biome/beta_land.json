@@ -4,7 +4,7 @@
       "default": {
         "min_delay": 6000,
         "max_delay": 18000,
-        "sound": "minecraft:music.game"
+        "sound": "lostchapters:music.beta_land"
       }
     },
     "minecraft:gameplay/natural_mob_spawns": {
@@ -135,15 +135,16 @@
     ],
     [
       "lostchapters:trees_beta",
-      "minecraft:flower_default",
-      "minecraft:patch_grass_plain",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
-      "minecraft:patch_pumpkin",
-      "minecraft:patch_sugar_cane"
+      "lostchapters:beta_flowers",
+      "lostchapters:beta_grass",
+      "lostchapters:beta_brown_mushrooms",
+      "lostchapters:beta_red_mushrooms",
+      "lostchapters:beta_pumpkins",
+      "lostchapters:beta_sugar_cane"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "lostchapters:beta_convert"
     ]
   ],
   "has_precipitation": true,

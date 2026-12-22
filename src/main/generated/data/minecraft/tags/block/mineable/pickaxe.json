@@ -33,6 +33,15 @@
     "lostchapters:basalt_sulfur_ore",
     "lostchapters:sulfur_block",
     "lostchapters:obsidian_glass",
-    "lostchapters:amber_ore"
+    "lostchapters:amber_ore",
+    "lostchapters:beta_stone",
+    "lostchapters:beta_cobblestone",
+    "lostchapters:beta_mossy_cobblestone",
+    "lostchapters:beta_coal_ore",
+    "lostchapters:beta_iron_ore",
+    "lostchapters:beta_gold_ore",
+    "lostchapters:beta_redstone_ore",
+    "lostchapters:beta_diamond_ore",
+    "lostchapters:beta_lapis_ore"
   ]
 }

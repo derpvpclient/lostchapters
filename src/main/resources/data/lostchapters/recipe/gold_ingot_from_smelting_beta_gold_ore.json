@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1,
+  "group": "gold_ingot",
+  "ingredient": "lostchapters:beta_gold_ore",
+  "result": {
+    "id": "minecraft:gold_ingot"
+  }
+}

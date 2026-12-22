@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_oak_sapling"
+  ],
+  "result": {
+    "id": "minecraft:oak_sapling"
+  }
+}

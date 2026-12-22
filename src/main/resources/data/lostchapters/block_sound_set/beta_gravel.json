@@ -1,0 +1,7 @@
+{
+  "break_sound": "lostchapters:block.beta_gravel",
+  "fall_sound": "lostchapters:block.beta_gravel",
+  "hit_sound": "lostchapters:block.beta_gravel",
+  "place_sound": "lostchapters:block.beta_gravel",
+  "step_sound": "lostchapters:block.beta_gravel"
+}

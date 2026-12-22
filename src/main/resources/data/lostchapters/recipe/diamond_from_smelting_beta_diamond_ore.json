@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1,
+  "group": "diamond",
+  "ingredient": "lostchapters:beta_diamond_ore",
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

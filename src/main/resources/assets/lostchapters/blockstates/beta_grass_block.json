@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "snowy=false": {
+      "model": "lostchapters:block/beta_grass_block"
+    },
+    "snowy=true": {
+      "model": "lostchapters:block/beta_grass_block_snow"
+    }
+  }
+}

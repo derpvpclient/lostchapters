@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_sugar_cane"
+  ],
+  "result": {
+    "id": "minecraft:sugar_cane"
+  }
+}

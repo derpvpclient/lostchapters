@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "textures": {
+    "particle": "lostchapters:block/beta/dirt",
+    "bottom": "lostchapters:block/beta/dirt",
+    "top": "lostchapters:block/beta/grass_block_top",
+    "side": "lostchapters:block/beta/grass_block_side",
+    "overlay": "lostchapters:block/beta/grass_block_side_overlay"
+  }
+}

@@ -4,13 +4,13 @@
     {
       "chance": 0.1,
       "feature": {
-        "feature": "minecraft:fancy_oak",
+        "feature": "lostchapters:beta_fancy_oak",
         "placement": []
       }
     }
   ],
   "default": {
-    "feature": "minecraft:oak",
+    "feature": "lostchapters:beta_oak",
     "placement": []
   }
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:beta_brown_mushroom"
+  ],
+  "result": {
+    "id": "minecraft:brown_mushroom"
+  }
+}

@@ -58,6 +58,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			SeaShowcase.run(context);
 			return;
 		}
+		if ("betalook".equals(System.getProperty("lostchapters.test"))) {
+			BetaLookCheck.run(context);
+			return;
+		}
 		if ("beta".equals(System.getProperty("lostchapters.test"))) {
 			BetaShowcase.run(context);
 			return;
