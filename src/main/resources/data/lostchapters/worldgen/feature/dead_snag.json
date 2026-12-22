@@ -10,11 +10,11 @@
     {
       "height": {
         "type": "minecraft:uniform",
-        "min_inclusive": 3,
-        "max_inclusive": 7
+        "min_inclusive": 2,
+        "max_inclusive": 5
       },
       "provider": {
-        "id": "lostchapters:stripped_alder_log",
+        "id": "lostchapters:alder_log",
         "properties": {
           "axis": "y"
         }

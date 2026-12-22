@@ -114,7 +114,7 @@ placed('moss_floor', { feature: id('moss_floor'), placement: [{ type: 'minecraft
 // Irrlichtmoor: abgestorbene, silbrige Baumstümpfe ragen aus dem Wollgras.
 feature('dead_snag', { type: 'minecraft:block_column', direction: 'up', prioritize_tip: false,
   allowed_placement: { type: 'minecraft:matching_blocks', blocks: 'minecraft:air' },
-  layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 3, max_inclusive: 7 }, provider: { id: id('stripped_alder_log'), properties: { axis: 'y' } } }] });
+  layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 5 }, provider: { id: id('alder_log'), properties: { axis: 'y' } } }] });
 placed('dead_snags', { feature: id('dead_snag'), placement: [{ type: 'minecraft:count', count: 2 }, { type: 'minecraft:in_square' },
   { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' },
   { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:all_of', predicates: [

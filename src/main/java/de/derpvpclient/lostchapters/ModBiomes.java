@@ -28,8 +28,8 @@ public final class ModBiomes {
 	public static void splitSwamp(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> out, Climate.Parameter continentalness,
 		Climate.Parameter erosion, Climate.Parameter weirdness, float offset, ResourceKey<Biome> swamp) {
 		Climate.Parameter both = Climate.Parameter.span(-0.45F, 0.2F);
-		Climate.Parameter dry = Climate.Parameter.span(-1.0F, -0.4F); // Hochmoor nur in den trockensten Ecken, damit es kleiner bleibt
-		Climate.Parameter middle = Climate.Parameter.span(-0.4F, 0.3F);
+		Climate.Parameter dry = Climate.Parameter.span(-1.0F, -0.2F); // Hochmoor nur in den trockensten Ecken, damit es kleiner bleibt
+		Climate.Parameter middle = Climate.Parameter.span(-0.2F, 0.3F);
 		Climate.Parameter wet = Climate.Parameter.span(0.3F, 1.0F);
 		add(out, both, dry, continentalness, erosion, weirdness, offset, RAISED_BOG);
 		add(out, both, middle, continentalness, erosion, weirdness, offset, swamp);
