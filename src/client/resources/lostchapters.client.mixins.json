@@ -2,11 +2,7 @@
 	"required": true,
 	"package": "de.derpvpclient.lostchapters.mixin.client",
 	"compatibilityLevel": "JAVA_25",
-<<<<<<< HEAD
-	"client": ["ArtifactExtractMixin", "ContainerScreenAccess", "StormWardenBossBarMixin", "CreativeTabTooltipMixin"],
-=======
-	"client": ["ArtifactExtractMixin", "ContainerScreenAccess", "StormWardenBossBarMixin", "ArtifactPanelMixin", "CreativeArtifactMixin", "EffectsShiftMixin"],
->>>>>>> 4b0e312 (Artefakte direkt im Inventar anlegen: Vanilla-Leiste mit 5 Slots, Shift-/Rechtsklick, Kreativ-Inventar)
+	"client": ["ArtifactExtractMixin", "ContainerScreenAccess", "StormWardenBossBarMixin", "CreativeTabTooltipMixin", "ArtifactPanelMixin", "CreativeArtifactMixin", "EffectsShiftMixin"],
 	"injectors": {
 		"defaultRequire": 1
 	}
