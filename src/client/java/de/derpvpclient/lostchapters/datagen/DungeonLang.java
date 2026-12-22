@@ -15,13 +15,13 @@ public final class DungeonLang {
 	public static void german(TranslationBuilder t) {
 		t.add("itemGroup.lostchapters.dungeons", "Lost Chapters: Artefakte");
 		t.add("container.lostchapters.artifacts", "Artefakte");
-		t.add("key.lostchapters.artifacts", "Artefakte öffnen");
+		t.add("key.lostchapters.artifacts", "Inventar mit Artefakten");
 		t.add("artifact.lostchapters.worn.amulet", "Als Amulett getragen:");
 		t.add("artifact.lostchapters.worn.ring", "Als Ring getragen:");
 		t.add("artifact.lostchapters.worn.belt", "Als Gürtel getragen:");
 		t.add("artifact.lostchapters.worn.charm", "Als Talisman getragen:");
 		t.add("artifact.lostchapters.boss", "Nur von Bossen");
-		t.add("artifact.lostchapters.hint", "Mit B anlegen");
+		t.add("artifact.lostchapters.hint", "Rechtsklick oder Shift-Klick zum Anlegen");
 		art(t, RING_OF_STRENGTH, "Ring der Stärke", "+1 Angriffsschaden", "Geschmiedet für einen Ritter, der nie verlor.");
 		art(t, RING_OF_HASTE, "Ring der Eile", "+8 % Lauftempo", "Der Bote trug ihn. Er kam immer zu früh.");
 		art(t, RING_OF_FORTUNE, "Ring des Glücks", "+1 Glück", "Ein vierblättriges Kleeblatt, in Gold gefasst.");
@@ -48,13 +48,13 @@ public final class DungeonLang {
 	public static void english(TranslationBuilder t) {
 		t.add("itemGroup.lostchapters.dungeons", "Lost Chapters: Artifacts");
 		t.add("container.lostchapters.artifacts", "Artifacts");
-		t.add("key.lostchapters.artifacts", "Open Artifacts");
+		t.add("key.lostchapters.artifacts", "Inventory with Artifacts");
 		t.add("artifact.lostchapters.worn.amulet", "When worn as amulet:");
 		t.add("artifact.lostchapters.worn.ring", "When worn as ring:");
 		t.add("artifact.lostchapters.worn.belt", "When worn as belt:");
 		t.add("artifact.lostchapters.worn.charm", "When worn as talisman:");
 		t.add("artifact.lostchapters.boss", "Only from bosses");
-		t.add("artifact.lostchapters.hint", "Press B to wear");
+		t.add("artifact.lostchapters.hint", "Right-click or shift-click to wear");
 		art(t, RING_OF_STRENGTH, "Ring of Strength", "+1 Attack Damage", "Forged for a knight who never lost.");
 		art(t, RING_OF_HASTE, "Ring of Haste", "+8% Speed", "The messenger wore it. He was always early.");
 		art(t, RING_OF_FORTUNE, "Ring of Fortune", "+1 Luck", "A four-leaf clover set in gold.");

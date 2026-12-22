@@ -140,9 +140,45 @@ final class DungeonCheck {
 				for (var a : Dungeons.ARTIFACTS) out.append(BuiltInRegistries.ITEM.getKey(a).getPath()).append(' ');
 				out.append('\n');
 			});
-			context.runOnClient(client -> ClientPlayNetworking.send(new Dungeons.OpenPayload()));
+			// Slots im Inventar: Shift-Klick legt an, Rechtsklick legt an.
+			world.getServer().runOnServer(server -> {
+				ServerPlayer p = server.getPlayerList().getPlayers().get(0);
+				var worn = Dungeons.worn(p);
+				worn.setItem(3, ItemStack.EMPTY);
+				p.getInventory().setItem(9, new ItemStack(Dungeons.GIANTS_BELT));
+				p.inventoryMenu.quickMoveStack(p, 9);
+				out.append("Shift-Klick Gürtel: Slot 4 = ").append(worn.getItem(3)).append(", Inventar = ").append(p.getInventory().getItem(9)).append('\n');
+				worn.setItem(4, ItemStack.EMPTY);
+				p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Dungeons.TALISMAN_OF_HEALING));
+				Dungeons.TALISMAN_OF_HEALING.use(p.level(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+				out.append("Rechtsklick Talisman: Slot 5 = ").append(worn.getItem(4)).append(", Hand = ").append(p.getMainHandItem()).append('\n');
+				worn.setItem(4, new ItemStack(Dungeons.TALISMAN_OF_CLOUDS));
+				out.append("Inventar-Slots: ").append(p.inventoryMenu.slots.size()).append(" (soll 51)\n");
+				run(server, "gamemode survival @a");
+				run(server, "effect give @a speed 60 0");
+			});
+			context.waitTicks(10);
+			context.runOnClient(client -> client.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(client.player)));
 			context.waitTicks(20);
 			context.takeScreenshot("dungeon-artifacts-screen");
+			context.runOnClient(client -> client.gui.setScreen(null));
+			world.getServer().runOnServer(server -> run(server, "gamemode creative @a"));
+			context.waitTicks(10);
+			context.runOnClient(client -> client.gui.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(client.player, client.player.connection.enabledFeatures(), true)));
+			context.waitTicks(10);
+			context.runOnClient(client -> {
+				var screen = (net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen) client.gui.screen();
+				var tab = net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(net.minecraft.world.item.CreativeModeTabs.INVENTORY);
+				try {
+					var m = screen.getClass().getDeclaredMethod("selectTab", net.minecraft.world.item.CreativeModeTab.class);
+					m.setAccessible(true);
+					m.invoke(screen, tab);
+				} catch (ReflectiveOperationException e) {
+					throw new RuntimeException(e);
+				}
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("dungeon-artifacts-creative");
 			context.runOnClient(client -> out.append("Fenster: ").append(client.gui.screen() == null ? "keins" : client.gui.screen().getClass().getSimpleName()).append('\n'));
 			context.runOnClient(client -> client.gui.setScreen(null));
 			// Sichtbar am Körper: Spieler von vorn, dann beide Bosse mit ihrem Artefakt.

@@ -14,7 +14,7 @@ function chunk(type, data) {
   return Buffer.concat([len, td, c]);
 }
 function writePng(file, rows, pal) {
-  const w = 16, h = 16, raw = Buffer.alloc((w * 4 + 1) * h);
+  const w = rows[0].length, h = rows.length, raw = Buffer.alloc((w * 4 + 1) * h);
   rows.forEach((row, y) => [...row].forEach((ch, x) => {
     const c = pal[ch]; if (!c) return;
     const o = y * (w * 4 + 1) + 1 + x * 4;
@@ -177,3 +177,56 @@ for (const [name, [rows]] of Object.entries(items)) {
 }
 for (const [name, [rows, pal]] of Object.entries(items)) writePng(path.join(OUT, name + '.png'), rows, pal);
 console.log('Texturen:', Object.keys(items).length);
+
+// ---------- Inventar: Artefakt-Leiste im Vanilla-Stil und Umrisse für leere Slots ----------
+const GUI = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', 'lostchapters', 'textures', 'gui');
+{
+  const W = 26, H = 98, TW = 32, TH = 128, rows = [];
+  for (let y = 0; y < TH; y++) {
+    let r = '';
+    for (let x = 0; x < TW; x++) {
+      if (x >= W || y >= H) { r += '.'; continue; }
+      const cx = Math.min(x, W - 1 - x), cy = Math.min(y, H - 1 - y);
+      let c;
+      if (cx + cy < 2) c = '.';
+      else if (cx === 0 || cy === 0 || (cx === 1 && cy === 1)) c = 'k';
+      else {
+        const hi = x <= 2 || y <= 2, lo = x >= W - 3 || y >= H - 3;
+        c = hi && lo ? 'g' : hi ? 'w' : lo ? 's' : 'g';
+        const i = Math.floor((y - 4) / 18), sx = x - 4, sy = y - 4 - i * 18;
+        if (i >= 0 && i < 5 && sx >= 0 && sx < 18 && sy >= 0 && sy < 18) {
+          if ((sx === 17 && sy === 0) || (sx === 0 && sy === 17)) c = 'm';
+          else if (sx === 0 || sy === 0) c = 'd';
+          else if (sx === 17 || sy === 17) c = 'w';
+          else c = 'm';
+        }
+      }
+      r += c;
+    }
+    rows.push(r);
+  }
+  writePng(path.join(GUI, 'artifact_panel.png'), rows, { k: '000000', w: 'ffffff', g: 'c6c6c6', s: '555555', d: '373737', m: '8b8b8b' });
+}
+const SLOT_ICONS = {
+  amulet: [
+    '................', '...o........o...', '...o........o...', '....o......o....', '....o......o....', '.....o....o.....',
+    '.....o....o.....', '......o..o......', '.......oo.......', '......oooo......', '.....oo..oo.....', '.....o....o.....',
+    '.....oo..oo.....', '......oooo......', '................', '................'],
+  ring: [
+    '................', '................', '.......oo.......', '......o..o......', '.......oo.......', '.....oooooo.....',
+    '....oo....oo....', '...oo......oo...', '...o........o...', '...o........o...', '...oo......oo...', '....oo....oo....',
+    '.....oooooo.....', '................', '................', '................'],
+  belt: [
+    '................', '................', '................', '................', '................', 'oooooo....oooooo',
+    '.....oooooo.....', 'ooooo.o..o.ooooo', 'ooooo.o..o.ooooo', '.....oooooo.....', 'oooooo....oooooo', '................',
+    '................', '................', '................', '................'],
+  charm: [
+    '................', '.......oo.......', '......o..o......', '.......oo.......', '......oooo......', '.....o....o.....',
+    '....o......o....', '....o..oo..o....', '....o.o..o.o....', '....o..oo..o....', '....o......o....', '.....o....o.....',
+    '......oooo......', '................', '................', '................'],
+};
+for (const [kind, rows] of Object.entries(SLOT_ICONS)) {
+  if (rows.length !== 16 || rows.some(r => r.length !== 16)) throw new Error('Slot-Bild nicht 16x16: ' + kind);
+  writePng(path.join(GUI, 'sprites', 'container', 'slot', kind + '.png'), rows, { o: '373737' });
+}
+console.log('Inventar-Grafik geschrieben');

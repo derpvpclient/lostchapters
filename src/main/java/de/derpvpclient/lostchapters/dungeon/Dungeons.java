@@ -23,12 +23,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -96,20 +93,6 @@ public final class Dungeons {
 
 	public static final ResourceKey<net.minecraft.world.item.enchantment.Enchantment> VAMPIRISM = ResourceKey.create(Registries.ENCHANTMENT, Ids.of("vampirism"));
 
-	public static final MenuType<ArtifactMenu> MENU = Registry.register(BuiltInRegistries.MENU, Ids.of("artifacts"),
-		new MenuType<>(ArtifactMenu::new, FeatureFlags.VANILLA_SET));
-
-	/** Taste B oder Knopf im Inventar: Client bittet den Server, das Artefakt-Fenster zu öffnen. */
-	public record OpenPayload() implements CustomPacketPayload {
-		public static final Type<OpenPayload> TYPE = new Type<>(Ids.of("open_artifacts"));
-		public static final StreamCodec<RegistryFriendlyByteBuf, OpenPayload> CODEC = StreamCodec.unit(new OpenPayload());
-
-		@Override
-		public Type<OpenPayload> type() {
-			return TYPE;
-		}
-	}
-
 	/** Sprungtaste in der Luft gedrückt. Der Server prüft Talisman und ob der Doppelsprung noch frei ist. */
 	public record DoubleJumpPayload() implements CustomPacketPayload {
 		public static final Type<DoubleJumpPayload> TYPE = new Type<>(Ids.of("double_jump"));
@@ -124,7 +107,7 @@ public final class Dungeons {
 	/** Wer seinen Doppelsprung schon verbraucht hat; wird bei Bodenkontakt wieder frei. */
 	private static final java.util.Set<ServerPlayer> JUMPED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
-	public static SimpleContainer worn(ServerPlayer player) {
+	public static SimpleContainer worn(net.minecraft.world.entity.player.Player player) {
 		return player.getAttachedOrCreate(WORN);
 	}
 
@@ -142,12 +125,6 @@ public final class Dungeons {
 						new net.minecraft.world.item.enchantment.EnchantmentInstance(e, e.value().getMaxLevel()))));
 			})
 			.build());
-
-		PayloadTypeRegistry.serverboundPlay().register(OpenPayload.TYPE, OpenPayload.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(OpenPayload.TYPE, (payload, context) -> {
-			ServerPlayer player = context.player();
-			player.openMenu(new SimpleMenuProvider((id, inv, p) -> new ArtifactMenu(id, inv, worn(player)), Component.translatable("container.lostchapters.artifacts")));
-		});
 
 		PayloadTypeRegistry.serverboundPlay().register(DoubleJumpPayload.TYPE, DoubleJumpPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DoubleJumpPayload.TYPE, (payload, context) -> {
