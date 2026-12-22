@@ -1,0 +1,34 @@
+{
+  "parent": "lostchapters:giant_mushroom_forest",
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:morel_lurker"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "lostchapters:morel_lurker_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.shroom.morel_surprise.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.shroom.morel_surprise.description"
+    },
+    "frame": "task"
+  }
+}

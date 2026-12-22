@@ -33,12 +33,12 @@
             {
               "type": "minecraft:spider",
               "count": 4,
-              "weight": 160
+              "weight": 60
             },
             {
               "type": "minecraft:zombie",
               "count": 4,
-              "weight": 95
+              "weight": 40
             },
             {
               "type": "minecraft:zombie_villager",
@@ -48,17 +48,17 @@
             {
               "type": "minecraft:skeleton",
               "count": 4,
-              "weight": 100
+              "weight": 40
             },
             {
               "type": "minecraft:creeper",
               "count": 4,
-              "weight": 100
+              "weight": 40
             },
             {
               "type": "minecraft:slime",
               "count": 4,
-              "weight": 100
+              "weight": 30
             },
             {
               "type": "minecraft:enderman",
@@ -73,6 +73,33 @@
               "type": "minecraft:witch",
               "count": 1,
               "weight": 5
+            },
+            {
+              "type": "lostchapters:puffroller",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 110
+            },
+            {
+              "type": "lostchapters:morel_lurker",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 100
+            },
+            {
+              "type": "lostchapters:veilcap",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 70
             }
           ],
           "underground_water_creature": [
@@ -181,6 +208,7 @@
       "minecraft:spring_lava"
     ],
     [
+      "lostchapters:mushroom_house",
       "lostchapters:giant_mushrooms",
       "lostchapters:patch_glowshroom",
       "lostchapters:patch_forest_brown_mushroom",

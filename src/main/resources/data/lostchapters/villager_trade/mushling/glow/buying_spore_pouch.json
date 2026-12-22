@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "count": 2,
+    "id": "lostchapters:spore_pouch"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 12
+}

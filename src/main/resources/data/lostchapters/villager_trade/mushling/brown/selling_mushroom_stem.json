@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "count": 8,
+    "id": "minecraft:mushroom_stem"
+  },
+  "max_uses": 12
+}

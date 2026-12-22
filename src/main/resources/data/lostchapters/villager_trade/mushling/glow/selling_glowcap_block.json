@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "count": 6,
+    "id": "lostchapters:glowcap_block"
+  },
+  "max_uses": 12
+}

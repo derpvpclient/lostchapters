@@ -76,6 +76,7 @@ tasks.named('build') { dependsOn 'curseforgeJar' }
 loom {
 	runs {
 		clientGameTest {
+			if (project.hasProperty("testDir")) runDir = "build/run/" + project.property("testDir")
 			vmArg "-Dlostchapters.test=" + (project.findProperty("test") ?: "showcase")
 		}
 	}

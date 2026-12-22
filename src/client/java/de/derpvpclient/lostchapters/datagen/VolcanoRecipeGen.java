@@ -69,6 +69,11 @@ public class VolcanoRecipeGen extends FabricRecipeProvider {
 					.unlockedBy("has_glowshroom", has(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM)).save(this.output, "lostchapters:light_blue_dye_from_glowshroom");
 				shapeless(RecipeCategory.MISC, Items.DYE.orange()).requires(FIRE_LILY).group("orange_dye")
 					.unlockedBy("has_fire_lily", has(FIRE_LILY)).save(this.output, "lostchapters:orange_dye_from_fire_lily");
+				var raw = de.derpvpclient.lostchapters.shroom.ShroomMobs.RAW_PUFFBALL;
+				var cooked = de.derpvpclient.lostchapters.shroom.ShroomMobs.COOKED_PUFFBALL;
+				simpleCookingRecipe("smelting", net.minecraft.world.item.crafting.SmeltingRecipe::new, 200, raw, cooked, 0.35f);
+				simpleCookingRecipe("smoking", net.minecraft.world.item.crafting.SmokingRecipe::new, 100, raw, cooked, 0.35f);
+				simpleCookingRecipe("campfire_cooking", net.minecraft.world.item.crafting.CampfireCookingRecipe::new, 600, raw, cooked, 0.35f);
 			}
 		};
 	}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lostchapters:item/morel_lurker_spawn_egg"
+  }
+}

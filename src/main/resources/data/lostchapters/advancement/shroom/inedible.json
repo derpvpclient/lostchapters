@@ -1,0 +1,64 @@
+{
+  "parent": "lostchapters:shroom/morel_surprise",
+  "criteria": {
+    "puffroller": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:puffroller"
+          }
+        }
+      }
+    },
+    "morel_lurker": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:morel_lurker"
+          }
+        }
+      }
+    },
+    "veilcap": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:veilcap"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "puffroller"
+    ],
+    [
+      "morel_lurker"
+    ],
+    [
+      "veilcap"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "lostchapters:spore_pouch"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.shroom.inedible.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.shroom.inedible.description"
+    },
+    "frame": "goal"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_puffball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_puffball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_puffball_from_smelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_puffball"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_puffball_from_smelting"
+    ]
+  }
+}

@@ -45,6 +45,7 @@ public final class ShroomSetup {
 
 	public static void init() {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, Ids.of("giant_mushroom"), GiantMushroomFeature.CODEC);
+		ShroomMobs.init();
 		de.derpvpclient.lostchapters.ModBlocks.CREATIVE.add(GLOWSHROOM);
 		de.derpvpclient.lostchapters.ModBlocks.CREATIVE.add(GLOWCAP_BLOCK);
 	}

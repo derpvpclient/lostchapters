@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "count": 5,
+    "id": "lostchapters:cooked_puffball"
+  },
+  "max_uses": 12
+}

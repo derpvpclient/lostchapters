@@ -1,0 +1,34 @@
+{
+  "parent": "lostchapters:giant_mushroom_forest",
+  "criteria": {
+    "trade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:mushling"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trade"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.shroom.mushling_trade.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.shroom.mushling_trade.description"
+    },
+    "frame": "task"
+  }
+}

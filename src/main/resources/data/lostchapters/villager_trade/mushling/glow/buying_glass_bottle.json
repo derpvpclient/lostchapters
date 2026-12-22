@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "count": 9,
+    "id": "minecraft:glass_bottle"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 8
+}

@@ -22,6 +22,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			TooltipCheck.run(context);
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("shroom")) {
+			ShroomCheck.run(context, System.getProperty("lostchapters.test").endsWith("forest"));
+			return;
+		}
 		if ("monsters".equals(System.getProperty("lostchapters.test"))) {
 			MonsterCheck.run(context);
 			return;

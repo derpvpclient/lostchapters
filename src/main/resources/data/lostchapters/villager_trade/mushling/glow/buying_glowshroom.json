@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "count": 10,
+    "id": "lostchapters:glowshroom"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 12
+}

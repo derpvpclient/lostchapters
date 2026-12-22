@@ -1,0 +1,11 @@
+{
+  "amount": 3,
+  "random_sequence": "lostchapters:trade_set/mushling/red_selling",
+  "trades": [
+    "lostchapters:mushling/red/selling_cooked_puffball",
+    "lostchapters:mushling/red/selling_mushroom_stew",
+    "lostchapters:mushling/red/selling_red_mushroom_block",
+    "lostchapters:mushling/red/selling_sweet_berries",
+    "lostchapters:mushling/red/selling_honey_bottle"
+  ]
+}

@@ -93,3 +93,4 @@ adv('glowshroom', id('giant_mushroom_forest'), id('glowshroom'),
     { type: 'minecraft:location_check', predicate: { block: { blocks: id('glowshroom') } } },
     { type: 'minecraft:match_tool', predicate: { items: 'minecraft:bone_meal' } }] } } } });
 console.log('Riesenpilzwald geschrieben.');
+require('./shroom-mobs.js');

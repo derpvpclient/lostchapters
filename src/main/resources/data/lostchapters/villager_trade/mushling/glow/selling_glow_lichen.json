@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "count": 4,
+    "id": "minecraft:glow_lichen"
+  },
+  "max_uses": 8
+}

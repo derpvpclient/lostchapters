@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "count": 24,
+    "id": "minecraft:rotten_flesh"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 8
+}

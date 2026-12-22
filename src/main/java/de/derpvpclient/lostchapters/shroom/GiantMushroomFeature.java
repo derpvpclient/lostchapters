@@ -74,7 +74,7 @@ public record GiantMushroomFeature(BlockState cap, BlockState glow, boolean flat
 		if (replaceable(level.getBlockState(pos))) level.setBlock(pos, this.cap, 2);
 	}
 
-	private static boolean replaceable(BlockState state) {
+	static boolean replaceable(BlockState state) {
 		return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.REPLACEABLE_BY_TREES);
 	}
 }
