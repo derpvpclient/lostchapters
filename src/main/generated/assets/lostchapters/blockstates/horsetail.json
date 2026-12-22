@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "lostchapters:block/horsetail_bottom"
+    },
+    "half=upper": {
+      "model": "lostchapters:block/horsetail_top"
+    }
+  }
+}

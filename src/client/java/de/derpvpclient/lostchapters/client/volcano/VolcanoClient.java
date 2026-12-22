@@ -33,19 +33,6 @@ public final class VolcanoClient {
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.MONITOR, MonitorRenderer::new);
 		// Verbrannte Monster: Vanilla-Modelle mit eigener Textur.
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.CRATER_LORD, CraterLordRenderer::new);
-		// Riesenlibelle: Modell der Moorlibelle, dreimal so groß, eigene Textur.
-		Identifier meganeura = Ids.of("textures/entity/meganeura.png");
-		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.MEGANEURA, c -> new de.derpvpclient.lostchapters.client.render.DragonflyRenderer(c) {
-			@Override
-			public Identifier getTextureLocation(de.derpvpclient.lostchapters.client.render.DragonflyRenderer.State state) {
-				return meganeura;
-			}
-
-			@Override
-			protected void scale(de.derpvpclient.lostchapters.client.render.DragonflyRenderer.State state, PoseStack poseStack) {
-				poseStack.scale(3.0F, 3.0F, 3.0F);
-			}
-		});
 		MonsterClient.skeleton(VolcanoMonsters.EMBER_SKELETON, "ember_skeleton");
 		MonsterClient.creeper(VolcanoMonsters.MAGMA_CREEPER, "magma_creeper");
 		MonsterClient.spider(VolcanoMonsters.LAVA_SPIDER, "lava_spider");

@@ -32,7 +32,7 @@ public class DragonflyRenderer extends MobRenderer<Dragonfly, DragonflyRenderer.
 	@Override
 	public void extractRenderState(Dragonfly entity, State state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
-
+		state.perched = entity.isPerched();
 	}
 
 	@Override
@@ -41,6 +41,6 @@ public class DragonflyRenderer extends MobRenderer<Dragonfly, DragonflyRenderer.
 	}
 
 	public static class State extends LivingEntityRenderState {
-
+		public boolean perched;
 	}
 }

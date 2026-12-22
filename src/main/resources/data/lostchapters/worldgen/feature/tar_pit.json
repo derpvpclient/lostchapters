@@ -1,3 +1,4 @@
 {
-  "type": "lostchapters:tar_pit"
+  "type": "lostchapters:prehistoric_pit",
+  "tar": true
 }

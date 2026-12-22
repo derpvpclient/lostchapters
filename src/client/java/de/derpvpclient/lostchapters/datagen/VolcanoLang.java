@@ -38,7 +38,6 @@ public final class VolcanoLang {
 		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND, "Farnwedel");
 		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.AMBER_ORE, "Bernsteinerz");
 		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.MEGANEURA, "Riesenlibelle");
-		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.MEGANEURA_SPAWN_EGG, "Spawn-Ei: Riesenlibelle");
 		t.add("biome.lostchapters.prehistoric_valley", "Urzeittal");
 		t.add("advancements.lostchapters.prehistoric_valley.title", "Zurück in die Urzeit");
 		t.add("advancements.lostchapters.prehistoric_valley.description", "Betritt das Urzeittal");
@@ -133,7 +132,6 @@ public final class VolcanoLang {
 		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND, "Fern Frond");
 		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.AMBER_ORE, "Amber Ore");
 		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.MEGANEURA, "Giant Dragonfly");
-		t.add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.MEGANEURA_SPAWN_EGG, "Giant Dragonfly Spawn Egg");
 		t.add("biome.lostchapters.prehistoric_valley", "Prehistoric Valley");
 		t.add("advancements.lostchapters.prehistoric_valley.title", "Back to the Dawn of Time");
 		t.add("advancements.lostchapters.prehistoric_valley.description", "Enter the Prehistoric Valley");

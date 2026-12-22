@@ -46,7 +46,7 @@ public class DragonflyModel extends EntityModel<DragonflyRenderer.State> {
 	@Override
 	public void setupAnim(DragonflyRenderer.State state) {
 		super.setupAnim(state);
-		float beat = Mth.sin(state.ageInTicks * 3.0F) * 0.5F;
+		float beat = state.perched ? 0.0F : Mth.sin(state.ageInTicks * 3.0F) * 0.5F;
 		this.frontRight.zRot = beat;
 		this.frontLeft.zRot = -beat;
 		this.backRight.zRot = -beat;

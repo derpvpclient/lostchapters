@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "hatch=0": {
+      "model": "lostchapters:block/raptor_egg_0"
+    },
+    "hatch=1": {
+      "model": "lostchapters:block/raptor_egg_1"
+    },
+    "hatch=2": {
+      "model": "lostchapters:block/raptor_egg_2"
+    }
+  }
+}

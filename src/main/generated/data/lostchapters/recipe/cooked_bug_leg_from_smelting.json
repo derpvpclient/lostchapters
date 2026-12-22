@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "lostchapters:raw_bug_leg",
+  "result": {
+    "id": "lostchapters:cooked_bug_leg"
+  }
+}

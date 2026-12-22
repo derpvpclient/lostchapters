@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lostchapters:block/scale_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lostchapters:block/scale_log"
+    },
+    "axis=z": {
+      "model": "lostchapters:block/scale_log_horizontal",
+      "x": 90
+    }
+  }
+}

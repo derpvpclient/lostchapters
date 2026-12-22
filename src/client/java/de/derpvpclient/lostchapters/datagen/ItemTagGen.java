@@ -21,7 +21,7 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 		for (var id : new net.minecraft.tags.BlockItemTagId[] {BlockItemTags.LOGS_THAT_BURN, BlockItemTags.PLANKS, BlockItemTags.WOODEN_STAIRS,
 			BlockItemTags.WOODEN_SLABS, BlockItemTags.WOODEN_FENCES, BlockItemTags.FENCE_GATES, BlockItemTags.WOODEN_DOORS, BlockItemTags.WOODEN_TRAPDOORS,
 			BlockItemTags.WOODEN_PRESSURE_PLATES, BlockItemTags.WOODEN_BUTTONS, BlockItemTags.SIGNS, BlockItemTags.HANGING_SIGNS, BlockItemTags.LEAVES,
-			BlockItemTags.SAPLINGS, BlockItemTags.STAIRS, BlockItemTags.SLABS, BlockItemTags.WALLS, BlockItemTags.DIRT, BlockItemTags.SAND,
+			BlockItemTags.SAPLINGS, BlockItemTags.JUNGLE_LOGS, BlockItemTags.STAIRS, BlockItemTags.SLABS, BlockItemTags.WALLS, BlockItemTags.DIRT, BlockItemTags.SAND,
 			BlockItemTags.SMELTS_TO_GLASS}) {
 			copy(id);
 		}

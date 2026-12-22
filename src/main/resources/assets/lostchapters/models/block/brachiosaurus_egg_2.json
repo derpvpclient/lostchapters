@@ -1,0 +1,6 @@
+{
+  "parent": "lostchapters:block/dinosaur_egg",
+  "textures": {
+    "egg": "lostchapters:block/brachiosaurus_egg_2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_bug_leg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_bug_leg"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_bug_leg_from_smelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_bug_leg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_bug_leg_from_smelting"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "lostchapters:prehistoric_valley",
+  "criteria": {
+    "egg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "lostchapters:brachiosaurus_egg",
+              "lostchapters:triceratops_egg",
+              "lostchapters:raptor_egg"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:triceratops_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.egg_thief.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.egg_thief.description"
+    }
+  },
+  "requirements": [
+    [
+      "egg"
+    ]
+  ]
+}

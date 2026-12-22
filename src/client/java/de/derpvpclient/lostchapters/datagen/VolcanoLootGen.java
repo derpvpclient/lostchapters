@@ -39,7 +39,6 @@ public class VolcanoLootGen extends FabricBlockLootSubProvider {
 		dropPottedContents(POTTED_FIRE_LILY);
 		dropSelf(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.TAR);
 		add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.AMBER_ORE, b -> createOreDrop(b, de.derpvpclient.lostchapters.ModItems.BOG_AMBER));
-		add(de.derpvpclient.lostchapters.prehistoric.PrehistoricSetup.FERN_FROND, b -> createShearsOnlyDrop(b));
 		dropSelf(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM);
 		dropPottedContents(de.derpvpclient.lostchapters.shroom.ShroomSetup.POTTED_GLOWSHROOM);
 		add(de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWCAP_BLOCK, b -> createMushroomBlockDrop(b, de.derpvpclient.lostchapters.shroom.ShroomSetup.GLOWSHROOM));

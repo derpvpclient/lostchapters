@@ -1,0 +1,33 @@
+{
+  "parent": "lostchapters:prehistoric_valley",
+  "criteria": {
+    "raptor": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:raptor"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:raptor_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dont_turn_around.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dont_turn_around.description"
+    }
+  },
+  "requirements": [
+    [
+      "raptor"
+    ]
+  ]
+}

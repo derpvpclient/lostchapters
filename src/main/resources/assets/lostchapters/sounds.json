@@ -447,5 +447,181 @@
         "stream": true
       }
     ]
+  },
+  "entity.brachiosaurus.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.brachiosaurus.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.camel.ambient",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.brachiosaurus.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.brachiosaurus.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.camel.hurt",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.brachiosaurus.death": {
+    "subtitle": "subtitles.lostchapters.entity.brachiosaurus.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.camel.death",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.brachiosaurus.warn": {
+    "subtitle": "subtitles.lostchapters.entity.brachiosaurus.warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.triceratops.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.triceratops.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.triceratops.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.triceratops.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.hurt",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.triceratops.death": {
+    "subtitle": "subtitles.lostchapters.entity.triceratops.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.triceratops.warn": {
+    "subtitle": "subtitles.lostchapters.entity.triceratops.warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.prepare_ram",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.raptor.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.raptor.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.raptor.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.raptor.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.hurt",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.raptor.death": {
+    "subtitle": "subtitles.lostchapters.entity.raptor.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.death",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.raptor.warn": {
+    "subtitle": "subtitles.lostchapters.entity.raptor.warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cat.hiss",
+        "type": "event",
+        "pitch": 0.75,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.raptor.attack": {
+    "subtitle": "subtitles.lostchapters.entity.raptor.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.screech",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.giant_millipede.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.giant_millipede.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.giant_millipede.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.giant_millipede.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.hurt",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1
+      }
+    ]
+  },
+  "entity.giant_millipede.death": {
+    "subtitle": "subtitles.lostchapters.entity.giant_millipede.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.death",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1
+      }
+    ]
   }
 }

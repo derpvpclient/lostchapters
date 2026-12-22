@@ -259,6 +259,4 @@ recolor('vanilla:block/jungle_leaves.png', 'block/fern_frond.png', ramp(['#123a1
     return [d[o], d[o + 1], d[o + 2]];
   });
 }
-recolor('entity/dragonfly.png', 'entity/meganeura.png', ramp(['#1a140a', '#3a2c12', '#6a5020', '#9a7a30', '#d0b060']));
-egg('meganeura_spawn_egg', ['#3a2c12', '#9a7a30'], ['#2a6a7a', '#80d0e0'], 131);
 console.log('Urzeittal gemalt.');

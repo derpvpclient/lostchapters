@@ -27,6 +27,7 @@ public final class LangGen {
 			CoastLang.german(t);
 			VolcanoLang.german(t);
 			BetaLang.german(t);
+			PrehistoricLang.german(t);
 			DungeonLang.german(t);
 			MonsterLang.german(t);
 			ShroomLang.german(t);
@@ -203,6 +204,7 @@ public final class LangGen {
 			CoastLang.english(t);
 			VolcanoLang.english(t);
 			BetaLang.english(t);
+			PrehistoricLang.english(t);
 			DungeonLang.english(t);
 			MonsterLang.english(t);
 			ShroomLang.english(t);

@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:archaeology",
+  "random_sequence": "lostchapters:archaeology/prehistoric_fossil",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:coal",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:bog_amber",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:clay_ball",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:raptor_egg",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:triceratops_egg",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:brachiosaurus_egg",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

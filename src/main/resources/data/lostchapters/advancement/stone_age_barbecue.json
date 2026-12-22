@@ -1,0 +1,29 @@
+{
+  "parent": "lostchapters:egg_thief",
+  "criteria": {
+    "eat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "lostchapters:cooked_dinosaur_meat"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:cooked_dinosaur_meat"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.stone_age_barbecue.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.stone_age_barbecue.description"
+    }
+  },
+  "requirements": [
+    [
+      "eat"
+    ]
+  ]
+}

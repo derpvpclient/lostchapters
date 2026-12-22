@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lostchapters:block/fern_trunk_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lostchapters:block/fern_trunk"
+    },
+    "axis=z": {
+      "model": "lostchapters:block/fern_trunk_horizontal",
+      "x": 90
+    }
+  }
+}

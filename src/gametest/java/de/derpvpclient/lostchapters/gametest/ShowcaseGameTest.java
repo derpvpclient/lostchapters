@@ -62,6 +62,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			BetaLookCheck.run(context);
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("prehistoric")) {
+			PrehistoricShowcase.run(context, System.getProperty("lostchapters.test").replaceFirst("^prehistoric-?", ""));
+			return;
+		}
 		if ("beta".equals(System.getProperty("lostchapters.test"))) {
 			BetaShowcase.run(context);
 			return;

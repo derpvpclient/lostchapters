@@ -62,5 +62,6 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 		CoastTagGen.blocks(this::tag, this::tag);
 		VolcanoTagGen.blocks(this::tag, this::tag);
 		BetaTagGen.blocks(this::tag, this::tag);
+		PrehistoricTagGen.blocks(this::tag, this::tag);
 	}
 }

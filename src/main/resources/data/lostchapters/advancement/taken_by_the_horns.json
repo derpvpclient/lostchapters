@@ -1,0 +1,33 @@
+{
+  "parent": "lostchapters:prehistoric_valley",
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "source_entity": {
+              "minecraft:entity_type": "lostchapters:triceratops"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:goat_horn"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.taken_by_the_horns.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.taken_by_the_horns.description"
+    }
+  },
+  "requirements": [
+    [
+      "hit"
+    ]
+  ]
+}
