@@ -37,6 +37,8 @@ public final class CoastSetup {
 		CoastEntities.init();
 		StormAnchorItem.init();
 		CoastItems.init();
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, Ids.of("marsh_fill"), MarshFill.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, Ids.of("chalk_cliff"), ChalkCliff.CODEC);
 		CoastTides.init();
 		for (CoastBlocks.WoodSet w : new CoastBlocks.WoodSet[] {CoastBlocks.DRIFTWOOD, CoastBlocks.TAMARISK}) {
 			STRIPPING.put(w.log, w.strippedLog);

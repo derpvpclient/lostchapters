@@ -85,6 +85,10 @@ const pools = (name, count, rarity) => placed(name, { feature: id('tidal_pool'),
   { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' }] });
 pools('tidal_pools', 4);
 pools('marsh_creeks', 2);
+feature('marsh_fill', { type: id('marsh_fill') });
+placed('marsh_fill', { feature: id('marsh_fill'), placement: [] });
+feature('chalk_cliff', { type: id('chalk_cliff') });
+placed('chalk_cliff', { feature: id('chalk_cliff'), placement: [] });
 
 // ---------- Böden und Erze ----------
 function disk(name, block, targets, rmin, rmax, count) {
@@ -103,7 +107,7 @@ placed('ore_flint_nodule', { feature: id('ore_flint_nodule'), placement: [{ type
 // Reihenfolge der eigenen Features ist in allen Küsten-Biomen gleich (sonst meldet Minecraft einen Zyklus).
 const OWN_VEG = ['fallen_driftwood', 'trees_tamarisk', 'patch_sea_lavender', 'patch_sea_lavender_sparse', 'patch_samphire', 'patch_samphire_sparse', 'patch_beach_grass'].map(id);
 const OWN_ORES = ['disk_shell_grit', 'ore_flint_nodule'].map(id);
-const OWN_LAKES = ['tidal_pools', 'marsh_creeks'].map(id);
+const OWN_LAKES = ['chalk_cliff', 'marsh_fill', 'tidal_pools', 'marsh_creeks'].map(id);
 function biome(name, base, o) {
   const b = vanilla('biome/' + base);
   b.temperature = o.temperature; b.downfall = o.downfall;
@@ -133,19 +137,19 @@ biome('tidal_flats', 'beach', { temperature: 0.6, downfall: 0.7, water: '#5e8a8e
   waterMobs: [ownGroup('fire_jellyfish', 1, 3, 6), ownGroup('tidal_eel', 1, 1, 4)], waterAmbient: [ownGroup('seahorse', 1, 2, 6), ownGroup('plaice', 1, 2, 8), ownGroup('herring', 3, 6, 10)],
   lakes: [id('tidal_pools')], ores: [id('disk_shell_grit')], dropOres: ['minecraft:disk_clay'],
   vegetation: [id('fallen_driftwood'), id('patch_samphire')] });
-// Salzwiese: sattgrün mit lila Strandflieder, rosa Tamarisken und kleinen Prielen.
-biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#4f8a8a', waterFog: '#1f3d3d', grass: '#6fae5a', foliage: '#6a9e54',
-  sky: '#8fbce6', fog: '#c6dde6',
+// Salzwiese: flache, graugrüne Weide voller Priele mit Schlickufern, rote Queller- und lila Strandfliederflecken, keine Bäume.
+biome('salt_marsh', 'plains', { temperature: 0.65, downfall: 0.8, water: '#3f80a0', waterFog: '#17384a', grass: '#86a070', foliage: '#7a9464',
+  sky: '#9cbcd2', fog: '#cfdadb',
   monsters: [ownGroup('lantern_man', 1, 1, 10)],
   waterMobs: [ownGroup('tidal_eel', 1, 1, 3)], waterAmbient: [ownGroup('seahorse', 1, 3, 10)],
   creatures: [ownGroup('brent_goose', 3, 6, 12), ownGroup('oystercatcher', 2, 3, 4), ownGroup('gull', 2, 3, 4), group('minecraft:sheep', 2, 4, 10), group('minecraft:rabbit', 2, 3, 4)],
-  lakes: [id('marsh_creeks')], ores: [],
-  vegetation: [id('trees_tamarisk'), id('patch_sea_lavender'), id('patch_samphire_sparse')],
-  dropVeg: ['minecraft:trees_plains', 'minecraft:patch_pumpkin', 'minecraft:flower_plains'] });
+  lakes: [id('marsh_fill'), id('marsh_creeks')], ores: [],
+  vegetation: [id('patch_sea_lavender_sparse'), id('patch_samphire'), id('patch_beach_grass')],
+  dropVeg: ['minecraft:trees_plains', 'minecraft:patch_pumpkin', 'minecraft:flower_plains', 'minecraft:patch_tall_grass_2'] });
 // Kreideklippen: strahlend weiße Steilküste mit Grasdecke und Feuersteinbändern.
 biome('chalk_cliffs', 'stony_shore', { temperature: 0.55, downfall: 0.6, water: '#3d8ab0', waterFog: '#123a50', grass: '#86b45e', foliage: '#6f9e4c',
   sky: '#86b8f0', fog: '#d8e6f0', creatures: [group('minecraft:sheep', 2, 3, 6), ownGroup('gull', 3, 5, 14)],
-  lakes: [], ores: [id('ore_flint_nodule')],
+  lakes: [id('chalk_cliff')], ores: [id('ore_flint_nodule')],
   vegetation: [id('patch_beach_grass'), id('patch_sea_lavender_sparse')], dropVeg: ['minecraft:patch_grass_badlands'] });
 
 // Biome-Tags.
@@ -207,17 +211,17 @@ const notSteep = { type: 'minecraft:not', invert: { type: 'minecraft:steep' } };
 write(NS, 'worldgen/material_rule/coast_surface', cond(biomeIs(BIOMES), seq(
   // Watt: oben und darunter Wattboden, auch unter Wasser.
   cond(biomeIs([id('tidal_flats')]), cond(depth(4), block(id('tidal_mud')))),
-  // Salzwiese: Gras mit Schlickflecken, unter Wasser Wattboden.
+  // Salzwiese: Gras mit Schlickflecken, Ufer bis knapp über dem Meer und alles unter Wasser ist Wattboden.
   cond(biomeIs([id('salt_marsh')]), seq(
     cond('minecraft:on_floor', seq(
-      cond('minecraft:not_underwater', seq(noise(-10, -0.4, block(id('tidal_mud'))), block('minecraft:grass_block'))),
+      cond({ type: 'minecraft:y_above', anchor: { absolute: 64 }, surface_depth_multiplier: 0, add_stone_depth: false },
+        cond('minecraft:not_underwater', seq(noise(-10, -0.25, block(id('tidal_mud'))), block('minecraft:grass_block')))),
       block(id('tidal_mud')))),
     cond('minecraft:under_floor', block('minecraft:dirt')))),
   // Kreideklippen: Gras nur auf flachen Stellen, sonst weiße Kreide bis tief in den Fels.
   cond(biomeIs([id('chalk_cliffs')]), seq(
-    // Gras nur auf flachen Stellen und nur in Flecken, damit die Kreide überall hervorleuchtet.
-    cond('minecraft:on_floor', cond('minecraft:not_underwater', cond(notSteep, noise(-0.05, 10, block('minecraft:grass_block'))))),
-    cond('minecraft:under_floor', cond(notSteep, noise(-0.05, 10, block('minecraft:dirt')))),
+    // Nur eine dünne Grasnarbe oben: jede Stufe und jeder Abbruch zeigt die weiße Kreide darunter.
+    cond('minecraft:on_floor', cond('minecraft:not_underwater', cond(notSteep, block('minecraft:grass_block')))),
     cond(depth(48), block(id('chalk'))))),
 )));
 console.log('Küsten-Weltgenerierung geschrieben.');

@@ -41,17 +41,36 @@ final class CoastShowcase {
 			for (String name : new String[] {"tidal_flats", "salt_marsh", "chalk_cliffs"}) {
 				var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,
 					net.minecraft.resources.Identifier.fromNamespaceAndPath("lostchapters", name));
+				// Biom an der Oberfläche suchen und die Mitte der größten Fläche nehmen, nicht den nächsten Treffer in 3D.
 				BlockPos found = world.getServer().computeOnServer(server -> {
-					var hit = server.overworld().findClosestBiome3d(h -> h.is(key), BlockPos.containing(0, 64, 0), 6400, 32, 64);
-					return hit == null ? null : hit.getFirst();
+					var level = server.overworld();
+					var gen = level.getChunkSource().getGenerator();
+					var rs = level.getChunkSource().randomState();
+					var resolver = gen.getBiomeSource().createCachingResolver(rs);
+					java.util.List<BlockPos> hits = new java.util.ArrayList<>();
+					for (int x = -2048; x <= 2048; x += 32) for (int z = -2048; z <= 2048; z += 32) {
+						int y = gen.getFirstFreeHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+						if (y >= 62 && resolver.getNoiseBiome(x >> 2, y >> 2, z >> 2).is(key)) hits.add(new BlockPos(x, y, z));
+					}
+					return hits.stream().max(java.util.Comparator.comparingLong(p -> hits.stream().filter(q -> q.distManhattan(p) <= 160).count())).orElse(null);
 				});
 				result.append(name).append(": ").append(found).append('\n');
 				if (found == null) continue;
 				world.getServer().runOnServer(server -> run(server, "tp @a " + found.getX() + " 120 " + found.getZ() + " 0 25"));
 				context.waitTicks(260);
+				// Kamera übers Wasser stellen und zur Küste schauen.
 				world.getServer().runOnServer(server -> {
-					int y = server.overworld().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, found.getX(), found.getZ());
-					run(server, "tp @a " + found.getX() + " " + (y + 12) + " " + (found.getZ() - 24) + " 0 25");
+					var level = server.overworld();
+					int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, found.getX(), found.getZ());
+					double best = 0; int bx = 0, bz = -1;
+					for (int i = 0; i < 16; i++) {
+						double a = i * Math.PI / 8; int ox = (int) Math.round(Math.cos(a) * 40), oz = (int) Math.round(Math.sin(a) * 40);
+						int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, found.getX() + ox, found.getZ() + oz);
+						if (64 - h > best) { best = 64 - h; bx = ox; bz = oz; }
+					}
+					double len = Math.hypot(bx, bz); int cx = found.getX() + (int) (bx / len * 34), cz = found.getZ() + (int) (bz / len * 34);
+					float yaw = (float) Math.toDegrees(Math.atan2(-(found.getX() - cx), found.getZ() - cz));
+					run(server, "tp @a " + cx + " " + Math.max(y + 6, 72) + " " + cz + " " + yaw + " 15");
 				});
 				context.waitTicks(160);
 				context.takeScreenshot("coast-biome-" + name);

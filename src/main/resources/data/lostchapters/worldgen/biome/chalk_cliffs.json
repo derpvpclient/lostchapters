@@ -128,7 +128,8 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "minecraft:lake_lava_underground",
+      "lostchapters:chalk_cliff"
     ],
     [
       "minecraft:amethyst_geode"
