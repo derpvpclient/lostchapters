@@ -99,29 +99,9 @@
           ],
           "monster": [
             {
-              "type": "minecraft:spider",
-              "count": 4,
-              "weight": 100
-            },
-            {
-              "type": "minecraft:zombie",
-              "count": 4,
-              "weight": 95
-            },
-            {
               "type": "minecraft:zombie_villager",
               "count": 1,
               "weight": 5
-            },
-            {
-              "type": "minecraft:skeleton",
-              "count": 4,
-              "weight": 70
-            },
-            {
-              "type": "minecraft:creeper",
-              "count": 4,
-              "weight": 100
             },
             {
               "type": "minecraft:slime",
@@ -146,28 +126,37 @@
               "type": "lostchapters:bog_body",
               "count": {
                 "type": "minecraft:uniform",
-                "min_inclusive": 1,
-                "max_inclusive": 1
+                "min_inclusive": 2,
+                "max_inclusive": 3
               },
-              "weight": 25
+              "weight": 95
             },
             {
               "type": "lostchapters:peat_skeleton",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 1,
-                "max_inclusive": 1
+                "max_inclusive": 2
               },
-              "weight": 30
+              "weight": 70
             },
             {
               "type": "lostchapters:raft_spider",
               "count": {
                 "type": "minecraft:uniform",
                 "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 100
+            },
+            {
+              "type": "lostchapters:marsh_gas_creeper",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
                 "max_inclusive": 1
               },
-              "weight": 30
+              "weight": 100
             }
           ],
           "underground_water_creature": [

@@ -49,8 +49,19 @@ for (const b of ['raised_bog', 'bog_lake']) {
 }
 addMonster('bog_lake', group('raft_spider', 1, 2, 70));
 addMonster('raised_bog', group('raft_spider', 1, 1, 40));
-addMonster('alder_carr', group('peat_skeleton', 1, 1, 30));
-addMonster('alder_carr', group('raft_spider', 1, 1, 30));
+// Erlenbruch: die Moor-Varianten ersetzen Zombie, Skelett, Spinne und Creeper ganz (sonst sieht man sie neben den Vanilla-Mobs kaum).
+function replaceMonster(biome, vanilla, entry) {
+  const f = path.join(RES, "data", NS, "worldgen/biome/" + biome + ".json");
+  const b = JSON.parse(fs.readFileSync(f, "utf8"));
+  const cat = b.attributes["minecraft:gameplay/natural_mob_spawns"].argument.spawns_by_category;
+  cat.monster = cat.monster.filter(m => m.type !== vanilla && m.type !== entry.type);
+  fs.writeFileSync(f, JSON.stringify(b, null, 2) + "\n");
+  addMonster(biome, entry);
+}
+replaceMonster("alder_carr", "minecraft:zombie", group("bog_body", 2, 3, 95));
+replaceMonster("alder_carr", "minecraft:skeleton", group("peat_skeleton", 1, 2, 70));
+replaceMonster("alder_carr", "minecraft:spider", group("raft_spider", 1, 2, 100));
+replaceMonster("alder_carr", "minecraft:creeper", group("marsh_gas_creeper", 1, 1, 100));
 // Küste.
 addMonster('tidal_flats', group('barnacle_zombie', 1, 3, 70));
 addMonster('tidal_flats', group('kelp_creeper', 1, 1, 50));
