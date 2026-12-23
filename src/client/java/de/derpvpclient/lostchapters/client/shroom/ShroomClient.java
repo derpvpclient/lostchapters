@@ -29,7 +29,7 @@ public final class ShroomClient {
 
 	public static void init() {
 		register(ShroomMobs.MUSHLING, "mushling", 0.4F, ShroomModels.Mushling::createBodyLayer, ShroomModels.Mushling::new, 0,
-			Arrays.stream(Mushling.LOOKS).map(l -> "mushling_" + l).toArray(String[]::new));
+			Arrays.stream(Mushling.JOBS).flatMap(job -> Arrays.stream(Mushling.LOOKS).map(l -> "mushling_" + job + "_" + l)).toArray(String[]::new));
 		register(ShroomMobs.PUFFROLLER, "puffroller", 0.5F, ShroomModels.Puffroller::createBodyLayer, ShroomModels.Puffroller::new, 0, "puffroller");
 		register(ShroomMobs.MOREL_LURKER, "morel_lurker", 0.4F, ShroomModels.MorelLurker::createBodyLayer, ShroomModels.MorelLurker::new, 0, "morel_lurker");
 		register(ShroomMobs.VEILCAP, "veilcap", 0.3F, ShroomModels.Veilcap::createBodyLayer, ShroomModels.Veilcap::new, 11, "veilcap");

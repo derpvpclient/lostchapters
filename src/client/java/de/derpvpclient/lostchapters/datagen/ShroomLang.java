@@ -10,6 +10,11 @@ public final class ShroomLang {
 
 	public static void german(TranslationBuilder t) {
 		t.add(MUSHLING, "Pilzling");
+		t.add("entity.lostchapters.mushling.cook", "Pilzkoch");
+		t.add("entity.lostchapters.mushling.gardener", "Pilzgärtner");
+		t.add("entity.lostchapters.mushling.lamplighter", "Lichtsammler");
+		t.add("entity.lostchapters.mushling.brewer", "Sporenbrauer");
+		t.add("entity.lostchapters.mushling.weaver", "Myzelweber");
 		t.add(PUFFROLLER, "Rollbovist");
 		t.add(MOREL_LURKER, "Morchelschreck");
 		t.add(VEILCAP, "Schleierling");
@@ -50,6 +55,11 @@ public final class ShroomLang {
 
 	public static void english(TranslationBuilder t) {
 		t.add(MUSHLING, "Mushling");
+		t.add("entity.lostchapters.mushling.cook", "Mushling Cook");
+		t.add("entity.lostchapters.mushling.gardener", "Mushling Gardener");
+		t.add("entity.lostchapters.mushling.lamplighter", "Lamplighter");
+		t.add("entity.lostchapters.mushling.brewer", "Spore Brewer");
+		t.add("entity.lostchapters.mushling.weaver", "Mycelium Weaver");
 		t.add(PUFFROLLER, "Puffroller");
 		t.add(MOREL_LURKER, "Morel Lurker");
 		t.add(VEILCAP, "Veilcap");

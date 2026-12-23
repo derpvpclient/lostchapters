@@ -34,14 +34,14 @@ write(`data/${NS}/loot_table/chests/mushroom_house`, { type: 'minecraft:chest', 
   entry(id('cooked_puffball'), 6, 1, 3), entry('minecraft:bone_meal', 5, 2, 5), entry('minecraft:emerald', 4, 1, 3), entry(id('spore_pouch'), 3, 1, 2)] }] });
 
 // ---------- Handel ----------
-// Je Hutfarbe ein Beruf: zwei Ankäufe und drei Verkäufe, zufällig aus der Liste.
+// Je Beruf zwei Ankäufe und drei Verkäufe, zufällig aus der Liste.
 const E = 'minecraft:emerald';
 const stack = (item, count) => (count > 1 ? { count, id: item } : { id: item });
-function trades(look, buying, selling) {
-  const save = (kind, amount, list) => write(`data/${NS}/trade_set/mushling/${look}_${kind}`, { amount, random_sequence: id(`trade_set/mushling/${look}_${kind}`),
-    trades: list.map(([item, count, emeralds, uses]) => {
-      const name = `mushling/${look}/${kind}_${item.split(':')[1]}`;
-      const ware = stack(item, count), money = stack(E, emeralds);
+function trades(job, buying, selling) {
+  const save = (kind, amount, list) => write(`data/${NS}/trade_set/mushling/${job}_${kind}`, { amount, random_sequence: id(`trade_set/mushling/${job}_${kind}`),
+    trades: list.map(([item, count, emeralds, uses, potion]) => {
+      const name = `mushling/${job}/${kind}_${potion ? potion + '_' : ''}${item.split(':')[1]}`;
+      const ware = { ...stack(item, count), ...(potion && { components: { 'minecraft:potion_contents': { potion: 'minecraft:' + potion } } }) }, money = stack(E, emeralds);
       write(`data/${NS}/villager_trade/${name}`, { wants: kind === 'buying' ? ware : money, gives: kind === 'buying' ? money : ware, max_uses: uses });
       return id(name);
     }) });
@@ -49,14 +49,17 @@ function trades(look, buying, selling) {
   save('selling', 3, selling);
 }
 // Rot: Sammler und Koch.
-trades('red', [['minecraft:red_mushroom', 16, 1, 12], [id('raw_puffball'), 6, 1, 12], ['minecraft:bowl', 12, 1, 8]],
+trades('cook', [['minecraft:red_mushroom', 16, 1, 12], [id('raw_puffball'), 6, 1, 12], ['minecraft:bowl', 12, 1, 8]],
   [[id('cooked_puffball'), 5, 1, 12], ['minecraft:mushroom_stew', 1, 1, 8], ['minecraft:red_mushroom_block', 8, 1, 12], ['minecraft:sweet_berries', 8, 1, 8], ['minecraft:honey_bottle', 1, 2, 6]]);
-// Braun: Gärtner.
-trades('brown', [['minecraft:brown_mushroom', 16, 1, 12], ['minecraft:bone_meal', 14, 1, 12], ['minecraft:rotten_flesh', 24, 1, 8]],
+trades('gardener', [['minecraft:brown_mushroom', 16, 1, 12], ['minecraft:bone_meal', 14, 1, 12], ['minecraft:rotten_flesh', 24, 1, 8]],
   [['minecraft:mycelium', 2, 3, 8], ['minecraft:podzol', 4, 1, 12], ['minecraft:brown_mushroom_block', 8, 1, 12], ['minecraft:mushroom_stem', 8, 1, 12], ['minecraft:moss_block', 4, 1, 8]]);
-// Leuchtend: Lichtsammler.
-trades('glow', [[id('glowshroom'), 10, 1, 12], [id('spore_pouch'), 2, 1, 12], ['minecraft:glass_bottle', 9, 1, 8]],
+trades('lamplighter', [[id('glowshroom'), 10, 1, 12], [id('spore_pouch'), 2, 1, 12], ['minecraft:glass_bottle', 9, 1, 8]],
   [['minecraft:shroomlight', 1, 2, 8], [id('glowcap_block'), 6, 1, 12], ['minecraft:glow_lichen', 4, 1, 8], ['minecraft:glow_berries', 6, 1, 8], [id('spore_pouch'), 2, 3, 6]]);
+
+trades('brewer', [['minecraft:spider_eye', 8, 1, 12], ['minecraft:sugar', 16, 1, 12], ['minecraft:fermented_spider_eye', 3, 1, 8]],
+  [['minecraft:potion', 1, 3, 6, 'healing'], ['minecraft:potion', 1, 3, 6, 'night_vision'], ['minecraft:potion', 1, 4, 6, 'regeneration'], ['minecraft:splash_potion', 1, 4, 6, 'poison'], ['minecraft:nether_wart', 3, 2, 8]]);
+trades('weaver', [['minecraft:string', 14, 1, 12], ['minecraft:leather', 6, 1, 12], ['minecraft:feather', 16, 1, 8]],
+  [['minecraft:white_wool', 4, 1, 12], ['minecraft:purple_carpet', 8, 1, 12], ['minecraft:bundle', 1, 3, 4], ['minecraft:lead', 2, 2, 8], ['minecraft:cyan_bed', 1, 3, 6]]);
 
 // ---------- Pilzhaus und Spawns ----------
 write(`data/${NS}/worldgen/feature/mushroom_house`, { type: id('mushroom_house') });

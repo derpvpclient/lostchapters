@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "count": 3,
+    "id": "minecraft:fermented_spider_eye"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 8
+}

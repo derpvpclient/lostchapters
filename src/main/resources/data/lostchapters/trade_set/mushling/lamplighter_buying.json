@@ -1,0 +1,9 @@
+{
+  "amount": 2,
+  "random_sequence": "lostchapters:trade_set/mushling/lamplighter_buying",
+  "trades": [
+    "lostchapters:mushling/lamplighter/buying_glowshroom",
+    "lostchapters:mushling/lamplighter/buying_spore_pouch",
+    "lostchapters:mushling/lamplighter/buying_glass_bottle"
+  ]
+}

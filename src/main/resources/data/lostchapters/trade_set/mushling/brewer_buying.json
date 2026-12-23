@@ -1,0 +1,9 @@
+{
+  "amount": 2,
+  "random_sequence": "lostchapters:trade_set/mushling/brewer_buying",
+  "trades": [
+    "lostchapters:mushling/brewer/buying_spider_eye",
+    "lostchapters:mushling/brewer/buying_sugar",
+    "lostchapters:mushling/brewer/buying_fermented_spider_eye"
+  ]
+}

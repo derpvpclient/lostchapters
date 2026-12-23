@@ -41,15 +41,56 @@ function stem(side, x, y, w, h) {
   if (x === w - 1) return STEM.low;
   return x === 0 && side === 'front' ? STEM.hi : (x === 3 && y > 4 ? STEM.low : STEM.mid);
 }
-const LOOKS = {
-  red: { cap: ['#7d1a20', '#a92529', '#c93631', '#e0584a'], spot: ['#f7ecd9', '#dcc7ae'], cloth: ['#5d3a24', '#7b5031', '#976640'],
+const HATS = {
+  red: { cap: ['#7d1a20', '#a92529', '#c93631', '#e0584a'], spot: ['#f7ecd9', '#dcc7ae'],
     spots: { top: [[2, 2, 3, 2], [8, 1, 2, 2], [11, 5, 2, 3], [1, 8, 2, 2], [4, 11, 3, 2], [10, 11, 2, 2]], side: [[1, 1, 2, 2], [6, 2, 3, 2], [11, 0, 2, 2]], knob: [[1, 1, 2, 2], [5, 3, 2, 2], [2, 6, 2, 1]] } },
-  brown: { cap: ['#4d3322', '#6c4a30', '#896142', '#a67c58'], spot: ['#c39a72', '#a67c58'], cloth: ['#38502c', '#4c6b39', '#64874a'],
+  brown: { cap: ['#4d3322', '#6c4a30', '#896142', '#a67c58'], spot: ['#c39a72', '#a67c58'],
     spots: { top: [[1, 1, 5, 1], [1, 2, 1, 4], [9, 12, 4, 1], [12, 9, 1, 3], [6, 2, 3, 1]], side: [[2, 0, 4, 1], [9, 1, 3, 1]], knob: [[1, 1, 3, 1], [1, 2, 1, 2]] } },
-  glow: { cap: ['#0f4657', '#16697d', '#2292a3', '#46bcc2'], spot: ['#d9fbc4', '#8fe8cf'], cloth: ['#35305c', '#4a4480', '#635ca2'],
+  glow: { cap: ['#0f4657', '#16697d', '#2292a3', '#46bcc2'], spot: ['#d9fbc4', '#8fe8cf'],
     spots: { top: [[3, 3, 1, 1], [9, 2, 2, 2], [2, 9, 2, 1], [6, 11, 1, 2], [11, 8, 2, 1], [12, 12]], side: [[2, 2, 1, 2], [5, 1], [8, 2, 2, 1], [12, 1, 1, 2]], knob: [[2, 2], [5, 1, 1, 2], [3, 5, 2, 1]] } },
 };
-for (const [name, l] of Object.entries(LOOKS)) {
+// Berufe: Ärmel [dunkel, mittel, hell], Ärmellänge, Hose und Stiefel, dazu die Kleidung am Körper ab Zeile 5 (null = Stiel).
+const GREEN = ['#2f5526', '#44762f', '#5f9a3f'], WOOD = ['#5f4023', '#85602f', '#ab8245', '#caa562'];
+const shade = (c, side, x, w) => (side === 'back' || side === 'left' || x === w - 1 ? c[0] : c[1]);
+const JOBS = {
+  // Koch: ziegelrotes Hemd, breite weiße Schürze, hinten zur Schleife gebunden.
+  cook: { cloth: ['#6e2f1f', '#94452b', '#b7603d'], sleeve: 4, leg: '#4a4a55', boot: ['#3a2a20', '#503a2b'], wear(side, x, y, w) {
+    if (side === 'front' && x > 0 && x < 5 && y > 5) return y === 8 && x > 1 && x < 4 ? '#b9c3c8' : x === 4 || y === 9 ? '#d5dcde' : '#f8faf8';
+    if (side === 'front' && y === 5) return x === 1 || x === 4 ? '#f8faf8' : null;
+    if (side === 'back' && at([[1, 6], [4, 6], [2, 7, 2, 1], [1, 8], [4, 8]], x, y)) return '#d5dcde';
+    if (y === 5) return null;
+    return y === 7 ? '#d5dcde' : y === 6 ? this.cloth[2] : shade(this.cloth, side, x, w);
+  } },
+  // Gärtner: strohfarbenes Hemd unter grüner Latzhose mit Trägern.
+  gardener: { cloth: ['#a07a35', '#c79c4b', '#e0bb6a'], sleeve: 3, leg: GREEN[1], boot: ['#243f1e', '#37602a'], wear(side, x, y, w) {
+    if (y > 6) return y === 7 && side !== 'front' ? GREEN[2] : shade(GREEN, side, x, w);
+    if (side === 'front' && (x === 1 || x === 4)) return y === 6 ? '#f1d27a' : GREEN[1];
+    if (side === 'front' && x > 1 && x < 4 && y === 6) return GREEN[2];
+    if (side === 'back' && (y === 5 ? x === 1 || x === 4 : x === 2 || x === 3)) return GREEN[1];
+    return shade(this.cloth, side, x, w);
+  } },
+  // Lichtsammler: hochgeschlossener nachtblauer Mantel bis zu den Stiefeln, Messingknöpfe und heller Saum.
+  lamplighter: { cloth: ['#161d3a', '#222e57', '#3a4c85'], sleeve: 5, cuff: '#f0bf4a', leg: '#161d3a', boot: ['#11131f', '#1c2033'], wear(side, x, y, w) {
+    if (y === 9) return side === 'front' && x === 2 ? this.cloth[0] : side === 'back' || side === 'left' ? '#c8923a' : '#f0bf4a';
+    if (y === 5) return this.cloth[2];
+    if (side === 'front' && x === 2) return this.cloth[0];
+    if (side === 'front' && (x === 1 || x === 3) && y % 2 === 0) return '#f0bf4a';
+    return shade(this.cloth, side, x, w);
+  } },
+  // Sporenbrauer: heller violetter Kittel, breiter Ledergürtel, grüne Spritzer am Saum.
+  brewer: { cloth: ['#5f3a7d', '#8654a8', '#ab7fca'], sleeve: 5, cuff: '#4b3322', leg: '#4b3322', boot: ['#33241a', '#4b3524'], wear(side, x, y, w) {
+    if (y === 8) return side === 'front' && x === 1 ? '#d9c08a' : side === 'back' ? '#4b3322' : '#6b4a2f';
+    if (side === 'front' && y === 5 && (x === 2 || x === 3)) return null;
+    if (y === 9 && x % 3 === 1) return '#a5d65a';
+    return y === 5 ? this.cloth[2] : shade(this.cloth, side, x, w);
+  } },
+  // Weber: ockerfarbener Kittel mit eingewebtem Zackenband.
+  weaver: { cloth: ['#a56c22', '#d29a3a', '#ebbb5e'], sleeve: 4, cuff: '#7a2c1e', leg: '#6b4a2f', boot: ['#4a2f1c', '#66442a'], wear(side, x, y, w) {
+    if ((y === 7 || y === 8) && (x + y) % 2) return '#7a2c1e';
+    return y === 5 ? this.cloth[2] : shade(this.cloth, side, x, w);
+  } },
+};
+for (const [job, j] of Object.entries(JOBS)) for (const [hat, l] of Object.entries(HATS)) {
   const t = sheet(64, 64);
   const [dark, low, mid, hi] = l.cap;
   const cap = spots => (side, x, y, w, h) => {
@@ -62,21 +103,43 @@ for (const [name, l] of Object.entries(LOOKS)) {
   };
   t.box(0, 0, 14, 5, 14, cap(l.spots));
   t.box(0, 19, 8, 2, 8, cap({ top: l.spots.knob }));
-  const [cd, cm, ch] = l.cloth;
-  // Kittel ab der Brust, unten gezackt wie ein Blatt.
   t.box(0, 29, 6, 10, 5, (side, x, y, w, h) => {
     if (side === 'front' && (x === 1 || x === 4) && (y === 2 || y === 3)) return y === 2 ? '#3a2a22' : '#1d1410';
     if (side === 'front' && (x === 0 || x === 5) && y === 4) return '#e3b596';
-    if (side === 'bottom') return cd;
+    if (side === 'bottom') return j.cloth[0];
     if (side === 'top') return STEM.mid;
-    if (y >= 6) { if (y === 6) return ch; if (y === 9) return x % 2 ? cd : STEM.low; return x === w - 1 || side === 'back' ? cd : cm; }
-    return stem(side, x, y, w, h);
+    return (y > 4 && j.wear(side, x, y, w)) || stem(side, x, y, w, h);
   });
-  t.box(22, 29, 2, 6, 2, (side, x, y, w, h) => (side === 'top' ? ch : side === 'bottom' ? STEM.low : y < 3 ? (y === 2 ? cd : cm) : x === 0 ? STEM.mid : STEM.low));
-  t.box(30, 29, 2, 3, 2, (side, x, y) => (side === 'bottom' ? '#33241a' : y === 0 && side !== 'top' ? STEM.low : x === 0 ? '#5e432e' : '#4a3424'));
-  t.box(38, 29, 3, 3, 1, (side, x, y) => (y === 0 ? '#c89a4a' : x === 1 && y === 1 && side === 'front' ? '#3fbf6a' : '#8a5f34'));
+  t.box(22, 29, 2, 6, 2, (side, x, y) => (side === 'top' ? j.cloth[2] : side === 'bottom' ? STEM.low : y < j.sleeve ? (y === j.sleeve - 1 ? j.cuff || j.cloth[0] : j.cloth[1]) : x === 0 ? STEM.mid : STEM.low));
+  t.box(30, 29, 2, 3, 2, (side, x, y) => (side === 'bottom' ? j.boot[0] : y === 0 ? j.leg : j.boot[x === 0 ? 1 : 0]));
+  t.box(38, 29, 3, 3, 1, (side, x, y) => (y === 0 ? '#c89a4a' : x === 1 && y === 1 && side === 'front' ? '#ffe89a' : '#8a5f34'));
   t.box(46, 29, 2, 3, 2, (side, x, y) => (side === 'top' ? '#f3d9bd' : side === 'bottom' ? '#b98c6c' : y === 2 ? '#cfa180' : x === 0 ? '#ecc9a8' : '#dfb794'));
-  t.save('entity/mushling_' + name);
+  if (job === 'cook') {
+    t.box(0, 44, 1, 1, 7, side => (side === 'top' ? WOOD[3] : side === 'left' ? WOOD[1] : WOOD[2]));
+    // Schöpfseite zeigt nach vorn (Unterseite des Quaders), die Mulde ist dunkler.
+    t.box(16, 44, 3, 1, 3, (side, x, y) => (side === 'top' || side === 'bottom' ? (x === 1 && y === 1 ? (side === 'bottom' ? WOOD[1] : WOOD[2]) : x + y < 3 ? WOOD[3] : WOOD[2]) : WOOD[1]));
+  } else if (job === 'gardener') {
+    // Weidenkorb mit Erde, darüber zwei Setzlinge.
+    t.box(0, 52, 6, 3, 4, (side, x, y, w, h) => {
+      if (side === 'top') return x === 0 || y === 0 || x === w - 1 || y === h - 1 ? WOOD[3] : (x + y) % 3 ? '#4b3322' : '#67462c';
+      return side === 'bottom' ? WOOD[0] : y === 0 ? WOOD[3] : (Math.floor(x / 2) + y) % 2 ? WOOD[2] : WOOD[1];
+    });
+    for (const [y, row] of ['gh..hg', '.g..g.'].entries()) for (let x = 0; x < 12; x++) t.px[(60 + y) * 64 + x] = { g: '#4f9a34', h: '#9fd455' }[row[x % 6]] || null;
+  } else if (job === 'lamplighter') {
+    t.box(20, 52, 3, 4, 3, (side, x, y) => (side === 'top' || side === 'bottom' ? (x === 1 && y === 1 ? '#5a6078' : '#3a3f55') : y === 0 || y === 3 ? '#3a3f55' : x === 1 ? '#fffbd6' : y === 1 ? '#ffd95e' : '#ffb83d'));
+    for (let x = 0; x < 6; x++) { t.px[60 * 64 + 20 + x] = x % 3 === 1 ? '#5a6078' : null; t.px[61 * 64 + 20 + x] = x % 3 === 1 ? null : '#5a6078'; }
+  } else if (job === 'brewer') {
+    // Bauchige Flasche: Glas oben, leuchtend grüner Sporensud, Korken.
+    t.box(32, 44, 3, 3, 2, (side, x, y) => (side === 'top' || y === 0 ? '#d6f0ee' : side === 'bottom' || y === 2 ? '#5f9a2c' : x === 0 ? '#e4f7a0' : '#a5d65a'));
+    t.box(42, 44, 1, 2, 1, (side, x, y) => (side === 'top' || y === 0 ? '#caa562' : '#b4d8d8'));
+  } else {
+    // Gestreifter Schal mit Fransen, auf dem Rücken eine liegende Garnrolle.
+    const wool = i => (i % 3 === 2 ? '#f0e6cd' : i % 3 ? '#1f6f74' : '#2f8f90');
+    t.box(32, 52, 7, 2, 6, (side, x, y) => (side === 'bottom' ? '#174f55' : wool(x + (side === 'top' ? y : 0))));
+    t.box(58, 52, 2, 4, 1, (side, x, y) => (y === 3 && side !== 'top' ? '#f0e6cd' : wool(y)));
+    t.box(46, 44, 5, 3, 3, (side, x, y) => (side === 'right' || side === 'left' ? (x === 1 && y === 1 ? WOOD[0] : WOOD[2]) : x === 0 || x === 4 ? WOOD[3] : (x + y) % 3 ? '#b3372c' : '#d95f49'));
+  }
+  t.save(`entity/mushling_${job}_${hat}`);
 }
 
 // ---------- Rollbovist ----------

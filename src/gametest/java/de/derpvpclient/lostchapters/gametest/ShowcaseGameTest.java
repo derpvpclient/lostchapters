@@ -23,7 +23,7 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			return;
 		}
 		if (System.getProperty("lostchapters.test", "").startsWith("shroom")) {
-			ShroomCheck.run(context, System.getProperty("lostchapters.test").endsWith("forest"));
+			ShroomCheck.run(context, System.getProperty("lostchapters.test"));
 			return;
 		}
 		if ("monsters".equals(System.getProperty("lostchapters.test"))) {

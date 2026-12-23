@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.HugeMushroomBlock;
 import net.minecraft.world.level.block.ShelfMushroomBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -78,7 +79,6 @@ public record MushroomHouseFeature() implements Feature {
 		level.setBlock(barrel, Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP), 2);
 		RandomizableContainer.setBlockEntityLootTable(level, random, barrel, ResourceKey.create(Registries.LOOT_TABLE, Ids.of("chests/mushroom_house")));
 		level.setBlock(barrel.above(), ShroomSetup.POTTED_GLOWSHROOM.defaultBlockState(), 2);
-		level.setBlock(back.relative(front.getCounterClockWise()), Blocks.CRAFTING_TABLE.defaultBlockState(), 2);
 
 		int residents = 1 + random.nextInt(2);
 		for (int i = 0; i < residents; i++) {
@@ -87,10 +87,22 @@ public record MushroomHouseFeature() implements Feature {
 			mushling.snapTo(origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
 			mushling.finalizeSpawn(level, level.getCurrentDifficultyAt(origin), EntitySpawnReason.STRUCTURE, null);
 			mushling.setLook(look);
+			// Jeder Bewohner hat seinen Arbeitsplatz an der Rückwand.
+			level.setBlock(i == 0 ? back.relative(front.getCounterClockWise()) : back, workplace(mushling.job(), front), 2);
 			mushling.setHomeTo(origin, 20);
 			level.addFreshEntityWithPassengers(mushling);
 		}
 		return true;
+	}
+
+	private static BlockState workplace(int job, Direction front) {
+		return switch (Mushling.JOBS[job]) {
+			case "cook" -> Blocks.SMOKER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front);
+			case "gardener" -> Blocks.COMPOSTER.defaultBlockState();
+			case "lamplighter" -> Blocks.LANTERN.defaultBlockState();
+			case "brewer" -> Blocks.BREWING_STAND.defaultBlockState();
+			default -> Blocks.LOOM.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front);
+		};
 	}
 
 	/** Fester, ziemlich ebener Boden und Platz für Wände und Hut. */

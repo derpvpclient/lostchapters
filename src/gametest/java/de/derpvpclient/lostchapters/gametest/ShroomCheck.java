@@ -25,11 +25,63 @@ final class ShroomCheck {
 	private static final int Y = 100;
 	private static final StringBuilder OUT = new StringBuilder();
 
-	/** Teil "shroom" ist die Arena, "shroom-forest" das echte Biom; beide können gleichzeitig laufen. */
-	static void run(ClientGameTestContext context, boolean forest) {
-		if (forest) biome(context);
+	/** Teil "shroom" ist die Arena, "shroom-trade" der Handel per Klick, "shroom-forest" das echte Biom; beide können gleichzeitig laufen. */
+	static void run(ClientGameTestContext context, String part) {
+		if (part.endsWith("forest")) biome(context);
+		else if (part.endsWith("trade")) trade(context);
 		else arena(context);
 		finish();
+	}
+
+	/** Echter Rechtsklick auf jeden Beruf, Angebot anklicken, Ware nehmen. */
+	private static void trade(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			cmd(world, "time set 6000", "gamerule spawn_mobs false", "gamerule advance_time false", "gamemode survival @a", "fill -10 99 -10 20 99 20 mycelium");
+			for (int look = 0; look < Mushling.JOBS.length; look++) {
+				String name = Mushling.JOBS[look];
+				cmd(world, "kill @e[type=!player]", "clear @a");
+				context.waitTicks(25); // bis der vorige umgefallen und weg ist
+				cmd(world, "give @a emerald 64", "tp @a 5.5 100 6.5 0 0", "summon lostchapters:mushling 5.5 100 8.5 {Look:" + look % 3 + ",Job:" + look + "}",
+					"execute as @a at @s anchored eyes run tp @s ~ ~ ~ facing entity @e[type=lostchapters:mushling,limit=1] eyes");
+				context.waitTicks(5);
+				context.getInput().pressKey(o -> o.keyUse);
+				context.waitTicks(10);
+				boolean open = context.computeOnClient(c -> c.player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu);
+				check("Rechtsklick öffnet den Handel: " + name, open);
+				if (!open) continue;
+				int offer = context.computeOnClient(c -> {
+					var offers = ((net.minecraft.world.inventory.MerchantMenu) c.player.containerMenu).getOffers();
+					for (int i = 0; i < offers.size(); i++) if (offers.get(i).getCostA().is(net.minecraft.world.item.Items.EMERALD)) return i;
+					return -1;
+				});
+				click(context, 5 + 40, 18 + 20 * offer + 10);
+				context.takeScreenshot("shroom-trade-" + name);
+				click(context, 220 + 8, 37 + 8);
+				String bought = world.getServer().computeOnServer(s -> {
+					var player = s.getPlayerList().getPlayers().getFirst();
+					return player.containerMenu.getCarried() + ", benutzt " + all(s, ShroomMobs.MUSHLING).getFirst().getOffers().get(offer).getUses();
+				});
+				OUT.append("   gekauft: ").append(bought).append('\n');
+				check("Kaufen klappt: " + name, bought.endsWith("benutzt 1") && !bought.startsWith("0 "));
+				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE);
+				context.waitTicks(10);
+			}
+			check("Errungenschaft fürs Handeln", world.getServer().computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getAdvancements()
+				.getOrStartProgress(s.getAdvancements().get(Identifier.fromNamespaceAndPath("lostchapters", "shroom/mushling_trade"))).isDone()));
+		}
+	}
+
+	/** Klick relativ zur linken oberen Ecke des Handelsfensters (276 x 166). */
+	private static void click(ClientGameTestContext context, int x, int y) {
+		double[] pos = context.computeOnClient(c -> {
+			double scale = c.getWindow().getGuiScale();
+			return new double[] {((c.getWindow().getGuiScaledWidth() - 276) / 2 + x) * scale, ((c.getWindow().getGuiScaledHeight() - 166) / 2 + y) * scale};
+		});
+		context.getInput().setCursorPos(pos[0], pos[1]);
+		context.waitTicks(2);
+		context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(5);
 	}
 
 	private static void arena(ClientGameTestContext context) {
@@ -39,14 +91,14 @@ final class ShroomCheck {
 				"effect give @a invisibility infinite 0 true", "forceload add -16 -16 48 48", "fill -10 99 -10 40 99 30 mycelium", "fill -10 98 -10 40 98 30 dirt");
 			// Reihe zum Ansehen, dazu ein Dorfbewohner als Maßstab.
 			String still = "{NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]";
-			for (int i = 0; i < 3; i++) cmd(world, "summon lostchapters:mushling " + (i * 1.6 + 0.5) + " 100 6.5 " + still + ",Look:" + i + "}");
+			for (int i = 0; i < Mushling.JOBS.length; i++) cmd(world, "summon lostchapters:mushling " + (i * 1.6 - 2.7) + " 100 6.5 " + still + ",Look:" + i % 3 + ",Job:" + i + "}");
 			cmd(world, "summon villager 5.7 100 6.5 " + still + "}", "summon lostchapters:puffroller 7.6 100 6.5 " + still + "}", "summon lostchapters:morel_lurker 9.3 100 6.5 " + still + "}",
 				"summon lostchapters:morel_lurker 11 100 6.5 {Tags:[\"up\"],NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}", "summon lostchapters:veilcap 12.9 100.6 6.5 " + still + "}");
 			world.getServer().runOnServer(s -> phase(s, "up", MorelLurker.UP));
 			cmd(world, "tp @a 6.6 101 -0.5 0 10");
 			context.waitTicks(60);
 			context.takeScreenshot("shroom-1-row");
-			cmd(world, "tp @a 1.6 100.2 3.2 0 14");
+			cmd(world, "tp @a 0.5 100.2 2.2 0 14");
 			context.waitTicks(20);
 			context.takeScreenshot("shroom-2-mushlings");
 			cmd(world, "tp @a 10.2 100.4 2.2 0 12");
@@ -235,11 +287,11 @@ final class ShroomCheck {
 			line(out, "Beute " + EntityType.getKey(type).getPath(), server.reloadableRegistries().getLootTable(type.getDefaultLootTable().orElseThrow()) != LootTable.EMPTY);
 		for (String a : new String[] {"mushling_trade", "morel_surprise", "inedible"})
 			line(out, "Errungenschaft " + a, server.getAdvancements().get(Identifier.fromNamespaceAndPath("lostchapters", "shroom/" + a)) != null);
-		for (int look = 0; look < Mushling.LOOKS.length; look++) {
+		for (int job = 0; job < Mushling.JOBS.length; job++) {
 			Mushling m = ShroomMobs.MUSHLING.create(server.overworld(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-			m.setLook(look);
+			m.setJob(job);
 			var offers = m.getOffers();
-			line(out, "Fünf Angebote " + Mushling.LOOKS[look], offers.size() == 5);
+			line(out, "Fünf Angebote " + Mushling.JOBS[job], offers.size() == 5);
 			offers.forEach(o -> out.append("   ").append(o.getCostA()).append(" -> ").append(o.getResult()).append('\n'));
 		}
 		return out.toString();

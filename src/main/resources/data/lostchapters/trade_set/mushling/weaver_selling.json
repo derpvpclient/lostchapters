@@ -1,0 +1,11 @@
+{
+  "amount": 3,
+  "random_sequence": "lostchapters:trade_set/mushling/weaver_selling",
+  "trades": [
+    "lostchapters:mushling/weaver/selling_white_wool",
+    "lostchapters:mushling/weaver/selling_purple_carpet",
+    "lostchapters:mushling/weaver/selling_bundle",
+    "lostchapters:mushling/weaver/selling_lead",
+    "lostchapters:mushling/weaver/selling_cyan_bed"
+  ]
+}

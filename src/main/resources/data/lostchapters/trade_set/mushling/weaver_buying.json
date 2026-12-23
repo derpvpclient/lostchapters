@@ -1,0 +1,9 @@
+{
+  "amount": 2,
+  "random_sequence": "lostchapters:trade_set/mushling/weaver_buying",
+  "trades": [
+    "lostchapters:mushling/weaver/buying_string",
+    "lostchapters:mushling/weaver/buying_leather",
+    "lostchapters:mushling/weaver/buying_feather"
+  ]
+}

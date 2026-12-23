@@ -1,9 +1,0 @@
-{
-  "amount": 2,
-  "random_sequence": "lostchapters:trade_set/mushling/red_buying",
-  "trades": [
-    "lostchapters:mushling/red/buying_red_mushroom",
-    "lostchapters:mushling/red/buying_raw_puffball",
-    "lostchapters:mushling/red/buying_bowl"
-  ]
-}

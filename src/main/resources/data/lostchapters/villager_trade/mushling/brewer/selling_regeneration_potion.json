@@ -1,0 +1,15 @@
+{
+  "wants": {
+    "count": 4,
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:regeneration"
+      }
+    }
+  },
+  "max_uses": 6
+}

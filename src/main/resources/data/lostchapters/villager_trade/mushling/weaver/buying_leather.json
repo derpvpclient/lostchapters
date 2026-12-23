@@ -1,0 +1,10 @@
+{
+  "wants": {
+    "count": 6,
+    "id": "minecraft:leather"
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 12
+}

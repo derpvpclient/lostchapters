@@ -1,0 +1,11 @@
+{
+  "amount": 3,
+  "random_sequence": "lostchapters:trade_set/mushling/brewer_selling",
+  "trades": [
+    "lostchapters:mushling/brewer/selling_healing_potion",
+    "lostchapters:mushling/brewer/selling_night_vision_potion",
+    "lostchapters:mushling/brewer/selling_regeneration_potion",
+    "lostchapters:mushling/brewer/selling_poison_splash_potion",
+    "lostchapters:mushling/brewer/selling_nether_wart"
+  ]
+}

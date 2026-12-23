@@ -1,0 +1,11 @@
+{
+  "amount": 3,
+  "random_sequence": "lostchapters:trade_set/mushling/lamplighter_selling",
+  "trades": [
+    "lostchapters:mushling/lamplighter/selling_shroomlight",
+    "lostchapters:mushling/lamplighter/selling_glowcap_block",
+    "lostchapters:mushling/lamplighter/selling_glow_lichen",
+    "lostchapters:mushling/lamplighter/selling_glow_berries",
+    "lostchapters:mushling/lamplighter/selling_spore_pouch"
+  ]
+}

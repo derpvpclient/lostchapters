@@ -1,0 +1,11 @@
+{
+  "amount": 3,
+  "random_sequence": "lostchapters:trade_set/mushling/gardener_selling",
+  "trades": [
+    "lostchapters:mushling/gardener/selling_mycelium",
+    "lostchapters:mushling/gardener/selling_podzol",
+    "lostchapters:mushling/gardener/selling_brown_mushroom_block",
+    "lostchapters:mushling/gardener/selling_mushroom_stem",
+    "lostchapters:mushling/gardener/selling_moss_block"
+  ]
+}

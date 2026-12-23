@@ -3,6 +3,7 @@ package de.derpvpclient.lostchapters.shroom.entity;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.shroom.ShroomMobs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -46,13 +47,15 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Pilzling: Bewohner des Riesenpilzwalds, handelt mit Smaragden. Die Hutfarbe zeigt, womit (Angebote: data/lostchapters/trade_set/mushling).
+ * Pilzling: Bewohner des Riesenpilzwalds, handelt mit Smaragden. Kleidung und Name zeigen seinen Beruf, der bestimmt die Angebote (data/lostchapters/trade_set/mushling).
  * Kommt ein Monster nah, duckt er sich unter seinen Hut. Dann halten ihn alle für einen Pilz, und Schläge prallen fast ganz ab.
  */
 public class Mushling extends AbstractVillager implements Phased {
-	/** Eine Hutfarbe = ein Beruf. Reihenfolge nicht ändern, sie steht in den Speicherständen. */
+	/** Hutfarben und Berufe. Reihenfolge nicht ändern, sie steht in den Speicherständen. */
 	public static final String[] LOOKS = {"red", "brown", "glow"};
+	public static final String[] JOBS = {"cook", "gardener", "lamplighter", "brewer", "weaver"};
 	private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(Mushling.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Integer> JOB = SynchedEntityData.defineId(Mushling.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> HIDING = SynchedEntityData.defineId(Mushling.class, EntityDataSerializers.BOOLEAN);
 	private static final int RESTOCK_TICKS = 12000;
 	private int hideTicks;
@@ -75,6 +78,7 @@ public class Mushling extends AbstractVillager implements Phased {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(LOOK, 0);
+		builder.define(JOB, 0);
 		builder.define(HIDING, false);
 	}
 
@@ -103,12 +107,27 @@ public class Mushling extends AbstractVillager implements Phased {
 	@Override
 	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
 		this.setLook(this.random.nextInt(LOOKS.length));
+		this.setJob(this.random.nextInt(JOBS.length));
 		return super.finalizeSpawn(level, difficulty, reason, group);
 	}
 
+	/** Nummer der Textur: Beruf mal Hutfarbe. */
 	@Override
 	public int look() {
-		return this.entityData.get(LOOK);
+		return this.job() * LOOKS.length + this.entityData.get(LOOK);
+	}
+
+	public int job() {
+		return this.entityData.get(JOB);
+	}
+
+	public void setJob(int job) {
+		this.entityData.set(JOB, Math.clamp(job, 0, JOBS.length - 1));
+	}
+
+	@Override
+	protected Component getTypeName() {
+		return Component.translatable("entity.lostchapters.mushling." + JOBS[this.job()]);
 	}
 
 	public void setLook(int look) {
@@ -211,7 +230,7 @@ public class Mushling extends AbstractVillager implements Phased {
 	protected void updateTrades(ServerLevel level) {
 		this.lastRestock = level.getGameTime();
 		for (String kind : new String[] {"buying", "selling"})
-			this.addOffersFromTradeSet(level, this.getOffers(), ResourceKey.<TradeSet>create(Registries.TRADE_SET, Ids.of("mushling/" + LOOKS[this.look()] + "_" + kind)));
+			this.addOffersFromTradeSet(level, this.getOffers(), ResourceKey.<TradeSet>create(Registries.TRADE_SET, Ids.of("mushling/" + JOBS[this.job()] + "_" + kind)));
 	}
 
 	@Override
@@ -238,7 +257,8 @@ public class Mushling extends AbstractVillager implements Phased {
 	@Override
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
-		output.putInt("Look", this.look());
+		output.putInt("Look", this.entityData.get(LOOK));
+		output.putInt("Job", this.job());
 		output.putLong("LastRestock", this.lastRestock);
 	}
 
@@ -246,6 +266,8 @@ public class Mushling extends AbstractVillager implements Phased {
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.setLook(input.getIntOr("Look", 0));
+		// Bis 0.13 war der Beruf die Hutfarbe.
+		this.setJob(input.getIntOr("Job", input.getIntOr("Look", 0)));
 		this.lastRestock = input.getLongOr("LastRestock", 0L);
 	}
 

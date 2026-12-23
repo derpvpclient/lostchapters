@@ -1,0 +1,15 @@
+{
+  "wants": {
+    "count": 4,
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "minecraft:splash_potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:poison"
+      }
+    }
+  },
+  "max_uses": 6
+}

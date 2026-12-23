@@ -1,0 +1,9 @@
+{
+  "amount": 2,
+  "random_sequence": "lostchapters:trade_set/mushling/gardener_buying",
+  "trades": [
+    "lostchapters:mushling/gardener/buying_brown_mushroom",
+    "lostchapters:mushling/gardener/buying_bone_meal",
+    "lostchapters:mushling/gardener/buying_rotten_flesh"
+  ]
+}

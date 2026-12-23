@@ -17,7 +17,7 @@ final class ShroomModels {
 		return CubeListBuilder.create().texOffs(u, v).addBox(x, y, z, w, h, d);
 	}
 
-	/** Pilzling: kleiner Stiel mit Gesicht und Knollennase, darüber ein viel zu großer Hut. Geduckt schauen nur Hut und Augen heraus. */
+	/** Pilzling: kleiner Stiel mit Gesicht und Knollennase, darüber ein viel zu großer Hut. Geduckt schauen nur Hut und Augen heraus. Jeder Beruf trägt sein eigenes Zubehör. */
 	static class Mushling extends EntityModel<ShroomClient.State> {
 		private final ModelPart body;
 		private final ModelPart cap;
@@ -25,6 +25,13 @@ final class ShroomModels {
 		private final ModelPart leftArm;
 		private final ModelPart rightLeg;
 		private final ModelPart leftLeg;
+		private final ModelPart pouch;
+		private final ModelPart spoon;
+		private final ModelPart basket;
+		private final ModelPart lantern;
+		private final ModelPart flask;
+		private final ModelPart scarf;
+		private final ModelPart spool;
 
 		Mushling(ModelPart root) {
 			super(root);
@@ -34,6 +41,13 @@ final class ShroomModels {
 			this.leftArm = this.body.getChild("left_arm");
 			this.rightLeg = root.getChild("right_leg");
 			this.leftLeg = root.getChild("left_leg");
+			this.pouch = this.body.getChild("pouch");
+			this.spoon = this.rightArm.getChild("spoon");
+			this.basket = this.body.getChild("basket");
+			this.lantern = this.rightArm.getChild("lantern");
+			this.flask = this.body.getChild("flask");
+			this.scarf = this.body.getChild("scarf");
+			this.spool = this.body.getChild("spool");
 		}
 
 		static LayerDefinition createBodyLayer() {
@@ -42,12 +56,24 @@ final class ShroomModels {
 			PartDefinition body = root.addOrReplaceChild("body", box(0, 29, -3, -10, -2.5F, 6, 10, 5), PartPose.offset(0, 21, 0));
 			body.addOrReplaceChild("nose", box(46, 29, -1, 0, -2, 2, 3, 2), PartPose.offset(0, -7, -2.5F));
 			body.addOrReplaceChild("pouch", box(38, 29, 0, 0, -1, 3, 3, 1), PartPose.offset(-0.5F, -3, -2.5F));
-			body.addOrReplaceChild("right_arm", box(22, 29, -2, 0, -1, 2, 6, 2), PartPose.offset(-3, -5.5F, 0));
+			PartDefinition rightArm = body.addOrReplaceChild("right_arm", box(22, 29, -2, 0, -1, 2, 6, 2), PartPose.offset(-3, -5.5F, 0));
 			body.addOrReplaceChild("left_arm", box(22, 29, 0, 0, -1, 2, 6, 2), PartPose.offset(3, -5.5F, 0));
 			PartDefinition cap = body.addOrReplaceChild("cap", box(0, 0, -7, -5, -7, 14, 5, 14), PartPose.offset(0, -9, 0));
 			cap.addOrReplaceChild("top", box(0, 19, -4, -2, -4, 8, 2, 8), PartPose.offset(0, -5, 0));
 			root.addOrReplaceChild("right_leg", box(30, 29, -1, 0, -1, 2, 3, 2), PartPose.offset(-1.6F, 21, 0));
 			root.addOrReplaceChild("left_leg", box(30, 29, -1, 0, -1, 2, 3, 2), PartPose.offset(1.6F, 21, 0));
+			// Zubehör der Berufe, sichtbar je nach state.look.
+			PartDefinition spoon = rightArm.addOrReplaceChild("spoon", box(0, 44, -0.5F, -0.5F, -6.5F, 1, 1, 7), PartPose.offset(-1, 5, 0));
+			spoon.addOrReplaceChild("bowl", box(16, 44, -1.5F, -0.5F, -3, 3, 1, 3), PartPose.offset(0, 0, -6.5F));
+			PartDefinition basket = body.addOrReplaceChild("basket", box(0, 52, -3, 0, -4, 6, 3, 4), PartPose.offset(0, -2, -2.4F));
+			basket.addOrReplaceChild("sprouts", box(0, 60, -3, -2, 0, 6, 2, 0), PartPose.offset(0, 0, -2.2F));
+			PartDefinition lantern = rightArm.addOrReplaceChild("lantern", box(20, 52, -1.5F, 1, -1.5F, 3, 4, 3), PartPose.offset(-1, 5.5F, 0));
+			lantern.addOrReplaceChild("handle", box(20, 60, -1.5F, -1, 0, 3, 2, 0), PartPose.offset(0, 0, 0));
+			PartDefinition flask = body.addOrReplaceChild("flask", box(32, 44, 0, 0, -2, 3, 3, 2), PartPose.offset(0.2F, -3, -2.4F));
+			flask.addOrReplaceChild("neck", box(42, 44, 1, -2, -1.5F, 1, 2, 1), PartPose.offset(0, 0, 0));
+			PartDefinition scarf = body.addOrReplaceChild("scarf", box(32, 52, -3.5F, 0, -3, 7, 2, 6), PartPose.offset(0, -5, 0));
+			scarf.addOrReplaceChild("end", box(58, 52, 0, 0, -1, 2, 4, 1), PartPose.offset(1, 1, -2.7F));
+			body.addOrReplaceChild("spool", box(46, 44, -2.5F, 0, 0, 5, 3, 3), PartPose.offset(0, -3, 2.4F));
 			return LayerDefinition.create(mesh, 64, 64);
 		}
 
@@ -66,11 +92,24 @@ final class ShroomModels {
 			this.leftArm.xRot = -this.leftLeg.xRot * 0.8F;
 			this.rightArm.zRot = 0.12F;
 			this.leftArm.zRot = -0.12F;
+			// Berufe in der Reihenfolge Koch, Gärtner, Lichtsammler, Sporenbrauer, Weber. Wer etwas trägt, hält den Arm vor dem Körper.
+			int job = state.look / 3;
+			if (job == 0) this.rightArm.xRot = -0.65F + this.rightArm.xRot * 0.2F;
+			else if (job == 1) this.rightArm.xRot = this.leftArm.xRot = -0.7F;
+			else if (job == 2) this.rightArm.xRot = -1.1F + this.rightArm.xRot * 0.2F;
+			// Die Laterne hängt immer senkrecht.
+			this.lantern.xRot = -this.rightArm.xRot;
 			// Ducken: der Stiel verschwindet im Boden, der Hut bleibt.
 			this.body.y += 9.0F * state.pose;
 			this.cap.xRot *= 1.0F - state.pose;
 			boolean limbs = state.pose < 0.5F;
 			this.rightArm.visible = this.leftArm.visible = this.rightLeg.visible = this.leftLeg.visible = limbs;
+			this.spoon.visible = job == 0;
+			this.basket.visible = limbs && job == 1;
+			this.lantern.visible = job == 2;
+			this.pouch.visible = limbs && job == 2;
+			this.flask.visible = limbs && job == 3;
+			this.scarf.visible = this.spool.visible = limbs && job == 4;
 		}
 	}
 
