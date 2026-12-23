@@ -62,8 +62,9 @@ public final class ShroomMobs {
 	public static final SoundEvent VEILCAP_HURT = sound("veilcap.hurt");
 	public static final SoundEvent VEILCAP_DEATH = sound("veilcap.death");
 
+	// Nicht breiter als 0.6: Mehr passt mittig nicht am offenen Türblatt vorbei.
 	public static final EntityType<Mushling> MUSHLING = entity("mushling",
-		EntityType.Builder.of(Mushling::new, MobCategory.MISC).sized(0.7F, 1.2F).eyeHeight(0.75F).clientTrackingRange(10));
+		EntityType.Builder.of(Mushling::new, MobCategory.MISC).sized(0.6F, 1.2F).eyeHeight(0.75F).clientTrackingRange(10));
 	public static final EntityType<Puffroller> PUFFROLLER = entity("puffroller",
 		EntityType.Builder.of(Puffroller::new, MobCategory.MONSTER).sized(0.9F, 0.95F).eyeHeight(0.55F).clientTrackingRange(8));
 	public static final EntityType<MorelLurker> MOREL_LURKER = entity("morel_lurker",

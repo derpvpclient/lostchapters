@@ -130,17 +130,41 @@ final class ShroomCheck {
 			cmd(world, "gamemode spectator @a", "tp @a 21.8 101.2 16.8 135 25");
 			context.waitTicks(30);
 			context.takeScreenshot("shroom-9-inside");
-			// Der weiteste Heimweg: hinter dem Haus ausgesetzt, einmal außen herum bis zur Tür.
-			world.getServer().runOnServer(s -> {
-				BlockPos home = new BlockPos(20, 100, 15);
-				var front = net.minecraft.core.Direction.Plane.HORIZONTAL.stream()
-					.filter(d -> s.overworld().getBlockState(home.relative(d, 3)).getBlock() instanceof net.minecraft.world.level.block.DoorBlock).findFirst().orElseThrow();
-				BlockPos behind = home.relative(front.getOpposite(), 10);
-				all(s, ShroomMobs.MUSHLING).getFirst().teleportTo(behind.getX() + 0.5, 100, behind.getZ() + 0.5);
+			// Heimweg für alle vier Türrichtungen: alle Bewohner starten hinter dem Haus und müssen außen herum durch die Tür.
+			cmd(world, "kill @e[type=!player]", "forceload add 48 -16 127 79", "fill 45 99 -10 115 99 60 mycelium");
+			String doors = world.getServer().computeOnServer(s -> {
+				var level = s.overworld();
+				var fronts = net.minecraft.core.Direction.Plane.HORIZONTAL.stream().toList();
+				StringBuilder built = new StringBuilder();
+				for (int i = 0; i < 4; i++) {
+					var front = fronts.get(i);
+					BlockPos home = new BlockPos(62 + i % 2 * 35, 100, 8 + i / 2 * 35);
+					AABB plot = new AABB(home).inflate(7, 0, 7).expandTowards(0, 8, 0);
+					// Die Türrichtung ist zufällig: neu bauen, bis sie passt.
+					for (int tries = 0; tries < 60; tries++) {
+						s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "place feature lostchapters:mushroom_house " + home.getX() + " 100 " + home.getZ());
+						if (level.getBlockState(home.relative(front, 3)).getBlock() instanceof net.minecraft.world.level.block.DoorBlock) {
+							built.append(front.getName()).append(' ');
+							break;
+						}
+						level.getEntitiesOfClass(Entity.class, plot, e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
+						for (BlockPos p : BlockPos.betweenClosed(home.offset(-7, 0, -7), home.offset(7, 8, 7))) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+						for (BlockPos p : BlockPos.betweenClosed(home.offset(-7, -1, -7), home.offset(7, -1, 7))) level.setBlock(p, net.minecraft.world.level.block.Blocks.MYCELIUM.defaultBlockState(), 2);
+					}
+					double side = -1.5;
+					for (Mushling m : level.getEntitiesOfClass(Mushling.class, plot)) {
+						var start = net.minecraft.world.phys.Vec3.atBottomCenterOf(home.relative(front.getOpposite(), 10)).add(front.getStepZ() * side, 0, front.getStepX() * side);
+						m.teleportTo(start.x, start.y, start.z);
+						side += 3;
+					}
+				}
+				return built.toString();
 			});
+			check("Pilzhäuser mit Tür nach " + doors, doors.split(" ").length == 4);
 			context.waitTicks(500);
-			OUT.append(world.getServer().<String, RuntimeException>computeOnServer(s -> "   Abstand zum Haus: " + all(s, ShroomMobs.MUSHLING).stream()
-				.map(m -> String.format("%.1f", Math.sqrt(m.getHomePosition().distToCenterSqr(m.position())))).toList() + "\n"));
+			String distances = world.getServer().computeOnServer(s -> "   Abstand zum Haus: " + all(s, ShroomMobs.MUSHLING).stream()
+				.map(m -> String.format("%.1f", Math.sqrt(m.getHomePosition().distToCenterSqr(m.position())))).toList() + "\n");
+			OUT.append(distances);
 			check("Pilzling findet abends durch die Tür heim", world.getServer().computeOnServer(s -> all(s, ShroomMobs.MUSHLING).stream()
 				.allMatch(m -> m.getHomePosition().closerToCenterThan(m.position(), 3.2))));
 			cmd(world, "gamemode creative @a");

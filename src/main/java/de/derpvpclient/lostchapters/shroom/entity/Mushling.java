@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -167,6 +168,12 @@ public class Mushling extends AbstractVillager implements Phased {
 			this.offers.forEach(MerchantOffer::resetUses);
 			this.lastRestock = level.getGameTime();
 		}
+	}
+
+	/** Auf dem Heimweg schubsen sich Pilzlinge nicht, sonst klemmen zwei Mitbewohner nebeneinander vor der Tür fest. */
+	@Override
+	protected void doPush(Entity entity) {
+		if (!(entity instanceof Mushling && this.isBedtime() && this.getNavigation().isInProgress())) super.doPush(entity);
 	}
 
 	/** Geduckt bewegt er sich nicht. */
