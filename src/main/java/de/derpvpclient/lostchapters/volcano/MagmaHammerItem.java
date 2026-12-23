@@ -43,7 +43,7 @@ public class MagmaHammerItem extends Item {
 		return InteractionResult.SUCCESS;
 	}
 
-	/** Druckwelle um center; auch der Kraterfürst stampft damit. */
+	/** Druckwelle um center. */
 	public static void shockwave(ServerLevel level, LivingEntity owner, Vec3 center, double radius, float damage) {
 		level.playSound(null, BlockPos.containing(center), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 0.6F);
 		for (int i = 0; i < 40; i++) {

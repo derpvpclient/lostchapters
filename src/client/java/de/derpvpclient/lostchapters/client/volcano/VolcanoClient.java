@@ -103,7 +103,8 @@ public final class VolcanoClient {
 		@Override
 		public void extractRenderState(CraterLord entity, de.derpvpclient.lostchapters.client.coast.StormWardenModel.State state, float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
-			state.slam = entity.slamTicks > 0 ? entity.slamTicks - partialTicks : 0;
+			state.pose = entity.bossPose;
+			state.poseTime = de.derpvpclient.lostchapters.client.render.BossPoses.time(entity, partialTicks);
 		}
 
 		@Override

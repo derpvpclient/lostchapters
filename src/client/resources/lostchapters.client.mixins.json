@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "de.derpvpclient.lostchapters.mixin.client",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["ArtifactExtractMixin", "ContainerScreenAccess", "StormWardenBossBarMixin", "CreativeTabTooltipMixin", "ArtifactPanelMixin", "CreativeArtifactMixin", "CreativeSlotActiveMixin", "BetaMobLookMixin", "BetaSheepWoolMixin", "BetaSlimeOuterMixin", "BetaTexturePackMixin"],
+	"client": ["ArtifactExtractMixin", "ContainerScreenAccess", "ThemedBossBarMixin", "CreativeTabTooltipMixin", "ArtifactPanelMixin", "CreativeArtifactMixin", "CreativeSlotActiveMixin", "BetaMobLookMixin", "BetaSheepWoolMixin", "BetaSlimeOuterMixin", "BetaTexturePackMixin"],
 	"injectors": {
 		"defaultRequire": 1
 	}

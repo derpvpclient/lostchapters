@@ -58,6 +58,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			CoastStructures.wood(context);
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("bosses")) {
+			BossCheck.run(context, System.getProperty("lostchapters.test").replaceFirst("^bosses-?", ""));
+			return;
+		}
 		if ("stormwarden".equals(System.getProperty("lostchapters.test"))) {
 			CoastStructures.stormWarden(context);
 			return;

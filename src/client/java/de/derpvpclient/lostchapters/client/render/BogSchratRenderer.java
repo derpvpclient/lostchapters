@@ -35,5 +35,8 @@ public class BogSchratRenderer extends MobRenderer<BogSchrat, BogSchratRenderer.
 
 	public static class State extends LivingEntityRenderState {
 		public float swing;
+		/** Nur beim Moorwächter: Haltung seiner Angriffe. */
+		public de.derpvpclient.lostchapters.entity.BossPose pose = de.derpvpclient.lostchapters.entity.BossPose.NONE;
+		public float poseTime;
 	}
 }

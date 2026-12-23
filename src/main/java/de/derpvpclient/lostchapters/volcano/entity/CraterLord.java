@@ -1,6 +1,8 @@
 package de.derpvpclient.lostchapters.volcano.entity;
 
-import de.derpvpclient.lostchapters.volcano.MagmaHammerItem;
+import de.derpvpclient.lostchapters.entity.BossHazard;
+import de.derpvpclient.lostchapters.entity.BossMonster;
+import de.derpvpclient.lostchapters.entity.BossPose;
 import de.derpvpclient.lostchapters.volcano.monster.VolcanoMonsters;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,25 +43,22 @@ import org.jspecify.annotations.Nullable;
 /**
  * Der Kraterfürst: ein Riese aus Basalt und Glut, geweckt am Altar des Kratertempels.
  * <ul>
- * <li>Glutregen: Flammen zeigen fünf Stellen um sein Ziel, eine Sekunde später schlagen dort Glutbrocken ein.</li>
- * <li>Erdstoß (nah): er stampft auf, eine Druckwelle schleudert alle in die Luft und setzt sie in Brand.</li>
- * <li>Lavaspucke (fern): ein Fächer aus drei Feuerkugeln.</li>
+ * <li>Glutregen: er reckt die Arme zum Himmel, Flammenkreise zeigen die Stellen, dort schlagen Lavabrocken ein.</li>
+ * <li>Erdstoß (nah): er schlägt auf den Boden, ein Glutring läuft nach außen. Überspringen!</li>
+ * <li>Glutspalten: drei Risse laufen im Fächer von ihm weg, aus ihnen brechen Lavasäulen. Dazwischen ist man sicher.</li>
+ * <li>Lavaspucke (fern): er legt den Kopf in den Nacken und spuckt einen Fächer aus Feuerkugeln.</li>
+ * <li>Ansturm: er duckt sich und stürmt geradeaus. Rennt er gegen eine Wand, ist er kurz benommen.</li>
  * <li>Unter der Hälfte Leben ruft er Magmakriecher und ein Glutgerippe, wird schneller und greift öfter an.</li>
  * </ul>
  */
-public class CraterLord extends Monster {
+public class CraterLord extends BossMonster {
 	private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(),
 		BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
-	private static final byte SLAM_EVENT = 64;
-	private static final int METEORS = 0, STOMP = 1, SPIT = 2;
-	private int attackCooldown = 70;
-	private int attackDelay = -1;
-	private int attack = -1;
-	private int lastAttack = -1;
-	private final List<Vec3> strikes = new ArrayList<>();
+	public static final int METEORS = 0, STOMP = 1, SPIT = 2, CRACKS = 3, CHARGE = 4;
+	private int chargeTicks;
+	private int stunTicks;
+	private final List<Entity> rammed = new ArrayList<>();
 	private int phase;
-	/** Clientseitig: Ticks der Schlag-Animation (gleiches Modell wie der Sturmwächter). */
-	public int slamTicks;
 
 	public CraterLord(EntityType<? extends CraterLord> type, Level level) {
 		super(type, level);
@@ -93,7 +93,6 @@ public class CraterLord extends Monster {
 	@Override
 	public void aiStep() {
 		super.aiStep();
-		if (this.slamTicks > 0) this.slamTicks--;
 		if (this.level().isClientSide()) {
 			if (this.random.nextInt(2) == 0) this.level().addParticle(ParticleTypes.LAVA, this.getRandomX(0.8), this.getRandomY(), this.getRandomZ(0.8), 0, 0, 0);
 			this.level().addParticle(ParticleTypes.LARGE_SMOKE, this.getRandomX(0.6), this.getY() + this.getBbHeight(), this.getRandomZ(0.6), 0, 0.05, 0);
@@ -104,12 +103,12 @@ public class CraterLord extends Monster {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-		LivingEntity target = this.getTarget();
-		if (this.attack == METEORS && this.attackDelay % 3 == 0)
-			for (Vec3 p : this.strikes) level.sendParticles(ParticleTypes.FLAME, p.x, p.y + 0.2, p.z, 10, 0.6, 0.1, 0.6, 0.02);
-		if (this.attackDelay > 0 && --this.attackDelay == 0) this.fireAttack(level, target);
-		else if (target != null && target.isAlive() && this.attackDelay <= 0 && --this.attackCooldown <= 0 && this.distanceTo(target) < 24.0F)
-			this.startAttack(level, target);
+		if (this.chargeTicks > 0) this.tickCharge(level);
+		if (this.stunTicks > 0) {
+			this.stunTicks--;
+			this.holdStill();
+		}
+		this.tickAttacks(level);
 		if (this.phase == 0 && this.getHealth() < this.getMaxHealth() / 2) {
 			this.phase = 1;
 			this.bossEvent.setColor(BossEvent.BossBarColor.YELLOW);
@@ -121,54 +120,97 @@ public class CraterLord extends Monster {
 		}
 	}
 
-	private void startAttack(ServerLevel level, LivingEntity target) {
-		float d = this.distanceTo(target);
+	@Override
+	protected List<Integer> attackOptions(LivingEntity target, float d) {
+		boolean sees = this.hasLineOfSight(target);
 		List<Integer> options = new ArrayList<>(List.of(METEORS));
-		if (d < 7.0F) options.add(STOMP);
-		if (d > 5.0F && this.hasLineOfSight(target)) options.add(SPIT);
-		if (options.size() > 1) options.remove((Integer) this.lastAttack);
-		this.attack = options.get(this.random.nextInt(options.size()));
-		this.lastAttack = this.attack;
-		this.attackCooldown = this.phase >= 1 ? 45 : 70;
-		level.broadcastEntityEvent(this, SLAM_EVENT);
-		switch (this.attack) {
-			case STOMP -> { this.attackDelay = 12; this.playSound(SoundEvents.RAVAGER_ROAR, 2.0F, 0.6F); }
-			case SPIT -> { this.attackDelay = 10; this.playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.5F); }
-			default -> {
-				this.attackDelay = 24;
-				this.strikes.clear();
-				this.strikes.add(target.position());
-				for (int i = 0; i < 4; i++) this.strikes.add(target.position().add(this.random.nextInt(9) - 4, 0, this.random.nextInt(9) - 4));
-				this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 2.0F, 0.5F);
-			}
-		}
+		if (d < 8.0F) options.add(STOMP);
+		if (d < 14.0F) options.add(CRACKS);
+		if (d > 6.0F && sees) options.add(SPIT);
+		if (d > 5.0F && d < 18.0F && sees && Math.abs(target.getY() - this.getY()) < 2.0) options.add(CHARGE);
+		return options;
 	}
 
-	private void fireAttack(ServerLevel level, @Nullable LivingEntity target) {
-		int a = this.attack;
-		this.attack = -1;
-		switch (a) {
-			case STOMP -> MagmaHammerItem.shockwave(level, this, this.position(), 7.0, 10.0F);
+	@Override
+	protected int attackPause() {
+		return this.phase >= 1 ? 32 : 50;
+	}
+
+	@Override
+	protected boolean isActing() {
+		return this.chargeTicks > 0 || this.stunTicks > 0;
+	}
+
+	@Override
+	protected BossPose prepareAttack(ServerLevel level, int attack) {
+		return switch (attack) {
+			case STOMP -> { this.playSound(SoundEvents.RAVAGER_ROAR, 2.0F, 0.6F); yield BossPose.SLAM; }
+			case CRACKS -> { this.playSound(SoundEvents.WARDEN_DIG, 2.0F, 0.8F); yield BossPose.SPREAD; }
+			case SPIT -> { this.playSound(SoundEvents.LAVA_POP, 3.0F, 0.4F); yield BossPose.SPIT; }
+			case CHARGE -> { this.playSound(SoundEvents.HOGLIN_ANGRY, 3.0F, 0.4F); yield BossPose.CHARGE; }
+			default -> { this.playSound(SoundEvents.BLAZE_AMBIENT, 3.0F, 0.4F); yield BossPose.RAISE; }
+		};
+	}
+
+	@Override
+	protected void fireAttack(ServerLevel level, int attack, @Nullable LivingEntity target) {
+		switch (attack) {
+			case STOMP -> {
+				this.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 2.5F, 0.6F);
+				BossHazard.spawn(level, BossHazard.Kind.EMBER_RING, this, this.position(), 0.0F, 0);
+			}
+			case CRACKS -> {
+				this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 2.0F, 0.5F);
+				for (int i = -1; i <= 1; i++) this.line(level, BossHazard.Kind.LAVA, i * 0.55F, 10, 10);
+			}
 			case SPIT -> {
 				if (target == null || !target.isAlive()) return;
+				this.playSound(SoundEvents.BLAZE_SHOOT, 2.0F, 0.5F);
 				Vec3 eye = this.getEyePosition();
 				Vec3 dir = target.getEyePosition().subtract(eye).normalize();
-				for (int i = -1; i <= 1; i++) {
-					Vec3 d = dir.yRot(i * 0.25F);
+				for (int i = -2; i <= 2; i++) {
+					Vec3 d = dir.yRot(i * 0.2F);
 					SmallFireball ball = new SmallFireball(level, this, d);
 					ball.setPos(eye.x + d.x, eye.y, eye.z + d.z);
 					level.addFreshEntity(ball);
 				}
 			}
+			case CHARGE -> {
+				this.rammed.clear();
+				this.chargeTicks = 22;
+			}
 			case METEORS -> {
-				for (Vec3 p : this.strikes) {
-					SmallFireball ball = new SmallFireball(level, p.x, p.y + 14, p.z, new Vec3(0, -1, 0));
-					ball.setOwner(this);
-					level.addFreshEntity(ball);
+				Vec3 center = target != null ? target.position() : this.aimPos;
+				for (int i = 0; i < (this.phase >= 1 ? 8 : 5); i++) {
+					Vec3 p = BossHazard.ground(level, i == 0 ? center : center.add(this.random.nextInt(11) - 5, 0, this.random.nextInt(11) - 5));
+					if (p != null) BossHazard.spawn(level, BossHazard.Kind.BOMB, this, p, this.random.nextFloat() * 360.0F, 24 + i * 4);
 				}
-				this.strikes.clear();
 			}
 			default -> {}
+		}
+	}
+
+	/** Ansturm: geradeaus, bis er müde ist oder gegen eine Wand rennt. */
+	private void tickCharge(ServerLevel level) {
+		this.holdStill();
+		this.chargeTicks--;
+		// Eine Stufe schafft er, bei allem Höheren bleibt er hängen.
+		if (this.chargeTicks < 20 && this.horizontalCollision) {
+			this.chargeTicks = 0;
+			this.stunTicks = 50;
+			this.strike(level, BossPose.STUNNED);
+			this.playSound(SoundEvents.ANVIL_LAND, 2.0F, 0.5F);
+			return;
+		}
+		this.setDeltaMovement(this.aimDir.x * 0.8, this.getDeltaMovement().y, this.aimDir.z * 0.8);
+		level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.2, this.getZ(), 10, 0.8, 0.1, 0.8, 0.02);
+		if (this.chargeTicks % 4 == 0) this.playSound(SoundEvents.RAVAGER_STEP, 2.0F, 0.6F);
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.4),
+			e -> e != this && (!(e instanceof Monster) || e == this.getTarget()) && !this.rammed.contains(e))) {
+			this.rammed.add(e);
+			if (!e.hurtServer(level, this.damageSources().mobAttack(this), 10.0F)) continue;
+			e.setDeltaMovement(this.aimDir.x * 1.4, 0.6, this.aimDir.z * 1.4);
+			e.needsSync = true;
 		}
 	}
 
@@ -182,12 +224,6 @@ public class CraterLord extends Monster {
 			level.addFreshEntity(mob);
 			level.sendParticles(ParticleTypes.LAVA, mob.getX(), mob.getY() + 0.5, mob.getZ(), 20, 0.4, 0.6, 0.4, 0.1);
 		}
-	}
-
-	@Override
-	public void handleEntityEvent(byte id) {
-		if (id == SLAM_EVENT) this.slamTicks = 20;
-		else super.handleEntityEvent(id);
 	}
 
 	@Override

@@ -284,7 +284,9 @@ public final class CoastClient {
 		@Override
 		public void extractRenderState(StormWarden entity, StormWardenModel.State state, float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
-			state.slam = entity.slamTicks > 0 ? entity.slamTicks - partialTicks : 0;
+			state.pose = entity.bossPose;
+			state.poseTime = de.derpvpclient.lostchapters.client.render.BossPoses.time(entity, partialTicks);
+			state.anchorOut = entity.anchorOut > 0;
 		}
 
 		@Override

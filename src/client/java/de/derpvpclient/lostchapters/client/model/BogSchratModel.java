@@ -66,5 +66,6 @@ public class BogSchratModel extends EntityModel<BogSchratRenderer.State> {
 		this.leftArm.xRot = Mth.cos(pos * 0.6F) * 0.6F * speed - Mth.sin(swing * Mth.PI) * 2.0F;
 		this.rightArm.zRot = 0.08F + Mth.sin(state.ageInTicks * 0.05F) * 0.03F;
 		this.leftArm.zRot = -this.rightArm.zRot;
+		de.derpvpclient.lostchapters.client.render.BossPoses.apply(state.pose, state.poseTime, this.root, this.head, this.rightArm, this.leftArm);
 	}
 }

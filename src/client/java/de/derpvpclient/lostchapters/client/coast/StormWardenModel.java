@@ -1,5 +1,7 @@
 package de.derpvpclient.lostchapters.client.coast;
 
+import de.derpvpclient.lostchapters.client.render.BossPoses;
+import de.derpvpclient.lostchapters.entity.BossPose;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -95,19 +97,18 @@ public class StormWardenModel extends EntityModel<StormWardenModel.State> {
 		// Die Welle in seinem Rücken wogt.
 		this.wave.xRot = -0.5F + Mth.sin(state.ageInTicks * 0.12F) * 0.15F;
 		this.body.zRot = Mth.sin(state.ageInTicks * 0.05F) * 0.03F;
-		if (state.slam > 0) {
-			// Wellenschlag: beide Arme hoch über den Kopf, dann auf den Boden.
-			float t = 1.0F - state.slam / 20.0F;
-			float arm = t < 0.6F ? -2.8F * (t / 0.6F) : -2.8F + 3.4F * ((t - 0.6F) / 0.4F);
-			this.rightArm.xRot = arm;
-			this.leftArm.xRot = arm;
-			// Beim Schlag kippt der Anker mit dem Arm nach vorn und kracht auf den Boden.
-			this.anchor.xRot = t < 0.6F ? 0.0F : -1.2F * ((t - 0.6F) / 0.4F);
-			this.body.xRot = 0.3F + (t < 0.6F ? -0.25F * t : 0.5F * (t - 0.6F));
-		}
+		float tilt = BossPoses.apply(state.pose, state.poseTime, this.root, this.head, this.rightArm, this.leftArm);
+		if (state.pose == BossPose.SPIN) {
+			// Beim Wirbeln verlängert der Anker den ausgestreckten Arm.
+			float out = Math.min(1.0F, Math.min(state.poseTime / 10.0F, (state.pose.length - state.poseTime) / 6.0F));
+			this.anchor.xRot += (Mth.PI - this.anchor.xRot) * out;
+		} else if (state.pose != BossPose.NONE) this.anchor.xRot = tilt - this.rightArm.xRot - 0.15F;
+		this.anchor.visible = !state.anchorOut;
 	}
 
 	public static class State extends LivingEntityRenderState {
-		public float slam;
+		public BossPose pose = BossPose.NONE;
+		public float poseTime;
+		public boolean anchorOut;
 	}
 }

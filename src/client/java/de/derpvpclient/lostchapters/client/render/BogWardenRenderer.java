@@ -30,6 +30,8 @@ public class BogWardenRenderer extends MobRenderer<BogWarden, BogSchratRenderer.
 	public void extractRenderState(BogWarden entity, BogSchratRenderer.State state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
 		state.swing = entity.getSwingAnimation(partialTicks);
+		state.pose = entity.bossPose;
+		state.poseTime = BossPoses.time(entity, partialTicks);
 	}
 
 	@Override

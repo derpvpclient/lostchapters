@@ -1,6 +1,9 @@
 package de.derpvpclient.lostchapters.coast.entity;
 
 import de.derpvpclient.lostchapters.coast.CoastEntities;
+import de.derpvpclient.lostchapters.entity.BossHazard;
+import de.derpvpclient.lostchapters.entity.BossMonster;
+import de.derpvpclient.lostchapters.entity.BossPose;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -41,30 +44,22 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Der Sturmwächter der Tiefe: der Boss von Kapitel 2. Die Sturmflut als Riese aus Wasser und Treibholz, geweckt von der Sturmglocke
+ * Der Sturmwächter der Tiefe. Die Sturmflut als Riese aus Wasser und Treibholz, geweckt von der Sturmglocke
  * im Rathaus von Rungholt.
  * <ul>
- * <li>Er wechselt zwischen vier Angriffen und kündigt jeden an (Arme hoch):</li>
- * <li>Wellenschlag: eine Welle rollt in gerader Linie auf sein Ziel zu.</li>
- * <li>Ankerkette: er wirft die Kette nach einem fernen Gegner und reißt ihn zu sich heran.</li>
- * <li>Strudel: Wasser kreist um ihn und zieht alle heran, dann schießt eine Fontäne hoch.</li>
- * <li>Sturmblitze (ab zwei Dritteln Leben): Funken zeigen drei Stellen um sein Ziel, eine Sekunde später schlagen dort Blitze ein.</li>
+ * <li>Wellenschlag: er schlägt den Anker auf den Boden, eine Welle rollt in gerader Linie los. In der Flut drei Wellen im Fächer.</li>
+ * <li>Ankerwurf: er wirft den Anker an der Kette und reißt mit, wen er trifft. Zur Seite gehen oder Schild hoch.</li>
+ * <li>Strudel: er wirbelt mit dem Anker im Kreis, dann zieht Wasser alle heran und eine Fontäne schießt hoch.</li>
+ * <li>Sturmblitze (ab zwei Dritteln Leben): er reckt den Anker zum Himmel, Funken zeigen drei Stellen, dort schlagen Blitze ein.</li>
  * <li>Unter zwei Dritteln Leben ruft er Laternenmänner aus dem Watt.</li>
  * <li>Unter einem Drittel holt er die Flut in die Halle: das Wasser steigt Block für Block. Im Wasser wird er schneller.</li>
  * </ul>
  * Fällt er, läuft das Wasser wieder ab.
  */
-public class StormWarden extends Monster {
+public class StormWarden extends BossMonster {
 	private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(),
 		BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
-	private static final byte SLAM_EVENT = 64;
-	private static final int WAVE = 0, CHAIN = 1, WHIRLPOOL = 2, LIGHTNING = 3;
-	private int attackCooldown = 80;
-	/** Ticks bis der angekündigte Angriff losgeht (Arme oben). */
-	private int attackDelay = -1;
-	private int attack = -1;
-	private int lastAttack = -1;
-	private @Nullable Vec3 waveDir;
+	public static final int WAVE = 0, ANCHOR = 1, WHIRLPOOL = 2, LIGHTNING = 3;
 	private final List<Vec3> strikes = new ArrayList<>();
 	/** 0 = Anfang, 1 = Laternenmänner gerufen, 2 = Flut. */
 	private int phase;
@@ -72,8 +67,8 @@ public class StormWarden extends Monster {
 	private int floodTicks;
 	private @Nullable BlockPos floodCenter;
 	private final List<BlockPos> floodWater = new ArrayList<>();
-	/** Clientseitig: Ticks der Schlag-Animation. */
-	public int slamTicks;
+	/** Clientseitig: Ticks, die der Anker noch aus der Hand ist. */
+	public int anchorOut;
 
 	public StormWarden(EntityType<? extends StormWarden> type, Level level) {
 		super(type, level);
@@ -108,7 +103,7 @@ public class StormWarden extends Monster {
 	@Override
 	public void aiStep() {
 		super.aiStep();
-		if (this.slamTicks > 0) this.slamTicks--;
+		if (this.anchorOut > 0) this.anchorOut--;
 		if (this.level().isClientSide()) {
 			// Gischt rieselt von ihm herab.
 			for (int i = 0; i < 2; i++) {
@@ -122,14 +117,10 @@ public class StormWarden extends Monster {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-		LivingEntity target = this.getTarget();
-		if (this.attack == LIGHTNING && this.attackDelay % 3 == 0) {
+		if (this.tickCount % 3 == 0) {
 			for (Vec3 p : this.strikes) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + 0.2, p.z, 12, 0.7, 0.1, 0.7, 0.05);
 		}
-		if (this.attackDelay > 0 && --this.attackDelay == 0) this.fireAttack(level, target);
-		else if (target != null && target.isAlive() && this.attackDelay <= 0 && --this.attackCooldown <= 0 && this.distanceTo(target) < 24.0F) {
-			this.startAttack(level, target);
-		}
+		this.tickAttacks(level);
 		float health = this.getHealth() / this.getMaxHealth();
 		if (this.phase == 0 && health < 0.67F) {
 			this.phase = 1;
@@ -150,41 +141,55 @@ public class StormWarden extends Monster {
 		}
 	}
 
-	/** Wählt einen Angriff, der zur Entfernung passt, nie zweimal denselben hintereinander, und kündigt ihn an. */
-	private void startAttack(ServerLevel level, LivingEntity target) {
-		float d = this.distanceTo(target);
+	@Override
+	protected List<Integer> attackOptions(LivingEntity target, float d) {
 		List<Integer> options = new ArrayList<>();
-		if (d < 14.0F) options.add(WAVE);
-		if (d > 6.0F && this.hasLineOfSight(target)) options.add(CHAIN);
+		if (d < 16.0F) options.add(WAVE);
+		if (d > 5.0F && this.hasLineOfSight(target)) options.add(ANCHOR);
 		if (d < 8.0F) options.add(WHIRLPOOL);
 		if (this.phase >= 1) options.add(LIGHTNING);
-		if (options.size() > 1) options.remove((Integer) this.lastAttack);
-		if (options.isEmpty()) return;
-		this.attack = options.get(this.random.nextInt(options.size()));
-		this.lastAttack = this.attack;
-		this.attackCooldown = this.phase >= 2 ? 50 : 80;
-		this.waveDir = new Vec3(target.getX() - this.getX(), 0, target.getZ() - this.getZ()).normalize();
-		level.broadcastEntityEvent(this, SLAM_EVENT);
-		switch (this.attack) {
-			case WAVE -> { this.attackDelay = 12; this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 2.0F, 0.6F); }
-			case CHAIN -> { this.attackDelay = 10; this.playSound(SoundEvents.ANVIL_LAND, 1.5F, 0.4F); }
-			case WHIRLPOOL -> { this.attackDelay = 8; this.playSound(SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, 3.0F, 0.6F); }
-			default -> {
-				this.attackDelay = 24;
-				this.strikes.clear();
-				this.strikes.add(target.position());
-				for (int i = 0; i < 2; i++) this.strikes.add(target.position().add(this.random.nextInt(7) - 3, 0, this.random.nextInt(7) - 3));
-				this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 2.0F, 1.4F);
-			}
-		}
+		return options;
 	}
 
-	private void fireAttack(ServerLevel level, @Nullable LivingEntity target) {
-		int a = this.attack;
-		this.attack = -1;
-		switch (a) {
-			case WAVE -> { if (this.waveDir != null) this.rollWave(level, this.waveDir); }
-			case CHAIN -> { if (target != null && target.isAlive()) this.chainPull(level, target); }
+	@Override
+	protected int attackPause() {
+		return this.phase >= 2 ? 32 : 50;
+	}
+
+	@Override
+	protected BossPose prepareAttack(ServerLevel level, int attack) {
+		return switch (attack) {
+			case WAVE -> { this.playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 2.0F, 0.6F); yield BossPose.SLAM; }
+			case ANCHOR -> { this.playSound(SoundEvents.TRIDENT_RIPTIDE_1.value(), 2.0F, 0.5F); yield BossPose.THROW; }
+			case WHIRLPOOL -> { this.playSound(SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, 3.0F, 0.6F); yield BossPose.SPIN; }
+			default -> {
+				this.strikes.clear();
+				this.strikes.add(this.aimPos);
+				for (int i = 0; i < 2; i++) this.strikes.add(this.aimPos.add(this.random.nextInt(7) - 3, 0, this.random.nextInt(7) - 3));
+				this.playSound(SoundEvents.TRIDENT_THUNDER.value(), 2.0F, 1.4F);
+				yield BossPose.RAISE;
+			}
+		};
+	}
+
+	@Override
+	protected void fireAttack(ServerLevel level, int attack, @Nullable LivingEntity target) {
+		switch (attack) {
+			case WAVE -> {
+				this.playSound(SoundEvents.GENERIC_SPLASH, 3.0F, 0.5F);
+				this.rollWave(level, 0.0F);
+				if (this.phase >= 2) {
+					this.rollWave(level, 0.6F);
+					this.rollWave(level, -0.6F);
+				}
+			}
+			case ANCHOR -> {
+				Vec3 hand = this.position().add(this.aimDir.scale(2.0)).add(0, 2.2, 0);
+				Vec3 to = this.aimPos.add(0, 0.9, 0).subtract(hand);
+				BossHazard anchor = BossHazard.spawn(level, BossHazard.Kind.ANCHOR, this, hand, aimYaw(this.aimDir), 0);
+				anchor.setXRot((float) -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+				this.playSound(SoundEvents.TRIDENT_THROW.value(), 3.0F, 0.5F);
+			}
 			case WHIRLPOOL -> de.derpvpclient.lostchapters.coast.StormAnchorItem.whirlpool(level, this, this.position());
 			case LIGHTNING -> {
 				for (Vec3 p : this.strikes) {
@@ -205,38 +210,9 @@ public class StormWarden extends Monster {
 		}
 	}
 
-	/** Ankerkette: eine Linie aus Gischt bis zum Ziel, dann wird es zu ihm herangerissen. */
-	private void chainPull(ServerLevel level, LivingEntity target) {
-		Vec3 from = this.position().add(0, 2.5, 0), to = target.position().add(0, 1.0, 0);
-		for (int i = 0; i <= 20; i++) {
-			Vec3 p = from.lerp(to, i / 20.0);
-			level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
-			level.sendParticles(ParticleTypes.SPLASH, p.x, p.y, p.z, 2, 0.1, 0.1, 0.1, 0.0);
-		}
-		this.playSound(SoundEvents.FISHING_BOBBER_RETRIEVE, 3.0F, 0.4F);
-		target.hurtServer(level, this.damageSources().mobAttack(this), 4.0F);
-		Vec3 pull = this.position().subtract(target.position()).normalize();
-		target.setDeltaMovement(pull.x * 1.8, 0.55, pull.z * 1.8);
-		target.needsSync = true;
-	}
-
-	/** Die Welle rollt zehn Blöcke weit; wer in ihrem Weg steht, wird getroffen und mitgerissen. */
-	private void rollWave(ServerLevel level, Vec3 dir) {
-		this.playSound(SoundEvents.GENERIC_SPLASH, 3.0F, 0.5F);
-		List<Entity> hit = new ArrayList<>();
-		for (int step = 1; step <= 10; step++) {
-			Vec3 p = this.position().add(dir.scale(step * 1.2));
-			level.sendParticles(ParticleTypes.SPLASH, p.x, p.y + 0.5, p.z, 30, 0.8, 0.4, 0.8, 0.2);
-			level.sendParticles(ParticleTypes.CLOUD, p.x, p.y + 0.3, p.z, 4, 0.6, 0.2, 0.6, 0.02);
-			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(p, p).inflate(1.4, 1.5, 1.4),
-				e -> e != this && !(e instanceof LanternMan) && !hit.contains(e))) {
-				hit.add(e);
-				e.hurtServer(level, this.damageSources().mobAttack(this), 9.0F);
-				e.setDeltaMovement(dir.x * 1.4, 0.5, dir.z * 1.4);
-				e.needsSync = true;
-				e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
-			}
-		}
+	private void rollWave(ServerLevel level, float angle) {
+		Vec3 dir = this.aimDir.yRot(angle);
+		BossHazard.spawn(level, BossHazard.Kind.WAVE, this, this.position().add(dir.scale(1.5)), aimYaw(dir), 0);
 	}
 
 	/** Laternenmänner steigen rings um ihn aus dem Watt, mit erloschenen Laternen. */
@@ -295,12 +271,6 @@ public class StormWarden extends Monster {
 	public void remove(Entity.RemovalReason reason) {
 		if (reason.shouldDestroy()) this.drainFlood();
 		super.remove(reason);
-	}
-
-	@Override
-	public void handleEntityEvent(byte id) {
-		if (id == SLAM_EVENT) this.slamTicks = 20;
-		else super.handleEntityEvent(id);
 	}
 
 	@Override

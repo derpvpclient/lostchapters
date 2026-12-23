@@ -44,6 +44,8 @@ public class LostChaptersClient implements ClientModInitializer {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.DRAGONFLY, de.derpvpclient.lostchapters.client.render.DragonflyRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.MOSS_CLUMP, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOG_WARDEN, de.derpvpclient.lostchapters.client.render.BogWardenRenderer::new);
+		ModelLayerRegistry.registerModelLayer(de.derpvpclient.lostchapters.client.render.BossHazardRenderer.LAYER, de.derpvpclient.lostchapters.client.render.BossHazardRenderer::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOSS_HAZARD, de.derpvpclient.lostchapters.client.render.BossHazardRenderer::new);
 		de.derpvpclient.lostchapters.client.coast.CoastClient.init();
 		de.derpvpclient.lostchapters.client.dungeon.DungeonClient.init();
 		de.derpvpclient.lostchapters.client.volcano.VolcanoClient.init();

@@ -1,6 +1,8 @@
 package de.derpvpclient.lostchapters.entity;
 
 import de.derpvpclient.lostchapters.ModEntities;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -38,21 +40,22 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Der Moorwächter: der Boss von Kapitel 1. Ein riesiger Moorschrat, den der Altar im Moorkloster weckt.
+ * Der Moorwächter: ein riesiger Moorschrat, den der Altar im Moorkloster weckt.
  * <ul>
- * <li>Moorgriff: Wurzeln reißen ein Ziel aus bis zu 16 Blöcken zu ihm heran und halten es fest.</li>
- * <li>Stampfen: Wer zu nah steht, wird hochgeschleudert.</li>
+ * <li>Wurzelreihe: er schlägt beide Fäuste in den Boden, Wurzeln brechen in einer Linie auf sein Ziel zu hervor und halten es fest. Wütend drei Reihen.</li>
+ * <li>Moorsprung: er geht in die Hocke und springt auf sein Ziel, vom Aufprall läuft ein Schlammring nach außen. Überspringen!</li>
+ * <li>Mooswurf: er holt mit dem Arm aus und wirft Moosbrocken, wütend fünf im Fächer.</li>
+ * <li>Sporenwolke: er breitet die Arme aus und atmet Moorgas aus.</li>
  * <li>Bei zwei Dritteln und einem Drittel Leben steigen Moorleichen aus dem Boden.</li>
  * <li>Unter der Hälfte wird er wütend und schneller.</li>
  * </ul>
  */
-public class BogWarden extends Monster {
+public class BogWarden extends BossMonster {
 	private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(),
 		BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10);
-	private int gripCooldown = 100;
-	private int stompCooldown = 160;
-	private int mossCooldown = 60;
-	private int sporeCooldown = 200;
+	public static final int ROOTS = 0, LEAP = 1, MOSS = 2, SPORES = 3;
+	/** Ticks in der Luft beim Moorsprung, 0 = am Boden. */
+	private int leapTicks;
 	/** Wie viele Wellen Moorleichen schon gerufen wurden (0 bis 2). */
 	private int waves;
 	private boolean enraged;
@@ -90,25 +93,8 @@ public class BogWarden extends Monster {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-		LivingEntity target = this.getTarget();
-		if (target != null && target.isAlive()) {
-			if (--this.gripCooldown <= 0 && this.distanceTo(target) > 4.0F && this.distanceTo(target) < 16.0F && this.hasLineOfSight(target)) {
-				this.gripCooldown = this.enraged ? 90 : 140;
-				this.grip(level, target);
-			}
-			if (--this.mossCooldown <= 0 && this.distanceTo(target) > 3.0F && this.distanceTo(target) < 24.0F && this.hasLineOfSight(target)) {
-				this.mossCooldown = this.enraged ? 30 : 55;
-				this.throwMoss(level, target);
-			}
-			if (--this.sporeCooldown <= 0 && this.distanceTo(target) < 10.0F) {
-				this.sporeCooldown = this.enraged ? 160 : 260;
-				this.sporeCloud(level);
-			}
-			if (--this.stompCooldown <= 0 && this.distanceTo(target) < 5.0F) {
-				this.stompCooldown = this.enraged ? 120 : 180;
-				this.stomp(level);
-			}
-		}
+		if (this.leapTicks > 0) this.tickLeap(level);
+		this.tickAttacks(level);
 		float health = this.getHealth() / this.getMaxHealth();
 		if (this.waves == 0 && health < 0.67F || this.waves == 1 && health < 0.34F) {
 			this.waves++;
@@ -122,23 +108,76 @@ public class BogWarden extends Monster {
 		}
 	}
 
-	/** Moorgriff: zieht das Ziel heran und hält es fest. */
-	private void grip(ServerLevel level, LivingEntity target) {
-		Vec3 pull = this.position().subtract(target.position()).normalize().scale(1.6).add(0.0, 0.45, 0.0);
-		target.setDeltaMovement(pull);
-		target.needsSync = true;
-		target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2), this);
-		BlockParticleOption peat = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState());
-		for (int i = 0; i <= 10; i++) {
-			Vec3 p = target.position().lerp(this.position(), i / 10.0);
-			level.sendParticles(peat, p.x, p.y + 0.5, p.z, 6, 0.15, 0.15, 0.15, 0.0);
-		}
-		this.playSound(SoundEvents.CREAKING_ATTACK, 2.0F, 0.5F);
+	@Override
+	protected List<Integer> attackOptions(LivingEntity target, float d) {
+		boolean sees = this.hasLineOfSight(target);
+		List<Integer> options = new ArrayList<>();
+		if (d < 16.0F) options.add(ROOTS);
+		if (d < 14.0F && sees) options.add(LEAP);
+		if (d > 4.0F && sees) options.add(MOSS);
+		if (d < 6.0F) options.add(SPORES);
+		return options;
 	}
 
-	/** Moos werfen: ein Brocken, wütend drei im Fächer. */
+	@Override
+	protected int attackPause() {
+		return this.enraged ? 30 : 50;
+	}
+
+	@Override
+	protected boolean isActing() {
+		return this.leapTicks > 0;
+	}
+
+	@Override
+	protected BossPose prepareAttack(ServerLevel level, int attack) {
+		return switch (attack) {
+			case ROOTS -> { this.playSound(SoundEvents.CREAKING_ACTIVATE, 2.0F, 0.5F); yield BossPose.SLAM; }
+			case LEAP -> { this.playSound(SoundEvents.RAVAGER_ROAR, 2.0F, 0.6F); yield BossPose.LEAP; }
+			case MOSS -> { this.playSound(SoundEvents.SLIME_SQUISH, 2.0F, 0.4F); yield BossPose.THROW; }
+			default -> { this.playSound(SoundEvents.PUFFER_FISH_BLOW_UP, 2.0F, 0.4F); yield BossPose.SPREAD; }
+		};
+	}
+
+	@Override
+	protected void fireAttack(ServerLevel level, int attack, @Nullable LivingEntity target) {
+		switch (attack) {
+			case ROOTS -> {
+				this.playSound(SoundEvents.CREAKING_ATTACK, 2.0F, 0.5F);
+				this.line(level, BossHazard.Kind.ROOT, 0.0F, 11, 5);
+				if (this.enraged) {
+					this.line(level, BossHazard.Kind.ROOT, 0.5F, 11, 5);
+					this.line(level, BossHazard.Kind.ROOT, -0.5F, 11, 5);
+				}
+			}
+			case LEAP -> {
+				// In etwa 23 Ticks landet er dort, wo sein Ziel beim Ausholen stand.
+				double distance = Math.min(14.0, this.aimPos.subtract(this.position()).horizontalDistance());
+				this.setDeltaMovement(this.aimDir.x * distance * 0.1, 0.95, this.aimDir.z * distance * 0.1);
+				this.needsSync = true;
+				this.leapTicks = 1;
+			}
+			case MOSS -> { if (target != null) this.throwMoss(level, target); }
+			default -> this.sporeCloud(level);
+		}
+	}
+
+	/** In der Luft zeigt aufgewühlter Schlamm die Landestelle; der Aufprall schickt einen Ring los. */
+	private void tickLeap(ServerLevel level) {
+		this.holdStill();
+		this.leapTicks++;
+		BlockParticleOption mud = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState());
+		if (this.leapTicks % 2 == 0) level.sendParticles(mud, this.aimPos.x, this.aimPos.y + 0.1, this.aimPos.z, 12, 1.0, 0.05, 1.0, 0.0);
+		if (this.leapTicks < 5 || !this.onGround() && !this.isInWater() && this.leapTicks < 80) return;
+		this.leapTicks = 0;
+		this.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 2.5F, 0.6F);
+		level.sendParticles(mud, this.getX(), this.getY() + 0.1, this.getZ(), 80, 1.5, 0.1, 1.5, 0.2);
+		BossHazard.spawn(level, BossHazard.Kind.MUD_RING, this, this.position(), 0.0F, 0);
+	}
+
+	/** Moos werfen: drei Brocken im Fächer, wütend fünf. */
 	private void throwMoss(ServerLevel level, LivingEntity target) {
-		int count = this.enraged ? 3 : 1;
+		int count = this.enraged ? 5 : 3;
 		for (int i = 0; i < count; i++) {
 			MossClump clump = new MossClump(level, this);
 			clump.setPos(this.getX(), this.getEyeY() - 0.4, this.getZ());
@@ -159,28 +198,17 @@ public class BogWarden extends Monster {
 		cloud.setRadiusPerTick(0.03F);
 		cloud.setDuration(120);
 		cloud.setWaitTime(10);
-		cloud.setCustomParticle(ParticleTypes.SPORE_BLOSSOM_AIR);
+		cloud.setCustomParticle(ParticleTypes.SNEEZE);
 		cloud.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
 		cloud.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
 		level.addFreshEntity(cloud);
 		this.playSound(SoundEvents.PUFFER_FISH_BLOW_OUT, 2.0F, 0.5F);
 	}
 
-	/** Stampfen: schleudert alles in der Nähe hoch. */
-	private void stomp(ServerLevel level) {
-		this.playSound(SoundEvents.WARDEN_EMERGE, 2.0F, 1.2F);
-		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState()), this.getX(), this.getY() + 0.1, this.getZ(), 80, 2.5, 0.1, 2.5, 0.2);
-		for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0), e -> e != this && !(e instanceof BogBody))) {
-			near.hurtServer(level, this.damageSources().mobAttack(this), 8.0F);
-			Vec3 away = near.position().subtract(this.position()).normalize().scale(0.8);
-			near.setDeltaMovement(away.x, 0.9, away.z);
-			near.needsSync = true;
-		}
-	}
-
 	/** Lässt Moorleichen um den Wächter herum aus dem Boden steigen. */
 	private void raiseDead(ServerLevel level, int count) {
 		this.playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 3.0F, 0.6F);
+		this.strike(level, BossPose.RAISE);
 		for (int i = 0; i < count; i++) {
 			double angle = (Math.PI * 2 * i) / count;
 			BlockPos pos = BlockPos.containing(this.getX() + Math.cos(angle) * 4, this.getY(), this.getZ() + Math.sin(angle) * 4);

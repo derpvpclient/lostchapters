@@ -271,41 +271,7 @@ for (const old of ['storm_warden_frame', 'storm_warden_background', 'storm_warde
   for (const ext of ['.png', '.png.mcmeta']) fs.rmSync(path.join(TEX, 'gui', 'sprites', 'boss_bar', old + ext), { force: true });
 const drawBar = (file, fn, w, h) => draw(path.relative(TEX, path.join(PACK_TEX, file)), fn, w, h);
 const mix = (a, b, t) => toHex(hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * Math.max(0, Math.min(1, t)))));
-// Rahmen 220x18 GUI-Pixel (440x36), sitzt bei x-19, y-7. Bronzene Tafel mit Spitzen, Strudel-Medaillons an den Enden, Flossen, Leistenschacht in der Mitte.
-drawBar('storm_warden_frame.png', (px, py) => {
-  const u = (px + 0.5) / 2, v = (py + 0.5) / 2;
-  // Strudel-Medaillons links und rechts.
-  for (const cx of [10, 210]) {
-    const dx = u - cx, dy = v - 9.5, r = Math.hypot(dx, dy);
-    if (r <= 8.6) {
-      if (r > 7.9) return '#120a04';
-      if (r > 6.6) return dy < 0 ? '#e2bc62' : '#8a6024';
-      const a = Math.atan2(dy, dx) * (cx < 100 ? 1 : -1), t = ((a / (Math.PI * 2) + r * 0.16 + 4) % (1 / 3)) * 3;
-      if (r < 1.3) return '#e9f7fb';
-      return t < 0.38 ? mix('#3fb8d8', '#e9f7fb', 1 - r / 6.6) : mix('#06141f', '#14445e', 1 - r / 7);
-    }
-  }
-  // Flossen oben an den Enden (die Mitte bleibt für den Namen frei).
-  for (const fx of [24, 32, 40, 180, 188, 196]) {
-    const k = (u - fx) / 3.2;
-    if (Math.abs(k) < 1 && v > 1 && v < 4 && v > 1 + Math.abs(k + (fx < 100 ? -0.4 : 0.4)) * 3) return v < 2.4 ? '#e2bc62' : '#8a6024';
-  }
-  // Tafel mit spitzen Enden.
-  const e = Math.min(u - 3, 217 - u), hh = Math.min(6, e * 0.8), dy = v - 9.5;
-  if (e <= 0 || Math.abs(dy) > hh + 0.5) return null;
-  if (Math.abs(dy) > hh) return '#120a04';
-  if (Math.abs(dy) > hh - 0.9) return dy < 0 ? '#e2bc62' : '#7a5420';
-  // Schacht der Leiste.
-  if (u > 18.5 && u < 201.5 && v > 6.5 && v < 12.5) {
-    if (u < 19 || u > 201 || v < 7 || v > 12) return dy < 0 ? '#7a5420' : '#e2bc62';
-    return v < 8 ? '#000000' : '#03101a';
-  }
-  // Nieten neben dem Schacht.
-  if (Math.hypot(u - 16.5, dy) < 1 || Math.hypot(u - 203.5, dy) < 1) return Math.hypot(u - 16.2, v - 9.1) < 0.5 || Math.hypot(u - 203.2, v - 9.1) < 0.5 ? '#fff0b8' : '#c89a40';
-  // Tiefsee-Schuppen.
-  const scale = (px % 8 === (Math.floor(py / 4) % 2) * 4) && py % 4 === 0;
-  return scale ? '#2a6a86' : mix('#173f58', '#061520', (dy + 6) / 12);
-}, 440, 36);
+// Den Rahmen (storm_warden_frame.png) zeichnet tools/boss-textures.js zusammen mit den Leisten der anderen Bosse.
 // Fortschritt: 182x5 GUI-Pixel (364x10), 8 Bilder. Brandende Welle mit Schaumkrone, Bläschen, im Flut-Modus violett mit Blitzen.
 function waveBar(file, deep, mid, crest, bolt) {
   drawBar(file, (x, yy) => {

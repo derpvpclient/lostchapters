@@ -48,6 +48,11 @@ public final class ModEntities {
 	public static final EntityType<de.derpvpclient.lostchapters.entity.MossClump> MOSS_CLUMP = register("moss_clump",
 		EntityType.Builder.<de.derpvpclient.lostchapters.entity.MossClump>of(de.derpvpclient.lostchapters.entity.MossClump::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(10));
 
+	/** Sichtbare Teile der Boss-Angriffe (Wurzeln, Welle, Anker und so weiter). */
+	public static final EntityType<de.derpvpclient.lostchapters.entity.BossHazard> BOSS_HAZARD = register("boss_hazard",
+		EntityType.Builder.<de.derpvpclient.lostchapters.entity.BossHazard>of(de.derpvpclient.lostchapters.entity.BossHazard::new, MobCategory.MISC)
+			.noLootTable().noSave().noSummon().sized(1.0F, 1.0F).fireImmune().clientTrackingRange(8).updateInterval(1));
+
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Ids.of(name));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
