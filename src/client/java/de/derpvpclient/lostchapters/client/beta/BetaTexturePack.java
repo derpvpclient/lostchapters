@@ -6,11 +6,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import net.minecraft.network.chat.Component;
@@ -30,11 +32,14 @@ import org.jspecify.annotations.Nullable;
 public final class BetaTexturePack implements PackResources {
 	private static final Identifier PROGRAMMER_ART = Identifier.withDefaultNamespace("resourcepacks/programmer_art.zip");
 	private static final PackLocationInfo INFO = new PackLocationInfo("lostchapters_beta", Component.literal("Lost Chapters: Beta"), PackSource.BUILT_IN, Optional.empty());
-	/** Alles, was in den Block-Atlas soll. Muss zu den Modellen aus tools/beta-worldgen.js passen. */
+	/** Bilder der eigenen Beta-Blöcke, auch solche ohne ältere Fassung. Muss zu den Modellen aus tools/beta-worldgen.js passen. */
 	private static final List<String> BLOCKS = List.of("dirt", "grass_block_top", "grass_block_side", "grass_block_side_overlay", "grass_block_snow", "stone",
 		"cobblestone", "mossy_cobblestone", "sand", "gravel", "clay", "coal_ore", "iron_ore", "gold_ore", "redstone_ore", "diamond_ore", "lapis_ore", "oak_log",
 		"oak_log_top", "oak_planks", "oak_leaves", "oak_sapling", "dandelion", "short_grass", "sugar_cane", "carved_pumpkin", "pumpkin_side", "pumpkin_top",
 		"brown_mushroom", "red_mushroom");
+
+	/** Alte Blockbilder aus Programmer Art, ohne ".png". Damit zeichnet BetaBlockLook heutige Blöcke wie damals. */
+	private static volatile Set<String> oldBlocks = Set.of();
 
 	private final List<PackResources> vanilla;
 	private final Map<String, byte[]> old;
@@ -50,8 +55,15 @@ public final class BetaTexturePack implements PackResources {
 		IoSupplier<InputStream> zip = find(vanilla, PROGRAMMER_ART);
 		if (zip == null) LostChapters.LOG.warn("Programmer Art nicht gefunden, das Beta-Land nutzt heutige Texturen");
 		List<PackResources> all = new ArrayList<>(packs);
-		all.add(new BetaTexturePack(vanilla, zip == null ? Map.of() : read(zip)));
+		Map<String, byte[]> old = zip == null ? Map.of() : read(zip);
+		oldBlocks = old.keySet().stream().filter(f -> f.startsWith("textures/block/") && f.endsWith(".png"))
+			.map(f -> f.substring("textures/block/".length(), f.length() - ".png".length())).collect(Collectors.toUnmodifiableSet());
+		all.add(new BetaTexturePack(vanilla, old));
 		return all;
+	}
+
+	static boolean hasBlock(String name) {
+		return oldBlocks.contains(name);
 	}
 
 	private static @Nullable IoSupplier<InputStream> find(List<PackResources> packs, Identifier id) {
@@ -85,7 +97,9 @@ public final class BetaTexturePack implements PackResources {
 	@Override
 	public void listResources(PackType type, String namespace, String directory, ResourceOutput output) {
 		if (!namespace.equals(LostChapters.MOD_ID)) return;
-		for (String block : BLOCKS) for (String end : new String[] {".png", ".png.mcmeta"}) {
+		Set<String> blocks = new HashSet<>(oldBlocks);
+		blocks.addAll(BLOCKS);
+		for (String block : blocks) for (String end : new String[] {".png", ".png.mcmeta"}) {
 			Identifier id = Identifier.fromNamespaceAndPath(namespace, "textures/block/beta/" + block + end);
 			if (!id.getPath().startsWith(directory + "/")) return;
 			IoSupplier<InputStream> resource = this.getResource(type, id);

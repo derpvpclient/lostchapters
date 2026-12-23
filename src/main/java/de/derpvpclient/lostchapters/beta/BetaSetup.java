@@ -43,8 +43,6 @@ public final class BetaSetup {
 
 	static final ResourceKey<BlockSoundSet> GRASS_SOUND = sound("beta_grass"), STONE_SOUND = sound("beta_stone"), WOOD_SOUND = sound("beta_wood"),
 		GRAVEL_SOUND = sound("beta_gravel"), SAND_SOUND = sound("beta_sand");
-	/** Der alte Schmerzlaut des Spielers, siehe BetaHurtSoundMixin. */
-	public static final SoundEvent HURT = event("entity.player.beta_hurt");
 
 	private static final ResourceKey<Feature> OAK_TREE = ResourceKey.create(Registries.FEATURE, Ids.of("beta_oak"));
 	private static final ResourceKey<Feature> FANCY_OAK_TREE = ResourceKey.create(Registries.FEATURE, Ids.of("beta_fancy_oak"));
@@ -104,6 +102,9 @@ public final class BetaSetup {
 
 	public static void init() {
 		event("music.beta_land");
+		// Schmerzlaut des Spielers und Stille für alles, was damals kein Geräusch machte: siehe client/beta/BetaSounds.
+		event("entity.player.beta_hurt");
+		event("beta_silence");
 		// Tiefenschiefer und die übrigen Gesteine gab es nicht: alles Stein bis zum Grundgestein.
 		for (Block b : List.of(Blocks.DEEPSLATE, Blocks.TUFF, Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE, Blocks.INFESTED_STONE, Blocks.INFESTED_DEEPSLATE,
 			Blocks.COPPER_ORE, Blocks.DEEPSLATE_COPPER_ORE, Blocks.EMERALD_ORE, Blocks.DEEPSLATE_EMERALD_ORE, Blocks.RAW_IRON_BLOCK, Blocks.RAW_COPPER_BLOCK)) OLD.put(b, STONE);

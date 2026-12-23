@@ -19,7 +19,7 @@ const vanilla = file => JSON.parse(fs.readFileSync(path.join(VANILLA, file + '.j
 // ---------- Blöcke ----------
 const ASSETS = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', NS);
 const VDATA = path.join(VANILLA, '..');
-const GRASS = '#6dbf3e', LEAVES = '#55ae2e'; // auch in client/beta/BetaClient
+const GRASS = '#9bee5a', LEAVES = '#66d034'; // auch in client/beta/BetaClient
 const argb = hex => (0xff000000 | parseInt(hex.slice(1), 16)) | 0;
 function asset(file, obj) {
   const f = path.join(ASSETS, file + '.json');
@@ -57,9 +57,8 @@ asset('blockstates/beta_grass_block', { variants: { 'snowy=false': { model: mode
 item('grass_block', model('grass_block'), GRASS);
 const log = { end: tex('oak_log_top'), side: tex('oak_log') };
 asset('models/block/beta_oak_log', { parent: 'minecraft:block/cube_column', textures: log });
-asset('models/block/beta_oak_log_horizontal', { parent: 'minecraft:block/cube_column_horizontal', textures: log });
-asset('blockstates/beta_oak_log', { variants: { 'axis=x': { model: model('oak_log_horizontal'), x: 90, y: 90 }, 'axis=y': { model: model('oak_log') },
-  'axis=z': { model: model('oak_log_horizontal'), x: 90 } } });
+// Liegende Stämme gab es noch nicht: auch Äste großer Eichen zeigen die Rinde immer aufrecht.
+asset('blockstates/beta_oak_log', single('oak_log'));
 item('oak_log', model('oak_log'));
 asset('models/block/beta_oak_leaves', { parent: 'minecraft:block/leaves', textures: { all: tex('oak_leaves') } });
 asset('blockstates/beta_oak_leaves', single('oak_leaves'));
@@ -148,11 +147,14 @@ const group = (type, min, max, weight) => ({ type: 'minecraft:' + type, count: m
 b.attributes = {
   'minecraft:audio/background_music': { default: { min_delay: 6000, max_delay: 18000, sound: id('music.beta_land') } },
   'minecraft:gameplay/natural_mob_spawns': { argument: { spawn_costs: {}, spawns_by_category: {
-    ambient: [group('bat', 8, 8, 10)],
+    ambient: [],
     creature: [group('pig', 4, 4, 10), group('cow', 4, 4, 8), group('sheep', 4, 4, 12), group('chicken', 4, 4, 10), group('wolf', 2, 4, 2)],
     monster: [group('zombie', 4, 4, 100), group('skeleton', 4, 4, 100), group('creeper', 4, 4, 100), group('spider', 4, 4, 100), group('slime', 4, 4, 100)],
   } }, modifier: 'override' },
   'minecraft:visual/sky_color': '#88aaff',
+  // Damals begann der Dunst schon nah am Spieler und wurde gleichmäßig dichter.
+  'minecraft:visual/fog_start_distance': { argument: 24, modifier: 'override' },
+  'minecraft:visual/fog_end_distance': { argument: 320, modifier: 'override' },
 };
 // Schlüssel sortiert wie in den anderen Biomen.
 const sorted = {};

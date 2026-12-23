@@ -3,6 +3,7 @@ package de.derpvpclient.lostchapters.gametest;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.beta.BetaBiomes;
 import de.derpvpclient.lostchapters.beta.BetaSetup;
+import de.derpvpclient.lostchapters.client.beta.BetaSounds;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Map;
@@ -26,6 +27,13 @@ final class BetaLookCheck {
 			for (String s : new String[] {"block.beta_grass", "block.beta_stone", "block.beta_wood", "block.beta_gravel", "block.beta_sand", "entity.player.beta_hurt", "music.beta_land"}) {
 				var event = client.getSoundManager().getSoundEvent(Ids.of(s));
 				if (event == null || event.getWeight() == 0) throw new AssertionError("Klang fehlt: " + s);
+			}
+			// Jeder Klang, der getauscht wird, braucht einen spielbaren Ersatz.
+			for (var id : client.getSoundManager().getAvailableSounds()) {
+				var old = BetaSounds.old(id);
+				if (old == id) continue;
+				var event = client.getSoundManager().getSoundEvent(old);
+				if (event == null || event.getWeight() == 0) throw new AssertionError("Kein Ersatzklang für " + id + ": " + old);
 			}
 			// Kämen die Bilder nicht aus Programmer Art, wären sie gleich den heutigen.
 			for (String t : new String[] {"block/%scoal_ore.png", "block/%soak_leaves.png", "entity/%szombie/zombie.png"}) {
@@ -108,12 +116,45 @@ final class BetaLookCheck {
 					run(server, "summon " + mobs[i] + " " + (x + 9 - i * 2) + ".5 " + y + " " + z + ".5 {NoAI:1b,Age:0,Size:1,Rotation:[180f,0f],equipment:{head:{id:\"minecraft:stone_button\",count:1}}}");
 			});
 			view(context, world, x, z - 10, 3, "0 14", "betalook-3");
+			// Heutige Blöcke im Beta-Land, wie in früher erzeugten Gebieten und bei Bauten: müssen alt aussehen, ohne dass sich die Welt ändert.
+			String[] today = {"grass_block", "dirt", "stone", "deepslate", "andesite", "cobblestone", "gravel", "sand", "oak_log", "oak_planks", "oak_leaves[persistent=true]", "iron_ore",
+				"deepslate_diamond_ore", "copper_ore", "glass", "bricks", "bookshelf", "crafting_table", "furnace[facing=north]", "tnt", "white_wool", "iron_block", "obsidian", "poppy", "torch", "chest[facing=north]", "bedrock"};
+			BlockPos wall = world.getServer().computeOnServer(server -> {
+				int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+				run(server, "kill @e[type=!player]");
+				run(server, "fill " + (x - 14) + " " + y + " " + (z + 1) + " " + (x + 14) + " " + (y + 8) + " " + (z + 8) + " air");
+				for (int i = 0; i < today.length; i++) run(server, "setblock " + (x + 8 - i % 9 * 2) + " " + (y + (2 - i / 9) * 2) + " " + (z + 5) + " " + today[i]);
+				return new BlockPos(x + 8, y, z + 5);
+			});
+			view(context, world, x, z - 5, 3, "0 10", "betalook-4");
+			context.runOnClient(client -> {
+				BlockPos cobble = wall.offset(-10, 4, 0), copper = wall.offset(-8, 2, 0);
+				String old = sprite(client, cobble), rare = sprite(client, copper);
+				if (!client.level.getBlockState(cobble).is(net.minecraft.world.level.block.Blocks.COBBLESTONE)) throw new AssertionError("Welt verändert: " + client.level.getBlockState(cobble));
+				if (!old.equals("lostchapters:block/beta/cobblestone") || !rare.equals("minecraft:block/copper_ore")) throw new AssertionError("Falsche Bilder: " + old + ", " + rare);
+				var step = net.minecraft.resources.Identifier.withDefaultNamespace("block.grass.step");
+				if (BetaSounds.at(step, x, wall.getY(), z).equals(step)) throw new AssertionError("Schrittklang nicht getauscht");
+				result.append("Heutiger Bruchstein: ").append(old).append('\n');
+			});
+			// Außerhalb bleibt alles heutig.
+			world.getServer().runOnServer(server -> run(server, "execute in minecraft:the_nether run tp @a 0 90 0"));
+			context.waitTicks(100);
+			context.runOnClient(client -> {
+				BlockPos pos = client.player.blockPosition();
+				client.level.setBlock(pos, net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState(), 3);
+				if (!sprite(client, pos).equals("minecraft:block/cobblestone")) throw new AssertionError("Altes Bild außerhalb des Beta-Lands");
+			});
 		}
 		try {
 			java.nio.file.Files.writeString(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("betalook-result.txt"), result);
 		} catch (java.io.IOException e) {
 			throw new java.io.UncheckedIOException(e);
 		}
+	}
+
+	private static String sprite(net.minecraft.client.Minecraft client, BlockPos pos) {
+		var state = client.level.getBlockState(pos);
+		return client.getModelManager().getBlockStateModelSet().get(state).particleMaterial(client.level, pos, state).sprite().contents().name().toString();
 	}
 
 	private static byte[] bytes(net.minecraft.client.Minecraft client, net.minecraft.resources.Identifier id) {

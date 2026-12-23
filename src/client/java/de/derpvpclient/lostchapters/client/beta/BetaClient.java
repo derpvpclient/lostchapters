@@ -15,7 +15,7 @@ public final class BetaClient {
 	private BetaClient() {}
 
 	/** Dieselben Werte stehen in tools/beta-worldgen.js (Biom und Items). */
-	private static final int GRASS = 0xFF6DBF3E, LEAVES = 0xFF55AE2E;
+	private static final int GRASS = 0xFF9BEE5A, LEAVES = 0xFF66D034;
 
 	/** Steht das Wesen im Beta-Land? Gesetzt in BetaMobLookMixin. */
 	public static final RenderStateDataKey<Boolean> IN_BETA = RenderStateDataKey.create(() -> "lostchapters:in_beta");
@@ -25,6 +25,7 @@ public final class BetaClient {
 		"zombie/zombie.png", "skeleton/skeleton.png", "spider/spider.png", "slime/slime.png");
 
 	public static void init() {
+		BetaBlockLook.init();
 		BlockColorRegistry.register(List.of(BlockTintSources.constant(GRASS)), BetaSetup.GRASS_BLOCK, BetaSetup.SHORT_GRASS);
 		BlockColorRegistry.register(List.of(BlockTintSources.constant(LEAVES)), BetaSetup.OAK_LEAVES);
 	}

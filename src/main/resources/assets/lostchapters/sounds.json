@@ -352,42 +352,42 @@
   },
   "block.beta_grass": {
     "sounds": [
-      "minecraft:step/grass1",
-      "minecraft:step/grass2",
-      "minecraft:step/grass3",
-      "minecraft:step/grass4"
+      "lostchapters:beta/grass1",
+      "lostchapters:beta/grass2",
+      "lostchapters:beta/grass3",
+      "lostchapters:beta/grass4"
     ]
   },
   "block.beta_stone": {
     "sounds": [
-      "minecraft:step/stone1",
-      "minecraft:step/stone2",
-      "minecraft:step/stone3",
-      "minecraft:step/stone4"
+      "lostchapters:beta/stone1",
+      "lostchapters:beta/stone2",
+      "lostchapters:beta/stone3",
+      "lostchapters:beta/stone4"
     ]
   },
   "block.beta_wood": {
     "sounds": [
-      "minecraft:step/wood1",
-      "minecraft:step/wood2",
-      "minecraft:step/wood3",
-      "minecraft:step/wood4"
+      "lostchapters:beta/wood1",
+      "lostchapters:beta/wood2",
+      "lostchapters:beta/wood3",
+      "lostchapters:beta/wood4"
     ]
   },
   "block.beta_gravel": {
     "sounds": [
-      "minecraft:step/gravel1",
-      "minecraft:step/gravel2",
-      "minecraft:step/gravel3",
-      "minecraft:step/gravel4"
+      "lostchapters:beta/gravel1",
+      "lostchapters:beta/gravel2",
+      "lostchapters:beta/gravel3",
+      "lostchapters:beta/gravel4"
     ]
   },
   "block.beta_sand": {
     "sounds": [
-      "minecraft:step/sand1",
-      "minecraft:step/sand2",
-      "minecraft:step/sand3",
-      "minecraft:step/sand4"
+      "lostchapters:beta/sand1",
+      "lostchapters:beta/sand2",
+      "lostchapters:beta/sand3",
+      "lostchapters:beta/sand4"
     ]
   },
   "entity.player.beta_hurt": {
@@ -622,6 +622,11 @@
         "pitch": 0.6,
         "volume": 1
       }
+    ]
+  },
+  "beta_silence": {
+    "sounds": [
+      "lostchapters:beta/silence"
     ]
   }
 }
