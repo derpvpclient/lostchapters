@@ -56,7 +56,10 @@ public final class DungeonLang {
 		t.add("advancements.lostchapters.dungeon.ember_forge.title", "Heißes Eisen");
 		t.add("advancements.lostchapters.dungeon.ember_forge.description", "Finde eine Glutschmiede");
 		t.add("advancements.lostchapters.dungeon.all_floors.title", "Vom Keller bis zum Dach");
-		t.add("advancements.lostchapters.dungeon.all_floors.description", "Betritt alle vier Dungeons mit Stockwerken");
+		t.add("advancements.lostchapters.dungeon.all_floors.description", "Betritt alle fünf Dungeons mit Stockwerken");
+		t.add("item.lostchapters.dungeon_key.deep", "Verliesschlüssel");
+		t.add("advancements.lostchapters.dungeon.deep_dungeon.title", "Immer weiter hinab");
+		t.add("advancements.lostchapters.dungeon.deep_dungeon.description", "Betritt ein Tiefes Verlies");
 		t.add("enchantment.lostchapters.vampirism", "Vampirismus");
 		t.add("enchantment.lostchapters.thunderstrike", "Donnerschlag");
 		t.add("enchantment.lostchapters.wisdom", "Weisheit");
@@ -107,7 +110,10 @@ public final class DungeonLang {
 		t.add("advancements.lostchapters.dungeon.ember_forge.title", "Strike While It's Hot");
 		t.add("advancements.lostchapters.dungeon.ember_forge.description", "Find an Ember Forge");
 		t.add("advancements.lostchapters.dungeon.all_floors.title", "From Cellar to Roof");
-		t.add("advancements.lostchapters.dungeon.all_floors.description", "Enter all four multi-floor dungeons");
+		t.add("advancements.lostchapters.dungeon.all_floors.description", "Enter all five multi-floor dungeons");
+		t.add("item.lostchapters.dungeon_key.deep", "Deep Dungeon Key");
+		t.add("advancements.lostchapters.dungeon.deep_dungeon.title", "Down and Down We Go");
+		t.add("advancements.lostchapters.dungeon.deep_dungeon.description", "Enter a Deep Dungeon");
 		t.add("enchantment.lostchapters.vampirism", "Vampirism");
 		t.add("enchantment.lostchapters.thunderstrike", "Thunderstrike");
 		t.add("enchantment.lostchapters.wisdom", "Wisdom");

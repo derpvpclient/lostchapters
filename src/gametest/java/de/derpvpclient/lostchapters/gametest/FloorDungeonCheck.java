@@ -92,7 +92,7 @@ final class FloorDungeonCheck {
 					out.append(d.name).append(": Spawner ").append(spawners).append('/').append(d.spawners).append(", Truhen ").append(chests).append('/').append(d.chests)
 						.append(", Tresor ").append(vaults).append('/').append(d.vaults).append('\n');
 				});
-				world.getServer().runOnServer(server -> reach(server, o, d, out));
+				world.getServer().runOnServer(server -> reach(server, o, o.offset(27, 42, 27), o.offset(d.door[0], d.door[1], d.door[2]), out));
 				context.runOnClient(client -> {
 					if (!client.gui.hud.isHidden()) client.gui.hud.toggle();
 				});
@@ -169,8 +169,120 @@ final class FloorDungeonCheck {
 		}
 	}
 
+	static void buildDeep(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			world.getServer().runOnServer(server -> {
+				run(server, "gamerule spawn_mobs false");
+				run(server, "forceload add 0 0 64 64");
+			});
+			context.waitTicks(40);
+			boolean[] more = {true};
+			for (int i = 0; more[0]; i++) {
+				int index = i;
+				world.getServer().runOnServer(server -> more[0] = DeepDungeon.build(server, index));
+			}
+			context.waitTicks(5);
+		}
+	}
+
+	/** Tiefes Verlies in echter Weltgenerierung: alle Stockwerke da, alles erreichbar, Bilder jeder Treppenhalle, jeder Spawner läuft an. Ergebnis in deep-result.txt. */
+	static void runDeep(ClientGameTestContext context) {
+		StringBuilder out = new StringBuilder();
+		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> s.setSeed("lostchapters")).create()) {
+			context.waitTicks(40);
+			world.getServer().runOnServer(server -> {
+				for (String c : new String[] {"gamerule spawn_mobs false", "gamerule advance_time false", "gamerule advance_weather false", "time set 6000", "gamemode creative @a", "difficulty normal"}) run(server, c);
+			});
+			java.util.List<net.minecraft.world.level.levelgen.structure.BoundingBox> boxes = new java.util.ArrayList<>();
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				var holder = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(ResourceKey.create(Registries.STRUCTURE, Ids.of("deep_dungeon")));
+				// Mehrere Verliese nur berechnen, damit die Kette nie abreißt.
+				for (int[] from : new int[][] {{2000, 2000}, {-3000, 1000}, {6000, -4000}, {-6000, -6000}}) {
+					var found = level.getChunkSource().getGenerator().findNearestMapStructure(level, HolderSet.direct(holder), new BlockPos(from[0], 0, from[1]), 60, false);
+					if (found == null) {
+						out.append("FEHLER nicht gefunden ab ").append(from[0]).append(' ').append(from[1]).append('\n');
+						continue;
+					}
+					var start = level.structureManager().getStartForStructure(holder.value(), level.getChunk(found.getFirst().getX() >> 4, found.getFirst().getZ() >> 4, net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS));
+					var box = start.getBoundingBox();
+					out.append(start.getPieces().size() == DeepDungeon.FLOORS + 1 ? "" : "FEHLER ").append("Teile ").append(start.getPieces().size()).append(" bei ").append(found.getFirst()).append(", tiefster Punkt ").append(box.minY()).append('\n');
+					if (boxes.isEmpty()) for (var p : start.getPieces()) boxes.add(p.getBoundingBox());
+				}
+				int x1 = boxes.stream().mapToInt(b -> b.minX()).min().getAsInt(), z1 = boxes.stream().mapToInt(b -> b.minZ()).min().getAsInt();
+				int x2 = boxes.stream().mapToInt(b -> b.maxX()).max().getAsInt(), z2 = boxes.stream().mapToInt(b -> b.maxZ()).max().getAsInt();
+				run(server, "forceload add " + x1 + " " + z1 + " " + x2 + " " + z2);
+				run(server, "tp @a " + boxes.get(0).getCenter().getX() + " 150 " + boxes.get(0).getCenter().getZ());
+			});
+			context.waitTicks(200);
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				var e = boxes.get(0);
+				BlockPos lo = new BlockPos(boxes.stream().mapToInt(b -> b.minX()).min().getAsInt(), boxes.stream().mapToInt(b -> b.minY()).min().getAsInt(), boxes.stream().mapToInt(b -> b.minZ()).min().getAsInt());
+				BlockPos hi = new BlockPos(boxes.stream().mapToInt(b -> b.maxX()).max().getAsInt(), e.maxY(), boxes.stream().mapToInt(b -> b.maxZ()).max().getAsInt());
+				int spawners = 0, chests = 0, vaults = 0;
+				for (BlockPos p : BlockPos.betweenClosed(lo, hi)) {
+					var s = level.getBlockState(p);
+					if (s.is(Blocks.TRIAL_SPAWNER)) spawners++;
+					else if (s.is(Blocks.CHEST)) chests++;
+					else if (s.is(Blocks.VAULT)) vaults++;
+					else if (s.is(Blocks.JIGSAW)) out.append("FEHLER Puzzlestein übrig ").append(p).append('\n');
+				}
+				out.append("Spawner ").append(spawners).append(", Truhen ").append(chests).append(", Tresor ").append(vaults).append('\n');
+				// Vier Felder neben der Säule im Turm, eins davon ist der Rundgang.
+				BlockPos c = new BlockPos(e.getCenter().getX(), e.minY() + 9, e.getCenter().getZ());
+				reach(server, lo, hi, c.offset(4, 0, 0), out);
+			});
+			context.runOnClient(client -> {
+				if (!client.gui.hud.isHidden()) client.gui.hud.toggle();
+			});
+			var tower = boxes.get(0).getCenter();
+			world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
+			world.getServer().runOnServer(server -> run(server, "tp @a " + (tower.getX() + 13) + " " + (boxes.get(0).maxY() + 4) + " " + (tower.getZ() + 15) + " 139 35"));
+			context.waitTicks(60);
+			context.takeScreenshot("deep-0-tower");
+			world.getServer().runOnServer(server -> run(server, "gamemode creative @a"));
+			for (int n = 1; n < boxes.size(); n++) {
+				var b = boxes.get(n);
+				int floor = n;
+				world.getServer().runOnServer(server -> run(server, "tp @a " + (b.minX() + 28.5) + " " + (b.minY() + 1) + " " + (b.minZ() + 28.5) + " 135 5"));
+				context.waitTicks(20);
+				context.takeScreenshot("deep-" + (n < 10 ? "0" : "") + n + "-hall");
+				BlockPos[] spawner = new BlockPos[1];
+				world.getServer().runOnServer(server -> {
+					for (BlockPos p : BlockPos.betweenClosed(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ())) if (server.overworld().getBlockState(p).is(Blocks.TRIAL_SPAWNER)) spawner[0] = p.immutable();
+					int dx = Integer.signum((b.minX() + 24 - spawner[0].getX()) / 8), dz = Integer.signum((b.minZ() + 24 - spawner[0].getZ()) / 8);
+					run(server, "tp @a " + (spawner[0].getX() + 0.5 + dx * 5) + " " + (b.minY() + 1) + " " + (spawner[0].getZ() + 0.5 + dz * 5) + " " + (dx != 0 ? dx * 90 : dz > 0 ? 180 : 0) + " 5");
+				});
+				context.waitTicks(20);
+				context.takeScreenshot("deep-" + (n < 10 ? "0" : "") + n + "-room");
+				world.getServer().runOnServer(server -> {
+					run(server, "gamerule spawn_mobs true");
+					run(server, "gamemode survival @a");
+					run(server, "effect give @a resistance infinite 4 true");
+				});
+				context.waitTicks(80);
+				world.getServer().runOnServer(server -> {
+					Map<String, Integer> mobs = new TreeMap<>();
+					for (Mob m : server.overworld().getEntitiesOfClass(Mob.class, new AABB(spawner[0]).inflate(8, 4, 8)))
+						mobs.merge(m.getType().toShortString() + " " + (int) m.getMaxHealth() + " LP " + m.getMainHandItem().getItem(), 1, Integer::sum);
+					out.append(mobs.isEmpty() ? "FEHLER keine Gegner: " : "  ").append(floor).append(' ').append(mobs).append('\n');
+					run(server, "gamerule spawn_mobs false");
+					run(server, "gamemode creative @a");
+					run(server, "kill @e[type=!player]");
+				});
+			}
+		}
+		try {
+			Files.writeString(FabricLoader.getInstance().getGameDir().resolve("deep-result.txt"), out);
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+	}
+
 	/** Läuft vom Eingang zu Fuß los (eine Stufe hoch oder runter) und prüft, dass jede Truhe, jeder Spawner und der Tresor erreichbar ist. */
-	private static void reach(MinecraftServer server, BlockPos o, Dungeon d, StringBuilder out) {
+	private static void reach(MinecraftServer server, BlockPos o, BlockPos to, BlockPos door, StringBuilder out) {
 		var level = server.overworld();
 		java.util.function.Predicate<BlockPos> free = p -> {
 			var s = level.getBlockState(p);
@@ -181,7 +293,6 @@ final class FloorDungeonCheck {
 			|| level.getBlockState(p).is(Blocks.WATER) && free.test(p.above());
 		java.util.Set<BlockPos> seen = new java.util.HashSet<>();
 		java.util.ArrayDeque<BlockPos> todo = new java.util.ArrayDeque<>();
-		BlockPos door = o.offset(d.door[0], d.door[1], d.door[2]);
 		if (!stand.test(door)) out.append("FEHLER Eingang versperrt\n");
 		seen.add(door);
 		todo.add(door);
@@ -189,12 +300,12 @@ final class FloorDungeonCheck {
 			BlockPos p = todo.poll();
 			for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) for (int dy = -1; dy <= 1; dy++) {
 				BlockPos q = p.relative(dir).above(dy);
-				if (q.getX() < o.getX() || q.getZ() < o.getZ() || q.getX() > o.getX() + 26 || q.getZ() > o.getZ() + 26 || !stand.test(q)) continue;
+				if (q.getX() < o.getX() || q.getZ() < o.getZ() || q.getX() > to.getX() || q.getZ() > to.getZ() || !stand.test(q)) continue;
 				if (dy == 1 && !free.test(p.above(2)) || dy == -1 && !free.test(q.above(2))) continue;
 				if (seen.add(q)) todo.add(q);
 			}
 		}
-		for (BlockPos p : BlockPos.betweenClosed(o, o.offset(27, 42, 27))) {
+		for (BlockPos p : BlockPos.betweenClosed(o, to)) {
 			var s = level.getBlockState(p);
 			if (!s.is(Blocks.TRIAL_SPAWNER) && !s.is(Blocks.CHEST) && !s.is(Blocks.VAULT)) continue;
 			if (net.minecraft.core.Direction.Plane.HORIZONTAL.stream().noneMatch(dir -> seen.contains(p.relative(dir)))) out.append("FEHLER nicht erreichbar: ").append(s.getBlock()).append(' ').append(p.subtract(o)).append('\n');

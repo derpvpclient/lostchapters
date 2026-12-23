@@ -1,0 +1,36 @@
+{
+  "parent": "lostchapters:dungeon/ember_forge",
+  "criteria": {
+    "deep_dungeon": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:deep_dungeon"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "deep_dungeon"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dungeon.deep_dungeon.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dungeon.deep_dungeon.description"
+    },
+    "frame": "task"
+  }
+}

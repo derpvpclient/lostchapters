@@ -42,6 +42,14 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			ArtifactLook.run(context);
 			return;
 		}
+		if ("deepbuild".equals(System.getProperty("lostchapters.test"))) {
+			FloorDungeonCheck.buildDeep(context);
+			return;
+		}
+		if ("deep".equals(System.getProperty("lostchapters.test"))) {
+			FloorDungeonCheck.runDeep(context);
+			return;
+		}
 		if ("floorsbuild".equals(System.getProperty("lostchapters.test"))) {
 			FloorDungeonCheck.build(context);
 			return;

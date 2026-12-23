@@ -192,7 +192,7 @@ const keyOf = name => table('minecraft:chest', 'spawners/dungeon/key_' + name, [
   POOLS['spawners/dungeon/floor_3'][1]]);
 const eject = t => [{ data: NS + ':spawners/dungeon/' + t, weight: 1 }];
 const wave = (name, total, at_once, loot, spawn_potentials) => spawner(name, { total_mobs: total, simultaneous_mobs: at_once, spawn_potentials, loot_tables_to_eject: eject(loot) });
-['cistern', 'frost', 'forge'].forEach(keyOf);
+['cistern', 'frost', 'forge', 'deep'].forEach(keyOf);
 const strong = [['strength', 0]];
 wave('watchtower_1', 4, 2, 'floor_1', [mob('minecraft:zombie', 1)]);
 wave('watchtower_2', 5, 2, 'floor_1', [mob('minecraft:spider', 1)]);
@@ -208,11 +208,36 @@ wave('forge_2', 9, 3, 'floor_2', [mob(NS + ':charred_zombie', 2, { hp: 34, effec
 wave('forge_3', 10, 4, 'floor_2', [mob(NS + ':ember_skeleton', 2, { hp: 36, equipment: 'dungeon_bow' }), mob(NS + ':charred_zombie', 1, { hp: 40, effects: strong }), mob('minecraft:blaze', 1)]);
 wave('forge_4', 12, 4, 'key_forge', [mob('minecraft:wither_skeleton', 3, { hp: 44, effects: [['strength', 0], ['speed', 0]], equipment: 'dungeon_floor_3' }), mob(NS + ':ember_skeleton', 2, { hp: 40, effects: [['resistance', 0]], equipment: 'dungeon_bow' }), mob('minecraft:blaze', 1, { hp: 28 })]);
 
+// ---------- Tiefes Verlies: zehn Stockwerke (DeepDungeon.java), Gegner und Beute steigen mit jedem Stockwerk ----------
+const DEEP = 10;
+const at = (n, from, list) => n >= from ? list : [];
+for (let n = 1; n <= DEEP; n++) {
+  themed('deep_' + n, n <= 3 ? 1 : n <= 6 ? 2 : 3, [
+    item('minecraft:iron_ingot', 4, n, n + 3), item('minecraft:experience_bottle', 3, n, n + 2),
+    ...at(n, 3, [item('minecraft:gold_ingot', 4, n, n + 3)]), ...at(n, 5, [item('minecraft:diamond', 2, 1, Math.ceil(n / 3))]),
+    ...at(n, 6, [item('minecraft:golden_apple', 2)]), ...at(n, 8, [item('minecraft:book', 3, 0, 0, enchantLevels(30)), item('minecraft:netherite_scrap', 1)]),
+    ...at(n, 10, [item('minecraft:diamond_block', 2), item('minecraft:enchanted_golden_apple', 1)])]);
+  const hp = 18 + 2 * n, gear = n >= 8 ? 'dungeon_floor_3' : n >= 4 ? 'dungeon_floor_2' : undefined;
+  const effects = [...at(n, 6, [['strength', 0]]), ...at(n, 9, [['speed', 0]])];
+  const fighter = (id, w) => mob(id, w, { hp, ...(effects.length && { effects }), ...(gear && { equipment: gear }) });
+  const archer = (id, w) => mob(id, w, { hp, equipment: n >= 8 ? 'dungeon_archer_3' : 'dungeon_bow' });
+  wave('deep_' + n, 4 + Math.ceil(n / 2), n <= 3 ? 2 : n <= 7 ? 3 : 4, n === DEEP ? 'key_deep' : 'floor_' + (n <= 3 ? 1 : 2), [
+    fighter(n >= 8 ? 'minecraft:wither_skeleton' : n === 5 ? 'minecraft:husk' : 'minecraft:zombie', 3),
+    ...at(n, 2, [archer('minecraft:skeleton', 2)]),
+    ...(n >= 3 && n <= 7 ? [mob(n >= 6 ? 'minecraft:cave_spider' : 'minecraft:spider', 1)] : []),
+    ...at(n, 9, [mob('minecraft:vindicator', 1, { hp: 34, equipment: 'dungeon_axe' })])]);
+}
+write('loot_table/equipment/dungeon_axe', { type: 'minecraft:equipment', random_sequence: NS + ':equipment/dungeon_axe', pools: [pool(1, [item('minecraft:iron_axe', 1)])] });
+vaultOf('deep', 'giants_belt', 8, [item('minecraft:netherite_scrap', 3, 2, 3), item('minecraft:diamond_block', 3, 1, 2), item('minecraft:enchanted_golden_apple', 1)]);
+const jigsawPool = (file, locations) => write('worldgen/template_pool/' + file, { fallback: 'minecraft:empty', elements: locations.map(l => ({ weight: 1, element: {
+  element_type: 'minecraft:single_pool_element', location: `${NS}:deep_dungeon/${l}`, processors: { processors: [] }, projection: 'rigid' } })) });
+for (let n = 1; n <= DEEP; n++) jigsawPool('deep_dungeon/floor_' + n, Array.from({ length: n === DEEP ? 1 : n === 4 || n === 7 ? 4 : 2 }, (_, v) => `floor_${n}_${v}`));
+
 // floor: Höhe des Geländes in der Vorlage. dry_jigsaw: nur auf trockenem, flachem Land. Abstand zu Dörfern.
-const place = (name, floor, salt, spacing, biomes) => {
+const place = (name, floor, salt, spacing, biomes, extra) => {
   write('worldgen/structure/' + name, { type: NS + ':dry_jigsaw', biomes: `#${NS}:has_structure/${name}`, max_distance_from_center: 80,
     project_start_to_heightmap: 'WORLD_SURFACE_WG', size: 1, spawn_overrides: {}, start_height: { absolute: -floor - 1 },
-    start_pool: NS + ':' + name, step: 'surface_structures', terrain_adaptation: 'none', use_expansion_hack: false });
+    start_pool: NS + ':' + name, step: 'surface_structures', terrain_adaptation: 'none', use_expansion_hack: false, liquid_settings: 'ignore_waterlogging', ...extra });
   write('worldgen/template_pool/' + name, { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
     element_type: 'minecraft:single_pool_element', location: NS + ':' + name, processors: { processors: [] }, projection: 'rigid' } }] });
   write('worldgen/structure_set/' + name, { structures: [{ structure: NS + ':' + name, weight: 1 }],
@@ -224,13 +249,16 @@ place('flooded_cistern', 25, 61204418, 24, ['#minecraft:is_jungle', 'minecraft:s
 place('frost_crypt', 22, 61204419, 20, ['minecraft:snowy_plains', 'minecraft:snowy_taiga', 'minecraft:ice_spikes', 'minecraft:grove', 'minecraft:snowy_slopes']);
 place('ember_forge', 31, 61204420, 20, ['minecraft:desert', '#minecraft:is_badlands', 'minecraft:savanna_plateau', 'minecraft:windswept_savanna', '#' + NS + ':is_volcanic']);
 
-// Errungenschaften: jeden Dungeon einmal betreten, am Ende alle vier.
-const DUNGEONS = [['ruined_watchtower', 'minecraft:bell'], ['flooded_cistern', 'minecraft:weathered_cut_copper'], ['frost_crypt', 'minecraft:blue_ice'], ['ember_forge', 'minecraft:blast_furnace']];
+place('deep_dungeon', 8, 61204421, 30, ['#' + NS + ':has_structure/sunken_keep'], { size: DEEP + 1, max_distance_from_center: { horizontal: 80, vertical: 160 } });
+jigsawPool('deep_dungeon', ['entrance']);
+
+// Errungenschaften: jeden Dungeon einmal betreten, am Ende alle fünf.
+const DUNGEONS = [['ruined_watchtower', 'minecraft:bell'], ['flooded_cistern', 'minecraft:weathered_cut_copper'], ['frost_crypt', 'minecraft:blue_ice'], ['ember_forge', 'minecraft:blast_furnace'], ['deep_dungeon', 'minecraft:iron_bars']];
 const inside = s => ({ trigger: 'minecraft:location', conditions: { player: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:location': { structures: NS + ':' + s } } } } });
 const advance = (name, icon, parent, criteria, frame) => write('advancement/dungeon/' + name, { parent: NS + ':' + parent, criteria, requirements: Object.keys(criteria).map(c => [c]),
   display: { icon: { id: icon }, title: { translate: `advancements.${NS}.dungeon.${name}.title` }, description: { translate: `advancements.${NS}.dungeon.${name}.description` }, frame } });
 DUNGEONS.forEach(([s, icon], i) => advance(s, icon, i ? 'dungeon/' + DUNGEONS[i - 1][0] : 'moor/root', { [s]: inside(s) }, 'task'));
-advance('all_floors', NS + ':dungeon_key', 'dungeon/ember_forge', Object.fromEntries(DUNGEONS.map(([s]) => [s, inside(s)])), 'challenge');
+advance('all_floors', NS + ':dungeon_key', 'dungeon/deep_dungeon', Object.fromEntries(DUNGEONS.map(([s]) => [s, inside(s)])), 'challenge');
 console.log('Dungeon-Daten geschrieben');
 
 // ---------- Verzauberungen: nur in der Versunkenen Feste zu finden, nicht am Zaubertisch ----------

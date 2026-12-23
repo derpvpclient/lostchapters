@@ -450,7 +450,11 @@ final class FloorDungeons {
 
 	/** Jeder Tresor nimmt nur den Schlüssel seines eigenen Dungeons: gleiches Item, anderer Name. */
 	private static void vault(CoastStructures b, int x, int y, int z, String facing, String dungeon) {
-		b.set(x, y, z, "vault[facing=" + facing + "]{config:{key_item:{id:\"lostchapters:dungeon_key\",count:1,components:{\"minecraft:item_name\":{translate:\"item.lostchapters.dungeon_key."
-			+ dungeon + "\"}}},loot_table:\"lostchapters:dungeon/vault_" + dungeon + "\"}}");
+		b.set(x, y, z, "vault[facing=" + facing + "]" + vaultData(dungeon));
+	}
+
+	static String vaultData(String dungeon) {
+		return "{config:{key_item:{id:\"lostchapters:dungeon_key\",count:1,components:{\"minecraft:item_name\":{translate:\"item.lostchapters.dungeon_key."
+			+ dungeon + "\"}}},loot_table:\"lostchapters:dungeon/vault_" + dungeon + "\"}}";
 	}
 }

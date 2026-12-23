@@ -1,5 +1,5 @@
 {
-  "parent": "lostchapters:dungeon/ember_forge",
+  "parent": "lostchapters:dungeon/deep_dungeon",
   "criteria": {
     "ruined_watchtower": {
       "trigger": "minecraft:location",
@@ -56,6 +56,20 @@
           }
         }
       }
+    },
+    "deep_dungeon": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:deep_dungeon"
+            }
+          }
+        }
+      }
     }
   },
   "requirements": [
@@ -70,6 +84,9 @@
     ],
     [
       "ember_forge"
+    ],
+    [
+      "deep_dungeon"
     ]
   ],
   "display": {
