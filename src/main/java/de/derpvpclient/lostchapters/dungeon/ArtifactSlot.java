@@ -8,24 +8,44 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-/** Artefakt-Slot direkt im Spielerinventar, rechts neben dem Fenster. Nimmt nur seine Art. */
+/**
+ * Artefakt-Slot im Spielerinventar, nach Körperteil gruppiert wie bei Trinkets: Fährt man mit der Maus über den
+ * Brustpanzer-, Hosen- oder Zweithand-Slot, klappt daneben eine Reihe mit den passenden Artefakt-Slots auf.
+ * Nimmt nur seine Art.
+ */
 public class ArtifactSlot extends Slot {
 	/** Slot i nimmt nur diese Art. */
 	public static final ArtifactItem.Kind[] KINDS = {
 		ArtifactItem.Kind.AMULET, ArtifactItem.Kind.RING, ArtifactItem.Kind.RING, ArtifactItem.Kind.BELT, ArtifactItem.Kind.CHARM};
-	/** Lage im Inventarfenster (Item-Position des obersten Slots). */
-	public static final int X = 183, Y = 9;
+	/** Gruppen nach Körperteil; ANCHOR ist der Slot im Inventar, an dem die Gruppe aufklappt. */
+	public static final int CHEST = 0, LEGS = 1, HAND = 2;
+	public static final int[] ANCHOR = {6, 7, 45};
+	/** Gruppe je Slot: Amulett und Talisman an der Brust, Ringe an der Hand, Gürtel an der Hose. */
+	public static final int[] GROUP = {CHEST, HAND, HAND, LEGS, CHEST};
+	/** Lage im Überlebensinventar: Brust und Hose klappen links aus dem Fenster, die Ringe rechts neben der Zweithand. */
+	public static final int[] X = {-10, 95, 113, -10, -28}, Y = {26, 62, 62, 44, 26};
+	/** Nur beim Spieler: welche Gruppe gerade aufgeklappt ist (-1: keine). Wird vom Inventarfenster gesetzt. */
+	public static int openGroup = -1;
+
+	private final Player owner;
 
 	public final ArtifactItem.Kind kind;
 
 	public ArtifactSlot(Player owner, int index) {
-		super(new View(owner), index, X, Y + index * 18, Section.EQUIPMENT);
+		super(new View(owner), index, X[index], Y[index], Section.EQUIPMENT);
 		this.kind = KINDS[index];
+		this.owner = owner;
 	}
 
 	@Override
 	public boolean mayPlace(ItemStack stack) {
 		return stack.getItem() instanceof ArtifactItem a && a.kind == this.kind;
+	}
+
+	/** Beim Spieler nur sichtbar und anklickbar, solange die Gruppe aufgeklappt ist; der Server nimmt immer an. */
+	@Override
+	public boolean isActive() {
+		return !this.owner.level().isClientSide() || openGroup == GROUP[this.getContainerSlot()];
 	}
 
 	@Override

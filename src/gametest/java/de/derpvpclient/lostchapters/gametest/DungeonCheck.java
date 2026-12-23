@@ -156,11 +156,27 @@ final class DungeonCheck {
 				out.append("Inventar-Slots: ").append(p.inventoryMenu.slots.size()).append(" (soll 51)\n");
 				run(server, "gamemode survival @a");
 				run(server, "effect give @a speed 60 0");
+				run(server, "effect give @a resistance infinite 255 true");
+				run(server, "kill @e[type=!player,type=!item,distance=..64]");
 			});
 			context.waitTicks(10);
 			context.runOnClient(client -> client.gui.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(client.player)));
 			context.waitTicks(20);
 			context.takeScreenshot("dungeon-artifacts-screen");
+			// Wie bei Trinkets: Maus auf Brustpanzer klappt Amulett und Talisman auf, auf der Zweithand die Ringe.
+			hover(context, 8, 26);
+			context.takeScreenshot("dungeon-artifacts-hover-chest");
+			out.append("Brust aufgeklappt: ").append(open()).append(" (soll 0)");
+			hover(context, -10, 26);
+			out.append(", auf dem Amulett-Slot noch offen: ").append(open()).append(" (soll 0)");
+			hover(context, 77, 62);
+			context.takeScreenshot("dungeon-artifacts-hover-hand");
+			out.append(", Zweithand: ").append(open()).append(" (soll 2)");
+			hover(context, 8, 44);
+			context.takeScreenshot("dungeon-artifacts-hover-legs");
+			out.append(", Hose: ").append(open()).append(" (soll 1)");
+			hover(context, 120, 120);
+			out.append(", weg: ").append(open()).append(" (soll -1)\n");
 			context.runOnClient(client -> client.gui.setScreen(null));
 			world.getServer().runOnServer(server -> run(server, "gamemode creative @a"));
 			context.waitTicks(10);
@@ -179,6 +195,11 @@ final class DungeonCheck {
 			});
 			context.waitTicks(10);
 			context.takeScreenshot("dungeon-artifacts-creative");
+			hover(context, 54, 33);
+			context.takeScreenshot("dungeon-artifacts-creative-hover-chest");
+			out.append("Kreativ Brust aufgeklappt: ").append(open()).append(" (soll 0)\n");
+			hover(context, 35, 20);
+			context.takeScreenshot("dungeon-artifacts-creative-hover-hand");
 			context.runOnClient(client -> out.append("Fenster: ").append(client.gui.screen() == null ? "keins" : client.gui.screen().getClass().getSimpleName()).append('\n'));
 			context.runOnClient(client -> client.gui.setScreen(null));
 			// Sichtbar am Körper: Spieler von vorn, dann beide Bosse mit ihrem Artefakt.
@@ -249,5 +270,22 @@ final class DungeonCheck {
 
 	private static void run(MinecraftServer server, String command) {
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
+	}
+
+	/** Maus auf die Mitte des Slots an Fensterstelle (x, y) legen, wie ein Spieler. */
+	private static void hover(ClientGameTestContext context, int x, int y) {
+		double[] at = new double[2];
+		context.runOnClient(client -> {
+			var screen = (de.derpvpclient.lostchapters.mixin.client.ContainerScreenAccess) client.gui.screen();
+			double scale = client.getWindow().getGuiScale();
+			at[0] = (screen.lostchapters$leftPos() + x + 8) * scale;
+			at[1] = (screen.lostchapters$topPos() + y + 8) * scale;
+		});
+		context.getInput().setCursorPos(at[0], at[1]);
+		context.waitTicks(5);
+	}
+
+	private static int open() {
+		return de.derpvpclient.lostchapters.dungeon.ArtifactSlot.openGroup;
 	}
 }
