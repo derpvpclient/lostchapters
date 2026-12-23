@@ -56,16 +56,28 @@ final class KnightPoses {
 			world.getServer().runOnServer(server -> run(server, "tp @a 6 102 8.4 180 12"));
 			context.waitTicks(20);
 			context.takeScreenshot("knight-back");
+			// Nahaufnahmen der Waffe: Kampfhaltung, ausgeholt, eingeschlagen.
+			for (String[] shot : new String[][] {{"knight-hand", "tp @a 6.4 100.9 -0.6 0 -28"}, {"knight-slam-close", "tp @a 12.3 100.9 -1.5 0 -32"},
+				{"knight-slam-hit", "tp @a 18.3 101 -0.5 0 12"}}) {
+				world.getServer().runOnServer(server -> run(server, shot[1]));
+				context.waitTicks(20);
+				context.takeScreenshot(shot[0]);
+			}
 			// Das Runenschwert in der Hand des Spielers, von vorn.
 			world.getServer().runOnServer(server -> {
 				run(server, "tp @e[type=lostchapters:crypt_knight] 0 -200 0");
 				run(server, "kill @e[type=item]");
 				run(server, "item replace entity @a weapon.mainhand with lostchapters:knight_blade");
+				run(server, "item replace entity @a weapon.offhand with iron_sword"); // Vergleich mit Vanilla
 				run(server, "tp @a 20 100 0 180 0");
 			});
 			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
 			context.waitTicks(20);
 			context.takeScreenshot("knight-blade-player");
+			world.getServer().runOnServer(server -> run(server, "tp @a 20 100 0 90 0"));
+			context.waitTicks(10);
+			context.takeScreenshot("knight-blade-player-side");
+			world.getServer().runOnServer(server -> run(server, "tp @a 20 100 0 180 0"));
 			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
 			context.waitTicks(10);
 			context.takeScreenshot("knight-blade-player-back");

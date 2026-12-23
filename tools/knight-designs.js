@@ -1,4 +1,4 @@
-// Gruftritter „Hohler König“: 128x64-Textur und Leuchtbild, passend zu client/dungeon/CryptKnightModel.
+// Gruftritter „Hohler König“: 128x128-Textur (Waffe ab 0,64) und Leuchtbild, passend zu client/dungeon/CryptKnightModel.
 // Aufruf: node tools/knight-designs.js
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,10 @@ function chunk(type, data) {
   const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td));
   return Buffer.concat([len, td, c]);
 }
-const W = 128, H = 64;
+const W = 128, H = 128;
+const { DRAFTS, paintWeapon } = require('./knight-weapons');
+// aktiver Waffen-Entwurf steht im Modell (von tools/weapon-draft.js gesetzt)
+const DRAFT = fs.readFileSync(path.join(__dirname, '..', 'src', 'client', 'java', 'de', 'derpvpclient', 'lostchapters', 'client', 'dungeon', 'CryptKnightModel.java'), 'utf8').match(/<waffe> Entwurf (\w)/)[1];
 function save(name, px) {
   const raw = Buffer.alloc((W * 4 + 1) * H);
   for (let i = 0; i < W * H; i++) {
@@ -204,26 +207,8 @@ const VOID = ['060a12', '0c1420', '142034'];
     return t(S, 4 + k - y + (y === 0 ? 1 : 0));
   });
 
-  // Schwert: Lederwicklung, goldene Parierstange, Knauf mit Seelenstein, Klinge mit Runenrinne
-  box(px, 90, 0, 2, 8, 2, (f, x, y) => (y === 0 || y === 7 ? G[2] : (y + x) % 3 === 0 ? L[0] : y % 2 ? L[1] : L[2]));
-  box(px, 64, 49, 12, 2, 3, (f, x, y, fw, fh, k) => {
-    if ((f === 'front' || f === 'back') && (x === 0 || x === fw - 1)) return t(G, 4 - y * 2);
-    if ((f === 'front' || f === 'back') && (x === 5 || x === 6) && y === 0) return G[4];
-    return t(G, 3 + k - y);
-  });
-  box(px, 98, 0, 3, 3, 3, (f, x, y, fw, fh, k, gx, gy) => ((f === 'front' || f === 'back') && x === 1 && y === 1 ? lit(gx, gy, SOUL[3]) : t(G, 3 + k - (y === 2 ? 1 : 0))));
-  const BL = ['4c566a', '6e7a90', '96a2b6', 'bcc6d6', 'e2e8f0'];
-  const runes = ['10', '11', '01', '00', '11', '10', '01', '11'];
-  box(px, 114, 0, 6, 30, 1, (f, x, y, fw, fh, k, gx, gy) => {
-    if (f === 'top') return BL[4]; if (f === 'bottom') return BL[1];
-    if (f === 'left' || f === 'right') return t(BL, 3 + k);
-    if (y < 3 && (x < 2 - y || x > fw - 3 + y)) return null; // Spitze
-    if (x === 0) return BL[4]; if (x === fw - 1) return BL[1];
-    if (x === 1) return BL[3]; if (x === fw - 2) return BL[2];
-    if (y < 4 || y > 27) return x === 2 ? BL[2] : BL[1];
-    const r = (y - 4) % 3 !== 2 && runes[Math.floor((y - 4) / 3) % 8][x - 2] === '1';
-    return r ? lit(gx, gy, y % 3 === 0 ? SOUL[3] : SOUL[2]) : '1a2c3c';
-  });
+  // Waffe des aktiven Entwurfs (tools/knight-weapons.js) in die Fläche ab 0,64
+  paintWeapon(DRAFTS[DRAFT], (x, y, c, g) => { px[(64 + y) * W + x] = c; if (g) glow[(64 + y) * W + x] = c; });
   save('crypt_knight', px); save('crypt_knight_glow', glow);
 }
 console.log('Gruftritter gemalt');

@@ -258,29 +258,7 @@ const items = {
     '......ooooo.....']), { q: '3a2c50', o: '140e1c', d: '2e2442', m: '4a3a66', M: '6e5a94', l: 'a890d0', w: 'e0d0ff', ...CORD_PAL }],
   dungeon_key: [KEY, { o: '1e1e22', d: '2e3040', m: '50546e', M: '8a8eb0', l: 'd0d4f0' }],
 };
-// Rittergroßschwert (Kennung knight_blade), passend zur Runenklinge des Gruftritters: breite helle Klinge mit dunkler
-// Rinne voller Seelenrunen, goldene Parierstange mit aufgebogenen Enden, Ledergriff, Knauf mit Seelenstein.
-// p/o Umriss Klinge (Lichtseite/Schattenseite), W L m d Stahl, c Rinne, r R Runen, H G g Gold, n N Umriss Gold,
-// B b k Leder, K Umriss Leder, s S Seelenstein.
-items.knight_blade = [[
-  '............ppp.',
-  '...........pWLLo',
-  '..........pWLLmo',
-  '.........pWLcmdo',
-  '........pWLRmdo.',
-  '....n..pWLrmdo..',
-  '...nHNpWLRmdo...',
-  '..nGHpWLrmdo....',
-  '...nGHLcmdo.....',
-  '....nGGmdo......',
-  '...KBBgGnn......',
-  '..KBbkngGgN.....',
-  '.KBBkK.ngN......',
-  'NsGkK...N.......',
-  'gSsN............',
-  'ngN.............',
-], { p: '3c4660', o: '1e2232', W: 'eef2f8', L: 'b8c2d4', m: '7e8aa2', d: '56607a', c: '1a2a3a', r: '2aa8c0', R: '7af0ff',
-  H: 'f8dc7c', G: 'e0aa3a', g: 'a8701e', n: '7a4a14', N: '4a2808', B: '7a4a26', b: '553018', k: '361c0e', K: '1e1008', S: 'c8fcff', s: '2aa8c0' }];
+// Das Rittergroßschwert (knight_blade) malt tools/weapon-draft.js zusammen mit der Waffe des Gruftritters.
 for (const [name, [rows]] of Object.entries(items)) {
   if (rows.length !== 16 || rows.some(r => r.length !== 16)) throw new Error('Bild nicht 16x16: ' + name);
 }
