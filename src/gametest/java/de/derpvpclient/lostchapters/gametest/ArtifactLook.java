@@ -25,7 +25,8 @@ final class ArtifactLook {
 			context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
 			ArtifactItem[][] sets = {
 				{Dungeons.AMULET_OF_LIFE, Dungeons.RING_OF_STRENGTH, Dungeons.RING_OF_HASTE, Dungeons.FEATHER_BELT, Dungeons.TALISMAN_OF_HEALING},
-				{Dungeons.AMULET_OF_EMBERS, Dungeons.RING_OF_FORTUNE, Dungeons.RING_OF_REACH, Dungeons.GIANTS_BELT, Dungeons.TALISMAN_OF_CLOUDS}};
+				{Dungeons.AMULET_OF_EMBERS, Dungeons.RING_OF_FORTUNE, Dungeons.RING_OF_REACH, Dungeons.GIANTS_BELT, Dungeons.TALISMAN_OF_CLOUDS},
+				{Dungeons.AMULET_OF_THE_DEEP, Dungeons.RING_OF_THE_MINER, Dungeons.RING_OF_REACH, Dungeons.CLIMBERS_BELT, Dungeons.TALISMAN_OF_SHADOWS}};
 			for (int s = 0; s < sets.length; s++) {
 				ArtifactItem[] set = sets[s];
 				world.getServer().runOnServer(server -> {
