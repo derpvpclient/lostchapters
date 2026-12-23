@@ -219,21 +219,39 @@ egg('monitor_lizard_spawn_egg', ['#26221f', '#4a4440'], ['#e0601a', '#f0c020'], 
 console.log('Vulkan-Tiere gemalt.');
 
 // ---------- Kraterfürst und Magmahammer ----------
-// Gleiches Modell wie der Sturmwächter, aber Basaltkruste mit Glut statt Wasser.
-const crust = recolor('entity/storm_warden.png', 'entity/crater_lord.png', ramp(['#140c0a', '#2a1c18', '#463430', '#6a4a3a', '#d8501a', '#ffb040']));
-recolor('entity/storm_warden_eyes.png', 'entity/crater_lord_eyes.png', ramp(['#000000', '#d84010', '#ffd060']));
+// Der Körper in crater_lord.png ist fertig gemalt und bleibt stehen, hier kommt nur der Magmahammer dazu.
+const BASE = ['#1c1310', '#2a1c18', '#3a2a24', '#54403a'];
+// Basalt mit Lichtkante oben, Schattenkante unten und einem Glutspalt in der Mitte.
+const hammerHead = (f, x, y, fw, fh) => {
+  if (f === 'top') return y === 0 ? '#6e5850' : BASE[3];
+  if (f === 'bottom') return BASE[0];
+  if (y >= 3 && y <= 4 && x > 0 && x < fw - 1) return (x + y) % 5 === 0 ? '#d8501a' : y === 3 ? '#ffb040' : '#f07a20';
+  return y === 0 ? BASE[3] : y === 2 || y === 5 ? BASE[0] : y === fh - 1 ? BASE[0] : BASE[2];
+};
+const hammerFace = (f, x, y, fw, fh) => f === 'top' ? '#6e5850' : f === 'bottom' ? BASE[0] : x === 0 || y === 0 ? BASE[3] : x === fw - 1 || y === fh - 1 ? BASE[0] : BASE[2];
+// Stiel aus verkohltem Holz, unten mit Leder umwickelt.
+const hammerGrip = (f, x, y) => f === 'top' || f === 'bottom' ? '#2a1c18' : y >= 18 ? (y % 3 === 2 ? '#1c1310' : '#3a2a24') : x === 0 ? '#844c28' : x === 2 ? '#4a2614' : '#6a3a1e';
+{
+  const file = path.join(TEX, 'entity', 'crater_lord.png'), { w, h, data } = readPng(file);
+  const put = (x, y, c) => { const o = (y * w + x) * 4; if (c) data.set([...hex(c), 255], o); else data.fill(0, o, o + 4); };
+  for (let y = 12; y < h; y++) for (let x = 80; x < w; x++) put(x, y, null);
+  for (let y = 28; y < h; y++) for (let x = 40; x < 80; x++) put(x, y, null);
+  for (const [u, v, bw, bh, bd, paint] of [[92, 12, 3, 30, 3, hammerGrip], [40, 28, 12, 8, 8, hammerHead], [40, 45, 2, 9, 9, hammerFace]])
+    for (const [f, fx, fy, fw, fh] of [['top', u + bd, v, bw, bd], ['bottom', u + bd + bw, v, bw, bd], ['right', u, v + bd, bd, bh], ['front', u + bd, v + bd, bw, bh], ['left', u + bd + bw, v + bd, bd, bh], ['back', u + 2 * bd + bw, v + bd, bw, bh]])
+      for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) put(fx + x, fy + y, paint(f, x, y, fw, fh));
+  writePng(file, w, h, data);
+}
+draw('entity/crater_lord_eyes.png', (x, y) => y === 11 && (x === 50 || x === 53) ? '#ffd060' : null, 128, 64);
 egg('crater_lord_spawn_egg', ['#1a1210', '#463430'], ['#d8501a', '#ffd060'], 84);
-// Hammer schräg im Bild: Stiel von unten links, Kopf oben rechts aus Basalt mit glühendem Kern.
+// Hammer schräg im Bild wie jedes Werkzeug: Stiel von unten links nach oben rechts, der Kopf sitzt quer am oberen Ende.
 draw('item/magma_hammer.png', (x, y) => {
-  const u = (x - y) / Math.SQRT2, v = (x + y) / Math.SQRT2; // u quer, v entlang des Stiels
-  // Kopf: Block quer zum Stiel um (11,4).
-  const hu = (x - 11 - (y - 4)) / Math.SQRT2, hv = (x - 11 + (y - 4)) / Math.SQRT2;
-  if (Math.abs(hu) <= 4.6 && Math.abs(hv) <= 2.2) {
-    if (Math.abs(hu) > 4.0 || Math.abs(hv) > 1.6) return '#140c0a';
-    if (Math.abs(hv) < 0.6 && Math.abs(hu) < 3.4) return N(x, y, 91) > 0.4 ? '#ffb040' : '#f06018';
-    return N(x, y, 92) > 0.5 ? '#3a2c28' : '#4e3e38';
+  const along = x - y - 6, across = x + y - 15; // vom Mittelpunkt des Kopfes: zur Spitze hin, quer zum Stiel
+  if (Math.abs(across) <= 7 && Math.abs(along) <= 4 && Math.abs(across) + Math.abs(along) < 11) {
+    if (Math.abs(across) >= 6 || Math.abs(along) === 4) return across < 0 && along < 4 ? '#2a1c18' : '#140c0a';
+    if (Math.abs(along) <= 1) return Math.abs(across) > 4 ? '#3a2a24' : across < -1 ? '#ffd060' : across < 2 ? '#ffb040' : '#f06018';
+    return across < -2 ? '#6e5850' : across < 3 ? '#4e3e38' : '#33241f';
   }
-  if (Math.abs(u) <= 0.75 && v > 6 && v < 22) return v > 18 ? '#2a1c18' : (N(x, y, 93) > 0.5 ? '#6a3a1e' : '#844c28');
+  if (x - y < 3 && x >= 1 && y <= 14 && Math.abs(across) <= 1) return x < 4 ? (across < 0 ? '#3a2a24' : '#1c1310') : across < 0 ? '#a05e34' : across === 0 ? '#844c28' : '#4a2614';
   return null;
 });
 console.log('Kraterfürst gemalt.');

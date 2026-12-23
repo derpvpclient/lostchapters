@@ -22,10 +22,12 @@ public final class VolcanoClient {
 
 	public static final ModelLayerLocation FLAMINGO = new ModelLayerLocation(Ids.of("flamingo"), "main");
 	public static final ModelLayerLocation MONITOR = new ModelLayerLocation(Ids.of("monitor_lizard"), "main");
+	public static final ModelLayerLocation CRATER_LORD = new ModelLayerLocation(Ids.of("crater_lord"), "main");
 
 	public static void init() {
 		ModelLayerRegistry.registerModelLayer(FLAMINGO, FlamingoModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(MONITOR, MonitorModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CRATER_LORD, CraterLordModel::createBodyLayer);
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.FLAMINGO,
 			c -> new CoastClient.BirdRenderer<Flamingo>(c, new FlamingoModel(c.bakeLayer(FLAMINGO)), "flamingo", 0.4F));
 		EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, VolcanoEntities.LAVA_CRAB,
@@ -74,14 +76,14 @@ public final class VolcanoClient {
 		}
 	}
 
-	/** Der Kraterfürst: das Riesenmodell des Sturmwächters, doppelt so groß, mit Glut-Augen. */
-	static class CraterLordRenderer extends MobRenderer<CraterLord, de.derpvpclient.lostchapters.client.coast.StormWardenModel.State, de.derpvpclient.lostchapters.client.coast.StormWardenModel> {
+	/** Der Kraterfürst: doppelt so groß wie sein Modell, mit Glut-Augen. */
+	static class CraterLordRenderer extends MobRenderer<CraterLord, CraterLordModel.State, CraterLordModel> {
 		private static final Identifier TEXTURE = Ids.of("textures/entity/crater_lord.png");
 		private static final net.minecraft.client.renderer.rendertype.RenderType EYES =
 			net.minecraft.client.renderer.rendertype.RenderTypes.eyes(Ids.of("textures/entity/crater_lord_eyes.png"));
 
 		CraterLordRenderer(EntityRendererProvider.Context context) {
-			super(context, new de.derpvpclient.lostchapters.client.coast.StormWardenModel(context.bakeLayer(CoastClient.STORM_WARDEN)), 1.4F);
+			super(context, new CraterLordModel(context.bakeLayer(CRATER_LORD)), 1.4F);
 			this.addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this) {
 				@Override
 				public net.minecraft.client.renderer.rendertype.RenderType renderType() {
@@ -91,24 +93,24 @@ public final class VolcanoClient {
 		}
 
 		@Override
-		public Identifier getTextureLocation(de.derpvpclient.lostchapters.client.coast.StormWardenModel.State state) {
+		public Identifier getTextureLocation(CraterLordModel.State state) {
 			return TEXTURE;
 		}
 
 		@Override
-		public de.derpvpclient.lostchapters.client.coast.StormWardenModel.State createRenderState() {
-			return new de.derpvpclient.lostchapters.client.coast.StormWardenModel.State();
+		public CraterLordModel.State createRenderState() {
+			return new CraterLordModel.State();
 		}
 
 		@Override
-		public void extractRenderState(CraterLord entity, de.derpvpclient.lostchapters.client.coast.StormWardenModel.State state, float partialTicks) {
+		public void extractRenderState(CraterLord entity, CraterLordModel.State state, float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
 			state.pose = entity.bossPose;
 			state.poseTime = de.derpvpclient.lostchapters.client.render.BossPoses.time(entity, partialTicks);
 		}
 
 		@Override
-		protected void scale(de.derpvpclient.lostchapters.client.coast.StormWardenModel.State state, PoseStack poseStack) {
+		protected void scale(CraterLordModel.State state, PoseStack poseStack) {
 			poseStack.scale(2.0F, 2.0F, 2.0F);
 		}
 
