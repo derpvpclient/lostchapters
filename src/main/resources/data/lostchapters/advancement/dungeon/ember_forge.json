@@ -1,0 +1,36 @@
+{
+  "parent": "lostchapters:dungeon/frost_crypt",
+  "criteria": {
+    "ember_forge": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:ember_forge"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ember_forge"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:blast_furnace"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dungeon.ember_forge.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dungeon.ember_forge.description"
+    },
+    "frame": "task"
+  }
+}

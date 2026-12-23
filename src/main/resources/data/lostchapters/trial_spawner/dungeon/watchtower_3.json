@@ -1,0 +1,23 @@
+{
+  "ticks_between_spawn": 20,
+  "simultaneous_mobs_added_per_player": 0.5,
+  "total_mobs_added_per_player": 1,
+  "total_mobs": 4,
+  "simultaneous_mobs": 2,
+  "spawn_potentials": [
+    {
+      "data": {
+        "entity": {
+          "id": "minecraft:skeleton"
+        }
+      },
+      "weight": 1
+    }
+  ],
+  "loot_tables_to_eject": [
+    {
+      "data": "lostchapters:spawners/dungeon/floor_1",
+      "weight": 1
+    }
+  ]
+}

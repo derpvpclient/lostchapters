@@ -1,0 +1,65 @@
+{
+  "ticks_between_spawn": 20,
+  "simultaneous_mobs_added_per_player": 0.5,
+  "total_mobs_added_per_player": 1,
+  "total_mobs": 9,
+  "simultaneous_mobs": 3,
+  "spawn_potentials": [
+    {
+      "data": {
+        "entity": {
+          "id": "lostchapters:charred_zombie",
+          "attributes": [
+            {
+              "id": "minecraft:max_health",
+              "base": 34
+            }
+          ],
+          "Health": 34,
+          "active_effects": [
+            {
+              "id": "minecraft:strength",
+              "amplifier": 0,
+              "duration": -1,
+              "show_particles": false
+            }
+          ]
+        }
+      },
+      "weight": 2
+    },
+    {
+      "data": {
+        "entity": {
+          "id": "lostchapters:ember_skeleton",
+          "attributes": [
+            {
+              "id": "minecraft:max_health",
+              "base": 28
+            }
+          ],
+          "Health": 28
+        },
+        "equipment": {
+          "loot_table": "lostchapters:equipment/dungeon_bow",
+          "slot_drop_chances": 0
+        }
+      },
+      "weight": 1
+    },
+    {
+      "data": {
+        "entity": {
+          "id": "lostchapters:lava_spider"
+        }
+      },
+      "weight": 1
+    }
+  ],
+  "loot_tables_to_eject": [
+    {
+      "data": "lostchapters:spawners/dungeon/floor_2",
+      "weight": 1
+    }
+  ]
+}

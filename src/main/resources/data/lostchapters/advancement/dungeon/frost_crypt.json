@@ -1,0 +1,36 @@
+{
+  "parent": "lostchapters:dungeon/flooded_cistern",
+  "criteria": {
+    "frost_crypt": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:frost_crypt"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "frost_crypt"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:blue_ice"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dungeon.frost_crypt.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dungeon.frost_crypt.description"
+    },
+    "frame": "task"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#minecraft:is_jungle",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:dark_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:pale_garden",
+    "#lostchapters:is_moor",
+    "#lostchapters:is_coast"
+  ]
+}

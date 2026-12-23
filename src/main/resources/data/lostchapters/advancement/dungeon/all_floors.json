@@ -1,0 +1,87 @@
+{
+  "parent": "lostchapters:dungeon/ember_forge",
+  "criteria": {
+    "ruined_watchtower": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:ruined_watchtower"
+            }
+          }
+        }
+      }
+    },
+    "flooded_cistern": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:flooded_cistern"
+            }
+          }
+        }
+      }
+    },
+    "frost_crypt": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:frost_crypt"
+            }
+          }
+        }
+      }
+    },
+    "ember_forge": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:ember_forge"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ruined_watchtower"
+    ],
+    [
+      "flooded_cistern"
+    ],
+    [
+      "frost_crypt"
+    ],
+    [
+      "ember_forge"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "lostchapters:dungeon_key"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dungeon.all_floors.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dungeon.all_floors.description"
+    },
+    "frame": "challenge"
+  }
+}

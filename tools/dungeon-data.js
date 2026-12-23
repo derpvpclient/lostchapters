@@ -22,7 +22,8 @@ const enchant = { type: 'minecraft:enchant_randomly' };
 const enchantLevels = lv => ({ type: 'minecraft:enchant_with_levels', levels: lv });
 const fix = e => e;
 const pool = (rolls, entries) => ({ rolls, entries: entries.map(fix) });
-const table = (type, file, pools) => write('loot_table/' + file, { type, pools, random_sequence: NS + ':' + file });
+const POOLS = {};
+const table = (type, file, pools) => { POOLS[file] = pools; write('loot_table/' + file, { type, pools, random_sequence: NS + ':' + file }); };
 
 // Ganz seltene (Amulett des Lebens, Heil- und Wolkentalisman) gibt es nur von Bossen, nicht hier.
 const ARTIFACTS = ['ring_of_strength', 'ring_of_haste', 'ring_of_fortune', 'ring_of_the_miner', 'ring_of_reach', 'amulet_of_the_deep', 'amulet_of_embers', 'fencers_amulet', 'feather_belt', 'giants_belt', 'climbers_belt', 'talisman_of_shadows'];
@@ -153,6 +154,83 @@ table('minecraft:entity', 'entities/crypt_knight', [
   pool(1, [item('minecraft:bone', 1, 1, 3)]),
   pool(1, BOOKS.map(([e, max]) => item('minecraft:book', 1, 0, 0,
     { type: 'minecraft:set_enchantments', enchantments: { [NS + ':' + e]: { type: 'minecraft:uniform', min: 1, max } } })))]);
+
+// ---------- Vier Dungeons mit Stockwerken (gebaut in FloorDungeons.java): Wachturm leicht, Zisterne mittel, Frostgruft schwer, Glutschmiede sehr schwer ----------
+// Truhen: Beute der passenden Feste-Etage (Stufe 1 bis 3) plus Sachen, die zum Ort passen.
+const themed = (name, grade, extras) => table('minecraft:chest', 'chests/dungeon/' + name,
+  [...POOLS['chests/dungeon_floor_' + grade], pool({ type: 'minecraft:uniform', min: 1, max: 2 }, extras)]);
+const guard = [item('minecraft:arrow', 4, 6, 14), item('minecraft:string', 3, 2, 5), item('minecraft:apple', 3, 1, 3), item('minecraft:crossbow', 1)];
+themed('watchtower_low', 1, guard);
+themed('watchtower_top', 2, [...guard, item('minecraft:spyglass', 3), item('minecraft:name_tag', 2)]);
+const wet = [item('minecraft:copper_ingot', 4, 4, 9), item('minecraft:prismarine_shard', 4, 3, 8), item('minecraft:cooked_cod', 3, 2, 4), item('minecraft:nautilus_shell', 1)];
+themed('cistern_1', 1, wet);
+themed('cistern_2', 2, wet);
+themed('cistern_3', 2, [...wet, item('minecraft:prismarine_crystals', 4, 3, 7), item('minecraft:nautilus_shell', 2, 1, 2)]);
+const cold = [item('minecraft:packed_ice', 4, 3, 8), item('minecraft:rabbit_stew', 2), item('minecraft:leather_boots', 2, 0, 0, enchantLevels(15)), item('minecraft:spectral_arrow', 3, 6, 12)];
+themed('frost_1', 2, cold);
+themed('frost_2', 2, cold);
+themed('frost_3', 3, [...cold, item('minecraft:blue_ice', 4, 2, 6)]);
+const hot = [item('minecraft:coal', 4, 6, 14), item('minecraft:magma_cream', 3, 1, 4), item('minecraft:raw_iron', 4, 4, 10), item('minecraft:fire_charge', 3, 2, 5)];
+themed('forge_1', 2, hot);
+themed('forge_2', 2, [...hot, item('minecraft:blaze_powder', 3, 1, 3)]);
+themed('forge_3', 3, [...hot, item('minecraft:blaze_rod', 3, 1, 3)]);
+themed('forge_4', 3, [item('minecraft:blaze_rod', 4, 2, 4), item('minecraft:gold_block', 3), item('minecraft:netherite_scrap', 1), item('minecraft:obsidian', 3, 2, 5)]);
+// Tresore: wie in der Feste, das passende Artefakt etwas öfter. In der leichteren Zisterne seltener ein Artefakt.
+const vaultOf = (name, artifact, empty, extras) => table('minecraft:chest', 'dungeon/vault_' + name, [
+  pool(1, [...artifacts(1), item(NS + ':' + artifact, 3), { type: 'minecraft:empty', weight: empty }]),
+  ...POOLS['dungeon/vault'].slice(1), pool(1, extras)]);
+vaultOf('cistern', 'amulet_of_the_deep', 30, [item('minecraft:trident', 1, 0, 0, enchantLevels(15)), item('minecraft:nautilus_shell', 4, 2, 4)]);
+vaultOf('frost', 'feather_belt', 15, [item('minecraft:diamond_boots', 2, 0, 0, enchantLevels(30)), item('minecraft:bow', 2, 0, 0, enchantLevels(30))]);
+vaultOf('forge', 'amulet_of_embers', 15, [item('minecraft:netherite_scrap', 3, 1, 2), item('minecraft:diamond_pickaxe', 2, 0, 0, enchantLevels(30)), item('minecraft:ancient_debris', 1)]);
+
+write('loot_table/equipment/dungeon_trident', { type: 'minecraft:equipment', random_sequence: NS + ':equipment/dungeon_trident', pools: [pool(1, [item('minecraft:trident', 1), { type: 'minecraft:empty', weight: 1 }])] });
+// Mit eigenen Werten rüstet der Spawner Skelette nicht selbst aus, ohne diese Tabelle hätten sie keinen Bogen.
+write('loot_table/equipment/dungeon_bow', { type: 'minecraft:equipment', random_sequence: NS + ':equipment/dungeon_bow', pools: [pool(1, [item('minecraft:bow', 1)])] });
+// Der letzte Spawner jedes Dungeons gibt den Schlüssel für genau diesen Tresor.
+const keyOf = name => table('minecraft:chest', 'spawners/dungeon/key_' + name, [
+  pool(1, [item(NS + ':dungeon_key', 1, 0, 0, { type: 'minecraft:set_components', components: { 'minecraft:item_name': { translate: `item.${NS}.dungeon_key.${name}` } } })]),
+  POOLS['spawners/dungeon/floor_3'][1]]);
+const eject = t => [{ data: NS + ':spawners/dungeon/' + t, weight: 1 }];
+const wave = (name, total, at_once, loot, spawn_potentials) => spawner(name, { total_mobs: total, simultaneous_mobs: at_once, spawn_potentials, loot_tables_to_eject: eject(loot) });
+['cistern', 'frost', 'forge'].forEach(keyOf);
+const strong = [['strength', 0]];
+wave('watchtower_1', 4, 2, 'floor_1', [mob('minecraft:zombie', 1)]);
+wave('watchtower_2', 5, 2, 'floor_1', [mob('minecraft:spider', 1)]);
+wave('watchtower_3', 4, 2, 'floor_1', [mob('minecraft:skeleton', 1)]);
+wave('cistern_1', 6, 2, 'floor_1', [mob('minecraft:drowned', 3), mob('minecraft:zombie', 1)]);
+wave('cistern_2', 7, 3, 'floor_2', [mob('minecraft:drowned', 2, { hp: 26 }), mob(NS + ':barnacle_zombie', 1)]);
+wave('cistern_3', 8, 3, 'key_cistern', [mob('minecraft:drowned', 3, { hp: 30, equipment: 'dungeon_trident' }), mob(NS + ':barnacle_zombie', 2, { hp: 32 })]);
+wave('frost_1', 8, 3, 'floor_2', [mob('minecraft:stray', 2, { hp: 24, equipment: 'dungeon_bow' }), mob('minecraft:zombie', 1, { hp: 26, equipment: 'dungeon_floor_2' })]);
+wave('frost_2', 9, 3, 'floor_2', [mob('minecraft:stray', 2, { hp: 30, effects: [['resistance', 0]], equipment: 'dungeon_bow' }), mob('minecraft:zombie', 2, { hp: 34, equipment: 'dungeon_floor_2' })]);
+wave('frost_3', 10, 4, 'key_frost', [mob('minecraft:stray', 2, { hp: 34, equipment: 'dungeon_archer_3' }), mob('minecraft:zombie', 2, { hp: 40, effects: strong, equipment: 'dungeon_floor_3' })]);
+wave('forge_1', 8, 3, 'floor_2', [mob(NS + ':charred_zombie', 1, { hp: 28 })]);
+wave('forge_2', 9, 3, 'floor_2', [mob(NS + ':charred_zombie', 2, { hp: 34, effects: strong }), mob(NS + ':ember_skeleton', 1, { hp: 28, equipment: 'dungeon_bow' }), mob(NS + ':lava_spider', 1)]);
+wave('forge_3', 10, 4, 'floor_2', [mob(NS + ':ember_skeleton', 2, { hp: 36, equipment: 'dungeon_bow' }), mob(NS + ':charred_zombie', 1, { hp: 40, effects: strong }), mob('minecraft:blaze', 1)]);
+wave('forge_4', 12, 4, 'key_forge', [mob('minecraft:wither_skeleton', 3, { hp: 44, effects: [['strength', 0], ['speed', 0]], equipment: 'dungeon_floor_3' }), mob(NS + ':ember_skeleton', 2, { hp: 40, effects: [['resistance', 0]], equipment: 'dungeon_bow' }), mob('minecraft:blaze', 1, { hp: 28 })]);
+
+// floor: Höhe des Geländes in der Vorlage. dry_jigsaw: nur auf trockenem, flachem Land. Abstand zu Dörfern.
+const place = (name, floor, salt, spacing, biomes) => {
+  write('worldgen/structure/' + name, { type: NS + ':dry_jigsaw', biomes: `#${NS}:has_structure/${name}`, max_distance_from_center: 80,
+    project_start_to_heightmap: 'WORLD_SURFACE_WG', size: 1, spawn_overrides: {}, start_height: { absolute: -floor - 1 },
+    start_pool: NS + ':' + name, step: 'surface_structures', terrain_adaptation: 'none', use_expansion_hack: false });
+  write('worldgen/template_pool/' + name, { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+    element_type: 'minecraft:single_pool_element', location: NS + ':' + name, processors: { processors: [] }, projection: 'rigid' } }] });
+  write('worldgen/structure_set/' + name, { structures: [{ structure: NS + ':' + name, weight: 1 }],
+    placement: { type: 'minecraft:random_spread', spacing, separation: 8, salt, exclusion_zone: { other_set: 'minecraft:villages', chunk_count: 4 } } });
+  write('tags/worldgen/biome/has_structure/' + name, { values: biomes });
+};
+place('ruined_watchtower', 3, 61204417, 28, ['minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:meadow', 'minecraft:forest', 'minecraft:birch_forest', 'minecraft:flower_forest', 'minecraft:taiga', 'minecraft:savanna', 'minecraft:cherry_grove', 'minecraft:windswept_hills']);
+place('flooded_cistern', 25, 61204418, 24, ['#minecraft:is_jungle', 'minecraft:swamp', 'minecraft:mangrove_swamp', 'minecraft:dark_forest', 'minecraft:old_growth_birch_forest', 'minecraft:pale_garden', '#' + NS + ':is_moor', '#' + NS + ':is_coast']);
+place('frost_crypt', 22, 61204419, 20, ['minecraft:snowy_plains', 'minecraft:snowy_taiga', 'minecraft:ice_spikes', 'minecraft:grove', 'minecraft:snowy_slopes']);
+place('ember_forge', 31, 61204420, 20, ['minecraft:desert', '#minecraft:is_badlands', 'minecraft:savanna_plateau', 'minecraft:windswept_savanna', '#' + NS + ':is_volcanic']);
+
+// Errungenschaften: jeden Dungeon einmal betreten, am Ende alle vier.
+const DUNGEONS = [['ruined_watchtower', 'minecraft:bell'], ['flooded_cistern', 'minecraft:weathered_cut_copper'], ['frost_crypt', 'minecraft:blue_ice'], ['ember_forge', 'minecraft:blast_furnace']];
+const inside = s => ({ trigger: 'minecraft:location', conditions: { player: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:location': { structures: NS + ':' + s } } } } });
+const advance = (name, icon, parent, criteria, frame) => write('advancement/dungeon/' + name, { parent: NS + ':' + parent, criteria, requirements: Object.keys(criteria).map(c => [c]),
+  display: { icon: { id: icon }, title: { translate: `advancements.${NS}.dungeon.${name}.title` }, description: { translate: `advancements.${NS}.dungeon.${name}.description` }, frame } });
+DUNGEONS.forEach(([s, icon], i) => advance(s, icon, i ? 'dungeon/' + DUNGEONS[i - 1][0] : 'moor/root', { [s]: inside(s) }, 'task'));
+advance('all_floors', NS + ':dungeon_key', 'dungeon/ember_forge', Object.fromEntries(DUNGEONS.map(([s]) => [s, inside(s)])), 'challenge');
 console.log('Dungeon-Daten geschrieben');
 
 // ---------- Verzauberungen: nur in der Versunkenen Feste zu finden, nicht am Zaubertisch ----------

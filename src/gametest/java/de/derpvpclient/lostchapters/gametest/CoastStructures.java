@@ -55,6 +55,11 @@ final class CoastStructures {
 		this.cmd("setblock " + this.at(x, y, z) + " " + block);
 	}
 
+	/** Setzt nur in Luft, damit Truhen, Lampen und Spawner stehen bleiben. */
+	void keep(int x, int y, int z, String block) {
+		this.cmd("setblock " + this.at(x, y, z) + " " + block + " keep");
+	}
+
 	void fill(int x1, int y1, int z1, int x2, int y2, int z2, String block) {
 		this.cmd("fill " + this.at(x1, y1, z1) + " " + this.at(x2, y2, z2) + " " + block);
 	}

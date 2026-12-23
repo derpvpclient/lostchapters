@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:equipment",
+  "random_sequence": "lostchapters:equipment/dungeon_bow",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "lostchapters:dungeon/ruined_watchtower",
+  "criteria": {
+    "flooded_cistern": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "lostchapters:flooded_cistern"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "flooded_cistern"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:weathered_cut_copper"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dungeon.flooded_cistern.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dungeon.flooded_cistern.description"
+    },
+    "frame": "task"
+  }
+}

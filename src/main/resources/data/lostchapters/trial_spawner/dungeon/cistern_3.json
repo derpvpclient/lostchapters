@@ -1,0 +1,49 @@
+{
+  "ticks_between_spawn": 20,
+  "simultaneous_mobs_added_per_player": 0.5,
+  "total_mobs_added_per_player": 1,
+  "total_mobs": 8,
+  "simultaneous_mobs": 3,
+  "spawn_potentials": [
+    {
+      "data": {
+        "entity": {
+          "id": "minecraft:drowned",
+          "attributes": [
+            {
+              "id": "minecraft:max_health",
+              "base": 30
+            }
+          ],
+          "Health": 30
+        },
+        "equipment": {
+          "loot_table": "lostchapters:equipment/dungeon_trident",
+          "slot_drop_chances": 0
+        }
+      },
+      "weight": 3
+    },
+    {
+      "data": {
+        "entity": {
+          "id": "lostchapters:barnacle_zombie",
+          "attributes": [
+            {
+              "id": "minecraft:max_health",
+              "base": 32
+            }
+          ],
+          "Health": 32
+        }
+      },
+      "weight": 2
+    }
+  ],
+  "loot_tables_to_eject": [
+    {
+      "data": "lostchapters:spawners/dungeon/key_cistern",
+      "weight": 1
+    }
+  ]
+}
