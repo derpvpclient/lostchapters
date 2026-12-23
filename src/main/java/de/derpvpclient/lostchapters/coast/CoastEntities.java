@@ -45,7 +45,7 @@ public final class CoastEntities {
 	public static final EntityType<LanternMan> LANTERN_MAN = register("lantern_man",
 		EntityType.Builder.of(LanternMan::new, MobCategory.MONSTER).sized(0.8F, 2.4F).eyeHeight(2.2F).clientTrackingRange(16));
 	public static final EntityType<StormWarden> STORM_WARDEN = register("storm_warden",
-		EntityType.Builder.of(StormWarden::new, MobCategory.MONSTER).sized(2.0F, 4.0F).eyeHeight(3.5F).clientTrackingRange(16).fireImmune());
+		EntityType.Builder.of(StormWarden::new, MobCategory.MONSTER).sized(3.0F, 3.4F).eyeHeight(2.3F).clientTrackingRange(16).fireImmune());
 
 	// Wassermobs der Priele.
 	public static final EntityType<de.derpvpclient.lostchapters.coast.entity.FireJellyfish> FIRE_JELLYFISH = register("fire_jellyfish",

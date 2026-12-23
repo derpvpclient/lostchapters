@@ -1,4 +1,4 @@
-// Zeichnet die sichtbaren Teile der Boss-Angriffe (entity/boss_hazard.png) und die Bossleisten von Moorwächter, Sturmwächter und Kraterfürst.
+// Zeichnet die sichtbaren Teile der Boss-Angriffe (entity/boss_hazard.png) und die Bossleisten von Moorwächter, Wrackkrebs und Kraterfürst.
 // Aufruf: node tools/boss-textures.js
 const fs = require('fs');
 const path = require('path');
@@ -147,7 +147,7 @@ fill('crater_lord_progress', magma(['#8a2a10', '#d8501a', '#f07a20', '#ffb040'])
 fill('crater_lord_progress_rage', magma(['#f07a20', '#ffb040', '#ffe08a', '#fffbe0']));
 tip('crater_lord', '#ffb040', '#fffbe0');
 
-// Sturmwächter: bronzene Leiste, Strudel an den Enden, Ketten tragen in der Mitte sein Gesicht in der Brandung.
+// Wrackkrebs: bronzene Leiste, Strudel an den Enden, Ketten tragen in der Mitte sein Gesicht über der Brandung.
 frame('storm_warden', (set, emblem) => {
   const cells = [];
   for (let x = 22; x < 234; x++) for (let y = 6; y <= 16; y++) cells.push([x, y, y === 6 ? '#e2bc62' : y === 7 ? '#b88c3c' : y === 16 ? '#7a5420' : y === 15 ? '#8a6024' : (x + (y >> 1)) % 6 === 0 ? '#2a6a86' : '#173f58']);
@@ -163,7 +163,7 @@ frame('storm_warden', (set, emblem) => {
     const r = Math.hypot(x, y), a = Math.atan2(y, x) * (cx < 100 ? 1 : -1), t = ((a / (Math.PI * 2) + r * 0.13 + 4) % (1 / 2)) * 2;
     if (r <= 9.3) set(cx + x, 11 + y, r > 8.4 ? '#120a04' : r > 6.8 ? (y < 0 ? '#e2bc62' : '#8a6024') : r < 1.2 ? '#f2fbff' : t < 0.3 ? '#7cc4dc' : t < 0.55 ? '#2d7ba3' : '#0d2c44');
   }
-  emblem(['...k...k...k', '..kgk.kgk.kg', '..kGgkkGgkkG', '...kggkgGkgg', '....kTTTlTTl', '...kTTlTTTTT', '...ktnnnnnnn', '...ktnwwnnnn', '...ktnnwwnnn', '...kttnnnnnn', '...ktnkkkkkk', '....ktnnnnnn', '...wktttTttt', '..wlwktttTTt', '..lTlwkttttt', '...lTtlwkktt', '....lltTlwwk', '......llllll'],
-    { k: '#061826', n: '#0d2c44', t: '#1d5a7e', T: '#3a8db4', l: '#7cc4dc', w: '#f2fbff', g: '#a29d90', G: '#5d5a52' }, 15);
+  emblem(['............', '...kkkk.....', '..kbbbbk....', '..kbeebk....', '..kbeebk....', '..kbbbbk....', '...kkkk.....', '....kRk.....', '....kRkkkkkk', '...kkRRRRRRR', '..kRRRRRRRRR', '.kRrrrrrrrrr', '.krrrrrrrrrr', '.krrrrrrttkd', '.kdrrrrrttkd', '..kddddddtkd', '.wwkkwwkkkww', 'llllwllllwll'],
+    { k: '#2a0c08', b: '#1c1518', e: '#a8ffe4', R: '#eb8f58', r: '#b8492a', d: '#6e2418', t: '#f0d8a8', l: '#7cc4dc', w: '#f2fbff' }, 15);
 });
 console.log('Boss-Texturen geschrieben.');

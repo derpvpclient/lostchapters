@@ -48,7 +48,7 @@ public final class CoastLang {
 		t.add(CoastItems.BRENT_GOOSE_SPAWN_EGG, "Ringelgans-Spawn-Ei");
 		t.add("entity.lostchapters.seal", "Seehund");
 		t.add("entity.lostchapters.gull", "Möwe");
-		t.add("entity.lostchapters.storm_warden", "Sturmwächter der Tiefe");
+		t.add("entity.lostchapters.storm_warden", "Wrackkrebs");
 		t.add(CoastItems.STORM_HORN, "Sturmhorn");
 		t.add(CoastItems.FIRE_JELLYFISH_BUCKET, "Feuerquallen-Eimer");
 		t.add(CoastItems.SEAHORSE_BUCKET, "Seepferdchen-Eimer");
@@ -123,8 +123,8 @@ public final class CoastLang {
 		t.add(CoastItems.STORM_ANCHOR, "Sturmanker");
 		t.add("item.lostchapters.storm_anchor.desc", "Schwer und rostig. Rechtsklick: Strudel und Fontäne. Im Regen stärker.");
 		t.add("item.lostchapters.storm_horn.desc", "Ein Stoß, und die Gezeit kippt.");
-		t.add(CoastItems.STORM_WARDEN_SPAWN_EGG, "Spawn-Ei: Sturmwächter der Tiefe");
-		t.add("lostchapters.storm_warden.flood", "Der Sturmwächter der Tiefe holt die Flut!");
+		t.add(CoastItems.STORM_WARDEN_SPAWN_EGG, "Spawn-Ei: Wrackkrebs");
+		t.add("lostchapters.storm_warden.flood", "Der Wrackkrebs holt die Flut!");
 		t.add("lostchapters.storm_warden.too_high", "Die Glocke klingt dumpf. Komm bei Ebbe wieder.");
 		t.add("entity.lostchapters.hermit_crab", "Einsiedlerkrebs");
 		t.add("entity.lostchapters.lantern_man", "Laternenmann");
@@ -190,7 +190,7 @@ public final class CoastLang {
 		t.add(CoastItems.BRENT_GOOSE_SPAWN_EGG, "Brent Goose Spawn Egg");
 		t.add("entity.lostchapters.seal", "Seal");
 		t.add("entity.lostchapters.gull", "Gull");
-		t.add("entity.lostchapters.storm_warden", "Storm Warden of the Deep");
+		t.add("entity.lostchapters.storm_warden", "Wreck Crab");
 		t.add(CoastItems.STORM_HORN, "Storm Horn");
 		t.add(CoastItems.FIRE_JELLYFISH_BUCKET, "Bucket of Fire Jellyfish");
 		t.add(CoastItems.SEAHORSE_BUCKET, "Bucket of Seahorse");
@@ -265,8 +265,8 @@ public final class CoastLang {
 		t.add(CoastItems.STORM_ANCHOR, "Storm Anchor");
 		t.add("item.lostchapters.storm_anchor.desc", "Heavy and rusty. Right-click: whirlpool and geyser. Stronger in rain.");
 		t.add("item.lostchapters.storm_horn.desc", "One blast, and the tide turns.");
-		t.add(CoastItems.STORM_WARDEN_SPAWN_EGG, "Storm Warden Spawn Egg");
-		t.add("lostchapters.storm_warden.flood", "The Storm Warden of the Deep calls the flood!");
+		t.add(CoastItems.STORM_WARDEN_SPAWN_EGG, "Wreck Crab Spawn Egg");
+		t.add("lostchapters.storm_warden.flood", "The Wreck Crab calls the flood!");
 		t.add("lostchapters.storm_warden.too_high", "The bell sounds muffled. Come back at low tide.");
 		t.add("entity.lostchapters.hermit_crab", "Hermit Crab");
 		t.add("entity.lostchapters.lantern_man", "Lantern Man");

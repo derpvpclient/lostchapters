@@ -239,31 +239,70 @@ entity('lantern_man', 64, 64, [
 // Leuchtschichten: Laternenglas, und für die Zeit ohne Laterne zwei glühende Augen.
 entity('lantern_man_lantern', 64, 64, [[16, 16, 4, 5, 4, (f, x, y, fw, fh) => f !== 'top' && f !== 'bottom' && x > 0 && x < fw - 1 && y > 0 && y < fh - 1 ? (y === 2 ? '#ffffe8' : '#d8ffb0') : null]]);
 entity('lantern_man_eyes', 64, 64, [[20, 0, 6, 6, 6, (f, x, y) => f === 'front' && y === 2 && (x === 1 || x === 4) ? '#e8fff0' : null]]);
-// ---------- Schritt 7: Der Sturmwächter der Tiefe ----------
+// ---------- Schritt 7: Der Wrackkrebs (id storm_warden) ----------
 draw('item/storm_horn.png', sprite('horn'));
-egg('storm_warden_spawn_egg', ['#123a5a', '#3f86b4'], ['#e8f6ff', '#9fd6f0']);
-// Wasser: tiefes Blaugrün, nach oben heller, mit Schaumkämmen. Treibholz: silbergrau mit dunklen Rissen.
-const sea = ramp(['#0d2c44', '#1d5a7e', '#3a8db4', '#7cc4dc']);
-const water = (f, x, y, fw, fh, n) => {
-  if ((x * 3 + y * 7) % 11 === 0 && n > 0.45) return '#e9f7fb';
-  return toHex(sea(f === 'top' ? 0.85 : Math.max(0, 0.75 - y / (fh + 2) * 0.6) + (n - 0.5) * 0.25));
+egg('storm_warden_spawn_egg', ['#8a3220', '#c65a30'], ['#4a3a2c', '#85705a']);
+// Eisenanker: Lichtkante, Schattenkante und einzelne Rostflecken an den Rändern.
+const ANCHOR = (f, x, y, fw, fh) => {
+  const [along, across, wide] = fw > fh ? [x, y, fh] : [y, x, fw], rust = (along * 3 + across * 5) % 23;
+  if ((along % 9 === 4 && across > 0) || (along % 9 === 5 && across > 1)) return rust % 2 ? '#8a4a22' : '#a85a26';
+  return f === 'bottom' || across === wide - 1 ? '#3c4046' : across === 0 || f === 'top' ? '#868c94' : '#5c6168';
 };
-const driftKing = (f, x, y, fw, fh, n) => shade((x + y * 2) % 5 === 0 ? '#5d5a52' : '#a29d90', n, 0.25);
-// Rostiger Eisenanker mit Seepocken und Tang.
-const ANCHOR = (f, x, y, fw, fh, n) => n > 0.93 ? '#d8d4c8' : n > 0.72 ? shade('#8a4a22', n, 0.3) : n < 0.08 ? '#3f5a2a' : shade('#4a4c50', n, 0.3);
-entity('storm_warden', 128, 64, [
-  [0, 0, 12, 14, 8, water],
-  [40, 0, 8, 8, 8, (f, x, y, fw, fh, n) => f === 'front' && y >= 2 && y <= 6 && x >= 1 && x <= 6 ? (y === 3 && (x === 2 || x === 5) ? '#f2fbff' : y === 5 && x >= 2 && x <= 5 ? '#061826' : '#0d2c44') : water(f, x, y, fw, fh, n)],
-  [72, 0, 2, 5, 2, driftKing],
-  [80, 0, 14, 10, 0, (f, x, y, fw, fh, n) => { const crest = Math.round(2 + Math.sin(x * 0.9) * 1.5); return y < crest ? null : y <= crest + 1 ? '#f2fbff' : water(f, x, y, fw, fh, n); }],
-  [0, 22, 5, 18, 5, (f, x, y, fw, fh, n) => y >= fh - 3 ? (f === 'bottom' || (x + y) % 2 ? '#e9f7fb' : '#7cc4dc') : water(f, x, y, fw, fh, n)],
-  [20, 22, 5, 10, 5, (f, x, y, fw, fh, n) => y >= fh - 2 || f === 'bottom' ? '#dff2f8' : water(f, x, y, fw, fh, n)],
-  [40, 22, 14, 3, 3, driftKing],
-  [80, 12, 3, 32, 3, ANCHOR], [92, 12, 1, 5, 5, ANCHOR], [92, 22, 3, 3, 3, ANCHOR], [104, 12, 4, 8, 4, ANCHOR], [40, 52, 18, 3, 3, ANCHOR], [40, 58, 22, 3, 3, ANCHOR]]);
-entity('storm_warden_eyes', 128, 64, [[40, 0, 8, 8, 8, (f, x, y) => f === 'front' && y === 3 && (x === 2 || x === 5) ? '#f2fbff' : null]]);
+// Seepocken sitzen in kleinen Gruppen: heller Kranz, dunkler Schlund.
+const barnacle = (x, y, spots) => { for (const [bx, by] of spots) { const dx = x - bx, dy = y - by; if (dx === 0 && dy === 0) return '#6b6558'; if (Math.abs(dx) + Math.abs(dy) === 1) return dy > 0 || dx > 0 ? '#aaa593' : '#ded9c8'; } return null; };
+// Planken: je 3 Pixel hoch mit Lichtkante, Fläche und Fuge, die Stöße sind versetzt. Unten Algen.
+const plank = (algae) => (f, x, y, fw, fh) => {
+  if (f === 'top' || f === 'bottom') return x === 0 || x === fw - 1 ? '#4a3a2c' : x % 4 === 3 ? '#3a2d22' : (y + (x >> 2) * 7) % 13 === 0 ? '#4a3a2c' : x % 4 === 0 ? '#85705a' : '#6f5c48';
+  if (algae && y >= fh - 1 - [2, 1, 2, 3, 1, 0, 1, 3, 2, 1][x % 10]) return y === fh - 1 ? '#34491f' : '#4d6b2c';
+  const row = Math.floor(y / 3);
+  if (y % 3 === 2) return '#3a2d22';
+  if ((x + row * 5) % 12 === 11) return '#3a2d22';
+  return y % 3 === 0 ? '#85705a' : (f === 'back' ? '#5e4d3c' : '#6f5c48');
+};
+const hole = (x, y, cx, cy, rx, ry) => Math.abs(x - cx) / rx + Math.abs(y - cy) / ry <= 1.15;
+const hull = plank(false), keel = plank(true);
+// Panzer: große rote Fläche, oben hell, unten dunkel, Unterseite blass.
+const CRAB = ['#6e2418', '#8f3420', '#b8492a', '#d4683a', '#eb8f58'];
+const chitin = (f, x, y, fw, fh) => f === 'bottom' ? '#d9a878' : f === 'top' ? (x === 0 || y === 0 ? CRAB[4] : CRAB[3]) : y === 0 ? CRAB[4] : y >= fh - 1 ? CRAB[0] : y >= fh - Math.ceil(fh / 3) ? CRAB[1] : CRAB[2];
+const tipped = (from) => (f, x, y, fw, fh) => f === 'bottom' || y >= from ? (y === from && f !== 'bottom' ? '#c98a5a' : '#f0d8a8') : chitin(f, x, y, fw, fh + 3);
+entity('storm_warden', 128, 128, [
+  [0, 0, 16, 7, 22, (f, x, y, fw, fh) => {
+    // Vorn ist der Bug abgebrochen: zersplitterter Rand, dahinter Dunkel.
+    if (f === 'front') return x < 1 || x > 14 || y < 1 + [1, 0, 2, 1, 0, 1, 2, 0][x % 8] ? (y === 0 ? '#85705a' : '#6f5c48') : '#17110d';
+    if (f === 'right' && hole(x, y, 9, 3, 4, 3)) return hole(x, y, 9, 3, 3, 2) ? '#17110d' : '#3a2d22';
+    if (f === 'left' && hole(x, y, 15, 4, 3, 2)) return hole(x, y, 15, 4, 2, 1) ? '#17110d' : '#3a2d22';
+    if (f === 'right' || f === 'left') return barnacle(x, y, f === 'right' ? [[17, 4], [19, 3]] : [[4, 4], [6, 5]]) || hull(f, x, y, fw, fh);
+    return hull(f, x, y, fw, fh);
+  }],
+  [0, 29, 12, 6, 18, (f, x, y, fw, fh) => (f === 'right' || f === 'left') && barnacle(x, y, [[4, 2], [6, 1], [13, 2]]) || keel(f, x, y, fw, fh)],
+  [76, 0, 16, 7, 10, (f, x, y, fw, fh) => {
+    // Gesicht: Mundwerkzeuge in der Mitte, darüber ein heller Stirnrand.
+    if (f === 'front' && y >= 3 && x >= 5 && x <= 10) return x === 7 || x === 8 ? (y === 3 ? '#6e2418' : '#3a120e') : y === 6 ? '#c98a5a' : '#f0d8a8';
+    if (f === 'top') return (y === 3 || y === 6) && x > 2 && x < 13 ? CRAB[1] : chitin(f, x, y, fw, fh);
+    return chitin(f, x, y, fw, fh);
+  }],
+  [76, 17, 16, 6, 7, (f, x, y, fw, fh) => f === 'back' && y >= 1 && y <= 3 && (x >= 3 && x <= 5 || x >= 10 && x <= 12) ? (y === 1 ? '#3a2d22' : '#17110d') : f !== 'top' && f !== 'bottom' && y === 0 ? '#a18a6c' : hull(f, x, y, fw, fh)],
+  [60, 30, 7, 7, 7, (f, x, y, fw, fh) => (f === 'front' || f === 'top') ? barnacle(x, y, f === 'front' ? [[2, 2], [4, 3]] : []) || chitin(f, x, y, fw, fh) : chitin(f, x, y, fw, fh)],
+  [88, 30, 2, 7, 4, tipped(4)],
+  [100, 30, 5, 5, 5, chitin], [120, 30, 1, 5, 3, tipped(3)],
+  [0, 53, 4, 9, 4, chitin],
+  [16, 53, 9, 3, 3, (f, x, y, fw, fh) => f === 'top' ? CRAB[3] : f === 'bottom' ? CRAB[0] : y === 0 ? CRAB[3] : y === 2 ? CRAB[1] : CRAB[2]],
+  [40, 53, 3, 12, 3, (f, x, y, fw, fh) => f === 'top' ? CRAB[3] : f === 'bottom' || y >= 9 ? '#4a1812' : y === 8 ? CRAB[0] : y >= 3 && y <= 4 ? '#eb8f58' : x === 0 ? CRAB[2] : CRAB[1]],
+  [52, 53, 2, 5, 2, () => CRAB[3]],
+  [60, 53, 4, 4, 4, (f, x, y) => f === 'front' && x >= 1 && x <= 2 && y >= 1 && y <= 2 ? '#a8ffe4' : f === 'top' ? CRAB[4] : y === 0 ? CRAB[2] : '#1c1518'],
+  [76, 53, 6, 10, 0, (f, x, y) => x % 2 === 0 && y < [9, 0, 6, 0, 10, 0][x] ? (y % 3 === 2 ? '#34491f' : '#4d6b2c') : x % 2 === 1 && y < [0, 3, 0, 5, 0, 2][x] ? '#3f5a26' : null],
+  [0, 68, 2, 24, 2, (f, x, y) => f === 'top' ? '#a18a6c' : y % 8 === 7 ? '#3a2d22' : x === 0 ? '#85705a' : '#5e4d3c'],
+  [0, 96, 18, 2, 2, (f, x, y) => f !== 'left' && f !== 'right' && x % 5 === 2 ? '#cfc4a4' : y === 0 ? '#85705a' : '#5e4d3c'],
+  // Zerrissenes Segel: Bahnen mit Nähten, unten ausgefranst, zwei Risse.
+  [8, 68, 16, 14, 0, (f, x, y) => { const X = f === 'back' ? 15 - x : x;
+    if (y > [13, 12, 13, 10, 8, 9, 12, 13, 11, 7, 5, 6, 9, 10, 8, 7][X]) return null;
+    if ((X === 5 && y > 3) || (X === 12 && y > 2 && y < 6) || (X === 11 && y === 4)) return null;
+    return X % 4 === 3 ? '#a89c7c' : y === 0 ? '#ece4cc' : y === 7 ? '#b8ac8c' : '#d3c8a8'; }],
+  [44, 70, 3, 28, 3, ANCHOR], [56, 70, 1, 5, 5, ANCHOR], [56, 80, 3, 3, 3, ANCHOR], [68, 70, 2, 8, 6, ANCHOR], [56, 86, 14, 2, 2, ANCHOR], [56, 92, 3, 14, 3, ANCHOR]]);
+entity('storm_warden_eyes', 128, 128, [[60, 53, 4, 4, 4, (f, x, y) => f === 'front' && x >= 1 && x <= 2 && y >= 1 && y <= 2 ? '#a8ffe4' : null]]);
 console.log('Küsten-Texturen geschrieben.');
 
-// ---------- Bossleiste des Sturmwächters der Tiefe ----------
+// ---------- Bossleiste des Wrackkrebses ----------
 // Liegt im eingebauten Ressourcenpaket „storm_warden_bar“, das der Mod immer lädt. Doppelte Auflösung (2 Pixel je GUI-Pixel).
 const PACK_TEX = path.join(__dirname, '..', 'src', 'main', 'resources', 'resourcepacks', 'storm_warden_bar', 'assets', 'lostchapters', 'textures', 'gui', 'sprites', 'boss_bar');
 fs.mkdirSync(PACK_TEX, { recursive: true });
@@ -298,7 +337,7 @@ drawBar('storm_warden_tip.png', (x, y) => {
   const r = Math.hypot((x - 4.5) / 4.6, (y - 8.5) / 8.6);
   return r > 1 ? null : mix('#ffffff', '#7fd8f0', r * 1.1);
 }, 10, 18);
-fs.writeFileSync(path.join(PACK_TEX, '..', '..', '..', '..', '..', '..', 'pack.mcmeta'), JSON.stringify({ pack: { description: 'Lost Chapters: Bossleiste des Sturmwächters', min_format: [104, 0], max_format: [104, 0] } }, null, 2));
+fs.writeFileSync(path.join(PACK_TEX, '..', '..', '..', '..', '..', '..', 'pack.mcmeta'), JSON.stringify({ pack: { description: 'Lost Chapters: Bossleiste des Wrackkrebses', min_format: [104, 0], max_format: [104, 0] } }, null, 2));
 
 // ---------- Sachen aus Treibholz ----------
 const driftPlank = (x, y, s) => shade(N(x, y, s) > 0.8 ? '#8f8a80' : '#b4ada0', N(x, y, s + 1), 0.25);

@@ -424,7 +424,7 @@ final class CoastStructures {
 		b.save("rungholt");
 	}
 
-	/** Testet den Boss: baut eine Kreide-Arena in den Himmel und zeigt den Sturmwächter. */
+	/** Testet den Boss: baut eine Kreide-Arena in den Himmel und zeigt den Wrackkrebs. */
 	static void stormWarden(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			context.waitTicks(40);
@@ -452,7 +452,7 @@ final class CoastStructures {
 			});
 			context.waitTicks(40);
 			context.takeScreenshot("stormwarden-3-night");
-			// Phasen prüfen: ein zweiter Sturmwächter mit KI wird zweimal verwundet, dann wird gezählt.
+			// Phasen prüfen: ein zweiter Wrackkrebs mit KI wird zweimal verwundet, dann wird gezählt.
 			world.getServer().runOnServer(server -> {
 				run(server, "kill @e[type=!player]");
 				run(server, "difficulty normal");
@@ -479,7 +479,7 @@ final class CoastStructures {
 				for (BlockPos p : BlockPos.betweenClosed(-6, y, -6, 19, y + 4, 19)) if (server.overworld().getFluidState(p).isSource()) water++;
 				return "Wasserquellen 10 s nach seinem Tod: " + water + "\n";
 			});
-			// Angriffe: ein Sturmwächter in Phase 1 bekommt eine zähe Zielpuppe in 10 Blöcken Abstand.
+			// Angriffe: ein Wrackkrebs in Phase 1 bekommt eine zähe Zielpuppe in 10 Blöcken Abstand.
 			world.getServer().runOnServer(server -> {
 				run(server, "kill @e[type=!player]");
 				run(server, "time set 6000");

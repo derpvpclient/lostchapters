@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Sturmanker: die Waffe des Sturmwächters. Ein riesiger, verrosteter Schiffsanker, schwer und langsam, aber hart.
+ * Sturmanker: die Waffe des Wrackkrebses. Ein riesiger, verrosteter Schiffsanker, schwer und langsam, aber hart.
  * Im Wasser oder Regen schlägt er noch härter zu. Rechtsklick rammt ihn in den Boden: ein Strudel zieht alle Gegner
  * im Umkreis heran, eine Sekunde später schleudert eine Fontäne sie in die Luft.
  */
@@ -32,7 +32,7 @@ public class StormAnchorItem extends Item {
 
 	private record Whirlpool(ServerLevel level, LivingEntity owner, Vec3 center, int[] ticks) {}
 
-	/** Startet einen Strudel; auch der Sturmwächter benutzt ihn. */
+	/** Startet einen Strudel; auch der Wrackkrebs benutzt ihn. */
 	public static void whirlpool(ServerLevel level, LivingEntity owner, Vec3 center) {
 		ACTIVE.add(new Whirlpool(level, owner, center, new int[] {24}));
 	}

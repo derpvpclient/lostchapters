@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Eigene Bossleisten für Moorwächter, Sturmwächter und Kraterfürst. Jeder hat Rahmen, Füllung, Füllung für die letzte Phase und Spitze
+ * Eigene Bossleisten für Moorwächter, Wrackkrebs und Kraterfürst. Jeder hat Rahmen, Füllung, Füllung für die letzte Phase und Spitze
  * unter boss_bar/<name>_* im eingebauten Paket „storm_warden_bar“ (immer geladen).
  */
 @Mixin(BossHealthOverlay.class)

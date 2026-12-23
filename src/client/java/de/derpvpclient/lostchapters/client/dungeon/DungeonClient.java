@@ -53,9 +53,8 @@ public final class DungeonClient {
 			@SuppressWarnings({"rawtypes", "unchecked"})
 			var parent = (net.minecraft.client.renderer.entity.RenderLayerParent) renderer;
 			if (type == net.minecraft.world.entity.EntityTypes.PLAYER || type == de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT) helper.register(new ArtifactLayer<>(parent, 0, 0, 0));
-			else if (type == de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN || type == de.derpvpclient.lostchapters.coast.CoastEntities.STORM_WARDEN) {
-				helper.register(new ArtifactLayer<>(parent, -10.0F, -4.3F, 0.5F));
-			}
+			else if (type == de.derpvpclient.lostchapters.ModEntities.BOG_WARDEN) helper.register(new ArtifactLayer<>(parent, -10.0F, -4.3F, 0.5F));
+			else if (type == de.derpvpclient.lostchapters.coast.CoastEntities.STORM_WARDEN) helper.register(new ArtifactLayer<>(parent, 1.0F, -5.3F, 0.4F));
 		});
 
 	}

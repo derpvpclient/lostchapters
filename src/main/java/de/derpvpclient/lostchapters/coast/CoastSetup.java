@@ -75,7 +75,7 @@ public final class CoastSetup {
 			drops.replaceAll(stack -> new ItemStack(CoastItems.RAW_HERRING, stack.getCount()));
 		});
 
-		// Sturmglocke: wer im Rathaus von Rungholt die Glocke läutet, weckt den Sturmwächter. Nur bei Ebbe, sonst steht die Halle unter Wasser.
+		// Sturmglocke: wer im Rathaus von Rungholt die Glocke läutet, weckt den Wrackkrebs. Nur bei Ebbe, sonst steht die Halle unter Wasser.
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (!(level instanceof net.minecraft.server.level.ServerLevel server) || !level.getBlockState(hit.getBlockPos()).is(net.minecraft.world.level.block.Blocks.BELL)) {
 				return InteractionResult.PASS;

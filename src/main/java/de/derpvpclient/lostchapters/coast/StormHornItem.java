@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
-/** Sturmhorn: Beute vom Sturmwächter. Ein Stoß ins Horn, und die Gezeit kippt: aus Flut wird Ebbe und umgekehrt, für zwei Minuten. */
+/** Sturmhorn: Beute vom Wrackkrebs. Ein Stoß ins Horn, und die Gezeit kippt: aus Flut wird Ebbe und umgekehrt, für zwei Minuten. */
 public class StormHornItem extends Item {
 	public StormHornItem(Properties properties) {
 		super(properties);

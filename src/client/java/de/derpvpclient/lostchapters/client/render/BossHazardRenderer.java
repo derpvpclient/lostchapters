@@ -43,7 +43,7 @@ public class BossHazardRenderer extends EntityRenderer<BossHazard, BossHazardRen
 		this.parts = context.bakeLayer(LAYER);
 		this.anchor = context.bakeLayer(CoastClient.STORM_WARDEN).getChild("right_arm").getChild("anchor");
 		// Die Flunken liegen am Ursprung, der Schaft zeigt nach hinten.
-		this.anchor.setInitialPose(PartPose.offset(0.0F, 28.0F, 0.0F));
+		this.anchor.setInitialPose(PartPose.offset(0.0F, 25.0F, 0.0F));
 		this.anchor.resetPose();
 	}
 
@@ -101,7 +101,7 @@ public class BossHazardRenderer extends EntityRenderer<BossHazard, BossHazardRen
 			case ANCHOR -> {
 				stack.pushPose();
 				stack.rotateDegrees(Axis.YP, 180.0F - state.yaw);
-				stack.scale(-2.0F, -2.0F, 2.0F);
+				stack.scale(-2.4F, -2.4F, 2.4F);
 				stack.rotateDegrees(Axis.XP, 90.0F + state.pitch);
 				out.submitModelPart(this.anchor, stack, RenderTypes.entityCutout(ANCHOR_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
 				stack.popPose();
@@ -128,7 +128,7 @@ public class BossHazardRenderer extends EntityRenderer<BossHazard, BossHazardRen
 		super.submit(state, stack, out, camera);
 	}
 
-	/** Kettenglieder vom Ring des Ankers bis zur Hand des Sturmwächters. */
+	/** Kettenglieder vom Ring des Ankers bis zur Schere des Wrackkrebses. */
 	private void chain(State state, PoseStack stack, SubmitNodeCollector out, RenderType type) {
 		Vec3 from = Vec3.directionFromRotation(state.pitch, state.yaw).scale(-4.8), way = state.hand.subtract(from);
 		double length = way.length();
@@ -168,7 +168,7 @@ public class BossHazardRenderer extends EntityRenderer<BossHazard, BossHazardRen
 		LivingEntity owner = entity.owner();
 		if (state.kind == BossHazard.Kind.ANCHOR && owner != null) {
 			float yaw = owner.yBodyRot * Mth.DEG_TO_RAD;
-			state.hand = owner.getPosition(partialTicks).add(-Mth.cos(yaw) * 1.1 - Mth.sin(yaw) * 1.6, 2.0, -Mth.sin(yaw) * 1.1 + Mth.cos(yaw) * 1.6).subtract(entity.getPosition(partialTicks));
+			state.hand = owner.getPosition(partialTicks).add(-Mth.cos(yaw) * 1.3 - Mth.sin(yaw) * 3.6, 1.2, -Mth.sin(yaw) * 1.3 + Mth.cos(yaw) * 3.6).subtract(entity.getPosition(partialTicks));
 		}
 		if (state.kind == BossHazard.Kind.LAVA || state.kind == BossHazard.Kind.BOMB || state.kind == BossHazard.Kind.EMBER_RING) state.lightCoords = FULL_BRIGHT;
 	}

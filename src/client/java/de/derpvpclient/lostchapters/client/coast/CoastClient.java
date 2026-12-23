@@ -42,7 +42,7 @@ public final class CoastClient {
 	}
 
 	public static void init() {
-		// Bossleiste des Sturmwächters: eigenes Paket, das immer an ist und sich nicht abschalten lässt.
+		// Bossleiste des Wrackkrebses: eigenes Paket, das immer an ist und sich nicht abschalten lässt.
 		net.fabricmc.fabric.api.resource.v1.ResourceLoader.registerBuiltinPack(Ids.of("storm_warden_bar"),
 			net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("lostchapters").orElseThrow(),
 			net.minecraft.network.chat.Component.literal("Lost Chapters: Bossleiste"), net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.ALWAYS_ENABLED);
@@ -50,7 +50,7 @@ public final class CoastClient {
 		ModelLayerRegistry.registerModelLayer(OYSTERCATCHER, OystercatcherModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(BRENT_GOOSE, BrentGooseModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(GULL, GullModel::createBodyLayer);
-		ModelLayerRegistry.registerModelLayer(STORM_WARDEN, StormWardenModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(STORM_WARDEN, WreckCrabModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, CoastEntities.STORM_WARDEN, StormWardenRenderer::new);
 		ModelLayerRegistry.registerModelLayer(HERMIT_CRAB, HermitCrabModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(LANTERN_MAN, LanternManModel::createBodyLayer);
@@ -255,14 +255,14 @@ public final class CoastClient {
 			return entity.isLit() ? 15 : super.getBlockLightLevel(entity, pos);
 		}
 	}
-	/** Der Sturmwächter der Tiefe: doppelt so groß wie sein Modell, mit leuchtenden Gischt-Augen. */
-	static class StormWardenRenderer extends MobRenderer<StormWarden, StormWardenModel.State, StormWardenModel> {
+	/** Der Wrackkrebs: gut doppelt so groß wie sein Modell, mit leuchtenden Augen. */
+	static class StormWardenRenderer extends MobRenderer<StormWarden, WreckCrabModel.State, WreckCrabModel> {
 		private static final Identifier TEXTURE = Ids.of("textures/entity/storm_warden.png");
 		private static final net.minecraft.client.renderer.rendertype.RenderType EYES =
 			net.minecraft.client.renderer.rendertype.RenderTypes.eyes(Ids.of("textures/entity/storm_warden_eyes.png"));
 
 		StormWardenRenderer(EntityRendererProvider.Context context) {
-			super(context, new StormWardenModel(context.bakeLayer(STORM_WARDEN)), 1.4F);
+			super(context, new WreckCrabModel(context.bakeLayer(STORM_WARDEN)), 2.2F);
 			this.addLayer(new net.minecraft.client.renderer.entity.layers.EyesLayer<>(this) {
 				@Override
 				public net.minecraft.client.renderer.rendertype.RenderType renderType() {
@@ -272,17 +272,17 @@ public final class CoastClient {
 		}
 
 		@Override
-		public Identifier getTextureLocation(StormWardenModel.State state) {
+		public Identifier getTextureLocation(WreckCrabModel.State state) {
 			return TEXTURE;
 		}
 
 		@Override
-		public StormWardenModel.State createRenderState() {
-			return new StormWardenModel.State();
+		public WreckCrabModel.State createRenderState() {
+			return new WreckCrabModel.State();
 		}
 
 		@Override
-		public void extractRenderState(StormWarden entity, StormWardenModel.State state, float partialTicks) {
+		public void extractRenderState(StormWarden entity, WreckCrabModel.State state, float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
 			state.pose = entity.bossPose;
 			state.poseTime = de.derpvpclient.lostchapters.client.render.BossPoses.time(entity, partialTicks);
@@ -290,8 +290,8 @@ public final class CoastClient {
 		}
 
 		@Override
-		protected void scale(StormWardenModel.State state, PoseStack poseStack) {
-			poseStack.scale(2.0F, 2.0F, 2.0F);
+		protected void scale(WreckCrabModel.State state, PoseStack poseStack) {
+			poseStack.scale(2.4F, 2.4F, 2.4F);
 		}
 	}
 }

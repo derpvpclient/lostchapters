@@ -44,8 +44,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Der Sturmwächter der Tiefe. Die Sturmflut als Riese aus Wasser und Treibholz, geweckt von der Sturmglocke
- * im Rathaus von Rungholt.
+ * Der Wrackkrebs (id storm_warden, damit alte Welten heil bleiben). Ein riesiger Einsiedlerkrebs aus dem Watt, der ein Schiffswrack als Haus trägt
+ * und den Anker in der Schere. Geweckt von der Sturmglocke im Rathaus von Rungholt.
  * <ul>
  * <li>Wellenschlag: er schlägt den Anker auf den Boden, eine Welle rollt in gerader Linie los. In der Flut drei Wellen im Fächer.</li>
  * <li>Ankerwurf: er wirft den Anker an der Kette und reißt mit, wen er trifft. Zur Seite gehen oder Schild hoch.</li>

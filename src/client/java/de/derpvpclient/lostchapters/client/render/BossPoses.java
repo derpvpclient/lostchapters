@@ -5,7 +5,7 @@ import de.derpvpclient.lostchapters.entity.BossPose;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 
-/** Bewegungen zu den {@link BossPose}n, gemeinsam für Moorwächter, Sturmwächter und Kraterfürst. Läuft nach der normalen Animation. */
+/** Bewegungen zu den {@link BossPose}n, gemeinsam für Moorwächter, Wrackkrebs und Kraterfürst. Läuft nach der normalen Animation. */
 public final class BossPoses {
 	private BossPoses() {}
 

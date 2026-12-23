@@ -286,7 +286,7 @@ for (const s of COAST_STRUCTURES) {
     placement: { type: 'minecraft:random_spread', spacing: s.spacing, separation: s.separation, salt: s.salt } });
 }
 
-// ---------- Rungholt und der Sturmwächter ----------
+// ---------- Rungholt und der Wrackkrebs ----------
 coastChest('rungholt', [
   lootPool(uni(3, 6), [lootItem('minecraft:gold_ingot', 12, 1, 4), lootItem('minecraft:gold_nugget', 15, 4, 12), lootItem('minecraft:emerald', 12, 2, 5),
     lootItem('minecraft:nautilus_shell', 6, 1, 2), lootItem('minecraft:prismarine_shard', 10, 2, 6),
