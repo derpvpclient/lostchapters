@@ -16,8 +16,8 @@ public final class DungeonLang {
 		t.add("itemGroup.lostchapters.dungeons", "Lost Chapters: Artefakte");
 		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT, "Gruftritter");
 		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT_SPAWN_EGG, "Spawn-Ei: Gruftritter");
-		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_BLADE, "Ritterklinge");
-		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_BLADE.getDescriptionId() + ".desc", "Rechtsklick: Parieren. Ein Nahkampftreffer kurz danach prallt ab, der Angreifer taumelt.");
+		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_GREATSWORD, "Rittergroßschwert");
+		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_GREATSWORD.getDescriptionId() + ".desc", "Rechtsklick: Ansturm. Du preschst nach vorn und schleuderst alle im Weg zur Seite.");
 		t.add("lostchapters.crypt_knight.rage", "Der Gruftritter ruft seine Wachen!");
 		t.add("container.lostchapters.artifacts", "Artefakte");
 		t.add("key.lostchapters.artifacts", "Inventar mit Artefakten");
@@ -70,8 +70,8 @@ public final class DungeonLang {
 		t.add("itemGroup.lostchapters.dungeons", "Lost Chapters: Artifacts");
 		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT, "Crypt Knight");
 		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT_SPAWN_EGG, "Crypt Knight Spawn Egg");
-		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_BLADE, "Knight's Blade");
-		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_BLADE.getDescriptionId() + ".desc", "Right-click: parry. A melee hit right after bounces off and staggers the attacker.");
+		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_GREATSWORD, "Knight's Greatsword");
+		t.add(de.derpvpclient.lostchapters.dungeon.Crypt.KNIGHT_GREATSWORD.getDescriptionId() + ".desc", "Right-click: charge. You rush forward and fling everyone in your way aside.");
 		t.add("lostchapters.crypt_knight.rage", "The Crypt Knight calls his guards!");
 		t.add("container.lostchapters.artifacts", "Artifacts");
 		t.add("key.lostchapters.artifacts", "Inventory with Artifacts");

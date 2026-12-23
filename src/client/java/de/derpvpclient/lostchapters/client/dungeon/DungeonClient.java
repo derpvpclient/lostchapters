@@ -46,7 +46,8 @@ public final class DungeonClient {
 			jumpWasDown = down;
 		});
 
-		de.derpvpclient.lostchapters.client.monster.MonsterClient.skeleton(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT, "crypt_knight");
+		net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(CryptKnightRenderer.LAYER, CryptKnightModel::createBodyLayer);
+		net.minecraft.client.renderer.entity.EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT, CryptKnightRenderer::new);
 
 		// Getragene Artefakte am Spieler und an den Bossen sichtbar machen.
 		net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {

@@ -3,7 +3,6 @@ package de.derpvpclient.lostchapters.dungeon;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -25,12 +24,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.equipment.trim.ArmorTrim;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
-import net.minecraft.world.item.equipment.trim.TrimPatterns;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
@@ -58,6 +53,17 @@ public class CryptKnight extends Skeleton {
 	private int windupTicks;
 	private int dashTicks;
 	private int stunTicks;
+	private int slamTicks;
+	private int spinTicks;
+	/** Was der Ritter gerade tut, für die Animation beim Spieler: MODE_*. */
+	private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> DATA_MODE =
+		net.minecraft.network.syncher.SynchedEntityData.defineId(CryptKnight.class, net.minecraft.network.syncher.EntityDataSerializers.BYTE);
+	public static final byte MODE_IDLE = 0, MODE_DASH_WINDUP = 1, MODE_DASH = 2, MODE_STUN = 3, MODE_SLAM_WINDUP = 4, MODE_SLAM = 5,
+		MODE_SPIN_WINDUP = 6, MODE_SPIN = 7, MODE_DORMANT = 9;
+	private static final int SLAM_WINDUP = 24, SLAM_RECOVER = 22, SPIN_WINDUP = 16, SPIN = 10;
+	private byte lastMode = -1;
+	/** Nur beim Spieler: Ticks seit dem letzten Wechsel von DATA_MODE. */
+	public int modeAge;
 	private Vec3 dashDir = Vec3.ZERO;
 	private final Set<LivingEntity> dashHits = new HashSet<>();
 
@@ -70,27 +76,19 @@ public class CryptKnight extends Skeleton {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 			.add(Attributes.MAX_HEALTH, 240.0)
-			.add(Attributes.ATTACK_DAMAGE, 7.0)
+			.add(Attributes.ATTACK_DAMAGE, 4.0)
+			.add(Attributes.ARMOR, 15.0)
+			.add(Attributes.ARMOR_TOUGHNESS, 4.0)
 			.add(Attributes.MOVEMENT_SPEED, 0.27)
 			.add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
 			.add(Attributes.FOLLOW_RANGE, 40.0)
 			.add(Attributes.SCALE, 1.3);
 	}
 
-	/** Volle Eisenrüstung mit Kupfer-Zier, Ritterklinge und Schild. Nichts davon fällt beim Tod (Beute kommt aus der Beutetabelle). */
+	/** Rüstung ist Teil des Modells (siehe ARMOR oben); in den Händen Großschwert und Schild. Nichts davon fällt beim Tod. */
 	@Override
 	protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
-		var materials = this.registryAccess().lookupOrThrow(Registries.TRIM_MATERIAL);
-		var patterns = this.registryAccess().lookupOrThrow(Registries.TRIM_PATTERN);
-		ArmorTrim trim = new ArmorTrim(materials.getOrThrow(TrimMaterials.COPPER), patterns.getOrThrow(TrimPatterns.SENTRY));
-		var armor = new net.minecraft.world.item.Item[] {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS};
-		var slots = new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-		for (int i = 0; i < 4; i++) {
-			ItemStack stack = new ItemStack(armor[i]);
-			stack.set(DataComponents.TRIM, trim);
-			this.setItemSlot(slots[i], stack);
-		}
-		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Crypt.KNIGHT_BLADE));
+		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Crypt.KNIGHT_GREATSWORD));
 		this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.SHIELD));
 		for (EquipmentSlot slot : EquipmentSlot.values()) this.setDropChance(slot, 0.0F);
 	}
@@ -107,6 +105,37 @@ public class CryptKnight extends Skeleton {
 	public void setDormant(boolean dormant) {
 		this.dormant = dormant;
 		this.setNoAi(dormant);
+		this.syncMode();
+	}
+
+	@Override
+	protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(DATA_MODE, (byte) 0);
+	}
+
+	public byte mode() {
+		return this.entityData.get(DATA_MODE);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (!this.level().isClientSide()) return;
+		byte m = this.mode();
+		if (m != this.lastMode) { this.lastMode = m; this.modeAge = 0; } else this.modeAge++;
+	}
+
+	private void syncMode() {
+		byte m = this.dormant ? MODE_DORMANT : this.stunTicks > 0 ? MODE_STUN : this.dashTicks > 0 ? MODE_DASH : this.windupTicks > 0 ? MODE_DASH_WINDUP
+			: this.slamTicks > SLAM_RECOVER ? MODE_SLAM_WINDUP : this.slamTicks > 0 ? MODE_SLAM
+			: this.spinTicks > SPIN ? MODE_SPIN_WINDUP : this.spinTicks > 0 ? MODE_SPIN : MODE_IDLE;
+		this.entityData.set(DATA_MODE, m);
+	}
+
+	/** Nur zum Ansehen (Tests): zeigt eine Haltung fest an, gedacht zusammen mit setNoAi(true). */
+	public void showMode(byte m) {
+		this.entityData.set(DATA_MODE, m);
 	}
 
 	public boolean isStunned() {
@@ -142,6 +171,11 @@ public class CryptKnight extends Skeleton {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
+		this.fight(level);
+		this.syncMode();
+	}
+
+	private void fight(ServerLevel level) {
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 		LivingEntity target = this.getTarget();
 
@@ -168,6 +202,14 @@ public class CryptKnight extends Skeleton {
 			}
 			return;
 		}
+		if (this.slamTicks > 0) {
+			this.slam(level, target);
+			return;
+		}
+		if (this.spinTicks > 0) {
+			this.spin(level);
+			return;
+		}
 		if (this.guardTicks > 0 && --this.guardTicks == 0) this.stopUsingItem();
 
 		if (this.phase == 0 && this.getHealth() < this.getMaxHealth() / 2) {
@@ -187,6 +229,18 @@ public class CryptKnight extends Skeleton {
 			this.windupTicks = this.phase >= 1 ? 14 : 20;
 			this.playSound(SoundEvents.RAVAGER_STEP, 2.0F, 0.6F);
 			this.playSound(SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, 1.0F, 0.6F);
+		} else if (this.distanceTo(target) < 4.5F && this.random.nextInt(3) == 0) {
+			// Wirbel: holt weit aus, dreht sich einmal mit dem Schwert um sich selbst. Ausweichen: zurückweichen.
+			this.stopUsingItem();
+			this.guardTicks = 0;
+			this.spinTicks = SPIN_WINDUP + SPIN;
+			this.playSound(SoundEvents.ARMOR_EQUIP_NETHERITE.value(), 2.0F, 0.6F);
+		} else if (this.random.nextInt(3) != 0) {
+			// Gruftschlag: Schwert über den Kopf, dann eine Seelenfeuer-Welle geradeaus. Ausweichen: zur Seite.
+			this.stopUsingItem();
+			this.guardTicks = 0;
+			this.slamTicks = SLAM_WINDUP + SLAM_RECOVER - (this.phase >= 1 ? 6 : 0);
+			this.playSound(SoundEvents.WARDEN_SONIC_CHARGE, 1.2F, 1.4F);
 		} else {
 			this.startUsingItem(InteractionHand.OFF_HAND);
 			this.guardTicks = 50;
@@ -215,6 +269,49 @@ public class CryptKnight extends Skeleton {
 			this.setDeltaMovement(Vec3.ZERO);
 			this.playSound(SoundEvents.ANVIL_LAND, 1.5F, 0.6F);
 			level.sendParticles(ParticleTypes.EXPLOSION, this.getX() + this.dashDir.x, this.getY() + 1.2, this.getZ() + this.dashDir.z, 1, 0, 0, 0, 0);
+		}
+	}
+
+	private void slam(ServerLevel level, @Nullable LivingEntity target) {
+		this.getNavigation().stop();
+		if (this.slamTicks > SLAM_RECOVER) {
+			if (target != null) this.getLookControl().setLookAt(target, 20.0F, 30.0F);
+			Vec3 tip = this.position().add(0, this.getBbHeight() + 0.8, 0);
+			level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, tip.x, tip.y, tip.z, 2, 0.3, 0.3, 0.3, 0.01);
+		}
+		if (--this.slamTicks != SLAM_RECOVER) return;
+		// Der Schlag: eine Reihe Seelenfeuer, 7 Blöcke geradeaus, gut eineinhalb Blöcke breit.
+		Vec3 look = Vec3.directionFromRotation(0, this.getYRot());
+		Vec3 dir = new Vec3(look.x, 0, look.z).normalize();
+		Vec3 from = this.position();
+		this.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 2.0F, 0.7F);
+		this.playSound(SoundEvents.SOUL_ESCAPE.value(), 2.0F, 0.6F);
+		for (double d = 1.0; d <= 7.0; d += 0.5) {
+			Vec3 p = from.add(dir.scale(d));
+			level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.x, p.y + 0.2, p.z, 6, 0.35, 0.3, 0.35, 0.03);
+			if (d % 1.5 == 0) level.sendParticles(ParticleTypes.SOUL, p.x, p.y + 0.5, p.z, 2, 0.2, 0.3, 0.2, 0.02);
+		}
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(dir.scale(7.5)).inflate(1.5, 1.0, 1.5),
+			e -> e != this && e.isAlive() && !(e instanceof CryptKnight) && !(e instanceof Skeleton))) {
+			Vec3 rel = e.position().subtract(from);
+			double along = rel.dot(dir);
+			if (along < 0 || along > 7.5 || rel.subtract(dir.scale(along)).horizontalDistance() > 1.6) continue;
+			e.hurtServer(level, this.damageSources().mobAttack(this), 11.0F);
+			e.igniteForSeconds(3);
+			Crypt.push(e, dir.add(0, 1.2, 0), 0.6);
+		}
+	}
+
+	private void spin(ServerLevel level) {
+		this.getNavigation().stop();
+		if (--this.spinTicks == SPIN) this.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2.0F, 0.5F);
+		if (this.spinTicks != SPIN / 2) return;
+		// Mitte der Drehung: alles im Umkreis von 4 Blöcken wird getroffen und weggeschleudert.
+		level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 1.4, this.getZ(), 8, 1.8, 0.1, 1.8, 0);
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.5, 0.5, 3.5),
+			e -> e != this && e.isAlive() && !(e instanceof CryptKnight) && !(e instanceof Skeleton) && this.distanceTo(e) < 4.0F)) {
+			e.hurtServer(level, this.damageSources().mobAttack(this), 9.0F);
+			Crypt.push(e, e.position().subtract(this.position()), 1.3);
 		}
 	}
 
@@ -280,6 +377,7 @@ public class CryptKnight extends Skeleton {
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.dormant = input.getBooleanOr("Dormant", false);
+		this.syncMode();
 		this.phase = input.getIntOr("Phase", 0);
 		if (this.phase >= 1) this.bossEvent.setColor(BossEvent.BossBarColor.BLUE);
 		if (this.hasCustomName()) this.bossEvent.setName(this.getDisplayName());

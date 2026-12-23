@@ -38,6 +38,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			CryptCheck.build(context);
 			return;
 		}
+		if ("knightposes".equals(System.getProperty("lostchapters.test"))) {
+			KnightPoses.run(context);
+			return;
+		}
 		if ("crypt".equals(System.getProperty("lostchapters.test"))) {
 			CryptCheck.run(context);
 			return;

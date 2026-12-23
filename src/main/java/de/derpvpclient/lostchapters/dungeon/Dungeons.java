@@ -120,7 +120,7 @@ public final class Dungeons {
 				// Sortiert wie im Artefakt-Fenster: Amulette, Ringe, Gürtel, Talismane; dann Schlüssel und die Feste-Verzauberungen.
 				ARTIFACTS.stream().sorted(java.util.Comparator.comparing(a -> a.kind)).forEach(out::accept);
 				out.accept(DUNGEON_KEY);
-				out.accept(Crypt.KNIGHT_BLADE);
+				out.accept(Crypt.KNIGHT_GREATSWORD);
 				params.holders().lookupOrThrow(Registries.ENCHANTMENT).listElements()
 					.filter(e -> e.key().identifier().getNamespace().equals(de.derpvpclient.lostchapters.LostChapters.MOD_ID))
 					.forEach(e -> out.accept(net.minecraft.world.item.enchantment.EnchantmentHelper.createBook(

@@ -258,20 +258,29 @@ const items = {
     '......ooooo.....']), { q: '3a2c50', o: '140e1c', d: '2e2442', m: '4a3a66', M: '6e5a94', l: 'a890d0', w: 'e0d0ff', ...CORD_PAL }],
   dungeon_key: [KEY, { o: '1e1e22', d: '2e3040', m: '50546e', M: '8a8eb0', l: 'd0d4f0' }],
 };
-// Ritterklinge: breite Klinge mit blauer Hohlkehle, weit ausladende Parierstange, runder Knauf.
-// Gezeichnet entlang der Diagonale: u = Länge (Griff unten links, Spitze oben rechts), v = Breite.
-items.knight_blade = [Array.from({ length: 16 }, (_, y) => Array.from({ length: 16 }, (_, x) => {
-  const u = x - y, v = x + y - 15;
-  if (u >= -2 && u <= 13) {
-    const w = u >= 11 ? 0 : 1;
-    if (Math.abs(v) <= w) return v < 0 ? 'l' : v > 0 ? 'd' : (u >= 11 ? 'l' : 'f');
-    if (Math.abs(v) === w + 1) return 'o';
-  }
-  if (u >= -4 && u <= -3 && Math.abs(v) <= 4) return Math.abs(v) === 4 ? 'O' : v < 0 ? 'G' : 'g';
-  if (u >= -9 && u <= -5) return v === 0 ? (u % 2 ? 'b' : 'B') : Math.abs(v) === 1 ? 'O' : '.';
-  if (u >= -12 && u <= -10 && Math.abs(v) <= 1) return u === -12 || Math.abs(v) === 1 ? 'O' : 'G';
-  return '.';
-}).join('')), { o: '24262e', l: 'd4d8e2', f: '4a7ab8', d: '6c7080', O: '3a2608', g: 'b8861c', G: 'e8b836', b: '5a3418', B: '7a4a24' }];
+// Rittergroßschwert (Kennung knight_blade), passend zur Runenklinge des Gruftritters: breite helle Klinge mit dunkler
+// Rinne voller Seelenrunen, goldene Parierstange mit aufgebogenen Enden, Ledergriff, Knauf mit Seelenstein.
+// p/o Umriss Klinge (Lichtseite/Schattenseite), W L m d Stahl, c Rinne, r R Runen, H G g Gold, n N Umriss Gold,
+// B b k Leder, K Umriss Leder, s S Seelenstein.
+items.knight_blade = [[
+  '............ppp.',
+  '...........pWLLo',
+  '..........pWLLmo',
+  '.........pWLcmdo',
+  '........pWLRmdo.',
+  '....n..pWLrmdo..',
+  '...nHNpWLRmdo...',
+  '..nGHpWLrmdo....',
+  '...nGHLcmdo.....',
+  '....nGGmdo......',
+  '...KBBgGnn......',
+  '..KBbkngGgN.....',
+  '.KBBkK.ngN......',
+  'NsGkK...N.......',
+  'gSsN............',
+  'ngN.............',
+], { p: '3c4660', o: '1e2232', W: 'eef2f8', L: 'b8c2d4', m: '7e8aa2', d: '56607a', c: '1a2a3a', r: '2aa8c0', R: '7af0ff',
+  H: 'f8dc7c', G: 'e0aa3a', g: 'a8701e', n: '7a4a14', N: '4a2808', B: '7a4a26', b: '553018', k: '361c0e', K: '1e1008', S: 'c8fcff', s: '2aa8c0' }];
 for (const [name, [rows]] of Object.entries(items)) {
   if (rows.length !== 16 || rows.some(r => r.length !== 16)) throw new Error('Bild nicht 16x16: ' + name);
 }
@@ -303,3 +312,101 @@ for (const [kind, rows] of Object.entries(SLOT_ICONS)) {
   writePng(path.join(GUI, 'sprites', 'container', 'slot', kind + '.png'), rows, { o: '373737' });
 }
 console.log('Inventar-Grafik geschrieben');
+
+// ---------- RGBA-Schreiber (Gruftritter-Textur selbst: tools/knight-designs.js) ----------
+function writeRgba(file, w, h, px) {
+  const raw = Buffer.alloc((w * 4 + 1) * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const c = px[y * w + x]; if (!c) continue;
+    const o = y * (w * 4 + 1) + 1 + x * 4;
+    raw[o] = parseInt(c.slice(0, 2), 16); raw[o + 1] = parseInt(c.slice(2, 4), 16); raw[o + 2] = parseInt(c.slice(4, 6), 16); raw[o + 3] = 255;
+  }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
+}
+
+// ---------- Bossleiste des Gruftritters: die Leiste ist ein Großschwert ----------
+// Links Knauf mit Seelenstein, umwickelter Griff und goldene Parierstange, die Klinge trägt die Füllung, rechts die Spitze.
+// Unter der Mitte hängt ein zerschlissenes Banner mit dem Topfhelm. Logisch 256 x 34 (Rahmen), 182 x 5 (Füllung, 8 Bilder),
+// 5 x 9 (Spitze); gespeichert doppelt so groß.
+{
+  const BAR = path.join(__dirname, '..', 'src', 'main', 'resources', 'resourcepacks', 'storm_warden_bar', 'assets', 'lostchapters', 'textures', 'gui', 'sprites', 'boss_bar');
+  const save = (name, w, h, fn) => {
+    const px = new Array(w * 2 * h * 2).fill(null);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const c = fn(x, y); if (!c) continue;
+      for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) px[(y * 2 + dy) * w * 2 + x * 2 + dx] = c;
+    }
+    writeRgba(path.join(BAR, name + '.png'), w * 2, h * 2, px);
+  };
+  const OUT = '0c0d12', S = ['22262e', '3a414c', '5c6672', '8a94a0', 'c4ccd6'], G = ['3a2608', '7a5410', 'b8861c', 'e8b836', 'fff0a0'];
+  const L = ['1e1208', '3a2414', '5a3a1e'], B = ['0e1628', '182844', '24406a', '345a92'], SOUL = ['2ab8c8', '7af0ff', 'e0ffff'];
+  const blade = (x, y) => { // Klinge fx 32..215, Zeilen 7..15; Spitze bis fx 241
+    let top = 7, bot = 15;
+    if (x > 215) { const k = (x - 215) / 26; top = Math.round(7 + k * 4); bot = Math.round(15 - k * 4); }
+    if (x < 32 || x > 241 || y < top || y > bot) return null;
+    if (y === top || y === bot || x === 241) return OUT;
+    if (x > 215) return y < 11 ? S[4 - (y - top > 0 ? 1 : 0)] : y === 11 ? S[3] : S[1];
+    if (y === 8) return x % 23 === 5 ? S[4] : S[3];
+    if (y === 14) return S[1];
+    return '07080b'; // Rinne hinter der Füllung
+  };
+  const guard = (x, y) => { // Parierstange fx 25..33, Zeilen 0..23, Enden verbreitert
+    if (x < 25 || x > 33 || y < 0 || y > 23) return null;
+    const flare = y < 3 || y > 20 ? 0 : y < 5 || y > 18 ? 1 : 2;
+    if (x < 25 + flare || x > 33 - flare) return null;
+    if (x === 25 + flare || x === 33 - flare || y === 0 || y === 23) return OUT;
+    if (y >= 9 && y <= 13 && x >= 28 && x <= 30) return x === 29 && y === 11 ? SOUL[2] : x === 29 || y === 11 ? SOUL[1] : SOUL[0];
+    return x < 29 ? G[y < 12 ? 4 : 3] : x === 29 ? G[3] : G[y < 12 ? 2 : 1];
+  };
+  const grip = (x, y) => (x >= 11 && x <= 24 && y >= 8 && y <= 14 ? (y === 8 || y === 14 ? OUT : (x + y) % 3 === 0 ? L[0] : y < 11 ? L[2] : L[1]) : null);
+  const pommel = (x, y) => { // runder Knauf um (6, 11)
+    const d = Math.hypot(x - 6, y - 11);
+    if (d > 5.4) return null;
+    if (d > 4.5) return OUT;
+    if (d < 2.0) return d < 1 ? SOUL[2] : SOUL[1];
+    if (d < 2.8) return SOUL[0];
+    return x + y < 17 ? G[4] : x + y < 19 ? G[3] : G[1];
+  };
+  const banner = (x, y) => { // Banner unter der Mitte, fx 115..135, Zeilen 15..33, Schwalbenschwanz
+    const dx = x - 125;
+    if (y < 15 || y > 33 || Math.abs(dx) > 10) return null;
+    if (y > 28 && Math.abs(dx) < (y - 28) * 2) return null;
+    if (y === 15 || y === 16) return Math.abs(dx) <= 10 ? (y === 15 ? OUT : G[2]) : null;
+    if (Math.abs(dx) === 10 || (y > 28 && Math.abs(dx) === Math.ceil((y - 28) * 2))) return OUT;
+    if (Math.abs(dx) === 9) return G[dx < 0 ? 3 : 1];
+    if (y === 33) return OUT;
+    // Topfhelm: Zeilen 19..27
+    const hx = Math.abs(dx);
+    if (y >= 19 && y <= 27 && hx <= 4) {
+      if (y === 22 && hx >= 1 && hx <= 3) return hx === 2 ? SOUL[1] : OUT;
+      if (y === 27) return hx <= 3 ? G[2] : null;
+      if (y === 19 && hx === 4) return null;
+      return hx === 0 ? S[4] : dx < 0 ? S[3] : S[2];
+    }
+    if (y >= 17 && y <= 18 && hx === 0) return SOUL[0];
+    return (x + y * 3) % 7 === 0 ? B[1] : y < 24 ? B[dx < 0 ? 3 : 2] : B[2];
+  };
+  save('crypt_knight_frame', 256, 34, (x, y) => guard(x, y) || pommel(x, y) || grip(x, y) || banner(x, y) || blade(x, y));
+  const FR = 8;
+  const fill = (ramp, glint) => {
+    const w = 182, h = 5, px = new Array(w * 2 * h * 2 * FR).fill(null);
+    for (let fr = 0; fr < FR; fr++) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const g = (x - y * 2 - fr * 26 + 182 * 4) % 208;
+      let c = ramp[y];
+      if (g < 4) c = glint; else if (g < 8) c = ramp[Math.max(0, y - 1)];
+      for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) px[((fr * h + y) * 2 + dy) * w * 2 + x * 2 + dx] = c;
+    }
+    return px;
+  };
+  writeRgba(path.join(BAR, 'crypt_knight_progress.png'), 364, 10 * FR, fill(['bff4ff', '6fd8ea', '3aaec4', '1f8098', '12506a'], 'ffffff'));
+  writeRgba(path.join(BAR, 'crypt_knight_progress_rage.png'), 364, 10 * FR, fill(['e8ffff', '7af0ff', '2ad0e8', '1496b8', '0a5a78'], 'ffffff'));
+  for (const n of ['crypt_knight_progress', 'crypt_knight_progress_rage'])
+    fs.writeFileSync(path.join(BAR, n + '.png.mcmeta'), JSON.stringify({ animation: { frametime: n.endsWith('rage') ? 2 : 3, width: 364, height: 10 } }, null, 2) + '\n');
+  save('crypt_knight_tip', 5, 9, (x, y) => { // kleine Seelenflamme an der Kante
+    const shape = ['..#..', '.##..', '.###.', '#####', '##o##', '#ooo#', '#oOo#', '.ooo.', '..#..'][y][x];
+    return shape === '.' ? null : shape === '#' ? SOUL[0] : shape === 'o' ? SOUL[1] : SOUL[2];
+  });
+  console.log('Bossleiste gemalt');
+}

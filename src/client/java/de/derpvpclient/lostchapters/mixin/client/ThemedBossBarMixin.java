@@ -26,6 +26,7 @@ public class ThemedBossBarMixin {
 			case "entity.lostchapters.bog_warden" -> event.getColor() == BossEvent.BossBarColor.RED ? "bog_warden_progress_rage" : "bog_warden_progress";
 			case "entity.lostchapters.storm_warden" -> event.getColor() == BossEvent.BossBarColor.PURPLE ? "storm_warden_progress_flood" : "storm_warden_progress";
 			case "entity.lostchapters.crater_lord" -> event.getColor() == BossEvent.BossBarColor.YELLOW ? "crater_lord_progress_rage" : "crater_lord_progress";
+			case "entity.lostchapters.crypt_knight" -> event.getColor() == BossEvent.BossBarColor.BLUE ? "crypt_knight_progress_rage" : "crypt_knight_progress";
 			default -> null;
 		};
 		if (progress == null) return;
