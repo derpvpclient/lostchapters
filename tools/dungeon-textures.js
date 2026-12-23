@@ -258,7 +258,7 @@ const items = {
     '......ooooo.....']), { q: '3a2c50', o: '140e1c', d: '2e2442', m: '4a3a66', M: '6e5a94', l: 'a890d0', w: 'e0d0ff', ...CORD_PAL }],
   dungeon_key: [KEY, { o: '1e1e22', d: '2e3040', m: '50546e', M: '8a8eb0', l: 'd0d4f0' }],
 };
-// Das Rittergroßschwert (knight_blade) malt tools/weapon-draft.js zusammen mit der Waffe des Gruftritters.
+// Das Rittergroßschwert (knight_blade) malt tools/knight-designs.js zusammen mit dem Gruftritter.
 for (const [name, [rows]] of Object.entries(items)) {
   if (rows.length !== 16 || rows.some(r => r.length !== 16)) throw new Error('Bild nicht 16x16: ' + name);
 }

@@ -1,9 +1,11 @@
-// Gruftritter „Hohler König“: 128x128-Textur (Waffe ab 0,64) und Leuchtbild, passend zu client/dungeon/CryptKnightModel.
+// Gruftritter „Hohler König“: 128x128-Textur und Leuchtbild, passend zu client/dungeon/CryptKnightModel. Ab 0,64 liegt sein
+// Schwert (tools/knight-blade.js); hier entstehen auch Inventarbild, Handtextur und 3D-Handmodell des Items knight_blade.
 // Aufruf: node tools/knight-designs.js
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const DIR = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', 'lostchapters', 'textures', 'entity');
+const ASSETS = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', 'lostchapters');
+const DIR = path.join(ASSETS, 'textures', 'entity');
 const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc = buf => { let c = 0xffffffff; for (const b of buf) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 function chunk(type, data) {
@@ -12,18 +14,16 @@ function chunk(type, data) {
   return Buffer.concat([len, td, c]);
 }
 const W = 128, H = 128;
-const { DRAFTS, paintWeapon } = require('./knight-weapons');
-// aktiver Waffen-Entwurf steht im Modell (von tools/weapon-draft.js gesetzt)
-const DRAFT = fs.readFileSync(path.join(__dirname, '..', 'src', 'client', 'java', 'de', 'derpvpclient', 'lostchapters', 'client', 'dungeon', 'CryptKnightModel.java'), 'utf8').match(/<waffe> Entwurf (\w)/)[1];
-function save(name, px) {
-  const raw = Buffer.alloc((W * 4 + 1) * H);
-  for (let i = 0; i < W * H; i++) {
+const BLADE = require('./knight-blade');
+function save(name, px, w = W, h = H, dir = DIR) {
+  const raw = Buffer.alloc((w * 4 + 1) * h);
+  for (let i = 0; i < w * h; i++) {
     const c = px[i]; if (!c) continue;
-    const o = Math.floor(i / W) * (W * 4 + 1) + 1 + (i % W) * 4;
+    const o = Math.floor(i / w) * (w * 4 + 1) + 1 + (i % w) * 4;
     raw[o] = parseInt(c.slice(0, 2), 16); raw[o + 1] = parseInt(c.slice(2, 4), 16); raw[o + 2] = parseInt(c.slice(4, 6), 16); raw[o + 3] = 255;
   }
-  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = 8; ihdr[9] = 6;
-  fs.writeFileSync(path.join(DIR, name + '.png'), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  fs.writeFileSync(path.join(dir, name + '.png'), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
 }
 const SH = { top: 1, front: 0, right: 0, left: -1, back: -1, bottom: -2 };
 const hash = (x, y, s = 0) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -207,8 +207,14 @@ const VOID = ['060a12', '0c1420', '142034'];
     return t(S, 4 + k - y + (y === 0 ? 1 : 0));
   });
 
-  // Waffe des aktiven Entwurfs (tools/knight-weapons.js) in die Fläche ab 0,64
-  paintWeapon(DRAFTS[DRAFT], (x, y, c, g) => { px[(64 + y) * W + x] = c; if (g) glow[(64 + y) * W + x] = c; });
+  // Schwert Zackenkrone ab 0,64; dieselben Pixel sind die Textur des Handmodells
+  const blade = new Array(64 * 64).fill(null);
+  BLADE.paint((x, y, c, g) => { px[(64 + y) * W + x] = c; blade[y * 64 + x] = c; if (g) glow[(64 + y) * W + x] = c; });
+  const ITEM = path.join(ASSETS, 'textures', 'item');
+  save('knight_blade_model', blade, 64, 64, ITEM);
+  const [rows, pal] = BLADE.ICON;
+  save('knight_blade', rows.join('').split('').map(ch => pal[ch] || null), 16, 16, ITEM);
+  fs.writeFileSync(path.join(ASSETS, 'models', 'item', 'knight_blade_in_hand.json'), JSON.stringify(BLADE.itemModel(), null, 2) + '\n');
   save('crypt_knight', px); save('crypt_knight_glow', glow);
 }
 console.log('Gruftritter gemalt');

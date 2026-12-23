@@ -14,7 +14,7 @@ import net.minecraft.util.Mth;
 
 /**
  * Gruftritter, der „Hohle König“: hoher, schlanker Harnisch mit Hörnerkrone, aufgebrochener Brust voller Seelenlicht,
- * Königsmantel und einer Waffe in der rechten Hand (Entwürfe in tools/knight-weapons.js). Textur 128 x 128 plus Leuchtbild,
+ * Königsmantel und dem Großschwert Zackenkrone in der rechten Hand (tools/knight-blade.js). Textur 128 x 128 plus Leuchtbild,
  * gemalt in tools/knight-designs.js; die Waffe liegt ab 0,64.
  */
 public class CryptKnightModel extends HumanoidModel<CryptKnightModel.State> {
@@ -61,17 +61,16 @@ public class CryptKnightModel extends HumanoidModel<CryptKnightModel.State> {
 			.texOffs(16, 34).addBox(-4, -4, -4, 7, 3, 8).texOffs(16, 45).addBox(-3.5F, -1, -3.5F, 6, 3, 7), PartPose.offset(-8, -8, 0));
 		root.addOrReplaceChild("left_arm", c().mirror().texOffs(0, 34).addBox(-2, -2, -2, 4, 16, 4)
 			.texOffs(16, 34).addBox(-3, -4, -4, 7, 3, 8).texOffs(16, 45).addBox(-2.5F, -1, -3.5F, 6, 3, 7), PartPose.offset(8, -8, 0));
-		// <waffe> Entwurf a, erzeugt von tools/weapon-draft.js aus tools/knight-weapons.js
-		// Zackenkrone
+		// Großschwert Zackenkrone: Griff, Knauf, Kronenreif mit fünf Zacken, gezinkte Klinge, Runenleiste (eine Spur dicker,
+		// damit sie im Item allein leuchtet). Maße und Textur wie PARTS in tools/knight-blade.js.
 		rightArm.addOrReplaceChild("sword", c()
-			.texOffs(0, 64).addBox(-1, -4, -1, 2, 9, 2)
-			.texOffs(8, 64).addBox(-1.5F, 5, -1.5F, 3, 3, 3)
-			.texOffs(20, 64).addBox(-6, -6, -1.5F, 12, 2, 3)
-			.texOffs(0, 76).addBox(-6, -10, 0, 12, 4, 0)
-			.texOffs(50, 64).addBox(-2, -34, -0.5F, 4, 28, 1)
-			.texOffs(0, 81).addBox(-5, -32, 0, 10, 21, 0),
+			.texOffs(0, 64).addBox(-1, -4, -1, 2, 8, 2)
+			.texOffs(8, 64).addBox(-1.5F, 4, -1.5F, 3, 3, 3)
+			.texOffs(20, 64).addBox(-7, -7, -1.5F, 14, 3, 3)
+			.texOffs(20, 70).addBox(-7, -9, -1.5F, 14, 2, 3)
+			.texOffs(0, 80).addBox(-5, -34, -0.5F, 10, 28, 1)
+			.texOffs(24, 80).addBox(-1, -31, -0.5F, 2, 21, 1, new CubeDeformation(0, 0, 0.1F)),
 			PartPose.offset(0, 13, 0));
-		// </waffe>
 		// Kräftige Beine mit Kniebuckel und Eisenschuh.
 		for (int side = 0; side < 2; side++) {
 			CubeListBuilder leg = (side == 0 ? c() : c().mirror()).texOffs(94, 10).addBox(-2.5F, 0, -2.5F, 5, 16, 5)
