@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 
 /**
- * Geländeform von damals: im Beta-Land ersetzt sie die heutige, zum Rand hin gehen beide ineinander über. Alle anderen Biome bleiben, wie sie sind.
+ * Geländeform von damals: im Beta-Land ersetzt sie die heutige, zum Rand hin gehen beide ineinander über. So steigt die Insel aus dem Meer. Alle anderen Biome bleiben, wie sie sind.
  * Der Aufbau folgt der Beta: zwei grobe Rauschfelder, ein drittes wählt zwischen ihnen, dazu Höhe und Steilheit je Säule.
  * Wirkt nur beim Erzeugen neuer Chunks. Eingehängt über die Daten overworld/sloped_cheese und overworld/preliminary_surface_level (tools/beta-worldgen.js).
  * Mit surface = true liefert sie die Höhe der Oberfläche statt der Dichte.
@@ -30,7 +30,7 @@ public record BetaTerrain(DensityFunction input, List<DensityFunction> climate, 
 		DensityFunction.CODEC.fieldOf("input").forGetter(BetaTerrain::input),
 		DensityFunction.CODEC.listOf(5, 5).fieldOf("climate").forGetter(BetaTerrain::climate),
 		Codec.BOOL.optionalFieldOf("surface", false).forGetter(BetaTerrain::surface)).apply(i, BetaTerrain::new));
-	private static final int GRID = 8, REACH = 3;
+	private static final int GRID = 8, REACH = 5;
 	/** Damals waren Wasser und Land auf denselben Höhen wie heute: Meeresspiegel bei 63, oberste Zelle bei 128. */
 	private static final int CELL_Y = 8;
 
@@ -102,7 +102,7 @@ public record BetaTerrain(DensityFunction input, List<DensityFunction> climate, 
 
 		private float mix(float part, float today, double[] column, int y) {
 			// Der Boden darf nie über der Oberfläche beginnen, sonst fehlt in Senken das Gras. Darum hier die tiefere der beiden Höhen.
-			if (this.surface) return Math.min(today, Shape.top(column) - 10);
+			if (this.surface) return Math.min(Mth.lerp(part, today, Shape.top(column) - 10), Shape.top(column) - 10);
 			return Mth.lerp(part, today, Shape.at(column, y));
 		}
 
@@ -119,19 +119,24 @@ public record BetaTerrain(DensityFunction input, List<DensityFunction> climate, 
 			return Mth.smoothstep(Math.clamp((sum / all - 0.45F) / 0.5F, 0.0F, 1.0F));
 		}
 
+		/** Ausreißer über 1 zählen als 1, sonst fehlte mitten in der Insel das Land. */
+		private long climate(int i, SamplerContext context, int x, int z) {
+			return Climate.quantizeCoord(Math.clamp(this.climate[i].sampleValue(context, x, 0, z), -1.0F, 1.0F));
+		}
+
 		private boolean inLand(SamplerContext context, int x, int z) {
 			// Die Verwitterung zuerst: sie schließt fast überall schon alles aus.
-			long w = Climate.quantizeCoord(this.climate[4].sampleValue(context, x, 0, z));
+			long w = this.climate(4, context, x, z);
 			if (w < Climate.quantizeCoord(BetaBiomes.THRESHOLD)) return false;
 			long t = 0, h = 0, c = 0, e = 0;
 			boolean read = false;
 			for (Climate.ParameterPoint p : this.land) {
 				if (p.weirdness().distance(w) > 0) continue;
 				if (!read) {
-					t = Climate.quantizeCoord(this.climate[0].sampleValue(context, x, 0, z));
-					h = Climate.quantizeCoord(this.climate[1].sampleValue(context, x, 0, z));
-					c = Climate.quantizeCoord(this.climate[2].sampleValue(context, x, 0, z));
-					e = Climate.quantizeCoord(this.climate[3].sampleValue(context, x, 0, z));
+					t = this.climate(0, context, x, z);
+					h = this.climate(1, context, x, z);
+					c = this.climate(2, context, x, z);
+					e = this.climate(3, context, x, z);
 					read = true;
 				}
 				if (p.temperature().distance(t) <= 0 && p.humidity().distance(h) <= 0 && p.continentalness().distance(c) <= 0 && p.erosion().distance(e) <= 0) return true;
