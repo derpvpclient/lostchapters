@@ -21,6 +21,7 @@ loom {
 	runs {
 		named("client") {
 			vmArgs "-Xmx6G"
+			programArgs "--username", "derpvpclient", "--uuid", "8ef5592739b94bf797d9b1fa2ad004d5"
 		}
 	}
 }
@@ -78,6 +79,7 @@ loom {
 		clientGameTest {
 			if (project.hasProperty("testDir")) runDir = "build/run/" + project.property("testDir")
 			vmArg "-Dlostchapters.test=" + (project.findProperty("test") ?: "showcase")
+			programArgs "--username", "derpvpclient", "--uuid", "8ef5592739b94bf797d9b1fa2ad004d5"
 		}
 	}
 }
