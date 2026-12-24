@@ -4,6 +4,7 @@
 	"version": "1.0.0",
 	"name": "Lost Chapters game test",
 	"environment": "client",
+	"mixins": ["lostchapters-gametest.mixins.json"],
 	"entrypoints": {
 		"fabric-client-gametest": ["de.derpvpclient.lostchapters.gametest.ShowcaseGameTest"]
 	}

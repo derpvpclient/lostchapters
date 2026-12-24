@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "de.derpvpclient.lostchapters.mixin.gametest",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["TestWindowBlitMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

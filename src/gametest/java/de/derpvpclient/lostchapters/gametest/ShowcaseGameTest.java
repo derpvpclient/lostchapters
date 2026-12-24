@@ -18,6 +18,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		context.runOnClient(client -> client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(0.0));
+		if ("resize".equals(System.getProperty("lostchapters.test"))) {
+			WindowResizeCheck.run(context);
+			return;
+		}
 		if ("tooltip".equals(System.getProperty("lostchapters.test"))) {
 			TooltipCheck.run(context);
 			return;
