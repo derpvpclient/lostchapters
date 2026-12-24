@@ -5,10 +5,11 @@
 // Rückgabe Farbe, '*farbe' leuchtet, null = durchsichtig. mask = Umriss der Vorderseite, Ränder und Deckel folgen ihm.
 const t = (r, i) => r[Math.max(0, Math.min(r.length - 1, Math.round(i)))];
 
-const STEEL = ['3a4258', '5e6a82', '8a96ac', 'c4ccda'];
-const GOLD = ['8a5418', 'b88024', 'e0aa3a', 'f8dc7c'];
-const LEATHER = ['2a160c', '442616', '623a20'];
-const SOUL = ['2aa8c0', '6ae4f4', 'c8fcff'];
+// Dieselben Töne wie im Inventarbild: je Material vier Stufen, Licht links oben, Schatten rechts unten.
+const STEEL = ['3a4258', '6e7a90', 'aab4c6', 'e2e8f0'];
+const GOLD = ['5a3010', 'a8701e', 'e0aa3a', 'f8dc7c'];
+const LEATHER = ['241208', '3e2210', '5a341a', '7a4a26'];
+const SOUL = ['2aa8c0', '6ae4f4', '8af0ff'];
 const GROOVE = '1a2c3c';
 
 // Klinge 10 breit: Mitte 6, außen je 2 Spalten für drei große Zinken pro Seite (oben flach, darunter abgestuft).
@@ -22,7 +23,7 @@ const bladeMask = Array.from({ length: 28 }, (_, y) => {
 const PARTS = [
   { // Griff: Lederwicklung in zwei Tönen, Goldring oben und unten
     from: [-1, -4, -1], size: [2, 8, 2], uv: [0, 0],
-    paint: (f, x, y, fw, fh, k) => (y === 0 || y === fh - 1 ? t(GOLD, 1 + Math.min(0, k)) : t(LEATHER, (y % 2 ? 2 : 1) + Math.min(0, k))),
+    paint: (f, x, y, fw, fh, k) => (y === 0 || y === fh - 1 ? t(GOLD, 2 + Math.min(0, k)) : t(LEATHER, (y % 2 ? 3 : 1) + Math.min(0, k))),
   },
   { // Knauf mit Seelenstein
     from: [-1.5, 4, -1.5], size: [3, 3, 3], uv: [8, 0],
@@ -33,9 +34,9 @@ const PARTS = [
     paint: (f, x, y, fw, fh, k) => {
       if (f === 'top') return GOLD[2];
       if (f === 'bottom') return GOLD[0];
-      if (f !== 'front' && f !== 'back') return t(GOLD, 2 + k - y);
+      if (f !== 'front' && f !== 'back') return t(GOLD, 2 + k - (y === 2 ? 1 : 0));
       if (y === 1 && (x === 6 || x === 7)) return '*' + SOUL[x === 6 ? 2 : 1];
-      return [GOLD[3], GOLD[2], GOLD[0]][y];
+      return [GOLD[3], GOLD[2], GOLD[1]][y];
     },
   },
   { // ... und fünf Zacken darauf, die linke Kante jeder Zacke im Licht
@@ -46,14 +47,20 @@ const PARTS = [
       return x === 0 || x === 3 || x === 6 || x === 10 || x === 13 ? GOLD[3] : GOLD[2];
     },
   },
-  { // Klinge aus Nachtstahl: links Licht, rechts Schatten, in der Mitte die dunkle Rinne (darauf die Runenleiste)
+  { // Klinge aus Nachtstahl, wie bei Vanilla nach Kanten schattiert: Ober- und linke Kanten hell, rechte Kanten und
+    // Unterseiten der Zinken dunkel, innen links hell und rechts Mittelton; in der Mitte die Rinne unter der Runenleiste.
     from: [-5, -34, -0.5], size: [10, 28, 1], uv: [0, 16], mask: bladeMask,
     paint: (f, x, y, fw, fh, k) => {
       if (f === 'top') return STEEL[3];
       if (f === 'bottom') return STEEL[0];
       if (f === 'left' || f === 'right') return t(STEEL, 2 + k);
-      if (x === 4 || x === 5) return y > 2 && y < 25 ? GROOVE : STEEL[2];
-      return [STEEL[2], STEEL[3], STEEL[3], STEEL[2], 0, 0, STEEL[1], STEEL[0], STEEL[1], STEEL[0]][x];
+      const on = (a, b) => b >= 0 && b < fh && a >= 0 && a < fw && bladeMask[b][a] === 'x', left = x < 5;
+      if (x === 4 || x === 5) return y > 2 && y < 25 ? GROOVE : STEEL[3 - (y > 2 ? 1 : 0)];
+      if (!on(x, y - 1)) return left ? STEEL[3] : STEEL[2];
+      if (!on(x - 1, y)) return STEEL[3];
+      if (!on(x + 1, y)) return STEEL[0];
+      if (!on(x, y + 1)) return left ? STEEL[1] : STEEL[0];
+      return left ? STEEL[2] : STEEL[1];
     },
   },
   { // Runenleiste in der Rinne, eine Spur dicker als die Klinge, damit sie im Item allein leuchten kann
@@ -82,27 +89,29 @@ function paint(set) {
   }
 }
 
-// Inventarbild 16x16: Diagonale wie Vanilla-Schwerter, Zinken als Stufen in der Schneide, durchgehende Runenrinne,
-// Krone quer zur Klinge mit aufgebogenen Enden und Seelenstein.
+// Inventarbild 16x16, gebaut wie die Vanilla-Schwerter: Klinge auf derselben Diagonale, 3 Pixel innen plus Umriss
+// (links oben heller Umriss, rechts unten dunkelster Ton), Glanz links, Mitte als Rinne (hier die Runen), Parierstange
+// 2 breit quer, Griff und Knauf an derselben Stelle. Eigen sind die je zwei Zinken an beiden Schneiden (spiegelgleich)
+// und die Krone: je zwei hohe Zacken an beiden Enden der Parierstange, Seelenstein in der Mitte und als runder Knauf.
 const ICON = [[
-  '.............ooo',
-  '............oLRo',
-  '...........oLRdo',
-  '.........oLLRdo.',
-  '........oLLRdo..',
-  '..H.....oLRddo..',
-  '..H....oLRddo...',
-  '.gG..oLLRdo.....',
-  '..gGoLLRdo......',
-  '...gGLRdo.......',
-  '....gs..........',
-  '...BbgG.........',
-  '..BbK.gG........',
-  '.BbK...gGHH.....',
-  'GsK.............',
-  'nG..............',
-], { o: '1e2232', L: 'c4ccda', R: '6ae4f4', d: '5e6a82', H: 'f8dc7c', G: 'e0aa3a', g: '8a5418', s: 'c8fcff',
-  B: '7a4a26', b: '553018', K: '2a160c', n: '5a3010' }];
+  '.............ppp',
+  '............pWWo',
+  '.........pppWRLo',
+  '..H......pWWRLo.',
+  '..G.H....pWRmo..',
+  '..G.G.pppWRmmo..',
+  '..ggG.pLLRmooo..',
+  '..gGg.pLRmo.....',
+  '...gGgLRmmo.....',
+  '...gGGRmooo.....',
+  '....gsgn........',
+  '...bBnggnggG....',
+  '..blK.nngn......',
+  '.gBK....nnggG...',
+  'gsg.............',
+  '.n..............',
+], { p: '3a4258', o: '141826', W: 'e2e8f0', L: 'aab4c6', m: '6e7a90', R: '6ae4f4', s: '8af0ff',
+  H: 'f8dc7c', G: 'e0aa3a', g: 'a8701e', n: '5a3010', l: '7a4a26', B: '5a341a', b: '3e2210', K: '241208' }];
 if (ICON[0].length !== 16 || ICON[0].some(r => r.length !== 16)) throw new Error('Inventarbild nicht 16x16');
 for (const p of PARTS) if (p.mask && (p.mask.length !== p.size[1] || p.mask.some(r => r.length !== p.size[0]))) throw new Error('Maske passt nicht');
 
