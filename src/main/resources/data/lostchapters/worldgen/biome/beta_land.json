@@ -74,15 +74,17 @@
       },
       "modifier": "override"
     },
+    "minecraft:visual/block_light_tint": "#ffffff",
+    "minecraft:visual/cloud_height": 108.33,
     "minecraft:visual/fog_end_distance": {
-      "argument": 320,
+      "argument": 256,
       "modifier": "override"
     },
     "minecraft:visual/fog_start_distance": {
-      "argument": 24,
+      "argument": 64,
       "modifier": "override"
     },
-    "minecraft:visual/sky_color": "#88aaff"
+    "minecraft:visual/sky_color": "#88a6ff"
   },
   "carvers": [
     "minecraft:cave",
@@ -91,12 +93,14 @@
   ],
   "downfall": 0.4,
   "effects": {
-    "water_color": "#2b4cdb",
-    "grass_color": "#9bee5a",
-    "foliage_color": "#66d034"
+    "water_color": "#2342e4",
+    "grass_color": "#76c441",
+    "foliage_color": "#4eb224"
   },
   "features": [
-    [],
+    [
+      "lostchapters:beta_beach"
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"

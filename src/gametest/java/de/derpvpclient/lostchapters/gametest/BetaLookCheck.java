@@ -22,6 +22,10 @@ final class BetaLookCheck {
 	private BetaLookCheck() {}
 
 	static void run(ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			client.options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
+			client.options.renderDistance().set(14);
+		});
 		StringBuilder result = new StringBuilder();
 		context.runOnClient(client -> {
 			for (String s : new String[] {"block.beta_grass", "block.beta_stone", "block.beta_wood", "block.beta_gravel", "block.beta_sand", "entity.player.beta_hurt", "music.beta_land"}) {
@@ -84,7 +88,7 @@ final class BetaLookCheck {
 				return best;
 			});
 			world.getServer().runOnServer(server -> run(server, "tp @a " + spot.getX() + " 130 " + spot.getZ()));
-			context.waitTicks(240);
+			context.waitTicks(500);
 			world.getServer().runOnServer(server -> {
 				var level = server.overworld();
 				Map<String, Integer> left = new TreeMap<>(), placed = new TreeMap<>();
@@ -98,8 +102,28 @@ final class BetaLookCheck {
 				result.append("Beta-Blöcke: ").append(placed).append("\nÜbrige Blöcke im Beta-Land: ").append(left).append('\n');
 			});
 			int x = spot.getX(), z = spot.getZ();
-			view(context, world, x, z - 20, 6, "0 12", "betalook-1");
+			view(context, world, x, z - 20, 26, "0 25", "betalook-1");
 			view(context, world, x - 34, z - 34, 22, "-45 32", "betalook-2");
+			view(context, world, x + 40, z + 40, 14, "135 10", "betalook-5");
+			view(context, world, x, z, 30, "-135 20", "betalook-6");
+			view(context, world, x, z, 30, "45 20", "betalook-7");
+			world.getServer().runOnServer(server -> run(server, "time set 18000"));
+			view(context, world, x + 40, z + 40, 14, "135 0", "betalook-8");
+			world.getServer().runOnServer(server -> run(server, "time set 6000"));
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				int[] heights = new int[320];
+				int land = 0, high = 0, water = 0;
+				for (int a = x - 100; a < x + 100; a++) for (int b = z - 100; b < z + 100; b++) {
+					if (!level.getBiome(new BlockPos(a, 80, b)).is(BetaBiomes.BETA_LAND)) continue;
+					int h = level.getHeight(Heightmap.Types.OCEAN_FLOOR, a, b);
+					land++;
+					heights[Math.max(0, h)]++;
+					if (h < 63) water++;
+					if (h > 85) high++;
+				}
+				result.append("Gelände: Säulen ").append(land).append(", unter Wasser ").append(water).append(", über 85 ").append(high).append(" ").append(java.util.Arrays.toString(java.util.Arrays.copyOfRange(heights, 50, 130))).append("\n");
+			});
 			// Alle Blöcke und Wesen nebeneinander auf einer Wiese.
 			world.getServer().runOnServer(server -> {
 				int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -118,7 +142,7 @@ final class BetaLookCheck {
 			view(context, world, x, z - 10, 3, "0 14", "betalook-3");
 			// Heutige Blöcke im Beta-Land, wie in früher erzeugten Gebieten und bei Bauten: müssen alt aussehen, ohne dass sich die Welt ändert.
 			String[] today = {"grass_block", "dirt", "stone", "deepslate", "andesite", "cobblestone", "gravel", "sand", "oak_log", "oak_planks", "oak_leaves[persistent=true]", "iron_ore",
-				"deepslate_diamond_ore", "copper_ore", "glass", "bricks", "bookshelf", "crafting_table", "furnace[facing=north]", "tnt", "white_wool", "iron_block", "obsidian", "poppy", "torch", "chest[facing=north]", "bedrock"};
+				"deepslate_diamond_ore", "copper_ore", "glass", "bricks", "bookshelf", "crafting_table", "furnace[facing=north]", "tnt", "white_wool", "sponge", "lapis_block", "poppy", "torch", "chest[facing=north]", "bedrock"};
 			BlockPos wall = world.getServer().computeOnServer(server -> {
 				int y = server.overworld().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 				run(server, "kill @e[type=!player]");
@@ -136,6 +160,14 @@ final class BetaLookCheck {
 				if (BetaSounds.at(step, x, wall.getY(), z).equals(step)) throw new AssertionError("Schrittklang nicht getauscht");
 				result.append("Heutiger Bruchstein: ").append(old).append('\n');
 			});
+			hurt(context, world, x, z, true, result);
+			// Hinaus in ein anderes Biom und wieder zurück: der Laut wechselt jedes Mal mit.
+			BlockPos outside = world.getServer().computeOnServer(server -> {
+				for (int d = 100; ; d += 50) if (!server.overworld().getBiome(new BlockPos(x + d, 80, z)).is(BetaBiomes.BETA_LAND)) return new BlockPos(x + d + 40, 80, z);
+			});
+			hurt(context, world, outside.getX(), outside.getZ(), false, result);
+			hurt(context, world, x, z, true, result);
+			world.getServer().runOnServer(server -> run(server, "gamemode spectator @a"));
 			// Außerhalb bleibt alles heutig.
 			world.getServer().runOnServer(server -> run(server, "execute in minecraft:the_nether run tp @a 0 90 0"));
 			context.waitTicks(100);
@@ -150,6 +182,38 @@ final class BetaLookCheck {
 		} catch (java.io.IOException e) {
 			throw new java.io.UncheckedIOException(e);
 		}
+	}
+
+	/** Fügt dem Spieler jede Art Schaden zu, am Ende einen echten Sturz, und prüft, welche Aufnahme zu hören ist. */
+	private static void hurt(ClientGameTestContext context, TestSingleplayerContext world, int x, int z, boolean beta, StringBuilder result) {
+		java.util.List<String> heard = new java.util.concurrent.CopyOnWriteArrayList<>();
+		net.minecraft.client.sounds.SoundEventListener listener = (sound, event, range, loaded) -> {
+			if (sound.getIdentifier().getPath().matches("entity\\.player\\.(hurt.*|death)")) heard.add(sound.getSound().getLocation().toString());
+		};
+		int[] at = new int[1];
+		world.getServer().runOnServer(server -> {
+			var level = server.overworld();
+			level.getChunk(x >> 4, z >> 4);
+			at[0] = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+			run(server, "fill " + (x - 2) + " " + at[0] + " " + (z - 2) + " " + (x + 2) + " " + at[0] + " " + (z + 2) + " stone");
+			run(server, "gamemode survival @a");
+			run(server, "effect clear @a");
+			run(server, "tp @a " + x + ".5 " + (at[0] + 1) + " " + z + ".5");
+			if (level.getBiome(new BlockPos(x, at[0] + 1, z)).is(BetaBiomes.BETA_LAND) != beta) throw new AssertionError("Falsches Biom");
+		});
+		context.waitTicks(80);
+		context.runOnClient(client -> client.getSoundManager().addListener(listener));
+		for (String type : new String[] {"generic", "fall", "drown", "on_fire", "freeze", "sweet_berry_bush", "player_attack", "sturz"}) {
+			heard.clear();
+			world.getServer().runOnServer(server -> {
+				run(server, "effect give @a instant_health 1 5 true");
+				run(server, type.equals("sturz") ? "tp @a " + x + ".5 " + (at[0] + 9) + " " + z + ".5" : "damage @p 2 minecraft:" + type);
+			});
+			context.waitTicks(type.equals("sturz") ? 40 : 25);
+			if (heard.isEmpty() || heard.stream().anyMatch(h -> h.equals("minecraft:random/classic_hurt") != beta)) throw new AssertionError("Schmerzlaut " + type + (beta ? " im" : " außerhalb des") + " Beta-Land: " + heard);
+			result.append(beta ? "Beta " : "außen ").append(type).append(' ').append(heard).append('\n');
+		}
+		context.runOnClient(client -> client.getSoundManager().removeListener(listener));
 	}
 
 	private static String sprite(net.minecraft.client.Minecraft client, BlockPos pos) {

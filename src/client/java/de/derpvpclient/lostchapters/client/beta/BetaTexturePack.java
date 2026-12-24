@@ -38,6 +38,9 @@ public final class BetaTexturePack implements PackResources {
 		"oak_log_top", "oak_planks", "oak_leaves", "oak_sapling", "dandelion", "short_grass", "sugar_cane", "carved_pumpkin", "pumpkin_side", "pumpkin_top",
 		"brown_mushroom", "red_mushroom");
 
+	/** Diese Bilder sind auch in Programmer Art jünger als die Beta. Sie sind neu gemalt (tools/beta-textures.js) und liegen im Mod. */
+	private static final Set<String> PAINTED = Set.of("textures/block/gravel.png", "textures/block/sponge.png", "textures/block/iron_block.png");
+
 	/** Alte Blockbilder aus Programmer Art, ohne ".png". Damit zeichnet BetaBlockLook heutige Blöcke wie damals. */
 	private static volatile Set<String> oldBlocks = Set.of();
 
@@ -55,7 +58,17 @@ public final class BetaTexturePack implements PackResources {
 		IoSupplier<InputStream> zip = find(vanilla, PROGRAMMER_ART);
 		if (zip == null) LostChapters.LOG.warn("Programmer Art nicht gefunden, das Beta-Land nutzt heutige Texturen");
 		List<PackResources> all = new ArrayList<>(packs);
-		Map<String, byte[]> old = zip == null ? Map.of() : read(zip);
+		Map<String, byte[]> old = zip == null ? new HashMap<>() : read(zip);
+		BetaTones.files().filter(f -> !old.containsKey(f)).forEach(f -> {
+			IoSupplier<InputStream> today = find(vanilla, Identifier.withDefaultNamespace(f));
+			if (today == null) return;
+			try (InputStream in = today.get()) {
+				old.put(f, in.readAllBytes());
+			} catch (IOException e) {
+				LostChapters.LOG.warn("Bild nicht lesbar: {}", f, e);
+			}
+		});
+		BetaTones.apply(old);
 		oldBlocks = old.keySet().stream().filter(f -> f.startsWith("textures/block/") && f.endsWith(".png"))
 			.map(f -> f.substring("textures/block/".length(), f.length() - ".png".length())).collect(Collectors.toUnmodifiableSet());
 		all.add(new BetaTexturePack(vanilla, old));
@@ -90,6 +103,7 @@ public final class BetaTexturePack implements PackResources {
 		if (type != PackType.CLIENT_RESOURCES || !location.getNamespace().equals(LostChapters.MOD_ID)
 			|| !path.startsWith("textures/block/beta/") && !path.startsWith("textures/entity/beta/")) return null;
 		path = path.replaceFirst("/beta/", "/");
+		if (PAINTED.contains(path)) return null;
 		byte[] bytes = this.old.get(path);
 		return bytes != null ? () -> new ByteArrayInputStream(bytes) : find(this.vanilla, Identifier.withDefaultNamespace(path));
 	}

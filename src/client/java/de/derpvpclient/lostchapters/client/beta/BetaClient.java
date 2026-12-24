@@ -10,12 +10,12 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.resources.Identifier;
 import de.derpvpclient.lostchapters.Ids;
 
-/** Aussehen des Beta-Lands: feste, kräftige Grüntöne und die alten Bilder für Tiere und Monster, die darin stehen. */
+/** Aussehen des Beta-Lands: feste Grüntöne aus der Farbtabelle der Beta (warm und feucht) und die alten Bilder für Tiere und Monster, die darin stehen. */
 public final class BetaClient {
 	private BetaClient() {}
 
 	/** Dieselben Werte stehen in tools/beta-worldgen.js (Biom und Items). */
-	private static final int GRASS = 0xFF9BEE5A, LEAVES = 0xFF66D034;
+	private static final int GRASS = 0xFF76C441, LEAVES = 0xFF4EB224;
 
 	/** Steht das Wesen im Beta-Land? Gesetzt in BetaMobLookMixin. */
 	public static final RenderStateDataKey<Boolean> IN_BETA = RenderStateDataKey.create(() -> "lostchapters:in_beta");

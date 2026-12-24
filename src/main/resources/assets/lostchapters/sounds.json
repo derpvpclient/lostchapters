@@ -358,6 +358,12 @@
       "lostchapters:beta/grass4"
     ]
   },
+  "block.beta_door": {
+    "sounds": [
+      "minecraft:random/door_open",
+      "minecraft:random/door_close"
+    ]
+  },
   "block.beta_stone": {
     "sounds": [
       "lostchapters:beta/stone1",

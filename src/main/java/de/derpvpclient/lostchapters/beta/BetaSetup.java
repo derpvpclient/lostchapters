@@ -105,6 +105,7 @@ public final class BetaSetup {
 		// Schmerzlaut des Spielers und Stille für alles, was damals kein Geräusch machte: siehe client/beta/BetaSounds.
 		event("entity.player.beta_hurt");
 		event("beta_silence");
+		event("block.beta_door");
 		// Tiefenschiefer und die übrigen Gesteine gab es nicht: alles Stein bis zum Grundgestein.
 		for (Block b : List.of(Blocks.DEEPSLATE, Blocks.TUFF, Blocks.GRANITE, Blocks.DIORITE, Blocks.ANDESITE, Blocks.INFESTED_STONE, Blocks.INFESTED_DEEPSLATE,
 			Blocks.COPPER_ORE, Blocks.DEEPSLATE_COPPER_ORE, Blocks.EMERALD_ORE, Blocks.DEEPSLATE_EMERALD_ORE, Blocks.RAW_IRON_BLOCK, Blocks.RAW_COPPER_BLOCK)) OLD.put(b, STONE);
@@ -115,6 +116,8 @@ public final class BetaSetup {
 		OLD.put(Blocks.DEEPSLATE_DIAMOND_ORE, DIAMOND_ORE);
 		OLD.put(Blocks.DEEPSLATE_LAPIS_ORE, LAPIS_ORE);
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, Ids.of("beta_convert"), BetaConvertFeature.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, Ids.of("beta_beach"), BetaBeachFeature.CODEC);
+		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, Ids.of("beta_terrain"), BetaTerrain.CODEC);
 
 		FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
 		fire.add(OAK_LOG, 5, 5);
