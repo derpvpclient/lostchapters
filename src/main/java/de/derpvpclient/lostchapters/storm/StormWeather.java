@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.mixin.ServerLevelAccess;
+import de.derpvpclient.lostchapters.storm.entity.StormBison;
+import de.derpvpclient.lostchapters.storm.entity.TempleGuard;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +28,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -174,6 +177,9 @@ public final class StormWeather {
 
 	/** Beim Einschlag: Sand wird zu Blitzglas. Aufgerufen aus LightningBoltMixin, einmal je Blitz und nur auf dem Server. */
 	public static void onStrike(ServerLevel level, BlockPos struck) {
+		TempleGuard.onThunder(level, Vec3.atCenterOf(struck));
+		// Bisons in der Nähe laden sich auf, auch ohne direkten Treffer.
+		for (StormBison bison : level.getEntitiesOfClass(StormBison.class, new AABB(struck).inflate(20))) if (level.getRandom().nextInt(3) != 0) bison.setCharged(true);
 		if (level.getBlockState(struck).is(BlockTags.SAND)) {
 			var random = level.getRandom();
 			level.setBlockAndUpdate(struck, StormBlocks.LIGHTNING_GLASS.defaultBlockState());

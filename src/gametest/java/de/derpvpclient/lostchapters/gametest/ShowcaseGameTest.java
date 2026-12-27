@@ -22,6 +22,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			WindowResizeCheck.run(context);
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("storm-")) {
+			StormCheck.run(context, System.getProperty("lostchapters.test").substring(6));
+			return;
+		}
 		if ("tooltip".equals(System.getProperty("lostchapters.test"))) {
 			TooltipCheck.run(context);
 			return;

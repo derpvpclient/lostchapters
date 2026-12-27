@@ -34,6 +34,7 @@ public final class StormSetup {
 		StormSounds.init();
 		StormBlocks.init();
 		StormItems.init();
+		StormEntities.init();
 		StormWeather.init();
 
 		BlockEntityTypes.SIGN.addValidBlock(StormBlocks.PINE.sign);
