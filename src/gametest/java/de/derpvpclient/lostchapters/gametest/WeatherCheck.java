@@ -42,6 +42,7 @@ final class WeatherCheck {
 			case "sky" -> sky(context);
 			case "mobs" -> mobs(context);
 			case "items" -> items(context);
+			case "devil" -> devil(context);
 			case "rockets" -> rockets(context);
 			case "millbuild" -> WeatherMill.build(context);
 			case "mill" -> WeatherMill.find(context);
@@ -229,6 +230,22 @@ final class WeatherCheck {
 				var all = server.getAdvancements().get(Ids.of("weather/no_bad_weather"));
 				check(all != null && all.value().criteria().size() == 7, "Errungenschaft no_bad_weather");
 			});
+		}
+	}
+
+	/** Nur ein Bild: zwei Staubteufel, einer steht still, einer jagt eingesaugten Dingen nach. */
+	private static void devil(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(20);
+			lands(world);
+			context.getInput().pressKey(o -> o.keyToggleGui);
+			at(world, 1, " -60 6 180 -5");
+			force(world, Front.STORM, 620);
+			world.getServer().runOnServer(server -> cmd(server, "summon lostchapters:dust_devil 402 -60 0 {NoAI:1b}", "summon lostchapters:dust_devil 398 -60 -1", "summon item 399 -60 1 {Item:{id:\"diamond_sword\",count:1}}", "summon item 397 -60 0 {Item:{id:\"bread\",count:5}}"));
+			for (int i = 1; i <= 4; i++) {
+				context.waitTicks(20);
+				context.takeScreenshot("weather-devil-" + i);
+			}
 		}
 	}
 
