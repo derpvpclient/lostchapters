@@ -29,6 +29,7 @@ public final class LangGen {
 			BetaLang.german(t);
 			PrehistoricLang.german(t);
 			DungeonLang.german(t);
+			MeteorLang.german(t);
 			MonsterLang.german(t);
 			ShroomLang.german(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates.");
@@ -207,6 +208,7 @@ public final class LangGen {
 			BetaLang.english(t);
 			PrehistoricLang.english(t);
 			DungeonLang.english(t);
+			MeteorLang.english(t);
 			MonsterLang.english(t);
 			ShroomLang.english(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "New places for Minecraft, built like real updates.");

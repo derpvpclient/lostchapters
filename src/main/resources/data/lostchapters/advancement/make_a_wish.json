@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:adventure/root",
+  "criteria": {
+    "watched": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.make_a_wish.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.make_a_wish.description"
+    }
+  },
+  "requirements": [
+    [
+      "watched"
+    ]
+  ]
+}

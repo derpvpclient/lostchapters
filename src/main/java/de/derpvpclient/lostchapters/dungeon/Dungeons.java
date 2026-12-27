@@ -75,6 +75,12 @@ public final class Dungeons {
 	/** Öffnet den Tresor ganz unten im Dungeon. Fällt aus den Prüfungsspawnern. */
 	public static final Item DUNGEON_KEY = register("dungeon_key", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
+	/** Unendliches Essen: sättigt wie das Vorbild, wird nie verbraucht, danach 15 Sekunden Pause. Liegt sehr selten bei den Artefakten. */
+	public static final Item ENDLESS_STEAK = register("endless_steak", EndlessFoodItem::new,
+		new Item.Properties().rarity(Rarity.EPIC).food(net.minecraft.world.food.Foods.COOKED_BEEF).useCooldown(15.0F));
+	public static final Item ENDLESS_GOLDEN_CARROT = register("endless_golden_carrot", EndlessFoodItem::new,
+		new Item.Properties().rarity(Rarity.EPIC).food(net.minecraft.world.food.Foods.GOLDEN_CARROT).useCooldown(15.0F));
+
 	/** Die fünf Artefakt-Slots jedes Spielers. Bleiben beim Tod erhalten, wenn keepInventory an ist; sonst fallen sie raus. */
 	public static final AttachmentType<SimpleContainer> WORN = AttachmentRegistry.<SimpleContainer>builder()
 		.persistent(ItemStack.OPTIONAL_CODEC.listOf().xmap(Dungeons::container, c -> List.copyOf(c.getItems())))
@@ -127,6 +133,12 @@ public final class Dungeons {
 						new net.minecraft.world.item.enchantment.EnchantmentInstance(e, e.value().getMaxLevel()))));
 			})
 			.build());
+
+		// Essen steht nur im Essens-Reiter.
+		net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FOOD_AND_DRINKS).register(out -> {
+			out.accept(ENDLESS_STEAK);
+			out.accept(ENDLESS_GOLDEN_CARROT);
+		});
 
 		PayloadTypeRegistry.serverboundPlay().register(DoubleJumpPayload.TYPE, DoubleJumpPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DoubleJumpPayload.TYPE, (payload, context) -> {

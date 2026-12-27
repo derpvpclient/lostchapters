@@ -634,5 +634,39 @@
     "sounds": [
       "lostchapters:beta/silence"
     ]
+  },
+  "event.meteor_shower.start": {
+    "subtitle": "subtitles.lostchapters.event.meteor_shower.start",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/shimmer",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "event.meteor.fall": {
+    "subtitle": "subtitles.lostchapters.event.meteor.fall",
+    "sounds": [
+      {
+        "name": "minecraft:fireworks/launch1",
+        "pitch": 0.5,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "event.meteor.impact": {
+    "subtitle": "subtitles.lostchapters.event.meteor.impact",
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.7,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 0.65,
+        "attenuation_distance": 64
+      }
+    ]
   }
 }

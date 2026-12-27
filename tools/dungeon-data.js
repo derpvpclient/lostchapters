@@ -26,7 +26,8 @@ const POOLS = {};
 const table = (type, file, pools) => { POOLS[file] = pools; write('loot_table/' + file, { type, pools, random_sequence: NS + ':' + file }); };
 
 // Ganz seltene (Amulett des Lebens, Heil- und Wolkentalisman) gibt es nur von Bossen, nicht hier.
-const ARTIFACTS = ['ring_of_strength', 'ring_of_haste', 'ring_of_fortune', 'ring_of_the_miner', 'ring_of_reach', 'amulet_of_the_deep', 'amulet_of_embers', 'fencers_amulet', 'feather_belt', 'giants_belt', 'climbers_belt', 'talisman_of_shadows'];
+const ARTIFACTS = ['ring_of_strength', 'ring_of_haste', 'ring_of_fortune', 'ring_of_the_miner', 'ring_of_reach', 'amulet_of_the_deep', 'amulet_of_embers', 'fencers_amulet', 'feather_belt', 'giants_belt', 'climbers_belt', 'talisman_of_shadows',
+  'endless_steak', 'endless_golden_carrot'];
 const artifacts = weight => ARTIFACTS.map(a => item(NS + ':' + a, weight));
 // Bücher mit den Feste-Verzauberungen (Stufe 1, im Tresor auch höher).
 const BOOKS = [['vampirism', 2], ['thunderstrike', 2], ['wisdom', 3], ['vitality', 2]];

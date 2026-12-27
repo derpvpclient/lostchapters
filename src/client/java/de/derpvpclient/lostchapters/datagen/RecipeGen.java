@@ -41,6 +41,9 @@ public class RecipeGen extends FabricRecipeProvider {
 				twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, AMBER_BLOCK, ModItems.BOG_AMBER);
 				shaped(RecipeCategory.DECORATIONS, AMBER_LANTERN).define('#', Items.IRON_NUGGET).define('X', ModItems.BOG_AMBER)
 					.pattern("###").pattern("#X#").pattern("###").unlockedBy("has_bog_amber", has(ModItems.BOG_AMBER)).save(output());
+				var shard = de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD;
+				shaped(RecipeCategory.DECORATIONS, de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP).define('S', shard).define('G', Items.GLASS)
+					.pattern(" S ").pattern("SGS").pattern(" S ").unlockedBy("has_star_shard", has(shard)).save(output());
 				shaped(RecipeCategory.BUILDING_BLOCKS, BEAVER_DAM, 2).define('S', Items.STICK).define('M', Items.MUD)
 					.pattern("SM").pattern("MS").unlockedBy("has_mud", has(Items.MUD)).save(output());
 				for (var pair : new net.minecraft.world.item.Item[][] {{ModItems.RAW_CRANE, ModItems.COOKED_CRANE}, {ModItems.RAW_BEAVER, ModItems.COOKED_BEAVER}, {ModItems.RAW_GROUSE, ModItems.COOKED_GROUSE}}) {
