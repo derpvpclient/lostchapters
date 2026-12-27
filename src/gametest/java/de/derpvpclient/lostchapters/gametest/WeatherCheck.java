@@ -5,6 +5,7 @@ import de.derpvpclient.lostchapters.weather.Fronts;
 import de.derpvpclient.lostchapters.weather.Sky;
 import de.derpvpclient.lostchapters.weather.WeatherBlocks;
 import de.derpvpclient.lostchapters.weather.WeatherEntities;
+import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.weather.WeatherItems;
 import de.derpvpclient.lostchapters.weather.block.FreshSnowBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -41,6 +42,9 @@ final class WeatherCheck {
 			case "sky" -> sky(context);
 			case "mobs" -> mobs(context);
 			case "items" -> items(context);
+			case "rockets" -> rockets(context);
+			case "millbuild" -> WeatherMill.build(context);
+			case "mill" -> WeatherMill.find(context);
 			default -> throw new IllegalArgumentException(part);
 		}
 	}
@@ -178,15 +182,27 @@ final class WeatherCheck {
 				world.getServer().runOnServer(server -> cmd(server, "effect give @a instant_health 1 5", "effect give @a resistance 999 4 true"));
 			}
 			look(context, CameraType.FIRST_PERSON);
+			context.runOnClient(client -> client.gui.setScreen(new WeatherOptionsScreen(null)));
+			context.waitTicks(10);
+			context.takeScreenshot("weather-items-9-options");
+			context.runOnClient(client -> client.gui.setScreen(null));
+		}
+	}
+
+	private static void rockets(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(20);
+			lands(world);
+			context.getInput().pressKey(o -> o.keyToggleGui);
 			// Wolkenraketen
-			world.getServer().runOnServer(server -> cmd(server, "weatherfront clear", "clear @a", "gamemode creative @a"));
+			world.getServer().runOnServer(server -> cmd(server, "weatherfront clear"));
 			at(world, 0, " -60 5 180 -10");
-			context.waitTicks(100);
+			context.waitTicks(20);
 			for (Item rocket : new Item[] {WeatherItems.COLD_ROCKET, WeatherItems.CLEAR_ROCKET}) {
-				world.getServer().runOnServer(server -> use(server.getPlayerList().getPlayers().getFirst(), new ItemStack(rocket), new BlockPos(0, -61, 0)));
+				world.getServer().runOnServer(server -> use(server.getPlayerList().getPlayers().getFirst(), new ItemStack(rocket), new BlockPos(3, -61, -4)));
 				context.waitTicks(18);
 				if (rocket == WeatherItems.COLD_ROCKET) context.takeScreenshot("weather-items-7-rocket");
-				at(world, 0, " -60 5 180 -80");
+				at(world, 0, " -60 3 200 -78");
 				context.waitTicks(46);
 				context.takeScreenshot("weather-items-8-burst-" + (rocket == WeatherItems.COLD_ROCKET ? "cold" : "clear"));
 				world.getServer().runOnServer(server -> {
@@ -197,15 +213,22 @@ final class WeatherCheck {
 				context.waitTicks(20);
 			}
 			world.getServer().runOnServer(server -> {
-				cmd(server, "fill -2 -50 -2 2 -50 2 stone", "kill @e[type=item]");
-				use(server.getPlayerList().getPlayers().getFirst(), new ItemStack(WeatherItems.RAIN_ROCKET), new BlockPos(0, -61, 0));
+				cmd(server, "fill 1 -50 -6 5 -50 -2 stone", "kill @e[type=item]");
+				use(server.getPlayerList().getPlayers().getFirst(), new ItemStack(WeatherItems.RAIN_ROCKET), new BlockPos(3, -61, -4));
 			});
 			context.waitTicks(80);
-			world.getServer().runOnServer(server -> check(server.overworld().getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.ZERO).inflate(80), e -> e.getItem().is(WeatherItems.RAIN_ROCKET)).size() == 1 && !Fronts.state(server.overworld()).active(), "Rakete an der Decke fällt herunter"));
-			context.runOnClient(client -> client.gui.setScreen(new WeatherOptionsScreen(null)));
-			context.waitTicks(10);
-			context.takeScreenshot("weather-items-9-options");
-			context.runOnClient(client -> client.gui.setScreen(null));
+			world.getServer().runOnServer(server -> check(server.overworld().getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.ZERO).inflate(60), e -> e.getItem().is(WeatherItems.RAIN_ROCKET)).size() == 1 && !Fronts.state(server.overworld()).active(), "Rakete an der Decke fällt herunter"));
+			// Errungenschaften, die der Mod selbst vergibt, müssen als Datei vorhanden sein.
+			world.getServer().runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				for (String name : new String[] {"hit_by_hail", "under_the_umbrella", "fishing_in_the_mist", "snow_of_yesterday", "croak_ahead", "sand_in_the_gears", "sponge_over_it"}) {
+					var a = server.getAdvancements().get(Ids.of("weather/" + name));
+					if (name.equals("sponge_over_it")) check(player.getAdvancements().getOrStartProgress(a).isDone(), "Schwamm drüber ist geschafft");
+					else check(a != null && a.value().criteria().containsKey("done"), "Errungenschaft " + name);
+				}
+				var all = server.getAdvancements().get(Ids.of("weather/no_bad_weather"));
+				check(all != null && all.value().criteria().size() == 7, "Errungenschaft no_bad_weather");
+			});
 		}
 	}
 

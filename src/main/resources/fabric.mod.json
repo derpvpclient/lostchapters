@@ -3,7 +3,7 @@
 	"id": "lostchapters",
 	"version": "${version}",
 	"name": "Lost Chapters",
-	"description": "New chapters for Minecraft, built like real updates.",
+	"description": "New places, creatures and weather for Minecraft, built like real updates.",
 	"authors": ["derpvpclient"],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/lostchapters",

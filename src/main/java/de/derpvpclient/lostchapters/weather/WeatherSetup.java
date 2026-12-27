@@ -32,7 +32,7 @@ public final class WeatherSetup {
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("weather"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 6)
 			.title(Component.translatable("itemGroup.lostchapters.weather"))
-			.icon(() -> new ItemStack(WeatherItems.HAILSTONE))
+			.icon(() -> new ItemStack(WeatherBlocks.VANES.getFirst()))
 			.displayItems((params, out) -> WeatherBlocks.CREATIVE.stream().filter(i -> !i.components().has(DataComponents.FOOD)).forEach(out::accept))
 			.build());
 		CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) -> {

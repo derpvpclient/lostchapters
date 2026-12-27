@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:weather/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:hailstone"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.weather.hit_by_hail.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.weather.hit_by_hail.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
