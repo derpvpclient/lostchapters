@@ -97,3 +97,37 @@ for c in ('blue', 'yellow', 'red', 'green'):
     write('blockstates/' + n, {'variants': variants})
     item(n)
 print('Gewitter-Modelle geschrieben')
+
+# ---------- Donnerkeil: im Inventar flach, in der Hand als geschliffener Blitz; geworfen bleibt nur die leere Fassung ----------
+def cuboid(a, b, at, rot=None):
+    u, v = at
+    w, h, d = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    uv = lambda x, y: [round(u + 0, 3), round(v + 0, 3), round(u + min(8, x) / 2, 3), round(v + min(16, y) / 2, 3)]
+    e = {'from': a, 'to': b, 'faces': {f: {'uv': uv(*s), 'texture': '#0'} for f, s in
+         {'north': (w, h), 'south': (w, h), 'east': (d, h), 'west': (d, h), 'up': (w, d), 'down': (w, d)}.items()}}
+    if rot:
+        e['rotation'] = rot
+    return e
+
+
+GLASS_UV, PATINA_UV, COPPER_UV, WOOD_UV = (0, 0), (8, 0), (0, 8), (8, 8)
+socket = [cuboid([7, -3, 7], [9, 4, 9], WOOD_UV), cuboid([6.5, -4.5, 6.5], [9.5, -2.5, 9.5], COPPER_UV), cuboid([4.5, 3, 5.5], [11.5, 6, 10.5], COPPER_UV),
+          cuboid([3, 4, 7], [4.5, 9, 9], PATINA_UV, {'origin': [4, 4, 8], 'axis': 'z', 'angle': 22.5}), cuboid([11.5, 4, 7], [13, 8, 9], PATINA_UV, {'origin': [12, 4, 8], 'axis': 'z', 'angle': -22.5})]
+blade = [cuboid([5.5, 6, 6.5], [9.5, 17, 9.5], GLASS_UV), cuboid([6, 17, 7], [8.5, 21, 9], (1, 0), {'origin': [7, 17, 8], 'axis': 'z', 'angle': -22.5}),
+         cuboid([9.5, 6, 7], [12, 13, 9], (2, 1), {'origin': [10, 6, 8], 'axis': 'z', 'angle': -22.5})]
+hand = {'thirdperson_righthand': {'rotation': [0, -90, 10], 'translation': [0, 5, 0.5], 'scale': [0.7, 0.7, 0.7]}, 'firstperson_righthand': {'rotation': [0, -90, 12], 'translation': [0, 3.5, 1.2], 'scale': [0.5, 0.5, 0.5]}}
+hand['thirdperson_lefthand'] = {**hand['thirdperson_righthand'], 'rotation': [0, 90, -10]}
+hand['firstperson_lefthand'] = {**hand['firstperson_righthand'], 'rotation': [0, 90, -12]}
+TX = {'0': ID + 'item/thunder_wedge_in_hand', 'particle': ID + 'item/thunder_wedge'}
+write('models/item/thunder_wedge_in_hand', {'textures': TX, 'elements': socket + blade, 'display': hand})
+write('models/item/thunder_wedge_empty_in_hand', {'textures': TX, 'elements': socket, 'display': hand})
+for n in ('thunder_wedge', 'thunder_wedge_empty'):
+    write('models/item/' + n, {'parent': 'minecraft:item/generated', 'textures': {'layer0': ID + 'item/' + n}})
+
+
+def by_place(n):
+    return {'type': 'minecraft:select', 'property': 'minecraft:display_context', 'cases': [{'when': ['gui', 'ground', 'fixed', 'on_shelf'], 'model': {'type': 'minecraft:model', 'model': ID + 'item/' + n}}],
+            'fallback': {'type': 'minecraft:model', 'model': ID + 'item/' + n + '_in_hand'}}
+
+
+write('items/thunder_wedge', {'model': {'type': 'minecraft:condition', 'property': 'minecraft:has_component', 'component': ID + 'thrown_wedge', 'on_true': by_place('thunder_wedge_empty'), 'on_false': by_place('thunder_wedge')}})

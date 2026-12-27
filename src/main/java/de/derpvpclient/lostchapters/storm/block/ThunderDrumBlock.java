@@ -1,10 +1,13 @@
 package de.derpvpclient.lostchapters.storm.block;
 
 import de.derpvpclient.lostchapters.storm.DrumColor;
+import de.derpvpclient.lostchapters.storm.StormEntities;
 import de.derpvpclient.lostchapters.storm.StormItems;
 import de.derpvpclient.lostchapters.storm.StormSounds;
 import de.derpvpclient.lostchapters.storm.StormWeather;
+import de.derpvpclient.lostchapters.storm.entity.ThunderGod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -19,7 +22,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -69,6 +74,28 @@ public class ThunderDrumBlock extends Block {
 		if (!state.getValue(CHARGED)) return;
 		if (StormWeather.isStormAt(level, pos) && level.canSeeSky(pos.above())) StormWeather.announce(level, pos.above());
 		level.scheduleTick(pos, this, 100);
+	}
+
+	/** Schlägt ein Blitz bei einer geladenen Trommel ein, kommt der Donnergott. Nur einer zur selben Zeit. */
+	public static void onStrike(ServerLevel level, BlockPos struck) {
+		for (BlockPos p : BlockPos.withinBoxByManhattanDistance(struck, 12, 6, 12)) {
+			BlockState state = level.getBlockState(p);
+			if (!(state.getBlock() instanceof ThunderDrumBlock) || !state.getValue(CHARGED)) continue;
+			if (!level.getEntitiesOfClass(ThunderGod.class, new AABB(p).inflate(48)).isEmpty()) return;
+			level.setBlock(p, state.setValue(CHARGED, false), Block.UPDATE_ALL);
+			level.playSound(null, p, DrumColor.BLUE.sound(), SoundSource.HOSTILE, 4.0F, 0.6F);
+			// Er steht neben der Trommel, nicht auf ihr: vier Blöcke daneben, wo Platz ist.
+			ThunderGod.summon(level, spot(level, p));
+			return;
+		}
+	}
+
+	private static Vec3 spot(ServerLevel level, BlockPos drum) {
+		for (Direction d : Direction.Plane.HORIZONTAL) for (int dy : new int[] {0, -1, 1}) {
+			Vec3 at = Vec3.atBottomCenterOf(drum.relative(d, 4).above(dy));
+			if (!level.getBlockState(BlockPos.containing(at).below()).getCollisionShape(level, BlockPos.containing(at).below()).isEmpty() && level.noCollision(StormEntities.THUNDER_GOD.getDimensions().makeBoundingBox(at))) return at;
+		}
+		return Vec3.atBottomCenterOf(drum.above());
 	}
 
 	@Override

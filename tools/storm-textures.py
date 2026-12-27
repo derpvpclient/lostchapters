@@ -290,6 +290,9 @@ sprite('item/cooked_marmot', [r.replace('mmm', 'mgm', 1) if i in (5, 7, 9) else 
 # Donnerkeil: gezackter Keil aus Blitzglas in Kupferfassung mit Grünspan.
 sprite('item/thunder_wedge', ['...........wc', '..........wwc', '.........wywc', '........wwyc', '.......wwycc..w', '......wwyycc.wc', '..g..wwyywccwwc', '..Gg.wyyywwwyc', '...GowyywwyycG', '...cCowwwyyc.gG', '..cCCCowwcc.gG', '.cCCrCCoo..gG', 'cCCrrCCCo', '.cCCCCCo', '..cooo'],
        {'w': '#f4fbff', 'c': '#7cc4de', 'y': '#ffe08a', 'g': '#74c0a6', 'G': '#3f7d6b', 'o': '#6e3524', 'C': '#c06f4b', 'r': '#8a4630', 'c2': '#d98d62'})
+# Leere Fassung, solange der Keil unterwegs ist: nur der Umriss der Klinge.
+sprite('item/thunder_wedge_empty', ['...........oo', '..........o.o', '.........o..o', '........o..o', '.......o..o...o', '......o..oo..oo', '..g..o..o..oo.o', '..Gg.o....o..o', '...Go......o.G', '...cCo....o.gG', '..cCCCo.oo..gG', '.cCCrCCoo..gG', 'cCCrrCCCo', '.cCCCCCo', '..cooo'],
+       {'c': '#7cc4de', 'g': '#74c0a6', 'G': '#3f7d6b', 'o': '#6e3524', 'C': '#c06f4b', 'r': '#8a4630'})
 # Trommelring: Kupferreif, oben statt eines Steins eine kleine Trommel.
 sprite('item/drum_ring', ['', '.....kkkkkk', '....khhhhhhk', '....khbbhbhk', '....rrrrrrrr', '....RwRwwRwR', '.....rrrrrr', '....c.....co', '...cC......Co', '...cC......Co', '...cC......Co', '...oC......Co', '....cC....Co', '.....oCCCCo', '......oooo'],
        {'k': '#a99a6e', 'h': '#e3d3af', 'b': '#23252e', 'r': '#c06f4b', 'R': '#4a3524', 'w': '#ecdfc1', 'c': '#d98d62', 'C': '#c06f4b', 'o': '#6e3524'})

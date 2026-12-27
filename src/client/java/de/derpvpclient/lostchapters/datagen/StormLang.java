@@ -62,6 +62,9 @@ public final class StormLang {
 		{"item.lostchapters.storm_spider_spawn_egg", "Sturmspinne-Spawn-Ei", "Storm Spider Spawn Egg"},
 		{"entity.lostchapters.thunder_god", "Donnergott", "Thunder God"},
 		{"item.lostchapters.thunder_god_spawn_egg", "Donnergott-Spawn-Ei", "Thunder God Spawn Egg"},
+		{"item.lostchapters.thunder_wedge", "Donnerkeil", "Thunder Wedge"},
+		{"item.lostchapters.thunder_wedge.desc", "Rechtsklick: werfen. Noch einmal: zurückholen, ein Blitz trifft alle Gegner auf der Linie.", "Right-click to throw. Again to recall: lightning hits every enemy along the line."},
+		{"entity.lostchapters.thrown_wedge", "Donnerkeil", "Thunder Wedge"},
 		// Untertitel
 		{"subtitles.lostchapters.block.lightning.crackle", "Luft knistert", "Air crackles"},
 		{"subtitles.lostchapters.ambient.storm.wind", "Wind frischt auf", "Wind picks up"},

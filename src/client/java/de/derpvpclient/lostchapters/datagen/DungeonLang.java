@@ -31,6 +31,7 @@ public final class DungeonLang {
 		art(t, RING_OF_HASTE, "Ring der Eile", "+8 % Lauftempo", "Der Bote trug ihn. Er kam immer zu früh.");
 		art(t, RING_OF_FORTUNE, "Ring des Glücks", "+1 Glück", "Ein vierblättriges Kleeblatt, in Gold gefasst.");
 		art(t, RING_OF_THE_MINER, "Ring des Bergmanns", "+10 % Abbautempo", "Riecht noch nach Erz und Lampenöl.");
+		art(t, DRUM_RING, "Trommelring", "Landung aus mindestens 3 Blöcken Höhe stößt Gegner weg", "Wer hart landet, spricht laut.");
 		art(t, RING_OF_REACH, "Ring der Reichweite", "+1 Block Reichweite", "Der Arm reicht weiter, als das Auge glaubt.");
 		art(t, AMULET_OF_LIFE, "Amulett des Lebens", "+1 Herz", "Es schlägt leise, wenn man genau hinhört.");
 		art(t, AMULET_OF_THE_DEEP, "Amulett der Tiefe", "Länger Luft unter Wasser\nSchneller schwimmen", "Aus einer Perle vom Grund der See.");
@@ -91,6 +92,7 @@ public final class DungeonLang {
 		art(t, RING_OF_HASTE, "Ring of Haste", "+8% Speed", "The messenger wore it. He was always early.");
 		art(t, RING_OF_FORTUNE, "Ring of Fortune", "+1 Luck", "A four-leaf clover set in gold.");
 		art(t, RING_OF_THE_MINER, "Ring of the Miner", "+10% Mining Speed", "Still smells of ore and lamp oil.");
+		art(t, DRUM_RING, "Drum Ring", "Landing from at least 3 blocks pushes enemies away", "Land hard, speak loud.");
 		art(t, RING_OF_REACH, "Ring of Reach", "+1 Block Reach", "The arm reaches further than the eye believes.");
 		art(t, AMULET_OF_LIFE, "Amulet of Life", "+1 Heart", "It beats softly, if you listen closely.");
 		art(t, AMULET_OF_THE_DEEP, "Amulet of the Deep", "Longer breath underwater\nFaster swimming", "Made from a pearl off the seabed.");

@@ -118,6 +118,8 @@ loot('storm_zombie', [drop('minecraft:rotten_flesh', 0, 2), drop('minecraft:raw_
 loot('storm_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 2), drop('minecraft:copper_nugget', 0, 3)]);
 loot('storm_creeper', [drop('minecraft:gunpowder', 1, 3), rare(id('spark_core'), 0.06, 0.02)]);
 loot('storm_spider', [drop('minecraft:string', 0, 2), rare('minecraft:spider_eye', 0.33, 0.1), drop('minecraft:glowstone_dust', 0, 1)]);
+const plain = item => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item }] });
+loot('thunder_god', [plain(id('thunder_wedge')), plain(id('drum_ring')), drop('minecraft:copper_ingot', 8, 16), drop(id('spark_core'), 1, 3), drop(id('lightning_glass'), 3, 6)]);
 loot('storm_researcher', [drop('minecraft:paper', 0, 2)]);
 
 // ---------- Handel ----------

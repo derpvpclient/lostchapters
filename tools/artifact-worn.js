@@ -109,14 +109,15 @@ face(36, 20, [ // innen: gespiegelt, dunkler
 const GOLD = ['fff0a0', 'f0c03c', 'd08c1e', '9c5e12'];
 const SILVER = ['f6f9ff', 'c8d0de', '949eb4', '62708a'];
 const IRON = ['dcdee6', 'a9abb4', '787a84', '4e5058'];
-function ring(v, metal, gem) { // metal: hell -> dunkel, gem: [Glanz, hell, mittel, dunkel]
-  const f = uv(0, v, 5, 1, 5);
+function ring(v, metal, gem, u = 0) { // metal: hell -> dunkel, gem: [Glanz, hell, mittel, dunkel]
+  const f = uv(u, v, 5, 1, 5);
   frame(...f.top, 5, 5, metal[0]);
   frame(...f.bottom, 5, 5, metal[3]);
   face(...f.front, ['abbbc'], { a: metal[0], b: metal[1], c: metal[2] });
   face(...f.right, ['bbccc'], { b: metal[1], c: metal[2] });
   face(...f.left, ['bbccc'], { b: metal[1], c: metal[2] });
   face(...f.back, ['ccddd'], { c: metal[2], d: metal[3] });
+  if (!gem) return;
   const g = uv(24, v, 1, 1, 1);
   px(...g.top, gem[0]);
   px(...g.bottom, gem[3]);
@@ -130,6 +131,19 @@ ring(38, SILVER, ['9cffe0', '30c4a0', '1a8a74', '0c4a40']); // Eile: Silber, Tü
 ring(44, GOLD, ['9cf08a', '3cc454', '1a8a34', '0c4a1c']);   // Glück: Gold, Smaragd
 ring(50, IRON, ['a8fff2', '3ad6d0', '1a8a90', '0c4a4a']);   // Bergmann: Eisen, Diamant
 ring(56, SILVER, ['d8a8ff', 'a058dc', '6a2aa0', '3a1260']); // Reichweite: Silber, Amethyst
+
+// Trommelring: Kupferreif mit kleiner Trommel statt eines Steins (3x2x2)
+const COPPER = ['e59a70', 'c96f49', 'b0593a', '6e3524'];
+ring(32, COPPER, null, 40);
+{
+  const f = uv(40, 40, 3, 2, 2), p = { h: 'ecdfc1', i: 'cdb98f', c: 'c96f49', k: '23252e', d: '8a4630' };
+  face(...f.top, ['hhi', 'hki'], p);
+  face(...f.bottom, ['ddd', 'ddd'], p);
+  face(...f.front, ['chc', 'dcd'], p);
+  face(...f.right, ['cc', 'dd'], p);
+  face(...f.left, ['cc', 'dd'], p);
+  face(...f.back, ['ccc', 'ddd'], p);
+}
 
 // ---------- PNG schreiben ----------
 const raw = Buffer.alloc((W * 4 + 1) * H);

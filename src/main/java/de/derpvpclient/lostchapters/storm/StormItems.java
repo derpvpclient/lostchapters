@@ -27,6 +27,10 @@ public final class StormItems {
 	public static final Item RAW_MARMOT = food("raw_marmot", 2, 0.3F);
 	public static final Item COOKED_MARMOT = food("cooked_marmot", 5, 0.6F);
 
+	/** Donnerkeil: Beute des Donnergottes. 7 Schaden, 1,2 Angriffstempo. */
+	public static final Item THUNDER_WEDGE = register("thunder_wedge", ThunderWedgeItem::new,
+		new Item.Properties().sword(net.minecraft.world.item.ToolMaterial.DIAMOND, 3.0F, -2.8F).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC));
+
 	private static Item food(String name, int nutrition, float saturation) {
 		return register(name, Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));
 	}

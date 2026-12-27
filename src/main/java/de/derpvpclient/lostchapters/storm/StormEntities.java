@@ -9,7 +9,10 @@ import de.derpvpclient.lostchapters.storm.entity.StormMonsters.StormSkeleton;
 import de.derpvpclient.lostchapters.storm.entity.StormMonsters.StormSpider;
 import de.derpvpclient.lostchapters.storm.entity.StormMonsters.StormZombie;
 import de.derpvpclient.lostchapters.storm.entity.StormResearcher;
+import de.derpvpclient.lostchapters.storm.entity.StormEffect;
 import de.derpvpclient.lostchapters.storm.entity.TempleGuard;
+import de.derpvpclient.lostchapters.storm.entity.ThrownWedge;
+import de.derpvpclient.lostchapters.storm.entity.ThunderGod;
 import java.util.List;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -46,6 +49,10 @@ public final class StormEntities {
 	public static final EntityType<StormSpider> STORM_SPIDER = mob("storm_spider", EntityType.Builder.of(StormSpider::new, MobCategory.MONSTER).sized(1.4F, 0.9F).clientTrackingRange(8));
 	public static final EntityType<StormResearcher> RESEARCHER = mob("storm_researcher", EntityType.Builder.of(StormResearcher::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(10));
 
+	public static final EntityType<ThunderGod> THUNDER_GOD = mob("thunder_god", EntityType.Builder.of(ThunderGod::new, MobCategory.MONSTER).sized(2.4F, 4.8F).eyeHeight(4.0F).clientTrackingRange(16).fireImmune());
+	public static final EntityType<StormEffect> EFFECT = register("storm_effect", EntityType.Builder.<StormEffect>of(StormEffect::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(16).updateInterval(20).noSave().noSummon().fireImmune());
+	public static final EntityType<ThrownWedge> THROWN_WEDGE = register("thrown_wedge", EntityType.Builder.<ThrownWedge>of(ThrownWedge::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(2).noSave().noSummon().fireImmune());
+
 	private static <T extends Mob> EntityType<T> mob(String name, EntityType.Builder<T> builder) {
 		EntityType<T> type = register(name, builder);
 		StormItems.register(name + "_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(type));
@@ -58,6 +65,8 @@ public final class StormEntities {
 	}
 
 	static void init() {
+		ThunderGod.init();
+		FabricDefaultAttributeRegistry.register(THUNDER_GOD, ThunderGod.createAttributes());
 		FabricDefaultAttributeRegistry.register(BISON, StormBison.createAttributes());
 		FabricDefaultAttributeRegistry.register(MARMOT, Marmot.createAttributes());
 		FabricDefaultAttributeRegistry.register(BALL_LIGHTNING, BallLightning.createAttributes());
