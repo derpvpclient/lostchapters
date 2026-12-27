@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lostchapters:item/thunder_god_spawn_egg"
+  }
+}

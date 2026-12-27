@@ -30,6 +30,7 @@ public class StormModelGen extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerators gen) {
+		for (Item item : CREATIVE) if (item instanceof net.minecraft.world.item.SpawnEggItem) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		for (Item item : new Item[] {StormItems.SPARK_CORE, StormItems.RAW_BISON, StormItems.COOKED_BISON, StormItems.RAW_MARMOT, StormItems.COOKED_MARMOT})
 			gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 	}

@@ -26,6 +26,7 @@ final class StormCheck {
 	static void run(ClientGameTestContext context, String part) {
 		switch (part) {
 			case "blocks" -> blocks(context);
+			case "items" -> items(context);
 			case "world" -> world(context);
 			case "god" -> StormGodCheck.run(context);
 			case "wedge" -> StormWedgeCheck.run(context);
@@ -72,6 +73,29 @@ final class StormCheck {
 			world.getServer().runOnServer(server -> run(server, "time set 18000", "tp @a 10 203 -4 0 14"));
 			context.waitTicks(40);
 			context.takeScreenshot("storm-blocks-3-night");
+		}
+	}
+
+	/** Alle Gegenstände des Reiters im Inventar und die Errungenschaften. */
+	private static void items(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(40);
+			world.getServer().runOnServer(server -> {
+				run(server, "gamerule spawn_mobs false", "time set 6000", "gamemode survival @a", "advancement grant @a from lostchapters:storm/root");
+				var inventory = server.getPlayerList().getPlayers().getFirst().getInventory();
+				int slot = 0;
+				for (int i = de.derpvpclient.lostchapters.storm.StormBlocks.CREATIVE.size() - 1; i >= 0 && slot < 36; i--) inventory.setItem(slot++, new net.minecraft.world.item.ItemStack(de.derpvpclient.lostchapters.storm.StormBlocks.CREATIVE.get(i)));
+			});
+			context.waitTicks(120);
+			context.getInput().pressKey(o -> o.keyInventory);
+			context.waitTicks(10);
+			context.takeScreenshot("storm-items-1-inventory");
+			context.setScreen(() -> null);
+			context.waitTicks(5);
+			context.getInput().pressKey(o -> o.keyAdvancements);
+			context.waitTicks(10);
+			context.takeScreenshot("storm-items-2-advancements");
+			context.setScreen(() -> null);
 		}
 	}
 
