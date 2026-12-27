@@ -37,3 +37,4 @@ replay_*.log
 # lokale Start-Hilfen mit Pfaden dieses PCs
 tools/launch-claude.ps1
 tools/classpath-*.txt
+__pycache__/
