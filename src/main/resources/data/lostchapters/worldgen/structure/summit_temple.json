@@ -1,0 +1,7 @@
+{
+  "biomes": "#lostchapters:has_structure/summit_temple",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "type": "lostchapters:summit_temple",
+  "terrain_adaptation": "none"
+}

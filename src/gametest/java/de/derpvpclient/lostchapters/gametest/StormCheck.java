@@ -29,6 +29,9 @@ final class StormCheck {
 			case "world" -> world(context);
 			case "god" -> StormGodCheck.run(context);
 			case "wedge" -> StormWedgeCheck.run(context);
+			case "hut" -> StormPlaces.buildHut(context);
+			case "temple" -> StormPlaces.run(context, true);
+			case "hutplace" -> StormPlaces.run(context, false);
 			case "mobs" -> StormMobCheck.run(context);
 			default -> throw new IllegalArgumentException(part);
 		}

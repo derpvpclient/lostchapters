@@ -140,4 +140,51 @@ const typeTag = (name, values) => { const f = path.join(ROOT, 'minecraft/tags/en
   write('minecraft', 'tags/entity_type/' + name, { replace: false, values: [...old.filter(v => !values.includes(v)), ...values] }); };
 typeTag('zombies', [id('storm_zombie')]); typeTag('skeletons', [id('storm_skeleton')]); typeTag('arthropod', [id('storm_spider')]);
 typeTag('fall_damage_immune', [id('temple_guard'), id('ball_lightning')]);
+
+// ---------- Bauwerke (die Wetterhütte ist eine Vorlage aus dem Spieltest "storm-hut", der Gipfeltempel eine Formel in SummitTempleStructure) ----------
+const uni = (min, max) => ({ type: 'minecraft:uniform', min, max });
+const item = (name, weight, min, max, ...extra) => ({ type: 'minecraft:item', name, weight, modifier: [{ type: 'minecraft:set_count', count: uni(min, max) }, ...extra] });
+const chest = (name, pools) => write(NS, 'loot_table/chests/' + name, { type: 'minecraft:chest', pools, random_sequence: id('chests/' + name) });
+const enchanted = { type: 'minecraft:enchant_randomly', options: '#minecraft:on_random_loot' };
+// Im Tempel liegt immer ein Funkenkern: ohne ihn lässt sich die Trommel nicht laden.
+chest('summit_temple', [
+  { rolls: 1, entries: [item(id('spark_core'), 1, 1, 2)] },
+  { rolls: uni(3, 6), entries: [item('minecraft:copper_ingot', 12, 4, 10), item(id('lightning_glass'), 10, 1, 4), item('minecraft:gold_ingot', 8, 2, 5), item('minecraft:lightning_rod', 8, 1, 2),
+    item('minecraft:amethyst_shard', 6, 2, 5), item('minecraft:diamond', 3, 1, 2)] },
+  { rolls: 1, entries: [item('minecraft:book', 4, 1, 1, enchanted), item('minecraft:golden_apple', 3, 1, 1), { type: 'minecraft:empty', weight: 4 }] }]);
+chest('weather_hut', [
+  { rolls: uni(3, 6), entries: [item('minecraft:paper', 10, 2, 5), item('minecraft:copper_ingot', 10, 2, 6), item(id('spark_wool'), 8, 1, 2), item(id('cooked_bison'), 8, 1, 3), item('minecraft:map', 5, 1, 1),
+    item('minecraft:spyglass', 2, 1, 1), item(id('lightning_glass'), 6, 1, 3), item(id('lightning_pine_sapling'), 6, 1, 2), item('minecraft:redstone', 6, 2, 6)] }]);
+const place = (name, spacing, separation, salt, structure, more) => {
+  write(NS, 'tags/worldgen/biome/has_structure/' + name, { values: BIOMES });
+  write(NS, 'worldgen/structure/' + name, { biomes: '#' + id('has_structure/' + name), spawn_overrides: {}, step: 'surface_structures', ...structure });
+  write(NS, 'worldgen/structure_set/' + name, { structures: [{ structure: id(name), weight: 1 }], placement: { type: 'minecraft:random_spread', spacing, separation, salt, ...more } });
+};
+place('summit_temple', 18, 7, 73921501, { type: id('summit_temple'), terrain_adaptation: 'none' });
+write(NS, 'worldgen/template_pool/weather_hut', { fallback: 'minecraft:empty', elements: [{ weight: 1, element: {
+  element_type: 'minecraft:single_pool_element', location: id('weather_hut'), processors: { processors: [] }, projection: 'rigid' } }] });
+place('weather_hut', 14, 5, 73921502, { type: id('dry_jigsaw'), max_distance_from_center: 80, project_start_to_heightmap: 'WORLD_SURFACE_WG', size: 1, start_height: { absolute: -1 },
+  start_pool: id('weather_hut'), terrain_adaptation: 'beard_thin', use_expansion_hack: false }, { exclusion_zone: { other_set: id('summit_temple'), chunk_count: 7 } });
+
+// ---------- Errungenschaften (eigener Reiter) ----------
+const has = it => ({ trigger: 'minecraft:inventory_changed', conditions: { items: [{ items: it }] } });
+const inBiomes = biomes => ({ trigger: 'minecraft:location', conditions: { player: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:location': { biomes } } } } });
+const killed = type => ({ trigger: 'minecraft:player_killed_entity', conditions: { entity: { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:entity_type': type } } } });
+// Vom Mod selbst vergeben (StormAdvancements.award).
+const BY_CODE = { trigger: 'minecraft:impossible' };
+for (const a of [
+  { name: 'root', icon: id('storm_lamp'), when: inBiomes(BIOMES) },
+  { name: 'marmot_warning', parent: 'root', icon: id('marmot_spawn_egg'), when: BY_CODE },
+  { name: 'well_grounded', parent: 'root', icon: 'minecraft:lightning_rod', when: BY_CODE },
+  { name: 'glass_clear', parent: 'root', icon: id('lightning_glass'), when: has(id('lightning_glass')) },
+  { name: 'out_of_beat', parent: 'well_grounded', icon: id('thunder_drum'), when: BY_CODE },
+  { name: 'thunder_god', parent: 'out_of_beat', icon: id('thunder_wedge'), frame: 'challenge', xp: 150, when: killed(id('thunder_god')) },
+  { name: 'all_in_line', parent: 'thunder_god', icon: id('spark_core'), frame: 'challenge', xp: 100, when: BY_CODE },
+]) {
+  const key = 'advancements.lostchapters.storm.' + a.name;
+  const display = { icon: { id: a.icon }, title: { translate: key + '.title' }, description: { translate: key + '.description' } };
+  if (a.frame) display.frame = a.frame;
+  if (!a.parent) Object.assign(display, { background: id('block/schist_bricks'), show_toast: true, announce_to_chat: false });
+  write(NS, 'advancement/storm/' + a.name, { ...(a.parent ? { parent: id('storm/' + a.parent) } : {}), criteria: { done: a.when }, display, requirements: [['done']], ...(a.xp ? { rewards: { experience: a.xp } } : {}) });
+}
 console.log('Gewitter-Weltgenerierung geschrieben.');

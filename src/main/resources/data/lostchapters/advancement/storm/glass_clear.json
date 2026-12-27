@@ -1,0 +1,31 @@
+{
+  "parent": "lostchapters:storm/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:lightning_glass"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:lightning_glass"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.storm.glass_clear.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.storm.glass_clear.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

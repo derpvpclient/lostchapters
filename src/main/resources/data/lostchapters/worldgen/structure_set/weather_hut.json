@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:weather_hut",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 5,
+    "salt": 73921502,
+    "exclusion_zone": {
+      "other_set": "lostchapters:summit_temple",
+      "chunk_count": 7
+    }
+  }
+}

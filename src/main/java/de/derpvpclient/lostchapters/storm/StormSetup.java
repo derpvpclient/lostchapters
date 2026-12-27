@@ -1,6 +1,7 @@
 package de.derpvpclient.lostchapters.storm;
 
 import de.derpvpclient.lostchapters.Ids;
+import de.derpvpclient.lostchapters.storm.world.SummitTempleStructure;
 import java.util.Map;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
@@ -36,6 +37,7 @@ public final class StormSetup {
 		StormItems.init();
 		StormEntities.init();
 		StormWeather.init();
+		SummitTempleStructure.init();
 
 		BlockEntityTypes.SIGN.addValidBlock(StormBlocks.PINE.sign);
 		BlockEntityTypes.SIGN.addValidBlock(StormBlocks.PINE.wallSign);

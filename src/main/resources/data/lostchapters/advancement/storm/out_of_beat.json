@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:storm/well_grounded",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:thunder_drum"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.storm.out_of_beat.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.storm.out_of_beat.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

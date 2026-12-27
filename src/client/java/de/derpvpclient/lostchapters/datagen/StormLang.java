@@ -93,6 +93,22 @@ public final class StormLang {
 		{"subtitles.lostchapters.entity.thunder_god.ambient", "Donnergott grollt", "Thunder God rumbles"},
 		{"subtitles.lostchapters.item.thunder_wedge.throw", "Donnerkeil fliegt", "Thunder Wedge flies"},
 		{"subtitles.lostchapters.item.thunder_wedge.recall", "Donnerkeil kehrt zurück", "Thunder Wedge returns"},
+		// Errungenschaften und Bauwerke
+		{"lostchapters.weather_hut.sign", "Wetterhütte", "Weather Hut"},
+		{"advancements.lostchapters.storm.root.title", "Dicke Luft", "Thick Air"},
+		{"advancements.lostchapters.storm.root.description", "Finde das Gewitterhochland oder den Blitzwald", "Find the Storm Highlands or a Lightning Forest"},
+		{"advancements.lostchapters.storm.marmot_warning.title", "Pfeif drauf", "Whistle-Blower"},
+		{"advancements.lostchapters.storm.marmot_warning.description", "Höre den Warnpfiff eines Murmeltiers, bevor der Blitz einschlägt", "Hear a marmot whistle its warning before lightning strikes"},
+		{"advancements.lostchapters.storm.well_grounded.title", "Gut abgeleitet", "Well Grounded"},
+		{"advancements.lostchapters.storm.well_grounded.description", "Sieh zu, wie ein Kugelblitz an einem Blitzableiter verpufft", "Watch ball lightning fizzle out on a lightning rod"},
+		{"advancements.lostchapters.storm.glass_clear.title", "Glasklar", "Crystal Clear"},
+		{"advancements.lostchapters.storm.glass_clear.description", "Nimm Blitzglas auf, das der Blitz aus Sand geschmolzen hat", "Pick up lightning glass, melted from sand by lightning"},
+		{"advancements.lostchapters.storm.out_of_beat.title", "Aus dem Takt", "Off the Beat"},
+		{"advancements.lostchapters.storm.out_of_beat.description", "Zerbrich dem Donnergott eine Trommel", "Break one of the Thunder God's drums"},
+		{"advancements.lostchapters.storm.thunder_god.title", "Donnerwetter!", "Thunderstruck!"},
+		{"advancements.lostchapters.storm.thunder_god.description", "Lade die Donnertrommel im Gipfeltempel mit einem Funkenkern und besiege den Donnergott", "Charge the thunder drum in the Summit Temple with a spark core and defeat the Thunder God"},
+		{"advancements.lostchapters.storm.all_in_line.title", "Alle auf einer Linie", "All in a Line"},
+		{"advancements.lostchapters.storm.all_in_line.description", "Triff fünf Gegner auf einmal, wenn du den Donnerkeil zurückrufst", "Hit five enemies at once when recalling the Thunder Wedge"},
 	};
 
 	public static void german(TranslationBuilder t) {

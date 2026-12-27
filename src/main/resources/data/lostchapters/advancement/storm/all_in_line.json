@@ -1,0 +1,28 @@
+{
+  "parent": "lostchapters:storm/thunder_god",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:spark_core"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.storm.all_in_line.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.storm.all_in_line.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

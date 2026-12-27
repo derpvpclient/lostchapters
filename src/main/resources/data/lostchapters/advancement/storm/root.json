@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": [
+                "lostchapters:storm_highlands",
+                "lostchapters:lightning_forest"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:storm_lamp"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.storm.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.storm.root.description"
+    },
+    "background": "lostchapters:block/schist_bricks",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
