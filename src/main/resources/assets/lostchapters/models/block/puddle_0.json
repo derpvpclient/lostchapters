@@ -1,0 +1,32 @@
+{
+  "textures": {
+    "particle": "lostchapters:block/puddle_0",
+    "water": "lostchapters:block/puddle_0"
+  },
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "from": [
+        0,
+        0.4,
+        0
+      ],
+      "to": [
+        16,
+        0.4,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#water"
+        }
+      }
+    }
+  ]
+}

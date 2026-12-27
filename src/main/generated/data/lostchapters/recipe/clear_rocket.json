@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "cloud_rocket",
+  "ingredients": [
+    "minecraft:sponge",
+    "minecraft:paper",
+    "minecraft:gunpowder",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "lostchapters:clear_rocket"
+  }
+}

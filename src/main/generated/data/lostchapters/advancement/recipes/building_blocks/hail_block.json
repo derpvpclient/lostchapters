@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hailstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:hailstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:hail_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hailstone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:hail_block"
+    ]
+  }
+}

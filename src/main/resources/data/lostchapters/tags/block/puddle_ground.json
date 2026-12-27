@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:podzol",
+    "minecraft:mycelium",
+    "minecraft:rooted_dirt",
+    "minecraft:gravel",
+    "minecraft:dirt_path",
+    "minecraft:stone",
+    "minecraft:cobblestone",
+    "minecraft:clay",
+    "minecraft:moss_block"
+  ]
+}

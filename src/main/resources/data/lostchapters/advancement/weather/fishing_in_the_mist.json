@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:weather/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.weather.fishing_in_the_mist.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.weather.fishing_in_the_mist.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

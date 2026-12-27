@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:weather_vane"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.weather.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.weather.root.description"
+    },
+    "background": "lostchapters:block/hail_block",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

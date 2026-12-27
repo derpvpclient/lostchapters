@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "H": "lostchapters:hailstone"
+  },
+  "pattern": [
+    "HH",
+    "HH"
+  ],
+  "result": {
+    "id": "lostchapters:hail_block"
+  }
+}

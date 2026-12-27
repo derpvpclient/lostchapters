@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:weather/croak_ahead",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:clear_rocket"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.weather.sponge_over_it.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.weather.sponge_over_it.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

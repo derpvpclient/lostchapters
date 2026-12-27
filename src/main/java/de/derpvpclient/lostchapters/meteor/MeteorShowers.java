@@ -125,7 +125,7 @@ public final class MeteorShowers {
 	}
 
 	/** Sucht im Umkreis von acht Blöcken nach Spuren von Spielern oder Dörfern. */
-	private static boolean somethingBuilt(ServerLevel level, BlockPos pos) {
+	public static boolean somethingBuilt(ServerLevel level, BlockPos pos) {
 		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-8, -4, -8), pos.offset(8, 6, 8))) {
 			BlockState s = level.getBlockState(p);
 			if (s.isAir()) continue;

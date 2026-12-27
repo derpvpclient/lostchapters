@@ -940,5 +940,284 @@
       "lostchapters:storm/item_thunder_wedge_recall1",
       "lostchapters:storm/item_thunder_wedge_recall2"
     ]
+  },
+  "weather.hail": {
+    "subtitle": "subtitles.lostchapters.weather.hail",
+    "sounds": [
+      "lostchapters:weather/hail1",
+      "lostchapters:weather/hail2",
+      "lostchapters:weather/hail3",
+      "lostchapters:weather/hail4"
+    ]
+  },
+  "weather.hail.hit": {
+    "subtitle": "subtitles.lostchapters.weather.hail.hit",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/hail_hit1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/hail_hit2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/hail_hit3",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/hail_hit4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "weather.hail.helmet": {
+    "subtitle": "subtitles.lostchapters.weather.hail.helmet",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/hail_helmet1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:weather/hail_helmet2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:weather/hail_helmet3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "weather.sandstorm": {
+    "subtitle": "subtitles.lostchapters.weather.sandstorm",
+    "sounds": [
+      "lostchapters:weather/sandstorm1",
+      "lostchapters:weather/sandstorm2",
+      "lostchapters:weather/sandstorm3"
+    ]
+  },
+  "weather.blizzard": {
+    "subtitle": "subtitles.lostchapters.weather.blizzard",
+    "sounds": [
+      "lostchapters:weather/blizzard1",
+      "lostchapters:weather/blizzard2",
+      "lostchapters:weather/blizzard3"
+    ]
+  },
+  "weather.storm.approach": {
+    "subtitle": "subtitles.lostchapters.weather.storm.approach",
+    "sounds": [
+      "lostchapters:weather/storm_approach1",
+      "lostchapters:weather/storm_approach2",
+      "lostchapters:weather/storm_approach3"
+    ]
+  },
+  "entity.deer.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.deer.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/deer_ambient1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:weather/deer_ambient2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:weather/deer_ambient3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.deer.alarm": {
+    "subtitle": "subtitles.lostchapters.entity.deer.alarm",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/deer_alarm1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/deer_alarm2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.deer.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.deer.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/deer_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:weather/deer_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.deer.death": {
+    "subtitle": "subtitles.lostchapters.entity.deer.death",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/deer_death",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.tree_frog.croak": {
+    "subtitle": "subtitles.lostchapters.entity.tree_frog.croak",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/tree_frog_croak1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:weather/tree_frog_croak2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:weather/tree_frog_croak3",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:weather/tree_frog_croak4",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.tree_frog.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.tree_frog.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/tree_frog_hurt1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:weather/tree_frog_hurt2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.tree_frog.death": {
+    "subtitle": "subtitles.lostchapters.entity.tree_frog.death",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/tree_frog_death",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.tree_frog.stick": {
+    "subtitle": "subtitles.lostchapters.entity.tree_frog.stick",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/tree_frog_stick1",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:weather/tree_frog_stick2",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:weather/tree_frog_stick3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.dust_devil.whirl": {
+    "subtitle": "subtitles.lostchapters.entity.dust_devil.whirl",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/dust_devil_whirl1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:weather/dust_devil_whirl2",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:weather/dust_devil_whirl3",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.dust_devil.launch": {
+    "subtitle": "subtitles.lostchapters.entity.dust_devil.launch",
+    "sounds": [
+      "lostchapters:weather/dust_devil_launch1",
+      "lostchapters:weather/dust_devil_launch2"
+    ]
+  },
+  "entity.dust_devil.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.dust_devil.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/dust_devil_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:weather/dust_devil_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.dust_devil.death": {
+    "subtitle": "subtitles.lostchapters.entity.dust_devil.death",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/dust_devil_death",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.weather_vane.creak": {
+    "subtitle": "subtitles.lostchapters.block.weather_vane.creak",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/block_weather_vane_creak1",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:weather/block_weather_vane_creak2",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:weather/block_weather_vane_creak3",
+        "volume": 0.35
+      }
+    ]
+  },
+  "item.umbrella.open": {
+    "subtitle": "subtitles.lostchapters.item.umbrella.open",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/item_umbrella_open1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/item_umbrella_open2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.cloud_rocket.launch": {
+    "subtitle": "subtitles.lostchapters.item.cloud_rocket.launch",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/item_cloud_rocket_launch1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:weather/item_cloud_rocket_launch2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "item.cloud_rocket.burst": {
+    "subtitle": "subtitles.lostchapters.item.cloud_rocket.burst",
+    "sounds": [
+      "lostchapters:weather/item_cloud_rocket_burst1",
+      "lostchapters:weather/item_cloud_rocket_burst2"
+    ]
   }
 }

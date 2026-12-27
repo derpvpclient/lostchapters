@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:windmill_meadow",
+      "weight": 1
+    },
+    {
+      "structure": "lostchapters:windmill_desert",
+      "weight": 1
+    },
+    {
+      "structure": "lostchapters:windmill_snow",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 73921601
+  }
+}

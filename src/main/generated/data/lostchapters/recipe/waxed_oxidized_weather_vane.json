@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_weather_vane",
+  "ingredients": [
+    "lostchapters:oxidized_weather_vane",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "lostchapters:waxed_oxidized_weather_vane"
+  }
+}

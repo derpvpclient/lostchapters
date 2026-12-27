@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "layers=1,tracks=0": {
+      "model": "lostchapters:block/fresh_snow_1"
+    },
+    "layers=1,tracks=1": {
+      "model": "lostchapters:block/fresh_snow_tracks_1"
+    },
+    "layers=1,tracks=2": {
+      "model": "lostchapters:block/fresh_snow_tracks_1",
+      "y": 90
+    },
+    "layers=2,tracks=0": {
+      "model": "lostchapters:block/fresh_snow_2"
+    },
+    "layers=2,tracks=1": {
+      "model": "lostchapters:block/fresh_snow_tracks_2"
+    },
+    "layers=2,tracks=2": {
+      "model": "lostchapters:block/fresh_snow_tracks_2",
+      "y": 90
+    },
+    "layers=3,tracks=0": {
+      "model": "lostchapters:block/fresh_snow_3"
+    },
+    "layers=3,tracks=1": {
+      "model": "lostchapters:block/fresh_snow_tracks_3"
+    },
+    "layers=3,tracks=2": {
+      "model": "lostchapters:block/fresh_snow_tracks_3",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": "#minecraft:logs",
+    "S": "minecraft:stick",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WSW",
+    "SLS",
+    "WSW"
+  ],
+  "result": {
+    "id": "lostchapters:windmill_sails"
+  }
+}

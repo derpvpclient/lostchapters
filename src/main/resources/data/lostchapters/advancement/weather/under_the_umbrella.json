@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:weather/hit_by_hail",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:red_umbrella"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.weather.under_the_umbrella.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.weather.under_the_umbrella.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

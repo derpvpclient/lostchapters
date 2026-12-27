@@ -1,0 +1,64 @@
+{
+  "parent": "lostchapters:weather/root",
+  "criteria": {
+    "rain": {
+      "trigger": "minecraft:impossible"
+    },
+    "snow": {
+      "trigger": "minecraft:impossible"
+    },
+    "hail": {
+      "trigger": "minecraft:impossible"
+    },
+    "sandstorm": {
+      "trigger": "minecraft:impossible"
+    },
+    "blizzard": {
+      "trigger": "minecraft:impossible"
+    },
+    "mist": {
+      "trigger": "minecraft:impossible"
+    },
+    "rainbow": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:weather_vane"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.weather.no_bad_weather.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.weather.no_bad_weather.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "rain"
+    ],
+    [
+      "snow"
+    ],
+    [
+      "hail"
+    ],
+    [
+      "sandstorm"
+    ],
+    [
+      "blizzard"
+    ],
+    [
+      "mist"
+    ],
+    [
+      "rainbow"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

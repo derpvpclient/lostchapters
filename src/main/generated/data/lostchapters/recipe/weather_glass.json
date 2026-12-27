@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:ladder",
+    "S": "#minecraft:wooden_slabs",
+    "W": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "SSS",
+    "GLG",
+    "SWS"
+  ],
+  "result": {
+    "id": "lostchapters:weather_glass"
+  }
+}

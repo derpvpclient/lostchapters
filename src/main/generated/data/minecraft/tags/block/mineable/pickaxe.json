@@ -56,6 +56,15 @@
     "lostchapters:shrine_drum_blue",
     "lostchapters:shrine_drum_yellow",
     "lostchapters:shrine_drum_red",
-    "lostchapters:shrine_drum_green"
+    "lostchapters:shrine_drum_green",
+    "lostchapters:hail_block",
+    "lostchapters:weather_vane",
+    "lostchapters:exposed_weather_vane",
+    "lostchapters:weathered_weather_vane",
+    "lostchapters:oxidized_weather_vane",
+    "lostchapters:waxed_weather_vane",
+    "lostchapters:waxed_exposed_weather_vane",
+    "lostchapters:waxed_weathered_weather_vane",
+    "lostchapters:waxed_oxidized_weather_vane"
   ]
 }
