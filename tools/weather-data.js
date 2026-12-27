@@ -45,3 +45,4 @@ loot('tree_frog', [drop(id('raw_frog_legs'), 1, 1, [smelt])]);
 loot('dust_devil', [drop('minecraft:sand', 2, 5), rare([item('minecraft:brewer_pottery_sherd', 1), item('minecraft:arms_up_pottery_sherd', 1), item('minecraft:archer_pottery_sherd', 1), item('minecraft:skull_pottery_sherd', 1)], 0.08, 0.03)]);
 tag('item/deer_food', mc('apple', 'wheat', 'sweet_berries', 'beetroot'));
 tag('item/tree_frog_food', mc('spider_eye', 'slime_ball'));
+tag('item/umbrellas', ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'].map(c => id(c + '_umbrella')));

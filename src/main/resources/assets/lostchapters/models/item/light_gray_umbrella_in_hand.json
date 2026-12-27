@@ -1,0 +1,6 @@
+{
+  "parent": "lostchapters:item/umbrella_in_hand",
+  "textures": {
+    "cloth": "lostchapters:item/umbrella/light_gray"
+  }
+}

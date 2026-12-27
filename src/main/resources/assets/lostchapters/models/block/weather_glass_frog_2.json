@@ -1,0 +1,552 @@
+{
+  "textures": {
+    "particle": "lostchapters:block/weather_glass_frog",
+    "frog": "lostchapters:block/weather_glass_frog"
+  },
+  "elements": [
+    {
+      "from": [
+        5.5,
+        8,
+        5
+      ],
+      "to": [
+        10.5,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            1,
+            10,
+            3
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            5,
+            7
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            5,
+            8
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            5,
+            8
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        10,
+        5
+      ],
+      "to": [
+        10.5,
+        11,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0,
+            10,
+            1
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            5,
+            8
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            5,
+            8
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        5.2,
+        10.5,
+        4.8
+      ],
+      "to": [
+        6.6,
+        11.9,
+        6.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            12,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            12,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            12,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        9.4,
+        10.5,
+        4.8
+      ],
+      "to": [
+        10.8,
+        11.9,
+        6.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0,
+            12,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            12,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            12,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        7.8,
+        3.6
+      ],
+      "to": [
+        6.2,
+        8.4,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        9.8,
+        7.8,
+        3.6
+      ],
+      "to": [
+        11.0,
+        8.4,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        4.4,
+        8,
+        7
+      ],
+      "to": [
+        5.800000000000001,
+        9.4,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    },
+    {
+      "from": [
+        10.2,
+        8,
+        7
+      ],
+      "to": [
+        11.6,
+        9.4,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            5
+          ],
+          "texture": "#frog"
+        }
+      }
+    }
+  ]
+}

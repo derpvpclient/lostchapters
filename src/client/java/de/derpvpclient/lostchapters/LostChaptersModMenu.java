@@ -1,13 +1,20 @@
 package de.derpvpclient.lostchapters;
 
+import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import com.terraformersmc.modmenu.api.UpdateChannel;
 import com.terraformersmc.modmenu.api.UpdateChecker;
 import com.terraformersmc.modmenu.api.UpdateInfo;
+import de.derpvpclient.lostchapters.client.weather.WeatherOptionsScreen;
 import net.minecraft.network.chat.Component;
 
 /** Mod Menu: markiert die Mod in der Liste, wenn eine neue Version draußen ist, und nennt beide Seiten. */
 public class LostChaptersModMenu implements ModMenuApi {
+	@Override
+	public ConfigScreenFactory<?> getModConfigScreenFactory() {
+		return WeatherOptionsScreen::new;
+	}
+
 	@Override
 	public UpdateChecker getUpdateChecker() {
 		return () -> {

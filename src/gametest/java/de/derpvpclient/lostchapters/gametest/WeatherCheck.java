@@ -10,6 +10,16 @@ import de.derpvpclient.lostchapters.weather.block.FreshSnowBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.client.CameraType;
+import net.minecraft.world.item.HoneycombItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import de.derpvpclient.lostchapters.client.weather.WeatherOptionsScreen;
+import de.derpvpclient.lostchapters.weather.block.WeatherGlassBlock;
+import de.derpvpclient.lostchapters.weather.block.WindBlockEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -30,6 +40,7 @@ final class WeatherCheck {
 		switch (part) {
 			case "sky" -> sky(context);
 			case "mobs" -> mobs(context);
+			case "items" -> items(context);
 			default -> throw new IllegalArgumentException(part);
 		}
 	}
@@ -83,6 +94,119 @@ final class WeatherCheck {
 		int n = 0;
 		for (BlockPos p : BlockPos.betweenClosed(land * 400 - 30, -61, -50, land * 400 + 30, -48, 10)) if (level.getBlockState(p).is(block)) n++;
 		return n;
+	}
+
+	private static float vaneAngle(ClientGameTestContext context) {
+		return context.computeOnClient(client -> net.minecraft.util.Mth.wrapDegrees(((WindBlockEntity) client.level.getBlockEntity(new BlockPos(-4, -60, 0))).angle));
+	}
+
+	private static void look(ClientGameTestContext context, CameraType type) {
+		context.runOnClient(client -> client.options.setCameraType(type));
+	}
+
+	private static void use(ServerPlayer player, ItemStack stack, BlockPos pos) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), Direction.UP, pos, false));
+	}
+
+	private static void items(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(20);
+			lands(world);
+			context.getInput().pressKey(o -> o.keyToggleGui);
+			at(world, 0, " -60 5 180 5");
+			String[] vanes = {"weather_vane", "exposed_weather_vane", "weathered_weather_vane", "waxed_oxidized_weather_vane"};
+			world.getServer().runOnServer(server -> {
+				for (int i = 0; i < 4; i++) cmd(server, "setblock " + (i * 2 - 4) + " -60 0 lostchapters:" + vanes[i], "setblock " + (i - 3) + " -60 2 lostchapters:weather_glass[facing=south,frog=true,step=" + i + "]");
+				cmd(server, "setblock 1 -60 2 lostchapters:weather_glass[facing=south]", "fill 0 -60 -12 0 -52 -12 oak_log", "setblock 0 -53 -11 lostchapters:windmill_sails[facing=south]");
+				check(WeatheringCopper.getNext(WeatherBlocks.VANES.get(0)).orElse(null) == WeatherBlocks.VANES.get(1), "Wetterhahn läuft an");
+				check(HoneycombItem.getWaxed(WeatherBlocks.VANES.get(2).defaultBlockState()).map(s -> s.is(WeatherBlocks.WAXED_VANES.get(2))).orElse(false), "Wetterhahn lässt sich wachsen");
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("weather-items-1");
+			// Der Hahn zeigt auf die laufende Front.
+			for (Front front : new Front[] {Front.COLD, Front.STORM}) {
+				force(world, front, 0);
+				context.waitTicks(160);
+				float a = vaneAngle(context);
+				check(Math.abs(net.minecraft.util.Mth.wrapDegrees(a - front.from.toYRot())) < 25, "Hahn zeigt nach " + front.from + ": " + a);
+			}
+			world.getServer().runOnServer(server -> cmd(server, "weatherfront clear"));
+			at(world, 0, " -60 4.6 180 25");
+			context.waitTicks(200);
+			context.takeScreenshot("weather-items-2-glass");
+			world.getServer().runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				ServerLevel level = player.level();
+				BlockPos glass = new BlockPos(1, -60, 2);
+				cmd(server, "gamemode survival @a", "effect give @a resistance 999 1 true");
+				use(player, new ItemStack(WeatherItems.TREE_FROG_BOTTLE), glass);
+				var state = level.getBlockState(glass);
+				check(state.getValue(WeatherGlassBlock.FROG) && player.getMainHandItem().is(Items.GLASS_BOTTLE), "Frosch sitzt im Glas");
+				check(state.getAnalogOutputSignal(level, glass, Direction.NORTH) == state.getValue(WeatherGlassBlock.STEP) * 4 + 3, "Vergleicher am Glas");
+				level.setBlockAndUpdate(new BlockPos(-3, -60, 2), Blocks.AIR.defaultBlockState());
+				check(!level.getEntities(WeatherEntities.TREE_FROG, new AABB(-3, -60, 2, -2, -59, 3).inflate(2), e -> true).isEmpty(), "Frosch entkommt dem zerbrochenen Glas");
+				cmd(server, "kill @e[type=lostchapters:tree_frog]", "clear @a", "item replace entity @a weapon.mainhand with lostchapters:red_umbrella", "item replace entity @a weapon.offhand with bread");
+			});
+			at(world, 0, " -60 5 0 0");
+			context.waitTicks(20);
+			context.getInput().pressKey(o -> o.keyToggleGui);
+			context.waitTicks(5);
+			context.takeScreenshot("weather-items-3-umbrella-hand");
+			context.getInput().pressKey(o -> o.keyToggleGui);
+			look(context, CameraType.THIRD_PERSON_FRONT);
+			context.waitTicks(30);
+			context.takeScreenshot("weather-items-4-umbrella-front");
+			look(context, CameraType.THIRD_PERSON_BACK);
+			at(world, 0, " -60 5 60 10");
+			world.getServer().runOnServer(server -> cmd(server, "item replace entity @a weapon.offhand with lostchapters:light_blue_umbrella"));
+			context.waitTicks(10);
+			context.takeScreenshot("weather-items-5-umbrella-back");
+			// Bei Windstille fällt man, bei Sturm trägt der Schirm.
+			for (boolean windy : new boolean[] {false, true}) {
+				if (windy) force(world, Front.STORM, 600);
+				world.getServer().runOnServer(server -> cmd(server, "effect clear @a", "effect give @a instant_health 1 5", "tp @a 0 " + (windy ? -35 : -46) + " 5 180 10"));
+				int ticks = 0;
+				while (ticks++ < 400 && !(ticks > 10 && context.computeOnClient(client -> client.player.onGround()))) {
+					context.waitTick();
+					if (windy && ticks == 60) context.takeScreenshot("weather-items-6-glide");
+				}
+				int t = ticks;
+				context.waitTicks(5);
+				float health = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getHealth());
+				check(windy ? t > 120 && health > 15 : t < 80 && health < 16, (windy ? "Schirm trägt bei Sturm: " : "Ohne Wind fällt man: ") + t + " Ticks, Leben " + health);
+				world.getServer().runOnServer(server -> cmd(server, "effect give @a instant_health 1 5", "effect give @a resistance 999 4 true"));
+			}
+			look(context, CameraType.FIRST_PERSON);
+			// Wolkenraketen
+			world.getServer().runOnServer(server -> cmd(server, "weatherfront clear", "clear @a", "gamemode creative @a"));
+			at(world, 0, " -60 5 180 -10");
+			context.waitTicks(100);
+			for (Item rocket : new Item[] {WeatherItems.COLD_ROCKET, WeatherItems.CLEAR_ROCKET}) {
+				world.getServer().runOnServer(server -> use(server.getPlayerList().getPlayers().getFirst(), new ItemStack(rocket), new BlockPos(0, -61, 0)));
+				context.waitTicks(18);
+				if (rocket == WeatherItems.COLD_ROCKET) context.takeScreenshot("weather-items-7-rocket");
+				at(world, 0, " -60 5 180 -80");
+				context.waitTicks(46);
+				context.takeScreenshot("weather-items-8-burst-" + (rocket == WeatherItems.COLD_ROCKET ? "cold" : "clear"));
+				world.getServer().runOnServer(server -> {
+					var s = Fronts.state(server.overworld());
+					check(rocket == WeatherItems.COLD_ROCKET ? s.active() && s.front() == Front.COLD : !server.overworld().getWeatherData().isRaining(), "Wolkenrakete " + rocket + ": " + s.front() + " " + s.active());
+				});
+				at(world, 0, " -60 5 180 -10");
+				context.waitTicks(20);
+			}
+			world.getServer().runOnServer(server -> {
+				cmd(server, "fill -2 -50 -2 2 -50 2 stone", "kill @e[type=item]");
+				use(server.getPlayerList().getPlayers().getFirst(), new ItemStack(WeatherItems.RAIN_ROCKET), new BlockPos(0, -61, 0));
+			});
+			context.waitTicks(80);
+			world.getServer().runOnServer(server -> check(server.overworld().getEntitiesOfClass(ItemEntity.class, new AABB(BlockPos.ZERO).inflate(80), e -> e.getItem().is(WeatherItems.RAIN_ROCKET)).size() == 1 && !Fronts.state(server.overworld()).active(), "Rakete an der Decke fällt herunter"));
+			context.runOnClient(client -> client.gui.setScreen(new WeatherOptionsScreen(null)));
+			context.waitTicks(10);
+			context.takeScreenshot("weather-items-9-options");
+			context.runOnClient(client -> client.gui.setScreen(null));
+		}
 	}
 
 	private static void mobs(ClientGameTestContext context) {

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:weather_glass"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tree_frog": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:tree_frog_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tree_frog"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:weather_glass"
+    ]
+  }
+}

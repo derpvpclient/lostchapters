@@ -50,6 +50,7 @@ final class WeatherRenderers {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WeatherEntities.TREE_FROG, TreeFrogRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WeatherEntities.DUST_DEVIL, DustDevilRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WeatherEntities.HAILSTONE, ThrownItemRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, WeatherEntities.CLOUD_ROCKET, c -> new ThrownItemRenderer<>(c, 1.5F, false));
 	}
 
 	private abstract static class Simple<T extends Mob, S extends LivingEntityRenderState, M extends EntityModel<S>> extends MobRenderer<T, S, M> {

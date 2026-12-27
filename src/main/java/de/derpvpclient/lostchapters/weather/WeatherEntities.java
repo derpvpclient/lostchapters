@@ -1,6 +1,7 @@
 package de.derpvpclient.lostchapters.weather;
 
 import de.derpvpclient.lostchapters.Ids;
+import de.derpvpclient.lostchapters.weather.entity.CloudRocket;
 import de.derpvpclient.lostchapters.weather.entity.Deer;
 import de.derpvpclient.lostchapters.weather.entity.DustDevil;
 import de.derpvpclient.lostchapters.weather.entity.ThrownHailstone;
@@ -23,6 +24,9 @@ public final class WeatherEntities {
 
 	public static final EntityType<ThrownHailstone> HAILSTONE = register("hailstone",
 		EntityType.Builder.<ThrownHailstone>of(ThrownHailstone::new, MobCategory.MISC).noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+
+	public static final EntityType<CloudRocket> CLOUD_ROCKET = register("cloud_rocket",
+		EntityType.Builder.<CloudRocket>of(CloudRocket::new, MobCategory.MISC).noLootTable().sized(0.3F, 0.6F).clientTrackingRange(8).updateInterval(5));
 
 	public static final EntityType<Deer> DEER = mob("deer", EntityType.Builder.of(Deer::new, MobCategory.CREATURE).sized(0.9F, 2.0F).eyeHeight(1.95F).clientTrackingRange(10));
 	public static final EntityType<TreeFrog> TREE_FROG = mob("tree_frog", EntityType.Builder.of(TreeFrog::new, MobCategory.CREATURE).sized(0.4F, 0.35F).eyeHeight(0.28F).clientTrackingRange(8));

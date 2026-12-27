@@ -165,3 +165,55 @@ def egg(name, base, spots):
 egg('deer', HIDE, [CREAM[3], CREAM[1]])
 egg('tree_frog', FROG, ['#f5bd3a', STRIPE])
 egg('dust_devil', SAND, [HOLE, '#5a3e20'])
+
+# ---------- Wetterhahn, 64x32, je Stufe des Kupfers eine Textur ----------
+COPPER = {'unaffected': ['#8f4a34', '#b26247', '#c87456', '#e3826c'], 'exposed': ['#7a6a55', '#96785f', '#ad7f69', '#c98d80'],
+          'weathered': ['#55784f', '#64906a', '#6fa57c', '#8bbd9c'], 'oxidized': ['#33695a', '#478a7a', '#54a78a', '#74c7a4']}
+RED = {'unaffected': ['#8f1f1c', '#c2352b', '#dd5443'], 'exposed': ['#87302a', '#ad4437', '#c4604e'], 'weathered': ['#7d4538', '#9b5b48', '#b0755d'], 'oxidized': ['#6e5548', '#87705d', '#9c8770']}
+for age, pal in COPPER.items():
+    s = Skin(64, 32)
+    red = lambda f, x, y, w, h: RED[age][2 if y == 0 else 1 if f in ('left', 'right') else 0]
+
+    def feathers(face, x, y, w, h):
+        # Flügel mit drei Federspitzen auf der Seite.
+        if face in ('left', 'right'):
+            back = x if face == 'right' else w - 1 - x
+            if y in (1, 2) and 1 <= back <= 4:
+                return pal[0] if (back + y) % 2 else pal[3]
+        return material(pal, 3, 3, 2)(face, x, y, w, h)
+
+    def head(face, x, y, w, h):
+        if face in ('left', 'right') and y == 1 and (x if face == 'left' else w - 1 - x) == 2 - (face == 'x'):
+            return '#1d1410'
+        return material(pal, 8, 2, 2)(face, x, y, w, h)
+    s.box(0, 0, 1, 1, 15, material(pal, 5, 3, 1)).box(34, 0, 1, 3, 2, material(pal, 6)).box(0, 16, 2, 4, 6, feathers).box(16, 16, 2, 5, 3, head)
+    s.box(28, 16, 1, 1, 2, lambda f, x, y, w, h: '#e8b23a' if f != 'bottom' else '#b9822a').box(34, 8, 1, 2, 3, lambda f, x, y, w, h: None if y == 0 and x == 1 and f in ('left', 'right') else red(f, x, y, w, h)).box(44, 0, 1, 2, 1, red)
+    # Schwanzfedern: die mittlere schimmert schon grün.
+    for i, (u, v) in enumerate(((28, 20), (40, 20), (44, 12))):
+        s.box(u, v, 1, 2, 5, material(COPPER['oxidized'] if i == 1 and age != 'oxidized' else pal, 9 + i, 2, 1))
+    s.save('weather_vane/' + age)
+
+# ---------- Windmühlenflügel, 64x96 ----------
+WOOD = ['#5b3f22', '#74522d', '#8b6438', '#a67c49']
+CLOTH = ['#b9ad93', '#d3c8ae', '#e4dbc4', '#f0e9d7']
+
+
+def sail(x, y):
+    """Lattengitter mit Segeltuch, unten hat der Wind schon ein Stück herausgerissen."""
+    if x in (0, 19) or y % 15 in (0,) or y == 75:
+        return WOOD[3] if x == 0 or y % 15 == 0 and x % 5 else WOOD[1]
+    if (x - 13) + (y - 58) > 4 + 3 * rnd(x // 2, y // 2, 4) and y < 74 and x > 9 and y > 60:
+        return WOOD[2] if x == 10 or x == 15 else None
+    k = 2 + (rnd(x // 4, y // 6, 7) > .6) - (x % 10 == 9) - (y % 15 == 1)
+    return CLOTH[max(0, k)]
+
+
+s = Skin(64, 96)
+for x in range(20):
+    for y in range(76):
+        c = sail(x, y)
+        if c:
+            s.img.putpixel((x, y), rgb(c))
+            s.img.putpixel((39 - x, y), rgb(c))
+s.box(44, 0, 2, 92, 2, lambda f, x, y, w, h: WOOD[0] if f == 'bottom' else WOOD[3 if x == 0 else 1] if rnd(x, y // 5, 2) > .25 else WOOD[2])
+s.save('windmill_sails')

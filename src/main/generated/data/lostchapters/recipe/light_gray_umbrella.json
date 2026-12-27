@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "umbrella",
+  "key": {
+    "S": "minecraft:stick",
+    "W": "minecraft:light_gray_wool"
+  },
+  "pattern": [
+    "WWW",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "id": "lostchapters:light_gray_umbrella"
+  }
+}

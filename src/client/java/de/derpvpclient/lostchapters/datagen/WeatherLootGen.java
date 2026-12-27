@@ -17,6 +17,10 @@ public class WeatherLootGen extends FabricBlockLootSubProvider {
 	public void generate() {
 		dropSelf(WeatherBlocks.HAIL_BLOCK);
 		dropSelf(WeatherBlocks.ANTLERS);
+		dropSelf(WeatherBlocks.WEATHER_GLASS);
+		dropSelf(WeatherBlocks.WINDMILL_SAILS);
+		WeatherBlocks.VANES.forEach(this::dropSelf);
+		WeatherBlocks.WAXED_VANES.forEach(this::dropSelf);
 		// Neuschnee gibt mit der Schaufel einen Schneeball, egal wie hoch er liegt.
 		dropOther(WeatherBlocks.FRESH_SNOW, Items.SNOWBALL);
 	}

@@ -7,6 +7,7 @@ import de.derpvpclient.lostchapters.weather.block.FreshSnowBlock;
 import de.derpvpclient.lostchapters.weather.block.PuddleBlock;
 import java.util.Map;
 import java.util.WeakHashMap;
+import de.derpvpclient.lostchapters.weather.item.Umbrellas;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -45,7 +46,7 @@ public final class WeatherEffects {
 	private static class Record {
 		long front;
 		int underUmbrella, finds;
-		boolean hail;
+		boolean hail, open;
 	}
 
 	static void init() {
@@ -81,8 +82,19 @@ public final class WeatherEffects {
 
 	// ---------- Spieler ----------
 
-	public static boolean hasUmbrella(LivingEntity e) {
-		return e.getMainHandItem().is(WeatherTags.UMBRELLAS) || e.getOffhandItem().is(WeatherTags.UMBRELLAS);
+	/** Der Schirm geht auf, sobald man ihn in die Hand nimmt. Trägt ihn der Wind, gibt es keinen Fallschaden, er nutzt sich aber ab. */
+	private static void umbrella(ServerLevel level, ServerPlayer player, Record record) {
+		boolean open = Umbrellas.isHeld(player);
+		if (open && !record.open) level.playSound(null, player, WeatherSounds.UMBRELLA_OPEN, SoundSource.PLAYERS, 0.7F, 0.95F + level.getRandom().nextFloat() * 0.1F);
+		record.open = open;
+		if (!open || player.fallDistance <= 0 || !Umbrellas.isCarried(player)) return;
+		player.resetFallDistance();
+		if (player.tickCount % 20 == 0) wearUmbrella(player);
+	}
+
+	private static void wearUmbrella(ServerPlayer player) {
+		boolean main = player.getMainHandItem().is(WeatherTags.UMBRELLAS);
+		(main ? player.getMainHandItem() : player.getOffhandItem()).hurtAndBreak(1, player, main ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 	}
 
 	private static void tick(ServerLevel level, ServerPlayer player) {
@@ -103,6 +115,7 @@ public final class WeatherEffects {
 		}
 		if (outside && sky == Sky.BLIZZARD) freeze(level, player, head);
 		if (sky == Sky.SANDSTORM && record.finds < 3 && level.getRandom().nextInt(3600) == 0 && uncover(level, player)) record.finds++;
+		umbrella(level, player, record);
 		if (player.tickCount % 20 == 0) {
 			if (outside) witness(player, level, sky, head);
 			if (Fronts.isThawing(level) && level.getBlockState(player.blockPosition()).is(WeatherBlocks.FRESH_SNOW) && player.getKnownMovement().horizontalDistanceSqr() > 1.0E-3)
@@ -130,13 +143,12 @@ public final class WeatherEffects {
 		RandomSource random = level.getRandom();
 		if (random.nextInt(14) == 0) dropHailstone(level, player.blockPosition().offset(random.nextInt(21) - 10, 0, random.nextInt(21) - 10));
 		if (!outside) return;
-		boolean umbrella = hasUmbrella(player);
+		boolean umbrella = Umbrellas.isHeld(player);
 		if (umbrella) record.underUmbrella++;
 		if (random.nextInt(60) != 0) return;
 		ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
 		if (umbrella) {
-			boolean main = player.getMainHandItem().is(WeatherTags.UMBRELLAS);
-			(main ? player.getMainHandItem() : player.getOffhandItem()).hurtAndBreak(1, player, main ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+			wearUmbrella(player);
 			level.playSound(null, player.blockPosition(), WeatherSounds.HAIL_HIT, SoundSource.WEATHER, 0.5F, 0.7F);
 		} else if (!helmet.isEmpty()) level.playSound(null, player.blockPosition(), WeatherSounds.HAIL_HELMET, SoundSource.WEATHER, 0.6F, 0.9F + random.nextFloat() * 0.3F);
 		else if (!player.getAbilities().invulnerable) {

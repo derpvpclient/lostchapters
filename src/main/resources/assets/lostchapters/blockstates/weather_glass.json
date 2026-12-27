@@ -1,0 +1,216 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frog": "true",
+        "step": "0"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frog": "true",
+        "step": "0"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frog": "true",
+        "step": "0"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frog": "true",
+        "step": "0"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frog": "true",
+        "step": "1"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frog": "true",
+        "step": "1"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frog": "true",
+        "step": "1"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frog": "true",
+        "step": "1"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frog": "true",
+        "step": "2"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frog": "true",
+        "step": "2"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frog": "true",
+        "step": "2"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frog": "true",
+        "step": "2"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frog": "true",
+        "step": "3"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frog": "true",
+        "step": "3"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frog": "true",
+        "step": "3"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frog": "true",
+        "step": "3"
+      },
+      "apply": {
+        "model": "lostchapters:block/weather_glass_frog_3",
+        "y": 270
+      }
+    }
+  ]
+}

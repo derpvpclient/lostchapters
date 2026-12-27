@@ -180,3 +180,155 @@ sprite('item/antlers', [
     '......ooo.......'], {'o': '#6e5a38', 'l': '#ecdcb2', 'm': '#c4ae82', 'd': '#8a6238', 'D': '#a97c4b'})
 draw('block/antlers', lambda x, y: ['#8f7a55', '#a99268', '#c4ae82', '#dcc89d'][1 + int(rnd(x // 2, y // 3, 4) * 2.9)])
 draw('block/antlers_board', lambda x, y: '#6d4a29' if x in (0, 15) or y in (0, 15) else '#a97c4b' if (y + x // 5) % 4 else '#8a6238')
+
+# ---------- Wetterhahn: Item und Stange ----------
+COPPER = {'': ['#6d3322', '#a5573e', '#c87456', '#e8937a'], 'exposed_': ['#5c4d3c', '#8f725b', '#ad7f69', '#cf9a8b'],
+          'weathered_': ['#3f5c3e', '#5f8a65', '#6fa57c', '#94c6a5'], 'oxidized_': ['#24503f', '#458775', '#54a78a', '#80d0ad']}
+for age, (o, d, m, l) in COPPER.items():
+    faded = age in ('weathered_', 'oxidized_')
+    sprite('item/' + age + 'weather_vane', [
+        '..........rRr...',
+        'oo.......orRro..',
+        'olo......olmkyy.',
+        '.olo.oo..olmo...',
+        '.oglomlo.olmor..',
+        '..ogommmoolmo...',
+        '..oogollmmmdo...',
+        '...ooommmmmdo...',
+        '.....ommmddo....',
+        '......oomoo.....',
+        'olllllllmmmmoo..',
+        'oooooooomoooolo.',
+        '.......olo..oo..',
+        '.....oololoo....',
+        '.....ommlmmo....',
+        '.......oo.......'], {'o': o, 'd': d, 'm': m, 'l': l, 'k': '#1d1410', 'y': '#e8b23a', 'g': '#54a78a' if not faded else d,
+                              'r': '#7d4a3c' if faded else '#8f1f1c', 'R': '#a5614d' if faded else '#d0402f'})
+    draw('block/%sweather_vane' % age, lambda x, y: [d, m, m, l][int(rnd(x // 3 + (y // 2) % 2, y // 2, 5) * 3.99)])
+
+# ---------- Wetterglas ----------
+draw('block/weather_glass', lambda x, y: '#eaf6fa' if x in (0, 11) else '#c3dde6' if y in (0, 11) else (235, 247, 252, 120) if (x, y) in ((3, 2), (2, 3), (4, 1), (4, 3), (3, 4), (2, 5), (8, 8), (7, 9)) else (205, 228, 236, 28) if x < 12 and y < 12 else None)
+draw('block/weather_glass_water', lambda x, y: (92, 160, 206, 190) if (x + y * 2) % 7 == 0 else (68, 134, 186, 175))
+GREEN = ['#3f8427', '#55a031', '#69b53d', '#86cf52']
+
+
+def frog_faces(x, y):
+    """Felder: Rücken 0,0 5x5; Gesicht 5,0 5x3; Seite 0,5 5x3; Auge 10,0 2x2; Bauch 5,5 5x3."""
+    if x < 5 and y < 5:
+        return GREEN[2 if (x + y) % 3 else 3]
+    if 5 <= x < 10 and y < 3:
+        return '#2c5a1c' if y == 1 else '#e2e4ae' if y == 2 else GREEN[3]
+    if x < 5 and 5 <= y < 8:
+        return '#4a3320' if y == 6 and x < 4 else GREEN[1] if y == 7 else GREEN[2]
+    if 10 <= x < 12 and y < 2:
+        return '#17130b' if y == 1 else '#f5bd3a'
+    return '#e2e4ae' if 5 <= x < 10 and 5 <= y < 8 else None
+
+
+draw('block/weather_glass_frog', frog_faces)
+
+# ---------- Regenschirme ----------
+WOOL = {'white': ('#e4e8ea', '#d8504a'), 'orange': ('#ee7a1c', '#f6e3c0'), 'magenta': ('#bd4bb4', '#f0c23c'), 'light_blue': ('#41b0d8', '#f2f5f5'), 'yellow': ('#f4c430', '#e07b28'),
+        'lime': ('#74bb22', '#f2ecc0'), 'pink': ('#ee8fac', '#faf0ee'), 'gray': ('#4c5257', '#c9ccca'), 'light_gray': ('#9b9b94', '#5b6a78'), 'cyan': ('#1a8b92', '#f0c23c'),
+        'purple': ('#7d33ad', '#e6a4d2'), 'blue': ('#3b3f9f', '#6fc3e0'), 'brown': ('#7b5030', '#e2bd86'), 'green': ('#5d7622', '#e9d9a0'), 'red': ('#b52d27', '#f0bf35'), 'black': ('#2a2a31', '#b5352f')}
+
+
+def shade(c, f):
+    r, g, b = rgb(c)[:3]
+    t = (255, 246, 220) if f > 0 else (20, 12, 40)
+    return tuple(int(v + (w - v) * abs(f)) for v, w in zip((r, g, b), t))
+
+
+for color, (main, trim) in WOOL.items():
+    sprite('item/%s_umbrella' % color, [
+        '.......yY.......',
+        '......omdo......',
+        '.....olmmdo.....',
+        '....tTuuuutt....',
+        '...tTTuuuuuut...',
+        '..ollmmmmmmddo..',
+        '.ollmmmmmmmmddo.',
+        'ollmmommmmommddo',
+        'omdommddmmddomdo',
+        '.oo.oo.ww.oo.oo.',
+        '.......wW.......',
+        '.......wW.......',
+        '.......wW.......',
+        '.......wW.......',
+        '.......wW..W....',
+        '........wWW.....'], {'o': shade(main, -.5), 'l': shade(main, .3), 'm': main, 'd': shade(main, -.25), 't': shade(trim, -.4), 'T': shade(trim, .3), 'u': trim,
+                              'y': '#f6d25a', 'Y': '#b98a2a', 'w': '#8b6438', 'W': '#5b3f22'})
+
+    def cloth(x, y, main=main, trim=trim):
+        """64x64: oben 28x28 großes Dach, daneben 20x20 mittleres und 10x10 kleines; darunter Ränder, Unterseite und Stock."""
+        def roof(px, py, n, c):
+            dx, dy = abs(px - n / 2 + .5), abs(py - n / 2 + .5)
+            if abs(dx - dy) < .6:
+                return shade(c, -.3)
+            if max(dx, dy) > n / 2 - 1:
+                return shade(c, .25)
+            return shade(c, -.1) if int(max(dx, dy)) % 4 == 0 else c
+        if x < 28 and y < 28:
+            return roof(x, y, 28, main)
+        if 28 <= x < 48 and y < 20:
+            return roof(x - 28, y, 20, trim)
+        if 48 <= x < 58 and y < 10:
+            return roof(x - 48, y, 10, main)
+        if x < 28 and 28 <= y < 33:
+            # Volant mit Bögen
+            row, wave = y - 28, x % 7
+            return None if row == 4 and wave in (0, 1, 5, 6) or row == 3 and wave in (0, 6) else shade(main, .2 if row == 0 else -.3 if row >= 3 or row == 2 and wave in (0, 6) else 0)
+        if 28 <= x < 48 and 20 <= y < 23:
+            return shade(trim, (.2, 0, -.25)[y - 20])
+        if 48 <= x < 58 and 10 <= y < 13:
+            return shade(main, (.2, 0, -.25)[y - 10])
+        if 28 <= x < 56 and 28 <= y < 56:
+            px, py = x - 28, y - 28
+            return '#6d4a29' if px in (13, 14) or py in (13, 14) or px == py or px == 27 - py else shade(main, -.35)
+        if 58 <= x < 62 and y < 32:
+            return ['#a67c49', '#8b6438', '#74522d', '#5b3f22'][x - 58]
+        if 58 <= x < 62 and 32 <= y < 36:
+            return '#f6d25a' if x + y < 93 else '#b98a2a'
+        return None
+    draw('item/umbrella/' + color, cloth, 64, 64)
+
+# ---------- Wolkenraketen: gestufte Spitze, Streifen in der Farbe der Füllung, Stab an der Seite ----------
+for name, (d, m, l) in {'rain': ('#1f4688', '#3a72bd', '#6ea4e0'), 'cold': ('#9db3c4', '#d5e4ee', '#fbffff'), 'storm': ('#5f93ae', '#93c6da', '#d3eef5'), 'clear': ('#8d7f22', '#cdbb3c', '#eadf72')}.items():
+    band = '#c3cdd6' if name == 'cold' else m
+    sprite('item/%s_rocket' % name, [
+        '.......lm.......',
+        '......olmo......',
+        '.....olmmdo.....',
+        '....ollmmmdo....',
+        '....oddddddo....',
+        '..Ww.pPPPPp.....',
+        '..Ww.PBBBBb.....',
+        '..Ww.PBBBBb.....',
+        '..WwwPPPPPp.....',
+        '..Ww.PPPPPp.....',
+        '..Ww.PBBBBb.....',
+        '..Ww.PBBBBb.....',
+        '..WwwPPPPpp.....',
+        '..Ww..kKKk......',
+        '..Ww..kKKk......',
+        '..Ww............'], {'o': shade(d, -.35), 'd': d, 'm': m, 'l': l, 'P': '#f1ece0', 'p': '#bdb4a2', 'B': band, 'b': shade(band, -.3), 'W': '#a67c49', 'w': '#5b3f22', 'k': '#17181f', 'K': '#343745'})
+
+# ---------- Windmühlenflügel: Item und Nabe ----------
+sprite('item/windmill_sails', [
+    'cCo.........occo',
+    'CCCw.......wCCCo',
+    'oCCCw.....wCCCo.',
+    '.oCCCw...wCCCo..',
+    '..oCCWo.oWCCo...',
+    '...owwWoWwwo....',
+    '....oowWwoo.....',
+    '.....oWnWo......',
+    '....oowWwoo.....',
+    '...owwWoWwwo....',
+    '..oCCWo.oWCCo...',
+    '.oCCCw...wCCCo..',
+    'oCCCw.....wCCCo.',
+    'CCCw.......wCCCo',
+    'cCo.........occo',
+    'o............oo.'], {'o': '#5b3f22', 'w': '#74522d', 'W': '#a67c49', 'C': '#e4dbc4', 'c': '#b9ad93', 'n': '#3c3d44'})
+draw('block/windmill_hub', lambda x, y: '#5b3f22' if x in (0, 7) or y in (0, 7) else ('#3c3d44' if 2 <= x <= 5 and 2 <= y <= 5 else '#8b6438') if x < 8 and y < 8 else '#a67c49' if y % 4 == 0 else '#74522d' if y % 4 == 3 else '#8b6438')
