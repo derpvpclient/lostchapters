@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "storm=0": {
+      "model": "lostchapters:block/lightning_glass"
+    },
+    "storm=1": {
+      "model": "lostchapters:block/lightning_glass_lit"
+    },
+    "storm=2": {
+      "model": "lostchapters:block/lightning_glass_lit"
+    },
+    "storm=3": {
+      "model": "lostchapters:block/lightning_glass_lit"
+    }
+  }
+}

@@ -12,7 +12,7 @@ public final class VolcanoLang {
 
 	public static void german(TranslationBuilder t) {
 		t.add("itemGroup.lostchapters.volcano", "Lost Chapters: Die Vulkaninseln");
-		wood(t, true, "Glutholz", "Glutbaumstamm", "Glutholz");
+		wood(t, EMBER, true, "Glutholz", "Glutbaumstamm", "Glutholz");
 		t.add(EMBER_LEAVES, "Glutbaumlaub");
 		t.add(EMBER_SAPLING, "Glutbaumsetzling");
 		t.add(POTTED_EMBER_SAPLING, "Glutbaumsetzling im Topf");
@@ -106,7 +106,7 @@ public final class VolcanoLang {
 
 	public static void english(TranslationBuilder t) {
 		t.add("itemGroup.lostchapters.volcano", "Lost Chapters: The Volcanic Islands");
-		wood(t, false, "Ember", "Ember Log", "Ember Wood");
+		wood(t, EMBER, false, "Ember", "Ember Log", "Ember Wood");
 		t.add(EMBER_LEAVES, "Ember Leaves");
 		t.add(EMBER_SAPLING, "Ember Sapling");
 		t.add(POTTED_EMBER_SAPLING, "Potted Ember Sapling");
@@ -198,21 +198,22 @@ public final class VolcanoLang {
 		t.add("biome.lostchapters.steam_jungle", "Steam Jungle");
 	}
 
-	private static void wood(TranslationBuilder t, boolean de, String p, String log, String n) {
-		t.add(EMBER.log, log);
-		t.add(EMBER.wood, n);
-		t.add(EMBER.strippedLog, de ? "Entrindeter " + log : "Stripped " + log);
-		t.add(EMBER.strippedWood, de ? "Entrindetes " + n : "Stripped " + n);
-		t.add(EMBER.planks, de ? p + "bretter" : p + " Planks");
-		t.add(EMBER.stairs, de ? p + "treppe" : p + " Stairs");
-		t.add(EMBER.slab, de ? p + "stufe" : p + " Slab");
-		t.add(EMBER.fence, de ? p + "zaun" : p + " Fence");
-		t.add(EMBER.fenceGate, de ? p + "zauntor" : p + " Fence Gate");
-		t.add(EMBER.door, de ? p + "tür" : p + " Door");
-		t.add(EMBER.trapdoor, de ? p + "falltür" : p + " Trapdoor");
-		t.add(EMBER.pressurePlate, de ? p + "druckplatte" : p + " Pressure Plate");
-		t.add(EMBER.button, de ? p + "knopf" : p + " Button");
-		t.add(EMBER.sign, de ? p + "schild" : p + " Sign");
-		t.add(EMBER.hangingSign, de ? p + "hängeschild" : p + " Hanging Sign");
+	/** Namen eines ganzen Holzsatzes, auch für andere Gebiete. */
+	static void wood(TranslationBuilder t, de.derpvpclient.lostchapters.volcano.VolcanoBlocks.WoodSet set, boolean de, String p, String log, String n) {
+		t.add(set.log, log);
+		t.add(set.wood, n);
+		t.add(set.strippedLog, de ? "Entrindeter " + log : "Stripped " + log);
+		t.add(set.strippedWood, de ? "Entrindetes " + n : "Stripped " + n);
+		t.add(set.planks, de ? p + "bretter" : p + " Planks");
+		t.add(set.stairs, de ? p + "treppe" : p + " Stairs");
+		t.add(set.slab, de ? p + "stufe" : p + " Slab");
+		t.add(set.fence, de ? p + "zaun" : p + " Fence");
+		t.add(set.fenceGate, de ? p + "zauntor" : p + " Fence Gate");
+		t.add(set.door, de ? p + "tür" : p + " Door");
+		t.add(set.trapdoor, de ? p + "falltür" : p + " Trapdoor");
+		t.add(set.pressurePlate, de ? p + "druckplatte" : p + " Pressure Plate");
+		t.add(set.button, de ? p + "knopf" : p + " Button");
+		t.add(set.sign, de ? p + "schild" : p + " Sign");
+		t.add(set.hangingSign, de ? p + "hängeschild" : p + " Hanging Sign");
 	}
 }

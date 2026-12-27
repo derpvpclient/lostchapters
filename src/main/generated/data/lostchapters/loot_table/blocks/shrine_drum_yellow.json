@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:shrine_drum_yellow"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

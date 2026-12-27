@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "minecraft:leather",
+    "P": "lostchapters:lightning_pine_planks"
+  },
+  "pattern": [
+    "LLL",
+    "CPC",
+    "PPP"
+  ],
+  "result": {
+    "id": "lostchapters:thunder_drum"
+  }
+}

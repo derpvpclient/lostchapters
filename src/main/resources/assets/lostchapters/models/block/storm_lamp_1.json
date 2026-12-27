@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "lostchapters:block/storm_lamp_1",
+    "end": "lostchapters:block/storm_lamp_top"
+  }
+}

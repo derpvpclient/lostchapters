@@ -209,12 +209,14 @@ DBOLT = {(8, 4), (9, 4), (7, 5), (8, 5), (6, 6), (7, 6), (5, 7), (6, 7), (7, 7),
 def head(on):
     def f(x, y):
         d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        if abs(x - 7.5) + abs(y - 7.5) > 11.5:
+            return None  # Ecken frei: die Trommel ist achteckig
         if (x, y) in DBOLT:
             return '#ffffff' if on else '#23252e'
         if 5.6 < d < 6.6:
             a = (x * 3 + y * 5) % 7
             return (None if a > 4 else '#8fe3ff' if on else '#3a3f6a') or HIDE[2]
-        if d > 7.4:
+        if d > 7.4 or x in (0, 15) or y in (0, 15) or abs(x - 7.5) + abs(y - 7.5) > 10.5:
             return CU[3] if x + y < 15 else CU[1]
         if on and d < 5:
             return '#aeeaff' if rnd(x // 2, y // 2, 63) < 0.5 else '#d6f5ff'

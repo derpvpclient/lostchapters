@@ -54,5 +54,6 @@ public class LostChaptersClient implements ClientModInitializer {
 		de.derpvpclient.lostchapters.client.monster.MonsterClient.init();
 		de.derpvpclient.lostchapters.client.shroom.ShroomClient.init();
 		de.derpvpclient.lostchapters.client.beta.BetaClient.init();
+		de.derpvpclient.lostchapters.client.storm.StormClient.init();
 	}
 }

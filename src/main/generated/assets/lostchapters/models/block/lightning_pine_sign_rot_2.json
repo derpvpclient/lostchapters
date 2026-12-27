@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_2",
+  "textures": {
+    "all": "lostchapters:block/lightning_pine_sign",
+    "particle": "lostchapters:block/lightning_pine_planks"
+  }
+}

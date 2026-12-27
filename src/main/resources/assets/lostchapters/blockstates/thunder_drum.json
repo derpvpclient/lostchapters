@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "charged=false": {
+      "model": "lostchapters:block/thunder_drum"
+    },
+    "charged=true": {
+      "model": "lostchapters:block/thunder_drum_charged"
+    }
+  }
+}

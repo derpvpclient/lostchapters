@@ -42,6 +42,18 @@
     "lostchapters:beta_gold_ore",
     "lostchapters:beta_redstone_ore",
     "lostchapters:beta_diamond_ore",
-    "lostchapters:beta_lapis_ore"
+    "lostchapters:beta_lapis_ore",
+    "lostchapters:schist",
+    "lostchapters:schist_bricks",
+    "lostchapters:schist_brick_stairs",
+    "lostchapters:schist_brick_slab",
+    "lostchapters:schist_brick_wall",
+    "lostchapters:chiseled_schist_bricks",
+    "lostchapters:lightning_glass",
+    "lostchapters:storm_lamp",
+    "lostchapters:shrine_drum_blue",
+    "lostchapters:shrine_drum_yellow",
+    "lostchapters:shrine_drum_red",
+    "lostchapters:shrine_drum_green"
   ]
 }

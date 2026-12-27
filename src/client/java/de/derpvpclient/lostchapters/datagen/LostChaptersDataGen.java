@@ -22,6 +22,9 @@ public class LostChaptersDataGen implements DataGeneratorEntrypoint {
 		pack.addProvider(PrehistoricModelGen::new);
 		pack.addProvider(PrehistoricLootGen::new);
 		pack.addProvider(PrehistoricRecipeGen::new);
+		pack.addProvider(StormModelGen::new);
+		pack.addProvider(StormLootGen::new);
+		pack.addProvider(StormRecipeGen::new);
 		pack.addProvider(LangGen.German::new);
 		pack.addProvider(LangGen.Austrian::new);
 		pack.addProvider(LangGen.Swiss::new);
