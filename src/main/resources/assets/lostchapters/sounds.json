@@ -940,5 +940,76 @@
       "lostchapters:storm/item_thunder_wedge_recall1",
       "lostchapters:storm/item_thunder_wedge_recall2"
     ]
+  },
+  "weather.hail": {
+    "subtitle": "subtitles.lostchapters.weather.hail",
+    "sounds": [
+      "lostchapters:weather/hail1",
+      "lostchapters:weather/hail2",
+      "lostchapters:weather/hail3",
+      "lostchapters:weather/hail4"
+    ]
+  },
+  "weather.hail.hit": {
+    "subtitle": "subtitles.lostchapters.weather.hail.hit",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/hail_hit1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/hail_hit2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/hail_hit3",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:weather/hail_hit4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "weather.hail.helmet": {
+    "subtitle": "subtitles.lostchapters.weather.hail.helmet",
+    "sounds": [
+      {
+        "name": "lostchapters:weather/hail_helmet1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:weather/hail_helmet2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:weather/hail_helmet3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "weather.sandstorm": {
+    "subtitle": "subtitles.lostchapters.weather.sandstorm",
+    "sounds": [
+      "lostchapters:weather/sandstorm1",
+      "lostchapters:weather/sandstorm2",
+      "lostchapters:weather/sandstorm3"
+    ]
+  },
+  "weather.blizzard": {
+    "subtitle": "subtitles.lostchapters.weather.blizzard",
+    "sounds": [
+      "lostchapters:weather/blizzard1",
+      "lostchapters:weather/blizzard2",
+      "lostchapters:weather/blizzard3"
+    ]
+  },
+  "weather.storm.approach": {
+    "subtitle": "subtitles.lostchapters.weather.storm.approach",
+    "sounds": [
+      "lostchapters:weather/storm_approach1",
+      "lostchapters:weather/storm_approach2",
+      "lostchapters:weather/storm_approach3"
+    ]
   }
 }

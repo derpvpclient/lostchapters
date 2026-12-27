@@ -26,8 +26,8 @@ edbde1b4d8469bff135b04cdedf6ab96a1178ea0 data/minecraft/tags/block/logs.json
 a710006e552dbc29ddfd83a930f6718a402ea50d data/minecraft/tags/block/logs_that_burn.json
 da62940f6690a4d95c634efd34307420b28239c2 data/minecraft/tags/block/mineable/axe.json
 63d24234de1e7354e39fd7421a3edd8e45ad0713 data/minecraft/tags/block/mineable/hoe.json
-3581f433ee67a86b2dca0610acacbdbb817173d8 data/minecraft/tags/block/mineable/pickaxe.json
-c738ed72cfd64e4190de372da1123bcebd9b002f data/minecraft/tags/block/mineable/shovel.json
+1f85c6a610a2bf674a903b4e53e229d5b035bb96 data/minecraft/tags/block/mineable/pickaxe.json
+081327a94f4d2d926d9c6c24fd0edeba4d09503d data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
 f3736c1f5eb2537357a6490be29e0cb1738d2481 data/minecraft/tags/block/needs_stone_tool.json
@@ -40,6 +40,7 @@ f3736c1f5eb2537357a6490be29e0cb1738d2481 data/minecraft/tags/block/needs_stone_t
 2f88f9e6c98b5188efd85e5b7cbe40bbe2dc1210 data/minecraft/tags/block/slabs.json
 69866c41597d76f95a9d4c1019443875481f0202 data/minecraft/tags/block/small_flowers.json
 6f1020f0716eabc7a4137d88f879e715c7cf6dbe data/minecraft/tags/block/smelts_to_glass.json
+107eedb851db55bfb3c8ae1009127f298eefc483 data/minecraft/tags/block/snow.json
 14d3aa7a2451aa1050b9b5273bd8d0bab14f9064 data/minecraft/tags/block/stairs.json
 1d77a8fb0c0cb2eedd878c9b0dd79a831c35e8bc data/minecraft/tags/block/standing_signs.json
 37f2993ac0523fed1c106fae5ca9501c1c27c704 data/minecraft/tags/block/stone_ore_replaceables.json

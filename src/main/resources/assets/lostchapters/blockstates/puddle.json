@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostchapters:block/puddle_0",
+        "y": 0
+      },
+      {
+        "model": "lostchapters:block/puddle_0",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/puddle_0",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/puddle_0",
+        "y": 270
+      },
+      {
+        "model": "lostchapters:block/puddle_1",
+        "y": 0
+      },
+      {
+        "model": "lostchapters:block/puddle_1",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/puddle_1",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/puddle_1",
+        "y": 270
+      }
+    ]
+  }
+}
