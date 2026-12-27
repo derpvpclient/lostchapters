@@ -276,7 +276,8 @@ final class WeatherCheck {
 				cmd(server, "kill @e[type=!player]", "gamerule spawn_mobs true", "time set 70500", "weatherfront mist", "time set 72500");
 			});
 			context.getInput().releaseKey(o -> o.keyShift);
-			context.waitTicks(900);
+			// Sie kommen zufällig, im Schnitt alle paar Hundert Ticks. Der dichte Nebel dauert etwa 2400.
+			for (int i = 0; i < 24 && world.getServer().computeOnServer(server -> server.overworld().getEntities(WeatherEntities.DEER, new AABB(BlockPos.ZERO).inflate(100), e -> true).isEmpty()); i++) context.waitTicks(100);
 			world.getServer().runOnServer(server -> {
 				int n = server.overworld().getEntities(WeatherEntities.DEER, new AABB(BlockPos.ZERO).inflate(100), e -> true).size();
 				check(n > 0, "Hirsche kommen im Nebel: " + n);
