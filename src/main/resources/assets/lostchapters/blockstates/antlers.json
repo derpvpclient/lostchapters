@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lostchapters:block/antlers"
+    },
+    "facing=east": {
+      "model": "lostchapters:block/antlers",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lostchapters:block/antlers",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lostchapters:block/antlers",
+      "y": 270
+    }
+  }
+}

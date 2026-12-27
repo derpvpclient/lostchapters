@@ -94,19 +94,89 @@ sprite('item/hailstone', [
     '.....bbbbb......'], {'a': '#8fb1c8', 'b': '#5f86a3', 'f': '#a3c1d4', 'c': '#bdd6e4', 'd': '#d9eaf2', 'e': '#f6fcfe'})
 
 
+# Gepresste Körner: große runde Kiesel, dicht an dicht, über den Rand hinweg kachelbar.
+STONES = [(2, 2), (7, 1), (12, 3), (4, 6), (10, 7), (15, 8), (1, 11), (6, 11), (11, 12), (3, 15), (8, 15), (14, 14)]
+
+
 def hail_block(x, y):
-    # Gepresste Körner: runde Kiesel in versetzten Reihen, kachelbar, wenig Kontrast.
-    row = y // 4
-    ox = (x + (2 if row % 2 else 0)) % 4
-    oy = y % 4
-    tone = rnd(((x + (2 if row % 2 else 0)) % 16) // 4, row, 21)
-    if oy == 3 and ox in (0, 3):
-        return '#a9c4d6'
-    if oy == 3 or ox == 3:
-        return '#bcd4e2'
-    if ox == 0 and oy == 0:
-        return '#f6fcfd' if tone > .35 else '#e3f0f5'
-    return '#d9eaf1' if tone > .5 else '#cfe2ec'
+    near = sorted((((x - a + 8) % 16 - 8) ** 2 + ((y - b + 8) % 16 - 8) ** 2, i, (x - a + 8) % 16 - 8, (y - b + 8) % 16 - 8) for i, (a, b) in enumerate(STONES))
+    d, i, dx, dy = near[0]
+    if near[1][0] ** .5 - d ** .5 < .75:
+        return '#a9c6d8' if dx + dy > 0 else '#bcd5e3'
+    if dx + dy <= -2:
+        return '#f2fafc'
+    return '#d6e8f0' if i % 3 else '#e2eff5'
 
 
 draw('block/hail_block', hail_block)
+
+# ---------- Essen, Flaschenfrosch und Geweih ----------
+# Hirschrücken: länglicher Braten mit hellem Knochenende und Fettrand, gebraten mit Kruste und Grillstreifen.
+VENISON = [
+    '', '',
+    '..........oo....',
+    '........oohho...',
+    '......ooffmmo...',
+    '....ooffmmmmmo..',
+    '...offmmlmmmmo..',
+    '..ofmmmllmmdmo..',
+    '..ofmlmmmmmddo..',
+    '.ofmmmmmsmmdo...',
+    '.ofmmmssmmdo....',
+    '.obmmmmmddo.....',
+    'obBbmmdddo......',
+    'oBBbodooo.......',
+    '.oooo...........']
+sprite('item/raw_venison', VENISON, {'o': '#4f1520', 'f': '#e9b9a8', 'm': '#a83242', 'l': '#c9505a', 'd': '#7e2232', 's': '#d98f8a', 'h': '#d2707a', 'b': '#cfc2a4', 'B': '#f1e9d2'})
+sprite('item/cooked_venison', VENISON, {'o': '#351a0e', 'f': '#d9a261', 'm': '#8a4a24', 'l': '#a9642f', 'd': '#5f2f17', 's': '#3e1f10', 'h': '#b8763a', 'b': '#c4b48f', 'B': '#e9dcbb'})
+# Froschschenkel: zwei gespreizte Keulen, die oben zusammenhängen.
+LEGS = [
+    '', '', '',
+    '.....oooooo.....',
+    '...oollmmmdoo...',
+    '..ollmmmmmmmdo..',
+    '.ollmmmoommmmdo.',
+    '.olmmmo..ommmdo.',
+    '.ommmdo..ommmdo.',
+    '..ommdo..ommdo..',
+    '...oomo..omoo...',
+    '....omo..omo....',
+    '...omo....omo...',
+    '.oommo....ommoo.',
+    'omomo......omomo',
+    '.o.o........o.o.']
+sprite('item/raw_frog_legs', LEGS, {'o': '#7c4f4a', 'l': '#f6dccb', 'm': '#e3b3a2', 'd': '#c98f82'})
+sprite('item/cooked_frog_legs', LEGS, {'o': '#4d2a10', 'l': '#eab35a', 'm': '#c07c30', 'd': '#8f5420'})
+sprite('item/tree_frog_bottle', [
+    '',
+    '......wccw......',
+    '......cCCc......',
+    '......w..w......',
+    '.....w....w.....',
+    '....w......w....',
+    '...w..yggy..w...',
+    '...w.gkggkg.w...',
+    '...w.gGGGGg.w...',
+    '...wgppppppgw...',
+    '...wggppppggw...',
+    '...wGggGGggGW...',
+    '....W.aaaa.W....',
+    '.....WWWWWW.....'], {'w': '#dcebf2', 'W': '#9fbccb', 'c': '#8a633c', 'C': '#b0875a', 'g': '#69b53d', 'G': '#3f8427', 'y': '#f5bd3a', 'k': '#17130b', 'p': '#e2e4ae', 'a': '#8bb8d0'})
+sprite('item/antlers', [
+    '',
+    'o.o........o.o..',
+    'olo........olo..',
+    'omo.o....o.omo..',
+    'omoolo..olomo...',
+    '.ommo....ommo...',
+    '..omo....omo....',
+    'oo.omo..omo.oo..',
+    'olooomoomooolo..',
+    '.ommmmoommmmo...',
+    '..ooomddmooo....',
+    '....odddddo.....',
+    '....odDDDdo.....',
+    '.....odddo......',
+    '......ooo.......'], {'o': '#6e5a38', 'l': '#ecdcb2', 'm': '#c4ae82', 'd': '#8a6238', 'D': '#a97c4b'})
+draw('block/antlers', lambda x, y: ['#8f7a55', '#a99268', '#c4ae82', '#dcc89d'][1 + int(rnd(x // 2, y // 3, 4) * 2.9)])
+draw('block/antlers_board', lambda x, y: '#6d4a29' if x in (0, 15) or y in (0, 15) else '#a97c4b' if (y + x // 5) % 4 else '#8a6238')

@@ -28,6 +28,7 @@ public final class WeatherSetup {
 		WeatherEntities.init();
 		Fronts.init();
 		WeatherEffects.init();
+		WeatherSpawns.init();
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Ids.of("weather"), CreativeModeTab.builder(CreativeModeTab.Row.TOP, 6)
 			.title(Component.translatable("itemGroup.lostchapters.weather"))

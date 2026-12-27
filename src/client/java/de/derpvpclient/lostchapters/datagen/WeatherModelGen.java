@@ -23,7 +23,8 @@ public class WeatherModelGen extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerators gen) {
 		for (Item item : WeatherBlocks.CREATIVE) if (item instanceof net.minecraft.world.item.SpawnEggItem) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
-		for (Item item : new Item[] {WeatherItems.HAILSTONE}) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+		for (Item item : new Item[] {WeatherItems.HAILSTONE, WeatherItems.RAW_VENISON, WeatherItems.COOKED_VENISON, WeatherItems.RAW_FROG_LEGS, WeatherItems.COOKED_FROG_LEGS,
+			WeatherItems.TREE_FROG_BOTTLE, WeatherItems.ANTLERS}) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 	}
 
 	@Override

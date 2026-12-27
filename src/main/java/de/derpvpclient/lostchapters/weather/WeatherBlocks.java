@@ -1,6 +1,7 @@
 package de.derpvpclient.lostchapters.weather;
 
 import de.derpvpclient.lostchapters.volcano.VolcanoBlocks;
+import de.derpvpclient.lostchapters.weather.block.AntlersBlock;
 import de.derpvpclient.lostchapters.weather.block.FreshSnowBlock;
 import de.derpvpclient.lostchapters.weather.block.PuddleBlock;
 import java.util.ArrayList;
@@ -33,6 +34,10 @@ public final class WeatherBlocks {
 	/** Heller Baustein aus gepressten Hagelkörnern. Schmilzt nicht und ist nicht glatt. */
 	public static final Block HAIL_BLOCK = register("hail_block", Block::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.ICE).instrument(NoteBlockInstrument.CHIME).strength(0.8F).sound(BlockSoundSets.CALCITE));
+
+	/** Abgeworfenes Geweih: Schmuck für die Wand, oder zu Knochenmehl zerstoßen. */
+	public static final Block ANTLERS = register("antlers", AntlersBlock::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.4F).noOcclusion().noCollision().sound(BlockSoundSets.BONE_BLOCK).pushReaction(PushReaction.POPPED));
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
 		return VolcanoBlocks.register(CREATIVE, name, factory, props);

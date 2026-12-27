@@ -4,6 +4,7 @@ import de.derpvpclient.lostchapters.weather.Front;
 import de.derpvpclient.lostchapters.weather.Fronts;
 import de.derpvpclient.lostchapters.weather.Sky;
 import de.derpvpclient.lostchapters.weather.WeatherBlocks;
+import de.derpvpclient.lostchapters.weather.WeatherEntities;
 import de.derpvpclient.lostchapters.weather.WeatherItems;
 import de.derpvpclient.lostchapters.weather.block.FreshSnowBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -11,7 +12,10 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -25,6 +29,7 @@ final class WeatherCheck {
 	static void run(ClientGameTestContext context, String part) {
 		switch (part) {
 			case "sky" -> sky(context);
+			case "mobs" -> mobs(context);
 			default -> throw new IllegalArgumentException(part);
 		}
 	}
@@ -78,6 +83,91 @@ final class WeatherCheck {
 		int n = 0;
 		for (BlockPos p : BlockPos.betweenClosed(land * 400 - 30, -61, -50, land * 400 + 30, -48, 10)) if (level.getBlockState(p).is(block)) n++;
 		return n;
+	}
+
+	private static void mobs(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			context.waitTicks(20);
+			lands(world);
+			context.getInput().pressKey(o -> o.keyToggleGui);
+			at(world, 0, " -60 6 180 5");
+			world.getServer().runOnServer(server -> cmd(server, "summon lostchapters:deer 0 -60 0 {NoAI:1b,Buck:1b,Rotation:[60f,0f]}", "summon lostchapters:deer 3 -60 -1 {NoAI:1b,Rotation:[-30f,0f]}",
+				"summon lostchapters:deer 5 -60 1 {NoAI:1b,Age:-20000,Rotation:[20f,0f]}", "summon lostchapters:tree_frog -2 -60 3 {NoAI:1b,Rotation:[20f,0f]}", "summon lostchapters:tree_frog -3 -60 3 {NoAI:1b,Rotation:[80f,0f]}",
+				"summon frog 1.5 -60 3 {NoAI:1b,Rotation:[0f,0f]}", "summon cow -4 -60 -2 {NoAI:1b,Rotation:[60f,0f]}", "fill -8 -60 -3 -6 -58 -3 stone", "setblock -7 -59 -2 lostchapters:antlers[facing=south]",
+				"summon lostchapters:tree_frog -5 -60 -8", "summon lostchapters:tree_frog 4 -60 -20"));
+			context.waitTicks(30);
+			context.takeScreenshot("weather-mobs-1");
+			at(world, 0, " -59.6 5 170 25");
+			context.waitTicks(150);
+			context.takeScreenshot("weather-mobs-2-frogs");
+			// Fangen und freilassen
+			world.getServer().runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				ServerLevel level = player.level();
+				cmd(server, "gamemode survival @a", "effect give @a resistance 999 4 true");
+				var frog = level.getEntities(WeatherEntities.TREE_FROG, new AABB(-4, -61, 2, 0, -55, 4), e -> true).getFirst();
+				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE));
+				frog.interact(player, InteractionHand.MAIN_HAND, frog.position());
+				check(player.getMainHandItem().is(WeatherItems.TREE_FROG_BOTTLE) && frog.isRemoved(), "Laubfrosch in der Flasche");
+				// Scheuer Hirsch: läuft vor einem stehenden Spieler weg, bleibt beim Schleichen
+				cmd(server, "kill @e[type=!player]", "summon lostchapters:deer 0 -60 -4 {Buck:1b}");
+			});
+			context.waitTicks(60);
+			world.getServer().runOnServer(server -> {
+				var deer = server.overworld().getEntities(WeatherEntities.DEER, new AABB(BlockPos.ZERO).inflate(100), e -> true).getFirst();
+				double d = deer.distanceTo(server.getPlayerList().getPlayers().getFirst());
+				check(d > 14, "Hirsch flieht: " + d);
+				cmd(server, "kill @e[type=!player]", "tp @a 0 -60 6 180 5");
+			});
+			context.getInput().holdKey(o -> o.keyShift);
+			context.waitTicks(5);
+			world.getServer().runOnServer(server -> cmd(server, "summon lostchapters:deer 0 -60 1 {Buck:1b}"));
+			context.waitTicks(60);
+			world.getServer().runOnServer(server -> {
+				var deer = server.overworld().getEntities(WeatherEntities.DEER, new AABB(BlockPos.ZERO).inflate(100), e -> true).getFirst();
+				check(deer.distanceTo(server.getPlayerList().getPlayers().getFirst()) < 12, "Hirsch bleibt beim Schleichen: " + deer.distanceTo(server.getPlayerList().getPlayers().getFirst()));
+				cmd(server, "kill @e[type=!player]", "gamerule spawn_mobs true", "time set 70500", "weatherfront mist", "time set 72500");
+			});
+			context.getInput().releaseKey(o -> o.keyShift);
+			context.waitTicks(900);
+			world.getServer().runOnServer(server -> {
+				int n = server.overworld().getEntities(WeatherEntities.DEER, new AABB(BlockPos.ZERO).inflate(100), e -> true).size();
+				check(n > 0, "Hirsche kommen im Nebel: " + n);
+				cmd(server, "gamerule spawn_mobs false", "kill @e[type=!player]", "difficulty normal", "time set 77000", "gamemode creative @a", "clear @a");
+			});
+			// Staubteufel
+			at(world, 1, " -60 6 180 -5");
+			force(world, Front.STORM, 620);
+			world.getServer().runOnServer(server -> cmd(server, "summon lostchapters:dust_devil 400 -60 -1", "summon item 401 -60 2 {Item:{id:\"diamond_sword\",count:1}}", "summon item 398 -60 0 {Item:{id:\"bread\",count:5}}", "summon item 402 -60 -2 {Item:{id:\"copper_ingot\",count:3}}"));
+			context.waitTicks(100);
+			context.takeScreenshot("weather-mobs-3-devil");
+			force(world, Front.RAIN, 0);
+			context.waitTicks(70);
+			world.getServer().runOnServer(server -> {
+				var devil = server.overworld().getEntities(WeatherEntities.DUST_DEVIL, new AABB(400, -60, 0, 401, -59, 1).inflate(100), e -> true).getFirst();
+				check(!devil.shown(0).isEmpty(), "Staubteufel saugt ein: " + devil.shown(0) + devil.shown(1) + devil.shown(2));
+				cmd(server, "gamemode survival @a", "execute as @e[type=lostchapters:dust_devil] at @s run tp @s 400 -60 4", "tp @a 400 -60 6 180 -5");
+			});
+			context.takeScreenshot("weather-mobs-4-devil-near");
+			double[] top = {-60};
+			for (int i = 0; i < 130; i++) {
+				context.waitTick();
+				top[0] = Math.max(top[0], world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst().getY()));
+			}
+			check(top[0] > -57, "Spieler fliegt hoch: " + (top[0] + 60));
+			world.getServer().runOnServer(server -> {
+				ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+				var devil = server.overworld().getEntities(WeatherEntities.DUST_DEVIL, new AABB(400, -60, 0, 401, -59, 1).inflate(100), e -> true).getFirst();
+				devil.hurtServer(server.overworld(), server.overworld().damageSources().playerAttack(player), 10);
+				check(devil.isAlive() && devil.getHealth() > 15, "Klinge richtet wenig aus: " + devil.getHealth());
+				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
+				devil.interact(player, InteractionHand.MAIN_HAND, devil.position());
+				check(!devil.isAlive() && player.getMainHandItem().is(Items.BUCKET), "Wassereimer löst ihn auf");
+				int back = server.overworld().getEntitiesOfClass(ItemEntity.class, devil.getBoundingBox().inflate(6), e -> e.getItem().is(Items.DIAMOND_SWORD) || e.getItem().is(Items.BREAD)).size();
+				check(back == 2, "Eingesaugtes kommt zurück: " + back);
+			});
+			context.waitTicks(10);
+		}
 	}
 
 	private static void sky(ClientGameTestContext context) {

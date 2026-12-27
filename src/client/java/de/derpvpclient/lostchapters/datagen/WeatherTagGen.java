@@ -12,6 +12,7 @@ public final class WeatherTagGen {
 		// Gras unter Neuschnee sieht verschneit aus.
 		b.tag(BlockTags.SNOW, FRESH_SNOW);
 		b.tag(BlockTags.MINEABLE_WITH_SHOVEL, FRESH_SNOW);
+		b.tag(BlockTags.MINEABLE_WITH_AXE, ANTLERS);
 		b.tag(BlockTags.MINEABLE_WITH_PICKAXE, HAIL_BLOCK);
 	}
 }
