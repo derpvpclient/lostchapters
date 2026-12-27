@@ -29,6 +29,15 @@
                 "max_inclusive": 3
               },
               "weight": 4
+            },
+            {
+              "type": "lostchapters:marmot",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 3
             }
           ],
           "monster": [
@@ -55,6 +64,51 @@
               "type": "minecraft:witch",
               "count": 1,
               "weight": 5
+            },
+            {
+              "type": "lostchapters:storm_zombie",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 90
+            },
+            {
+              "type": "lostchapters:storm_skeleton",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 95
+            },
+            {
+              "type": "lostchapters:storm_creeper",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 90
+            },
+            {
+              "type": "lostchapters:storm_spider",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 90
+            },
+            {
+              "type": "lostchapters:ball_lightning",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "weight": 60
             }
           ],
           "underground_water_creature": [

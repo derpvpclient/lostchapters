@@ -42,6 +42,12 @@ public final class DungeonLang {
 		art(t, TALISMAN_OF_HEALING, "Talisman der Heilung", "Heilt ein halbes Herz alle 8 Sekunden", "Moorkräuter, in Stein gebannt.");
 		art(t, TALISMAN_OF_CLOUDS, "Wolkentalisman", "Doppelsprung: in der Luft noch einmal springen", "Ein Stück Himmel, das nicht fallen will.");
 		art(t, TALISMAN_OF_SHADOWS, "Schattentalisman", "+20 % Schleichtempo", "Der Mond sieht dich nicht.");
+		t.add(ENDLESS_STEAK, "Unendliches Steak");
+		t.add(ENDLESS_STEAK.getDescriptionId() + ".desc", "Wird nie aufgegessen");
+		t.add(ENDLESS_GOLDEN_CARROT, "Unendliche goldene Karotte");
+		t.add(ENDLESS_GOLDEN_CARROT.getDescriptionId() + ".desc", "Wird nie aufgegessen");
+		t.add("advancements.lostchapters.endless_food.title", "Nachschlag gefällig?");
+		t.add("advancements.lostchapters.endless_food.description", "Iss von einem Essen, das nie weniger wird");
 		t.add(DUNGEON_KEY, "Dungeonschlüssel");
 		t.add(DUNGEON_KEY.getDescriptionId() + ".desc", "Öffnet den Tresor in dem Dungeon, aus dem er stammt.");
 		t.add("item.lostchapters.dungeon_key.cistern", "Zisternenschlüssel");
@@ -96,6 +102,12 @@ public final class DungeonLang {
 		art(t, TALISMAN_OF_HEALING, "Talisman of Healing", "Heals half a heart every 8 seconds", "Bog herbs, bound in stone.");
 		art(t, TALISMAN_OF_CLOUDS, "Cloud Talisman", "Double jump: jump again in mid-air", "A piece of sky that refuses to fall.");
 		art(t, TALISMAN_OF_SHADOWS, "Shadow Talisman", "+20% Sneaking Speed", "The moon does not see you.");
+		t.add(ENDLESS_STEAK, "Endless Steak");
+		t.add(ENDLESS_STEAK.getDescriptionId() + ".desc", "Never gets eaten up");
+		t.add(ENDLESS_GOLDEN_CARROT, "Endless Golden Carrot");
+		t.add(ENDLESS_GOLDEN_CARROT.getDescriptionId() + ".desc", "Never gets eaten up");
+		t.add("advancements.lostchapters.endless_food.title", "Second Helping?");
+		t.add("advancements.lostchapters.endless_food.description", "Eat from a food that never runs out");
 		t.add(DUNGEON_KEY, "Dungeon Key");
 		t.add(DUNGEON_KEY.getDescriptionId() + ".desc", "Opens the vault in the dungeon it came from.");
 		t.add("item.lostchapters.dungeon_key.cistern", "Cistern Key");

@@ -426,3 +426,22 @@ require('./shroom-worldgen.js');
 require('./prehistoric-worldgen.js');
 require('./sea-worldgen.js');
 require('./storm-worldgen.js');
+
+// Seit 26.4 heißt die Bedingung in Beutetabellen "condition" (einzeln). Die alte Liste "conditions" würde still übergangen.
+(function lootConditions(dir) {
+  const fix = o => {
+    if (Array.isArray(o)) return o.map(fix);
+    if (!o || typeof o !== 'object') return o;
+    const r = {};
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'conditions' && Array.isArray(v)) r.condition = v.length === 1 ? fix(v[0]) : { type: 'minecraft:all_of', terms: fix(v) };
+      else r[k] = fix(v);
+    }
+    return r;
+  };
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) lootConditions(f);
+    else if (fs.readFileSync(f, 'utf8').includes('"conditions"')) fs.writeFileSync(f, JSON.stringify(fix(JSON.parse(fs.readFileSync(f, 'utf8'))), null, 2) + '\n');
+  }
+})(path.join(__dirname, '..', 'src', 'main', 'resources', 'data', 'lostchapters', 'loot_table'));

@@ -26,6 +26,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			StormCheck.run(context, System.getProperty("lostchapters.test").substring(6));
 			return;
 		}
+		if ("meteor".equals(System.getProperty("lostchapters.test"))) {
+			MeteorCheck.run(context);
+			return;
+		}
 		if ("tooltip".equals(System.getProperty("lostchapters.test"))) {
 			TooltipCheck.run(context);
 			return;

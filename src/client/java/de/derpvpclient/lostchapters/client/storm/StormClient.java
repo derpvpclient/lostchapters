@@ -6,5 +6,6 @@ public final class StormClient {
 
 	public static void init() {
 		ClientStorm.init();
+		StormRenderers.init();
 	}
 }

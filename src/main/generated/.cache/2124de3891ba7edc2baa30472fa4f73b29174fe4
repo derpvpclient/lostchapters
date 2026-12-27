@@ -26,11 +26,11 @@ edbde1b4d8469bff135b04cdedf6ab96a1178ea0 data/minecraft/tags/block/logs.json
 a710006e552dbc29ddfd83a930f6718a402ea50d data/minecraft/tags/block/logs_that_burn.json
 da62940f6690a4d95c634efd34307420b28239c2 data/minecraft/tags/block/mineable/axe.json
 63d24234de1e7354e39fd7421a3edd8e45ad0713 data/minecraft/tags/block/mineable/hoe.json
-c9e4a356a33c3604120b411e248886939ad441ba data/minecraft/tags/block/mineable/pickaxe.json
+3581f433ee67a86b2dca0610acacbdbb817173d8 data/minecraft/tags/block/mineable/pickaxe.json
 c738ed72cfd64e4190de372da1123bcebd9b002f data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
-9319dd345f3d4ab1f8b7ab3c5dd0636a31aa782a data/minecraft/tags/block/needs_stone_tool.json
+f3736c1f5eb2537357a6490be29e0cb1738d2481 data/minecraft/tags/block/needs_stone_tool.json
 46503777a410e597e6866d4db3f903fd1c5ba9b4 data/minecraft/tags/block/overworld_natural_logs.json
 93462f0fc2c0d7c411b72de755d3e1376ec0921a data/minecraft/tags/block/planks.json
 337b4987988569eaf08e57025e2ecdfb6b7a7955 data/minecraft/tags/block/redstone_ores.json

@@ -70,12 +70,12 @@ function biome(name, base, o) {
   b.attributes = sorted;
   write(NS, 'worldgen/biome/' + name, b);
 }
-const MONSTERS = [];
+const MONSTERS = [group(id('storm_zombie'), 2, 4, 90), group(id('storm_skeleton'), 2, 4, 95), group(id('storm_creeper'), 1, 3, 90), group(id('storm_spider'), 1, 3, 90), group(id('ball_lightning'), 1, 1, 60)];
 biome('storm_highlands', 'meadow', { water: '#3a6f8c', grass: '#8a8f3a', foliage: '#777a33', sky: '#7f9cc4', fog: '#b4c2cc',
-  creatures: [group('minecraft:sheep', 2, 3, 3), group('minecraft:goat', 1, 3, 3)], monsters: MONSTERS,
+  creatures: [group(id('storm_bison'), 3, 5, 10), group(id('marmot'), 2, 4, 8), group('minecraft:goat', 1, 3, 3)], monsters: MONSTERS,
   vegetation: [id('schist_boulders'), id('trees_lightning_pine_sparse'), id('struck_pines')], dropVeg: ['minecraft:trees_meadow', 'minecraft:wildflowers_meadow'] });
 biome('lightning_forest', 'taiga', { water: '#2f6374', grass: '#6c7d3c', foliage: '#4f6d3c', sky: '#6f8cb0', fog: '#a3b4bc',
-  creatures: [group('minecraft:fox', 2, 3, 4), group('minecraft:rabbit', 2, 3, 4)], monsters: MONSTERS,
+  creatures: [group('minecraft:fox', 2, 3, 4), group('minecraft:rabbit', 2, 3, 4), group(id('marmot'), 1, 2, 3)], monsters: MONSTERS,
   vegetation: [id('schist_boulders'), id('trees_split_lightning_pine'), id('struck_pines'), id('trees_lightning_pine')], dropVeg: ['minecraft:trees_taiga', 'minecraft:patch_pumpkin'] });
 
 const BIOMES = ['storm_highlands', 'lightning_forest'].map(id);
@@ -103,4 +103,39 @@ write(NS, 'worldgen/material_rule/storm_surface', cond(biomeIs(BIOMES), seq(
     block('minecraft:grass_block')))),
   cond('minecraft:under_floor', cond(DRY, block('minecraft:dirt'))),
   cond(depth(25), SCHIST))));
+// ---------- Beute ----------
+const looting = { type: 'minecraft:enchanted_count_increase', count: { type: 'minecraft:uniform', min: 0, max: 1 }, enchantment: 'minecraft:looting' };
+const smelt = JSON.parse(fs.readFileSync(path.join(ROOT, NS, 'loot_table/entities/monitor_lizard.json'), 'utf8')).pools[0].entries[0].modifier.find(m => m.type === 'minecraft:furnace_smelt');
+const drop = (item, min, max, more = []) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item, modifier: [{ type: 'minecraft:set_count', count: { type: 'minecraft:uniform', min, max } }, looting, ...more] }] });
+const rare = (item, chance, per) => ({ rolls: 1, entries: [{ type: 'minecraft:item', name: item }], condition: { type: 'minecraft:all_of', terms: [{ type: 'minecraft:killed_by_player' },
+  { type: 'minecraft:random_chance_with_enchanted_bonus', enchantment: 'minecraft:looting', unenchanted_chance: chance, enchanted_chance: { type: 'minecraft:linear', base: chance + per, per_level_above_first: per } }] } });
+const loot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type: 'minecraft:entity', pools, random_sequence: id('entities/' + name) });
+loot('storm_bison', [drop(id('raw_bison'), 2, 3, [smelt]), drop('minecraft:leather', 1, 2)]);
+loot('marmot', [drop(id('raw_marmot'), 1, 1, [smelt])]);
+loot('ball_lightning', [drop('minecraft:glowstone_dust', 0, 2), rare(id('spark_core'), 0.35, 0.1)]);
+loot('temple_guard', [drop('minecraft:copper_ingot', 1, 3), rare(id('lightning_glass'), 0.12, 0.04)]);
+loot('storm_zombie', [drop('minecraft:rotten_flesh', 0, 2), drop('minecraft:raw_copper', 0, 1)]);
+loot('storm_skeleton', [drop('minecraft:bone', 0, 2), drop('minecraft:arrow', 0, 2), drop('minecraft:copper_nugget', 0, 3)]);
+loot('storm_creeper', [drop('minecraft:gunpowder', 1, 3), rare(id('spark_core'), 0.06, 0.02)]);
+loot('storm_spider', [drop('minecraft:string', 0, 2), rare('minecraft:spider_eye', 0.33, 0.1), drop('minecraft:glowstone_dust', 0, 1)]);
+loot('storm_researcher', [drop('minecraft:paper', 0, 2)]);
+
+// ---------- Handel ----------
+const trade = (name, wants, gives, uses = 8) => { write(NS, 'villager_trade/storm_researcher/' + name, { gives: { id: gives[0], count: gives[1] }, max_uses: uses, reputation_discount: 0, wants: { id: wants[0], count: wants[1] } }); return id('storm_researcher/' + name); };
+const EM = 'minecraft:emerald';
+write(NS, 'tags/villager_trade/storm_researcher', { values: [
+  trade('buy_lightning_glass', [id('lightning_glass'), 4], [EM, 1], 16), trade('buy_spark_wool', [id('spark_wool'), 3], [EM, 1], 16), trade('buy_copper', ['minecraft:copper_ingot', 12], [EM, 1], 16),
+  trade('sell_lightning_rod', [EM, 2], ['minecraft:lightning_rod', 1]), trade('sell_storm_lamp', [EM, 6], [id('storm_lamp'), 1]), trade('sell_spark_core', [EM, 12], [id('spark_core'), 1], 3),
+  trade('sell_sapling', [EM, 3], [id('lightning_pine_sapling'), 1])] });
+write(NS, 'trade_set/storm_researcher', { amount: 7, random_sequence: id('trade_set/storm_researcher'), trades: '#' + id('storm_researcher') });
+
+// ---------- Item- und Wesen-Tags ----------
+const itemTag = (name, values) => write(NS, 'tags/item/' + name, { values });
+itemTag('bison_food', ['minecraft:wheat', 'minecraft:short_grass']);
+itemTag('marmot_food', ['minecraft:dandelion', 'minecraft:carrot', 'minecraft:sweet_berries']);
+itemTag('metal_armor', ['copper', 'iron', 'golden', 'chainmail'].flatMap(m => ['helmet', 'chestplate', 'leggings', 'boots'].map(p => `minecraft:${m}_${p}`)));
+const typeTag = (name, values) => { const f = path.join(ROOT, 'minecraft/tags/entity_type/' + name + '.json'); const old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).values : [];
+  write('minecraft', 'tags/entity_type/' + name, { replace: false, values: [...old.filter(v => !values.includes(v)), ...values] }); };
+typeTag('zombies', [id('storm_zombie')]); typeTag('skeletons', [id('storm_skeleton')]); typeTag('arthropod', [id('storm_spider')]);
+typeTag('fall_damage_immune', [id('temple_guard'), id('ball_lightning')]);
 console.log('Gewitter-Weltgenerierung geschrieben.');

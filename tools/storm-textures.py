@@ -76,15 +76,26 @@ def planks(x, y):
 draw('block/lightning_pine_planks', planks)
 
 
+def _needles():
+    """Hängende Nadelbüschel: kurze Fächer an unregelmäßigen Stellen, kachelbar, dazwischen Schatten und wenige Lücken."""
+    grid = [[0] * 16 for _ in range(16)]
+    tufts = [(2, 1), (9, 0), (13, 4), (6, 4), (1, 7), (10, 8), (5, 10), (14, 11), (8, 13), (2, 13), (12, 15)]
+    for i, (cx, cy) in enumerate(tufts):
+        # Zweig oben, darunter vier Nadeln, die nach außen fallen.
+        for dx, dy, k in ((0, 0, 3), (-1, 1, 2), (1, 1, 3), (-2, 2, 1), (0, 1, 2), (0, 2, 2), (2, 2, 2), (-3, 3, 1), (3, 3, 1), (0, 3, 1), (-1, 2, 1), (1, 2, 1)):
+            if rnd(dx + 5, dy + i * 7, 25) < 0.86:
+                x, y = (cx + dx) % 16, (cy + dy) % 16
+                grid[y][x] = max(grid[y][x], k)
+    return grid
+
+
+NEEDLES = _needles()
+
+
 def needles(x, y):
-    # Nadelbüschel: schräge kurze Striche in vier Tönen mit unregelmäßigen Lücken.
-    s = (x + 2 * y) % 16
-    tuft = rnd((x + y) // 4 % 4, (y - x) // 4 % 4, 21)
-    if rnd(x // 2, y // 2, 23) < 0.13 and rnd(x, y, 24) < 0.8:
+    k = NEEDLES[y][x]
+    if k == 0 and rnd(x // 2, y // 2, 23) < 0.42:
         return None
-    k = {0: 0, 1: 2, 2: 3, 3: 1}[(x - y) % 4]
-    if tuft < 0.35:
-        k = max(0, k - 1)
     return ['#12443f', '#1c5d53', '#287767', '#3f9680'][k]
 
 
@@ -242,7 +253,7 @@ draw('block/thunder_drum_side', drum_side)
 SHRINE = {
     'blue': (['#2a55a8', '#3f74c9', '#8fb8f0'], {(4, 6), (5, 5), (6, 6), (7, 7), (8, 6), (9, 5), (10, 5), (11, 6), (4, 9), (5, 8), (6, 9), (7, 10), (8, 9), (9, 8), (10, 8), (11, 9)}),
     'yellow': (['#b57c10', '#e0a51c', '#ffd86a'], {(p[0], p[1]) for p in DBOLT}),
-    'red': (['#7c1f22', '#b02f2c', '#e86a50'], {(x, y) for y in range(4, 12) for x in range(16) if abs(x - 7.5) < (3.6 - max(0, y - 6) * 0.62) and not (y == 4 and x in (7, 8))}),
+    'red': (['#7c1f22', '#b02f2c', '#e86a50'], {(x, y) for y in range(4, 13) for x in range(16) if abs(x - 7.5) < (3.6 if y < 6 else 2.6 if y < 8 else 1.6 if y < 11 else 0.6)}),
     'green': (['#17664a', '#259066', '#74d0a0'], {(5, 5), (6, 4), (7, 4), (8, 4), (9, 4), (10, 5), (11, 6), (11, 7), (11, 8), (10, 9), (9, 10), (8, 10), (7, 10), (6, 9), (6, 8), (6, 7), (7, 6), (8, 6), (9, 7), (8, 8), (4, 7), (4, 8)}),
 }
 for color, (cols, sign) in SHRINE.items():
