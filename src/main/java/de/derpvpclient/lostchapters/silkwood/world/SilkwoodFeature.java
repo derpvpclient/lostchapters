@@ -223,7 +223,8 @@ public record SilkwoodFeature(Kind kind) implements Feature {
 		private void canopy(BlockPos middle, double radius, int steps) {
 			double a1 = this.random.nextDouble() * Mth.TWO_PI, a2 = this.random.nextDouble() * Mth.TWO_PI;
 			List<BlockPos> webs = new ArrayList<>();
-			for (int i = 0; i < 3 + (int) radius; i++) webs.add(middle.offset(this.random.nextInt(11) - 5, this.random.nextInt(steps), this.random.nextInt(11) - 5));
+			int wide = Mth.ceil(radius);
+			for (int i = 0; i < 1 + (int) (radius * 0.9); i++) webs.add(middle.offset(this.random.nextInt(2 * wide + 1) - wide, this.random.nextInt(steps), this.random.nextInt(2 * wide + 1) - wide));
 			for (int step = -1; step < steps; step++) {
 				double r = radius * (step <= 0 ? 1 : step == 1 ? 0.76 : 0.45);
 				int reach = Mth.ceil(r + 1);
@@ -232,7 +233,7 @@ public record SilkwoodFeature(Kind kind) implements Feature {
 					if (d > edge) continue;
 					if (step < 0 && (d < edge - 1.3 || this.random.nextInt(5) < 2)) continue;
 					BlockPos p = middle.offset(x, step, z);
-					boolean web = webs.stream().anyMatch(w -> w.distSqr(p) < 3.1);
+					boolean web = webs.stream().anyMatch(w -> w.distSqr(p) < 2.1);
 					(web ? this.silk : this.leaves).add(p);
 				}
 			}
@@ -275,7 +276,7 @@ public record SilkwoodFeature(Kind kind) implements Feature {
 			}
 			int cocoons = under.isEmpty() ? 0 : 1 + this.random.nextInt(2) + under.size() / 45;
 			for (int i = 0; i < cocoons; i++) this.hang(under.get(this.random.nextInt(under.size())), this.random.nextInt(4), true);
-			for (BlockPos p : under) if (this.random.nextInt(5) == 0) this.hang(p, 1 + this.random.nextInt(3) + this.random.nextInt(3), false);
+			for (BlockPos p : under) if (this.random.nextInt(8) == 0) this.hang(p, 1 + this.random.nextInt(3) + this.random.nextInt(3), false);
 		}
 
 		/** Hängt Fäden ab, wahlweise mit einem Kokon am Ende, und lässt darunter Platz zum Gehen. */

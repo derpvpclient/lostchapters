@@ -43,7 +43,7 @@ function grow(biomes, name, kind, count, rarity) {
   for (const b of biomes) (placedNames[b] ||= []).push(id(name));
 }
 // Reihenfolge ist in beiden Biomen gleich, sonst meldet das Spiel einen Kreis.
-grow(['silkwood'], 'moon_tree', 'tree', 3);
+grow(['silkwood'], 'moon_tree', 'tree', 2);
 grow(['moth_meadow'], 'lone_moon_tree', 'tree', 0, 9);
 grow(['silkwood'], 'fallen_moon_log', 'log', 0, 14);
 grow(['silkwood'], 'moon_grass_patch', 'grass', 2);
@@ -63,7 +63,9 @@ function biome(name, o) {
   const b = vanilla('biome/end_highlands');
   b.features = b.features.map((step, i) => i === 9 ? placedNames[name] : step);
   b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category = MOBS ? SPAWNS[name] : { monster: [ENDERMAN(10)] };
-  Object.assign(b.attributes, { 'minecraft:visual/fog_color': o.fog, 'minecraft:visual/sky_color': o.sky, 'minecraft:visual/sky_light_color': o.moon, 'minecraft:visual/ambient_light_color': o.light });
+  Object.assign(b.attributes, { 'minecraft:visual/fog_color': o.fog, 'minecraft:visual/sky_color': o.sky, 'minecraft:visual/sky_light_color': o.moon, 'minecraft:visual/ambient_light_color': o.light,
+    // Schaltet den Sternenhimmel ein (SilkNightSkyMixin).
+    'minecraft:visual/star_brightness': 0.8 });
   b.attributes['minecraft:visual/ambient_particles'] = { argument: [{ particle: { type: M('white_ash') }, probability: o.dust }], modifier: 'append' };
   b.attributes = Object.fromEntries(Object.keys(b.attributes).sort().map(k => [k, b.attributes[k]]));
   b.effects = { water_color: '#4a6fa5' };

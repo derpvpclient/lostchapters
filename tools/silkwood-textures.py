@@ -202,7 +202,7 @@ def grass(x, y):
             continue
         at = bx + (lean if y < top + 3 else 0)
         if x == at:
-            return SILK[3] if y == top else TURF[4] if y < top + 3 else TURF[3] if y < 12 else TURF[2]
+            return '#a9c4ca' if y == top else TURF[4] if y < top + 3 else TURF[3] if y < 12 else TURF[2]
         if x == at + 1 and y > top + 5:
             return TURF[1]
     return None
@@ -213,7 +213,7 @@ STEM = {'g': '#6f9f93', 'h': '#4d7a72', 'l': '#8fbda9'}
 sprite('block/moonbloom', ['', '', '', '......dd', '.....dccb', '.....dcbb', '....dccbba', '....dcbbba', '.....bbaa', '......gh', '.......g', '...ll..g', '....lg.g.ll', '.....ghggl', '......hgh', '.......g'],
        {'a': '#a08aa0', 'b': '#c3b0bd', 'c': '#ddd0d2', 'd': '#f1e9e3', **STEM})
 sprite('block/moonbloom_lit', ['', '..dd.......dd', '..dcd.dd..dcd', '...dcbdcbdcd', '...dcbeebcd', '..ddcbeeebcdd', '.dccbaeefabccd', '..dddbaaabddd', '.....dbbd', '......gh', '.......g', '...ll..g', '....lg.g.ll', '.....ghggl', '......hgh', '.......g'],
-       {'a': WARM[0], 'b': WARM[1], 'c': WARM[3], 'd': '#fff1dc', 'e': WARM[4], 'f': WARM[2], **STEM})
+       {'a': '#eaa95c', 'b': '#fbcf85', 'c': '#ffe9bd', 'd': '#fff6e6', 'e': '#fffbea', 'f': WARM[2], **STEM})
 
 # ---------- Seide ----------
 WEFT = [(0, 1, 7), (9, 3, 8), (2, 6, 7), (11, 8, 7), (4, 11, 8), (13, 13, 6)]

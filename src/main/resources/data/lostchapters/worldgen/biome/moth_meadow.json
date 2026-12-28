@@ -33,7 +33,8 @@
     },
     "minecraft:visual/fog_color": "#262f56",
     "minecraft:visual/sky_color": "#0e1430",
-    "minecraft:visual/sky_light_color": "#9db4ea"
+    "minecraft:visual/sky_light_color": "#9db4ea",
+    "minecraft:visual/star_brightness": 0.8
   },
   "carvers": [],
   "downfall": 0.5,
