@@ -42,6 +42,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			WeatherCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("beaver-")) {
+			BeaverCheck.run(context, System.getProperty("lostchapters.test").substring(7));
+			return;
+		}
 		if (System.getProperty("lostchapters.test", "").startsWith("caravan-")) {
 			CaravanCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;

@@ -1,0 +1,28 @@
+{
+  "parent": "lostchapters:beaver/master_builder",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:gnawed_birch_log"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.beaver.own_home.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.beaver.own_home.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

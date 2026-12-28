@@ -82,11 +82,11 @@ class Model:
         return '\n'.join(out).replace('-0,', '0,')
 
 
-def write(models):
-    with open(JAVA, 'w') as f:
-        f.write('package de.derpvpclient.lostchapters.client.caravan;\n\n' + ''.join(f'import net.minecraft.client.model.geom.{i};\n' for i in (
+def write(models, package='caravan', name='CaravanMeshes', what='Karawanen-Figuren', tool='caravan-mobs.py'):
+    with open(os.path.join(os.path.dirname(JAVA), '..', package, name + '.java'), 'w') as f:
+        f.write(f'package de.derpvpclient.lostchapters.client.{package};\n\n' + ''.join(f'import net.minecraft.client.model.geom.{i};\n' for i in (
             'PartPose', 'builders.CubeDeformation', 'builders.CubeListBuilder', 'builders.LayerDefinition', 'builders.MeshDefinition', 'builders.PartDefinition'))
-            + '\n/** Netze der Karawanen-Figuren. Erzeugt von tools/caravan-mobs.py, dort ändern. */\nfinal class CaravanMeshes {\n\tprivate CaravanMeshes() {}\n\n'
+            + f'\n/** Netze der {what}. Erzeugt von tools/{tool}, dort ändern. */\nfinal class {name} {{\n\tprivate {name}() {{}}\n\n'
             + '\n\n'.join(m.java() for m in models) + '\n}\n')
 
 

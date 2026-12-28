@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "lostchapters:reeds",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "lostchapters:reeds"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

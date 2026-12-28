@@ -1,5 +1,5 @@
 // 26.4	-999999999-01-01T00:00:00	Lost Chapters/Tags for minecraft:block
-efe06bea430d2b70cdde8a220416328b6fdd4508 data/lostchapters/tags/block/alder_logs.json
+a740522005fca1931cc1d6d72841e87f6c065619 data/lostchapters/tags/block/alder_logs.json
 a70147059878e8f52c26ed8d6ef4f87c1001739a data/lostchapters/tags/block/bog_plantable.json
 1c08cf19ad9dc2f3d2ecf26837f2cfb125b1e751 data/lostchapters/tags/block/coast_plantable.json
 ec32b4c798408cba267807b1f415e73c8598ee0d data/lostchapters/tags/block/date_palm_logs.json
@@ -9,6 +9,7 @@ a2769b90c97553b524f27cf4232f87e4e5e5e807 data/lostchapters/tags/block/dune_groun
 edbde1b4d8469bff135b04cdedf6ab96a1178ea0 data/lostchapters/tags/block/ember_logs.json
 cc543f3d8349693e53785f930664d7543b2b634b data/lostchapters/tags/block/lightning_pine_logs.json
 df35630b63236a8ef26e110ee8184cb2956ecfcf data/lostchapters/tags/block/moonwood_logs.json
+483a1ffd905387f2875d99ce7ccc2b682a9379f3 data/lostchapters/tags/block/reed_ground.json
 fd29dd0beb5d31235f466114b4dd009db58d15c4 data/lostchapters/tags/block/reefwood_logs.json
 8cb142f5a2a4b2167b31ee2a979fe395495e4cb4 data/lostchapters/tags/block/silk_ground.json
 1ed340c33fdfe3ee4585c11cd60697562a39029f data/lostchapters/tags/block/sun_sails.json
@@ -16,6 +17,7 @@ fd29dd0beb5d31235f466114b4dd009db58d15c4 data/lostchapters/tags/block/reefwood_l
 03f8957d02a0e2727d45051649932610bd8b3f1f data/lostchapters/tags/block/volcano_plantable.json
 0db7157973b92a245b34acca8b9310f565e6c13d data/minecraft/tags/block/animals_spawnable_on.json
 5200e16da812775af7cffddb3ed7922f6bd939c8 data/minecraft/tags/block/base_stone_overworld.json
+006fd44b9e91c6dd8e91a162038e6d79ba917b44 data/minecraft/tags/block/birch_logs.json
 add2e20954626824722f687b66321bf251443eb5 data/minecraft/tags/block/ceiling_hanging_signs.json
 7e11c90f5ad142b838544390938ac7ce97793684 data/minecraft/tags/block/climbable.json
 981b0ba3dd2dbc107d26d55999851b3167c5e506 data/minecraft/tags/block/coal_ores.json
@@ -32,14 +34,15 @@ ffa664535b1d7ec0ed4d24661340b7de79e0aed8 data/minecraft/tags/block/jungle_logs.j
 a895199f3f8666e237b4ce604174f16eb337b0f9 data/minecraft/tags/block/lapis_ores.json
 b4938d5fc293f794d0721b05ac1816bb743a5e7a data/minecraft/tags/block/leaves.json
 7205c19764efaa3edf94bf1ac80f90317c47998a data/minecraft/tags/block/logs.json
-c746185f52b598b7f55d09da6e62fe07fcba8347 data/minecraft/tags/block/logs_that_burn.json
+18be27a772bf992c27dc55c12179beecf2ca07b5 data/minecraft/tags/block/logs_that_burn.json
 3a71622735fe5e2dfca6536b13b4b81eba37365f data/minecraft/tags/block/mineable/axe.json
 fa4dd9f486fbd5abc34cd04b8f8b346771fcdd2e data/minecraft/tags/block/mineable/hoe.json
-e99990846ada656c15e13c1dafe7a783a32f78e6 data/minecraft/tags/block/mineable/pickaxe.json
+d2ebb84b0b7bf177a2f60afa6d3b23a0a2f64993 data/minecraft/tags/block/mineable/pickaxe.json
 ee8900229dcde04e8b3cd247d2e665c77cef9763 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
 b5da845456fdc6f5be93f5644b7dc7a949343d1d data/minecraft/tags/block/needs_stone_tool.json
+4c47401f24f3738aa750eb25ac67b90a1c73216d data/minecraft/tags/block/oak_logs.json
 46503777a410e597e6866d4db3f903fd1c5ba9b4 data/minecraft/tags/block/overworld_natural_logs.json
 5961af3f31e5b832ddd8e9e21e9b5f506f4c8eaf data/minecraft/tags/block/planks.json
 337b4987988569eaf08e57025e2ecdfb6b7a7955 data/minecraft/tags/block/redstone_ores.json
@@ -50,6 +53,7 @@ df0aa805ffaaa80ccf31656630c03f931991e3c3 data/minecraft/tags/block/slabs.json
 a9a6c00e8699c9ebefcdd2babb420027ccb371c8 data/minecraft/tags/block/small_flowers.json
 6f1020f0716eabc7a4137d88f879e715c7cf6dbe data/minecraft/tags/block/smelts_to_glass.json
 107eedb851db55bfb3c8ae1009127f298eefc483 data/minecraft/tags/block/snow.json
+1b1fe34db822e0153151414c4b9d663cf7b72b09 data/minecraft/tags/block/spruce_logs.json
 b9af71a62f73e54a325b4dfd29ac048fcbe17819 data/minecraft/tags/block/stairs.json
 5dc190f935e0ef625defbf92c93c30e665641889 data/minecraft/tags/block/standing_signs.json
 5200e16da812775af7cffddb3ed7922f6bd939c8 data/minecraft/tags/block/stone_ore_replaceables.json

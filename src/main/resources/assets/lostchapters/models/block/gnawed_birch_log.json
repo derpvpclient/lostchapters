@@ -1,0 +1,9 @@
+{
+  "parent": "lostchapters:block/template_gnawed_log",
+  "textures": {
+    "particle": "lostchapters:block/gnawed_birch_log",
+    "side": "minecraft:block/birch_log",
+    "end": "minecraft:block/birch_log_top",
+    "cut": "lostchapters:block/gnawed_birch_log"
+  }
+}

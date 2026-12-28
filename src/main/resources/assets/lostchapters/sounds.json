@@ -2386,5 +2386,173 @@
         "volume": 0.5
       }
     ]
+  },
+  "entity.beaver.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.beaver.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/beaver_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_ambient3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.beaver.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.beaver.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/beaver_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.beaver.death": {
+    "subtitle": "subtitles.lostchapters.entity.beaver.death",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/beaver_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.beaver.gnaw": {
+    "subtitle": "subtitles.lostchapters.entity.beaver.gnaw",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/beaver_gnaw1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_gnaw2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_gnaw3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.beaver.build": {
+    "subtitle": "subtitles.lostchapters.entity.beaver.build",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/beaver_build1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_build2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:biberfluss/beaver_build3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.beaver.tail_slap": {
+    "subtitle": "subtitles.lostchapters.entity.beaver.tail_slap",
+    "sounds": [
+      "lostchapters:biberfluss/beaver_tail_slap1",
+      "lostchapters:biberfluss/beaver_tail_slap2"
+    ]
+  },
+  "entity.otter.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.otter.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/otter_ambient1",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:biberfluss/otter_ambient2",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:biberfluss/otter_ambient3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.otter.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.otter.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/otter_hurt1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:biberfluss/otter_hurt2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.otter.death": {
+    "subtitle": "subtitles.lostchapters.entity.otter.death",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/otter_death",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.otter.crack": {
+    "subtitle": "subtitles.lostchapters.entity.otter.crack",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/otter_crack1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:biberfluss/otter_crack2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:biberfluss/otter_crack3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.rapids.ambient": {
+    "subtitle": "subtitles.lostchapters.block.rapids.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/block_rapids_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:biberfluss/block_rapids_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:biberfluss/block_rapids_ambient3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.beaver_dam.rise": {
+    "subtitle": "subtitles.lostchapters.block.beaver_dam.rise",
+    "sounds": [
+      {
+        "name": "lostchapters:biberfluss/block_beaver_dam_rise",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.beaver_dam.drain": {
+    "subtitle": "subtitles.lostchapters.block.beaver_dam.drain",
+    "sounds": [
+      "lostchapters:biberfluss/block_beaver_dam_drain"
+    ]
   }
 }

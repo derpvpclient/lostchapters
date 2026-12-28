@@ -1,9 +1,7 @@
 package de.derpvpclient.lostchapters.client;
 
 import de.derpvpclient.lostchapters.ModEntities;
-import de.derpvpclient.lostchapters.client.model.BeaverModel;
 import de.derpvpclient.lostchapters.client.model.CraneModel;
-import de.derpvpclient.lostchapters.client.render.BeaverRenderer;
 import de.derpvpclient.lostchapters.client.render.CraneRenderer;
 import de.derpvpclient.lostchapters.client.render.WispRenderer;
 import de.derpvpclient.lostchapters.client.render.BogSchratRenderer;
@@ -28,10 +26,8 @@ public class LostChaptersClient implements ClientModInitializer {
 			}
 		});
 		ModelLayerRegistry.registerModelLayer(CraneRenderer.LAYER, CraneModel::createBodyLayer);
-		ModelLayerRegistry.registerModelLayer(BeaverRenderer.LAYER, BeaverModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW_ENTITY, de.derpvpclient.lostchapters.client.meteor.StarArrowRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CRANE, CraneRenderer::new);
-		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BEAVER, BeaverRenderer::new);
 		ModelLayerRegistry.registerModelLayer(WispRenderer.LAYER, WispModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.WISP, WispRenderer::new);
 		ModelLayerRegistry.registerModelLayer(BogSchratRenderer.LAYER, BogSchratModel::createBodyLayer);
@@ -60,6 +56,7 @@ public class LostChaptersClient implements ClientModInitializer {
 		de.derpvpclient.lostchapters.client.deadsea.DeadSeaClient.init();
 		de.derpvpclient.lostchapters.client.silkwood.SilkwoodClient.init();
 		de.derpvpclient.lostchapters.client.caravan.CaravanClient.init();
+		de.derpvpclient.lostchapters.client.beaver.BeaverClient.init();
 		ModelLayerRegistry.registerModelLayer(de.derpvpclient.lostchapters.client.meteor.MeteorRenderer.LAYER, de.derpvpclient.lostchapters.client.meteor.MeteorRenderer::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, de.derpvpclient.lostchapters.meteor.Meteors.METEOR, de.derpvpclient.lostchapters.client.meteor.MeteorRenderer::new);
 	}

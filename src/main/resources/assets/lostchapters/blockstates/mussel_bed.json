@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "mussels=1": [
+      {
+        "model": "lostchapters:block/mussel_bed_1"
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_1",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_1",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_1",
+        "y": 270
+      }
+    ],
+    "mussels=2": [
+      {
+        "model": "lostchapters:block/mussel_bed_2"
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_2",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_2",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_2",
+        "y": 270
+      }
+    ],
+    "mussels=3": [
+      {
+        "model": "lostchapters:block/mussel_bed_3"
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_3",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_3",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_3",
+        "y": 270
+      }
+    ],
+    "mussels=4": [
+      {
+        "model": "lostchapters:block/mussel_bed_4"
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_4",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_4",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/mussel_bed_4",
+        "y": 270
+      }
+    ]
+  }
+}

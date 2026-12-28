@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": "#minecraft:logs_that_burn",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "SLS",
+    "LLL"
+  ],
+  "result": {
+    "id": "lostchapters:log_raft"
+  }
+}
