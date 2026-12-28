@@ -58,6 +58,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			SpringCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("fjord-")) {
+			FjordCheck.run(context, System.getProperty("lostchapters.test").substring(6));
+			return;
+		}
 		if (System.getProperty("lostchapters.test", "").startsWith("caravan-")) {
 			CaravanCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;

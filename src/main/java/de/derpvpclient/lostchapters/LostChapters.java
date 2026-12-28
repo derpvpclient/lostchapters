@@ -33,6 +33,7 @@ public class LostChapters implements ModInitializer {
 		de.derpvpclient.lostchapters.crow.CrowSetup.init();
 		de.derpvpclient.lostchapters.roots.RootSetup.init();
 		de.derpvpclient.lostchapters.springs.SpringSetup.init();
+		de.derpvpclient.lostchapters.fjord.FjordSetup.init();
 		LOG.info("Lost Chapters geladen");
 	}
 }
