@@ -197,8 +197,8 @@ final class SilkMobModels {
 			this.wingL.zRot = -this.wingR.zRot;
 			float shake = open * Mth.sin(s.ageInTicks * 1.7F) * 0.06F;
 			this.body.zRot = shake;
-			this.feelR.zRot += Mth.sin(t * 0.4F) * 0.1F - open * 0.3F;
-			this.feelL.zRot -= Mth.sin(t * 0.4F) * 0.1F - open * 0.3F;
+			this.feelR.zRot -= Mth.sin(t * 0.4F) * 0.1F + open * 0.3F;
+			this.feelL.zRot += Mth.sin(t * 0.4F) * 0.1F + open * 0.3F;
 			for (int i = 0; i < 3; i++) this.feet[i].xRot = 0.2F + Mth.sin(t * 0.5F + i) * 0.18F;
 		}
 	}
@@ -259,12 +259,12 @@ final class SilkMobModels {
 			this.thread.visible = this.glint.visible = hangs;
 			if (!hangs) return;
 			float length = s.extra * 16 + 4;
-			this.thread.y = 24 - 17;
+			this.thread.y = -17;
 			this.thread.yScale = length / 16;
 			this.thread.xScale = this.thread.zScale = 0.55F;
 			// Ein Lichtpunkt gleitet am Faden hinab, vor dem Angriff viel schneller.
 			float run = s.ageInTicks * (s.flag ? 0.09F : 0.018F) % 1;
-			this.glint.y = 24 - 17 - length * (1 - run);
+			this.glint.y = -17 - length * (1 - run);
 			this.glint.yRot = s.ageInTicks * 0.2F;
 			size(this.glint, s.flag ? 1.1F : 0.75F);
 		}

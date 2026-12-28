@@ -93,7 +93,7 @@ public class MoonMoth extends Animal {
 
 	/** Bestäubt eine einzelne Pflanze im Umkreis: Feldfrüchte und Setzlinge, kein Gras. */
 	public boolean growNearby(ServerLevel level) {
-		for (int i = 0; i < 24; i++) {
+		for (int i = 0; i < 40; i++) {
 			BlockPos pos = this.blockPosition().offset(this.random.nextInt(7) - 3, this.random.nextInt(5) - 3, this.random.nextInt(7) - 3);
 			BlockState state = level.getBlockState(pos);
 			if (!(state.getBlock() instanceof BonemealableBlock plant) || plant.getType() != BonemealableBlock.Type.GROWER || !plant.isValidBonemealTarget(level, pos, state, BonemealSource.INTERACTION)) continue;

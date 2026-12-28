@@ -67,7 +67,7 @@ class Figure:
 
             def pick(face, x, y, fw, fh, deco=p.deco, base=base):
                 side = 'side' if face in ('left', 'right') else face
-                for col, rects in deco.get(side, []):
+                for col, rects in reversed(deco.get(side, [])):  # Späteres liegt oben
                     for rx, ry, *s in rects:
                         rw, rh = (s + [1, 1])[:2]
                         # Die Seiten liegen gespiegelt auf der Textur: auf beiden zählt x von hinten nach vorn.
@@ -81,6 +81,8 @@ class Figure:
                 glow.box(*self.uv[key], w, h, d, lambda f, x, y, a, b, g=p.glow: pick(f, x, y, a, b, g, None) if g != 'all' else P[p.pal][min(2, 1 + (x + y) % 2)])
         skin.save('silkwood/' + self.name)
         if lit:
+            # Die leuchtende Schicht wird aufaddiert, deshalb gedämpft.
+            glow.img = Image.merge('RGBA', [*(c.point(lambda v: v * 6 // 10) for c in glow.img.split()[:3]), glow.img.split()[3]])
             glow.save('silkwood/' + self.name + '_glow')
 
     def java(self):
@@ -130,9 +132,9 @@ def silkworm():
         for s, m in ((-1, 'r'), (1, 'l')):
             f.box(f.part('leg_%s%d' % (m, i), n, (s * 3, 1, 0)), 2, 4, 2, 0, -4, 0, 'gold')
     f.part('head', 'seg0', (0, 1, 4))
-    f.box('head', 10, 9, 6, 0, 0, 3, Paint('nightL', front=[(DARK, [(1, 3, 3, 3), (6, 3, 3, 3)]), (WHITE, [(1, 3), (6, 3)]), (P['night'][1], [(4, 7, 2, 1)]), (P['cat'][3], [(4, 6, 2, 1)])], side=[(DARK, [(5, 3, 1, 3)])]))
+    f.box('head', 10, 9, 6, 0, 0, 3, Paint('nightL', front=[(DARK, [(1, 3, 3, 3), (6, 3, 3, 3)]), (WHITE, [(1, 3), (6, 3)]), (P['night'][0], [(4, 7, 2, 1)])], side=[(DARK, [(5, 3, 1, 3)])]))
     for s, m in ((-1, 'r'), (1, 'l')):
-        f.part('feel_' + m, 'head', (s * 3, 9, 3), (.1, 0, s * .3))
+        f.part('feel_' + m, 'head', (s * 3, 9, 3), (.1, 0, s * -.3))
         f.box('feel_' + m, 1, 6, 1, 0, 0, 0, 'gold')
         f.box('feel_' + m, 3, 3, 3, 0, 5, 0, 'fluff')
     for i in (1, 2, 3):
@@ -168,7 +170,7 @@ def moon_moth():
         d = math.hypot(u - 6, y - 5)
         return P['silk'][0] if rim else P['warm'][1] if d < .8 else P['nightL'][1] if d < 2 else P['silk'][2 + (u + y) % 4 // 2]
     for s, m in ((-1, 'r'), (1, 'l')):
-        f.box(f.part('feel_' + m, 'head', (s * 2, 3, 3), (.5, 0, s * .5)), 5, 7, 0, 0, 0, 0, Paint('gold', fn=wing([(0, 0), (5, 0), (5, 7), (0, 7)], s, comb)))
+        f.box(f.part('feel_' + m, 'head', (s * 2, 3, 3), (.5, 0, s * -.5)), 5, 7, 0, 0, 0, 0, Paint('gold', fn=wing([(0, 0), (5, 0), (5, 7), (0, 7)], s, comb)))
         f.part('wing_' + m, 'body', (s * 2, 2, 1))
         f.box('wing_' + m, 16, 0, 13, s * 8, 0, 0, Paint('mint', fn=wing(fore, s, fore_paint)))
         f.part('hind_' + m, 'body', (s * 2, 1.6, -1))
@@ -189,7 +191,7 @@ def ball_beetle():
     f.part('head', 'body', (0, 1, 9))
     f.box('head', 8, 5, 4, 0, -1, 2, Paint('beet', front=[('#fff3c4', [(0, 1, 2, 2), (6, 1, 2, 2)]), (DARK, [(1, 2), (6, 2)]), (P['gold'][3], [(3, 3, 2, 1)])], side=[('#fff3c4', [(2, 1, 2, 2)]), (DARK, [(3, 2)])]))
     for s, m in ((-1, 'r'), (1, 'l')):
-        f.box(f.part('feel_' + m, 'head', (s * 3, 4, 3), (.4, 0, s * .6)), 1, 4, 1, 0, 0, 0, 'gold')
+        f.box(f.part('feel_' + m, 'head', (s * 3, 4, 3), (.4, 0, s * -.6)), 1, 4, 1, 0, 0, 0, 'gold')
         for i in range(3):
             f.part('leg_%s%d' % (m, i), at=(s * 5, 5, -4 - i * 5), rot=(0, s * (.5 - i * .5), 0))
             f.box('leg_%s%d' % (m, i), 6, 2, 2, s * 3, -1, 0, 'gold')
@@ -224,7 +226,7 @@ def light_eater():
     for s, m in ((-1, 'r'), (1, 'l')):
         f.part('wing_' + m, 'body', (s * 9, 6, -4))
         f.box('wing_' + m, 17, 15, 0, s * 8.5, -5, 0, Paint('black', fn=wing([(0, 5), (9, 0), (16, 1), (17, 5), (14, 8), (15, 12), (9, 12), (6, 15), (4, 11), (0, 10)], s, web)))
-        f.box(f.part('feel_' + m, 'body', (s * 4, 12, 1), (.2, 0, s * .45)), 1, 7, 1, 0, 0, 0, 'black')
+        f.box(f.part('feel_' + m, 'body', (s * 4, 12, 1), (.2, 0, s * -.45)), 1, 7, 1, 0, 0, 0, 'black')
     for i in range(3):
         f.box(f.part('foot%d' % i, 'jaw', (-5 + i * 5, -7, 6)), 2, 5, 2, 0, -5, 0, 'black')
     return f

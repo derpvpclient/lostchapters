@@ -109,7 +109,7 @@ public class EmptyHusk extends Monster {
 		}
 		// Schwerfällig: Sie dreht sich langsam, also lohnt es sich, um sie herumzulaufen.
 		if (this.tickCount > 1 && !this.isNoAi()) {
-			this.setYRot(Mth.approachDegrees(this.turned, this.getYRot(), this.isOpen() ? 1.5F : 7.0F));
+			this.setYRot(Mth.approachDegrees(this.turned, this.getYRot(), this.isOpen() ? 1.5F : this.getTarget() != null && this.distanceTo(this.getTarget()) < 4 ? 7.0F : 25.0F));
 			this.yBodyRot = this.getYRot();
 		}
 		this.turned = this.getYRot();
@@ -181,7 +181,7 @@ public class EmptyHusk extends Monster {
 			if (this.wait > 0) this.wait--;
 			double d = h.distanceTo(t);
 			if (d > 2.6) {
-				if (h.tickCount % 6 == 0) h.getNavigation().moveTo(t, 1.0);
+				if (h.getNavigation().isDone() || h.tickCount % 20 == 0) h.getNavigation().moveTo(t, 1.0);
 			} else {
 				h.getNavigation().stop();
 				Flight.face(h, t.getX(), t.getZ(), 7);

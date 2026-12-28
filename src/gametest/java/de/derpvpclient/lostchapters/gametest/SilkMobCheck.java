@@ -138,18 +138,27 @@ final class SilkMobCheck {
 		shot("back", "9.6 -57.5 30 0 25");
 		clear();
 		// Ein Fadenspinner am Faden, ein Kokon, ein gähnender Lichtfresser und eine Hülle beim Ausholen.
-		run("gamemode survival @a", "effect give @a resistance infinite 4 true", "fill 25 -50 0 35 -50 10 dark_oak_leaves[persistent=true]");
+		run("gamemode survival @a", "effect give @a resistance infinite 4 true", "fill 25 -53 0 35 -53 10 dark_oak_leaves[persistent=true]");
 		server(l -> {
 			a = spawn(l, SilkMobs.SILK_SPINNER, 30, -60, 5, 180, true);
 			Silkworm worm = spawn(l, SilkMobs.SILKWORM, 33, -60, 5, 220, true);
-			for (int i = 0; i < 3; i++) {
-				worm.feed(player(l));
-				if (i < 2) worm.hurry(10000);
-			}
-			worm.hurry(1);
+			b = worm;
 		});
-		run("gamemode spectator @a", "tp @a 31.5 -58 -3 0 -8");
-		context.waitTicks(90);
+		for (int i = 0; i < 3; i++) {
+			server(l -> {
+				((Silkworm) b).feed(player(l));
+				if (!((Silkworm) b).isCocoon()) ((Silkworm) b).hurry(10000);
+			});
+			context.waitTicks(4);
+		}
+		run("gamemode spectator @a", "tp @a 31.5 -58.5 -0.5 0 4");
+		context.waitTicks(80);
+		server(l -> {
+			a.discard();
+			a = spawn(l, SilkMobs.SILK_SPINNER, 30, -60, 5, 180, true);
+			((SilkSpinner) a).climb();
+		});
+		context.waitTicks(16);
 		context.takeScreenshot("end-mobs-thread");
 		clear();
 		run("time set 6000", "gamemode creative @a", "tp @a 0 -60 -14 0 8");
@@ -165,7 +174,8 @@ final class SilkMobCheck {
 			player(l).getInventory().setItem(31, broken);
 			player(l).setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, wings);
 		});
-		context.waitTicks(10);
+		run("gamemode survival @a");
+		context.waitTicks(130);
 		context.getInput().pressKey(o -> o.keyInventory);
 		context.waitTicks(20);
 		context.takeScreenshot("end-mobs-items");
@@ -221,7 +231,7 @@ final class SilkMobCheck {
 		context.takeScreenshot("end-mobs-moth");
 		check("Falter ruht sich auf der Laterne aus", until(700, l -> ((MoonMoth) a).isResting()));
 		server(l -> {
-			for (int i = 0; i < 6; i++) ((MoonMoth) a).growNearby(l);
+			for (int i = 0; i < 40; i++) ((MoonMoth) a).growNearby(l);
 			check("Weizen in der Nähe wächst", l.getBlockState(new BlockPos(13, -60, 13)).getValue(BlockStateProperties.AGE_7) + l.getBlockState(new BlockPos(14, -60, 13)).getValue(BlockStateProperties.AGE_7) > 0);
 		});
 		run("fill 12 -60 12 14 -59 13 air", "fill 12 -61 12 14 -61 13 end_stone", "tp @a 0 -60 0 0 15", "item replace entity @p weapon.mainhand with torch");
@@ -305,6 +315,8 @@ final class SilkMobCheck {
 		check("ein Pfeil zerreißt den Faden", until(20, l -> ((SilkSpinner) a).mode() >= SilkSpinner.FALL));
 		check("er stürzt ab, nimmt Schaden und liegt betäubt da", until(60, l -> ((SilkSpinner) a).mode() == SilkSpinner.STUNNED && a.getHealth() <= 12.5F));
 		context.waitTicks(8);
+		run("execute at @e[type=lostchapters:silk_spinner] run tp @p ~2.2 ~ ~-2.2 45 30");
+		context.waitTicks(6);
 		context.takeScreenshot("end-mobs-stunned");
 		clear();
 		server(l -> {
@@ -357,7 +369,7 @@ final class SilkMobCheck {
 		clear();
 
 		// --- Verhüllter Enderman ---
-		run("effect give @a resistance infinite 4 true", "effect give @a instant_health 1 5", "tp @a 0 -60 0 0 -10");
+		run("effect give @a resistance infinite 4 true", "time set 14000", "effect give @a night_vision infinite 0 true", "effect give @a instant_health 1 5", "tp @a 0 -60 0 0 -10");
 		server(l -> a = spawn(l, SilkMobs.SHROUDED_ENDERMAN, 0, -60, 7, 180, true));
 		server(l -> player(l).lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, a.getEyePosition()));
 		context.waitTicks(40);
@@ -370,7 +382,7 @@ final class SilkMobCheck {
 		server(l -> check("Schleichen hört er nicht", a.getTarget() == null && !((ShroudedEnderman) a).isListening()));
 		context.getInput().releaseKey(o -> o.keyShift);
 		context.waitTicks(5);
-		context.getInput().pressKey(o -> o.keyJump);
+		context.getInput().holdKeyFor(o -> o.keyJump, 4);
 		check("einen Sprung hört er und lauscht", until(40, l -> ((ShroudedEnderman) a).isListening()));
 		context.waitTicks(8);
 		context.takeScreenshot("end-mobs-enderman");

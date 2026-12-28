@@ -73,8 +73,8 @@ public final class SilkMobs {
 
 	// --- Gegner ---
 	public static final EntityType<LightEater> LIGHT_EATER = mob("light_eater", EntityType.Builder.of(LightEater::new, MobCategory.MONSTER).sized(1.1F, 1.1F).eyeHeight(0.75F).clientTrackingRange(8));
-	public static final EntityType<SilkSpinner> SILK_SPINNER = mob("silk_spinner", EntityType.Builder.of(SilkSpinner::new, MobCategory.MONSTER).sized(1.0F, 1.1F).eyeHeight(0.4F).clientTrackingRange(8));
-	public static final EntityType<EmptyHusk> EMPTY_HUSK = mob("empty_husk", EntityType.Builder.of(EmptyHusk::new, MobCategory.MONSTER).sized(1.0F, 2.4F).eyeHeight(2.0F).clientTrackingRange(8));
+	public static final EntityType<SilkSpinner> SILK_SPINNER = mob("silk_spinner", EntityType.Builder.of(SilkSpinner::new, MobCategory.MONSTER).sized(0.95F, 1.1F).eyeHeight(0.4F).clientTrackingRange(8));
+	public static final EntityType<EmptyHusk> EMPTY_HUSK = mob("empty_husk", EntityType.Builder.of(EmptyHusk::new, MobCategory.MONSTER).sized(0.95F, 2.4F).eyeHeight(2.0F).clientTrackingRange(8));
 	public static final EntityType<ShroudedEnderman> SHROUDED_ENDERMAN = mob("shrouded_enderman",
 		EntityType.Builder.of(ShroudedEnderman::new, MobCategory.MONSTER).sized(0.6F, 2.9F).eyeHeight(2.55F).passengerAttachments(2.80625F).clientTrackingRange(8));
 
