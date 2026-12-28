@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:ring_of_lights",
+      "weight": 4
+    },
+    {
+      "structure": "lostchapters:cocooned_tower",
+      "weight": 3
+    },
+    {
+      "structure": "lostchapters:beetle_burrow",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "salt": 90211407,
+    "exclusion_zone": {
+      "other_set": "minecraft:end_cities",
+      "chunk_count": 5
+    }
+  }
+}

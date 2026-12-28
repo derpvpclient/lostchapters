@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "lostchapters:block/silk_strands"
+    },
+    "tip=true": {
+      "model": "lostchapters:block/silk_strands_tip"
+    }
+  }
+}

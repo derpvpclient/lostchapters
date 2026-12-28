@@ -7,6 +7,10 @@
     "lostchapters:reefwood_log",
     "lostchapters:reefwood_wood",
     "lostchapters:stripped_reefwood_log",
-    "lostchapters:stripped_reefwood_wood"
+    "lostchapters:stripped_reefwood_wood",
+    "lostchapters:moonwood_log",
+    "lostchapters:moonwood_wood",
+    "lostchapters:stripped_moonwood_log",
+    "lostchapters:stripped_moonwood_wood"
   ]
 }

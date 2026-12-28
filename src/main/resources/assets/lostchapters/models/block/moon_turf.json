@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "lostchapters:block/moon_turf",
+    "side": "lostchapters:block/moon_turf_side",
+    "bottom": "minecraft:block/end_stone"
+  }
+}

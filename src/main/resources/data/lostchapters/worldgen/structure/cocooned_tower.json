@@ -1,0 +1,8 @@
+{
+  "type": "lostchapters:silkwood",
+  "kind": "tower",
+  "biomes": "#lostchapters:has_structure/cocooned_tower",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

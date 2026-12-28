@@ -1,0 +1,63 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "minecraft:enderman",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/ambient_light_color": "#4c5470",
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.0018
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:visual/fog_color": "#1e2547",
+    "minecraft:visual/sky_color": "#0b1026",
+    "minecraft:visual/sky_light_color": "#8fa6e0"
+  },
+  "carvers": [],
+  "downfall": 0.5,
+  "effects": {
+    "water_color": "#4a6fa5"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:end_gateway_return"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "lostchapters:moon_tree",
+      "lostchapters:fallen_moon_log",
+      "lostchapters:moon_grass_patch"
+    ]
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}
