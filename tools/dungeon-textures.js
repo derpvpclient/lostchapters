@@ -43,219 +43,246 @@ const KEY = [
   '.........o......',
   EMPTY];
 // ---------- Artefakte ----------
-// Jede Familie hat dieselbe Grundform (Reif, Kette, Gurt, Schnur), das Motiv obendrauf ist eigen.
+// Schlicht wie Vanilla: klare Form, wenige Töne, ein Merkmal. Jede Familie teilt die Grundform (Reif, Kette, Gurt, Schnur).
 // Licht oben links: q = Umriss auf der Lichtseite, o = Umriss im Schatten, d/m/M/l = Metall dunkel bis Glanz.
 const over = (base, top) => base.map((r, y) => [...r].map((c, x) => (top[y] && top[y][x] !== '.' ? top[y][x] : c)).join(''));
 const pad = (rows, at) => Array.from({ length: 16 }, (_, y) => rows[y - at] || EMPTY);
-const BAND = pad([
-  '....qqqooooo....',
-  '..qqlMMMMmmmoo..',
-  '.qlMoooooooomdo.',
-  '.qMmo......omdo.',
-  '.qMmo......omdo.',
-  '.qmmo......oddo.',
-  '.odmmo....omddo.',
-  '..odmmMMMMmddo..',
-  '...ooddddddoo...',
-  '.....oooooo.....'], 6);
-const ring = top => over(BAND, pad(top, 0));
-const CHAIN = [
-  '.M............m.',
-  '.d............o.',
+const HOOP = pad([
+  '.....qqqqoo.....',
+  '....qlMMMMmo....',
+  '...qlMddddmdo...',
+  '..qlMd....dmdo..',
+  '..qMd......mdo..',
+  '..qMd......mdo..',
+  '..qMd......mdo..',
+  '..qmmM....Mmdo..',
+  '...qmmMMMMmdo...',
+  '....odmmmddo....',
+  '.....oooooo.....'], 5);
+const ring = top => over(HOOP, pad(top, 0));
+// Geschlossene Kette, daran der Anhänger ab Zeile 6.
+const CHAIN = pad([
+  '.....dMlMMd.....',
+  '...lM......md...',
   '..M..........m..',
-  '..d..........o..',
-  '...M........m...',
-  '...d........o...',
-  '....M......m....'];
-const BAIL = '.....dqlMoo.....';
-const amulet = pendant => [...CHAIN, BAIL, ...pendant];
-const CORD = ['......cCCc......', '.....C....c.....', '......C..c......', '.......cc.......'];
-const charm = body => pad([...CORD, ...body], 0);
+  '..l..........d..',
+  '..M..........m..',
+  '...d........d...',
+  '....Ml....md....',
+  '......dMMd......'], 0);
+const amulet = (pendant, at = 7) => over(CHAIN, pad(pendant, at));
+// Gurt als Schlaufe von schräg oben: hinten innen dunkel, vorn hell.
+const STRAP = [
+  '...xxxxxxxxxx...',
+  '.xxnnnnnnnnnnxx.',
+  'xBnxxxxxxxxxxnbx',
+  'xBx..........xbx',
+  'xBbxx......xxbnx',
+  'xeBBbxxxxxxbbbnx',
+  'xeeBBBBBBBBBbbnx',
+  '.xeeeeeBBBBbbnx.',
+  '..xxbbbbbbbnxx..',
+  '....xxxxxxxx....'];
+const belt = (at, top) => over(pad(STRAP, at), pad(top, 0));
+const CORD = ['......cCCc......', '.....C....c.....', '.....C....c.....', '......C..c......', '.......Cc.......'];
+const charm = body => over(pad(CORD, 0), pad(body, 4));
 
-const GOLD = { q: '8a5a18', o: '5a3210', d: '9c5e12', m: 'd08c1e', M: 'f0c03c', l: 'fff0a0' };
-const SILVER = { q: '5a6478', o: '343c4e', d: '62708a', m: '949eb4', M: 'c8d0de', l: 'f6f9ff' };
-const IRON = { q: '50525c', o: '2c2d34', d: '4e5058', m: '787a84', M: 'a9abb4', l: 'dcdee6' };
+const GOLD = { q: '8a4a10', o: '752802', d: 'b26411', m: 'd6900f', M: 'f0bc2a', l: 'fdf27a' };
+const SILVER = { q: '5a6478', o: '343c4e', d: '7a869e', m: 'a2adc2', M: 'cfd7e4', l: 'ffffff' };
+const IRON = { q: '55565c', o: '35353b', d: '6e6f76', m: '96979e', M: 'c0c1c7', l: 'ececf0' };
+const COPPER = { q: '8a4630', o: '5a2a1c', d: '9c4a30', m: 'c06a45', M: 'e08a60', l: 'fbc09a' };
 const CORD_PAL = { c: '5a3a1e', C: '8a6236' };
 const gem = (k, g, G, h, w) => ({ k, g, G, h, w });
 
 const items = {
-  // Siegelring: breite Goldplatte mit eckigem Rubin.
+  // Goldring mit großem rundem Rubin.
   ring_of_strength: [ring([
     EMPTY,
-    '....qqqqoooo....',
-    '...qlMMMMMMmo...',
-    '...qMkkkkkkdo...',
-    '...qMkwhGGkdo...',
-    '...qMkhGGgkdo...',
-    '...qmkGgggkdo...',
-    '...qmkkkkkkdo...',
-    '....oddddddo....']), { ...GOLD, ...gem('5a0a12', '9c1420', 'd8302c', 'ff7a5a', 'fff0d8') }],
-  // Geflügelter Ring: Silberflügel links und rechts vom Türkis.
+    '.....kkkkkk.....',
+    '....khhGGGgk....',
+    '....khwGGGgk....',
+    '....kGGGGggk....',
+    '....qGGGgggo....',
+    '....qlkkkkmo....']), { ...GOLD, ...gem('5a0a12', '9c1420', 'd8302c', 'ff7a5a', 'fff0d8') }],
+  // Silberring, vom Türkis gehen zwei Flügel nach oben weg.
   ring_of_haste: [ring([
     EMPTY,
-    EMPTY,
-    '.qqq..kkkk..ooo.',
-    'qlllMkwhGGkmmmdo',
-    '.qqqlkhGGgkdooo.',
-    '.qllMkGgggkmmdo.',
-    '..qqqokkkkoooo..']), { ...SILVER, ...gem('0c4a40', '1a8a74', '30c4a0', '9cffe0', 'ffffff') }],
-  // Kleeblatt aus vier Smaragden um einen Goldknopf.
+    '.qq..........oo.',
+    '.qlqq......oomo.',
+    '.qMllq.kk.oMMmo.',
+    '..qMMlkhGkMMmo..',
+    '...qqMkGgkmoo...',
+    '.....qkggko.....']), { ...SILVER, ...gem('0c4a40', '1a8a74', '30c4a0', '9cffe0', 'ffffff') }],
+  // Goldring mit vierblättrigem Kleeblatt.
   ring_of_fortune: [ring([
-    EMPTY,
-    '....kk....kk....',
-    '...kwGk..khGk...',
-    '...kGgkqokGgk...',
-    '....kkqlMokk....',
-    '....kkqMmokk....',
-    '...khGkookhGk...',
-    '...kGgk..kggk...',
-    '....kk....kk....']), { ...GOLD, ...gem('0c4a1c', '1a8a34', '3cc454', '9cf08a', 'eaffd8') }],
-  // Eisenreif mit einem rohen Erzbrocken voller Diamantsplitter.
+    '....kkk..kkk....',
+    '...khhGkkhGgk...',
+    '...khGGkkGGgk...',
+    '....kkGhGgkk....',
+    '...khGGkkGGgk...',
+    '...kGGgkkGggk...',
+    '....kkk..kkk....']), { ...GOLD, ...gem('0c4a1c', '1a8a34', '3cc454', '9cf08a', 'eaffd8') }],
+  // Eisenring mit geschliffenem Diamanten.
   ring_of_the_miner: [ring([
-    EMPTY,
-    '.....qqqoo......',
-    '....qtSSSSo.....',
-    '...qtSwhSsSo....',
-    '...qSSGgSSso....',
-    '...qtSSSShGo....',
-    '...osSSsSsgo....',
-    '....ooooooo.....']), { ...IRON, t: 'b0aeac', S: '8a8886', s: '64625f', g: '1a8a90', G: '3ad6d0', h: 'a8fff2', w: 'ffffff' }],
-  // Hoher Amethystsplitter, der weit über den Reif hinausragt.
+    '.....kkkkkk.....',
+    '....khwhhGGk....',
+    '...khhGGGGGgk...',
+    '...kkhhGGggkk...',
+    '....kkhGggkk....',
+    '.....kkGgkk.....',
+    '......kkkk......']), { ...IRON, ...gem('0c4a4a', '1a9a98', '4aedd9', 'a8fff2', 'ffffff') }],
+  // Silberring mit hohem Amethystsplitter.
   ring_of_reach: [ring([
-    '.......k........',
-    '......khk.......',
+    '........kk......',
+    '.......kwhk.....',
+    '......khhGk.....',
+    '......khGgk.....',
+    '.....khGGgk.....',
     '.....khGgk......',
-    '.....kwGgk......',
-    '.....khGgk......',
-    '.....khGgk......',
-    '....qlMMMdo.....']), { ...SILVER, ...gem('3a1260', '6a2aa0', 'a058dc', 'd8a8ff', 'ffffff') }],
+    '.....qkkkko.....']), { ...SILVER, ...gem('3a1a6a', '7a4ab8', 'a878e8', 'dcb8ff', 'fff4ff') }],
+  // Kupferring mit einer kleinen Trommel (Donnergott).
+  drum_ring: [ring([
+    '.....pppppp.....',
+    '....pwwhhhhp....',
+    '...oppppppppo...',
+    '...qMwmMwmMwo...',
+    '...qwmMwmMwmo...',
+    '...qmmmmmmddo...',
+    '....oooooooo....']), { ...COPPER, p: '9a8458', h: 'e0cfa4', w: 'fff4d4' }],
 
-  // Großes Herz in Goldfassung (Bossbeute).
+  // Knochenreif mit einem Tropfen Lauge (Leviathan).
+  brine_ring: [ring([
+    '.......kk.......',
+    '......khgk......',
+    '.....khGGgk.....',
+    '....khwGGGgk....',
+    '....kGGGGGgk....',
+    '....kgGGGggk....',
+    '.....kkkkkk.....']), { q: '8a7c60', o: '54492f', d: 'a89a78', m: 'cbbf9c', M: 'e6dcc0', l: 'fffaea', ...gem('0e5a56', '1c9088', '3cc8b8', '9cf4e4', 'ffffff') }],
+
+  // Rotes Herz mit schmalem Goldrand (Bossbeute).
   amulet_of_life: [amulet([
-    '..qqqqq..ooooo..',
-    '.qMMMMMqoMMMmmo.',
-    '.qMwhGGMMGGGgmo.',
-    '.qMhGGGGGGGGgmo.',
-    '.qMGGGGGGGGggmo.',
-    '..omGGGGGgggdo..',
-    '....omGgggdo....',
-    '......oddo......']), { ...GOLD, ...gem('6a0a24', 'a0143c', 'e0345a', 'ff8aa0', 'fff0f4') }],
+    '...llll..MMMM...',
+    '..lGhhGllGGGgm..',
+    '..lGhwGGGGGGgm..',
+    '..MGhGGGGGGGgd..',
+    '..MGGGGGGGGggd..',
+    '...mGGGGGGggd...',
+    '....mGGGGggd....',
+    '.....dggggo.....',
+    '......oooo......']), { ...GOLD, ...gem('6a0a24', 'a81430', 'e02c40', 'ff8a90', 'ffffff') }],
   // Muschel mit Perle.
   amulet_of_the_deep: [amulet([
     '.....nnnnnn.....',
-    '...ntsttSSsSn...',
-    '..nttstxxSsSSn..',
-    '.ntstsxwPxsSsSn.',
-    '.nSstSxPpxSsSsn.',
-    '..nSstsxxsSsSn..',
-    '....nSsSSsSn....',
-    '...ntSnnnnsSn...']), { ...SILVER, n: '123a4a', s: '1e5a6e', S: '3a8ea0', t: '7ccad0', x: '6a6080', p: 'b8b0cc', P: 'eae6f4', w: 'ffffff' }],
-  // Flackernde Flamme in Goldkrallen.
+    '...nnTtsTSnnn...',
+    '..nTTsTTsSSsSn..',
+    '..nTtsTtsSSsSn..',
+    '..nTtsTtsSSsSn..',
+    '...nTtsTsSsSn...',
+    '....nTsTsSsn....',
+    '...nnnpPxnnnn...',
+    '......nnnn......']), { ...SILVER, n: '14384e', s: '226280', S: '3a94ac', t: '62bcc6', T: 'a0e6e2', x: '7a7494', p: 'd6d0e6', P: 'ffffff' }],
+  // Eine einzelne Flamme in goldener Schale.
   amulet_of_embers: [amulet([
-    '....k...k..k....',
-    '...kGk.kGk.kk...',
-    '...kGkkhGkkGk...',
-    '...kGGhwhGGgk...',
-    '...kGhwwhGggk...',
-    '..qMkGhhhGgkdo..',
-    '..qlMkggggkmdo..',
-    '...qqMMMmmooo...']), { ...GOLD, ...gem('8a2a06', 'c84a0c', 'f07c18', 'ffc840', 'fff4b0') }],
-  // Zwei gekreuzte Degen, Griffe oben an der Kette.
+    '.......kkk......',
+    '......kGGk......',
+    '.....kGhGk.k....',
+    '....kGhhGkkGk...',
+    '....kGhwhGGGk...',
+    '....kGhwwhGgk...',
+    '...lMkGhhGkmd...',
+    '...oMMkggkmdo...',
+    '....oooooooo....']), { ...GOLD, ...gem('9a2a06', 'd8540c', 'f88c1c', 'ffd048', 'fffad0') }],
+  // Kleiner Degen, Spitze nach unten.
   fencers_amulet: [amulet([
-    '.....qA..Ao.....',
-    '......bqob......',
-    '....qaAAAaao....',
-    '.....odlMmo.....',
-    '....qdMoolmo....',
-    '...qdMo..olmo...',
-    '..qdMo....olmo..',
-    '..oo........oo..']), { ...SILVER, a: 'b8861c', A: 'f0c03c', b: '6a3e1c' }],
+    '......qbbo......',
+    '......qnbo......',
+    '...ggggAAggge...',
+    '...eGeelMeeGe...',
+    '......qlmo......',
+    '......qlmo......',
+    '......qlmo......',
+    '......qMdo......',
+    '.......qo.......']), { ...SILVER, A: 'fdf27a', G: 'fdf27a', g: 'f0bc2a', e: '9a5410', b: '8a5428', n: '5a3216' }],
 
-  // Großer Goldschnalle auf dunklem Leder.
-  giants_belt: [pad([
-    '...qqqqqooooo...',
+  // Dunkles Leder mit riesiger Goldschnalle.
+  giants_belt: [belt(2, pad([
+    '...qqqqqqqooo...',
     '...qlMMMMMMmo...',
-    '...qMmmmmmmdo...',
-    'xxxqMmooooddoxx.',
-    'xeeqMmBbbBddoeex',
-    'xsBqMmblMbddoBsx',
-    'xbbqMmbMmbddobbx',
-    'xnnqMmnnnnddonx.',
-    'xxxqmmmmmmddox..',
-    '...qmdddddddo...',
-    '...oooooooooo...'], 2), { ...GOLD, x: '2a1608', n: '4a2a12', b: '6a3e1c', B: '8a5428', e: 'a86e3a', s: 'c08a50' }],
-  // Helles Leder, zwei Federn hängen herab.
-  feather_belt: [pad([
-    '.........qqqooo.',
-    'xxxxxxxxxqlMMmox',
-    'xeeeeeeeeqMeedox',
-    'xBsBBsBBsqMBsdox',
-    'xbbbbbbbbqMbbdox',
-    'xnnnnnnnnqmnndox',
-    'xxxxxxxxxqmdddox',
-    '.yvy.yvy.oooooo.',
-    'yFvfyFvfy.......',
-    'yFvfyyFvfy......',
-    'yvfy.yFvfy......',
-    'yvgy..yFvfy.....',
-    'ygy...ygvgy.....',
-    '.y.....yyy......'], 2), { ...SILVER, x: '5a3c1e', n: '8a6234', b: 'a87c46', B: 'c49a5e', e: 'dcb87a', s: 'f0d8a0', y: '5e554a', v: 'a89c84', F: 'ffffff', f: 'd6d0c4', g: '6a5e50' }],
-  // Grüner Gurt mit Karabiner und Seilrolle.
-  climbers_belt: [pad([
-    'xxxxxxxxxxxxxxxx',
-    'xeeeeeeeeeeeeeex',
-    'xBBBBBBBBBBBBBBx',
-    'xbbbbbbbbbbbbbbx',
-    'xnnnnnnnnnnnnnnx',
-    'xxxxxxxxxxxxxxxx',
-    '..ruRr...qMo....',
-    '.rRrrRr.qlMMo...',
-    'rRr..rRrqM..mo..',
-    'rRr..rRrqM...o..',
-    '.rRrrRr.qM..mo..',
-    '..rRRr..qlMmdo..',
-    '.........oooo...'], 3), { ...IRON, x: '2a3410', n: '485a1e', b: '687e2c', B: '8aa03e', e: 'a8bc5a', r: '6a4a24', R: 'a07a40', u: 'd0aa66' }],
+    '...qMoooooomo...',
+    '...qMoBBbbdmo...',
+    '...qMoBlMmmmo...',
+    '...qMoBbbbdmo...',
+    '...qmddddddmo...',
+    '...qmmmmmmmdo...',
+    '...oooooooooo...'], 5)), { ...GOLD, x: '32180a', n: '4e2c14', b: '6e401e', B: '8c5830', e: 'ae7644' }],
+  // Helles Leder, silberne Schnalle, zwei weiße Federn.
+  feather_belt: [belt(0, pad([
+    '......qqqo......',
+    '......qMmo......',
+    '......qemo......',
+    '......qMdo......',
+    '..yy..oooo.yy...',
+    '.yFFy.....yFFy..',
+    '.yFfy.....yFfy..',
+    '.yFfvy....yFfvy.',
+    '..yFvy.....yFvy.',
+    '...yvy......yvy.',
+    '....y........y..'], 5)), { ...SILVER, x: '5a3c1e', n: '8a6234', b: 'b08650', B: 'cfa468', e: 'ecc88c', y: '5c6070', v: 'b4b8c8', F: 'ffffff', f: 'e6e6ee' }],
+  // Grüner Gurt, daran ein Karabiner und eine Seilschlinge.
+  climbers_belt: [belt(0, pad([
+    '......qqqo......',
+    '......qMmo......',
+    '......qemo......',
+    '......qMdo......',
+    '..rrrroooooooo..',
+    '.ruuRRr..qlMmo..',
+    '.uRr.rR..qM.mo..',
+    '.uR...R..qM.mo..',
+    '.RRr.rR..qM.mo..',
+    '.rRRRRr..qmmdo..',
+    '..rrrr....ooo...'], 5)), { ...IRON, x: '2c3a14', n: '45591f', b: '61802c', B: '7fa23c', e: 'a4c45a', r: '6a4a24', R: 'a87c40', u: 'd8b46e' }],
 
   // Goldenes Henkelkreuz mit Jadestein (Bossbeute).
   talisman_of_healing: [charm([
-    '......qqoo......',
-    '.....qlMMmo.....',
-    '....qlMwhMdo....',
-    '....qMmhGmdo....',
-    '....qMmGgmdo....',
-    '..qqqlMmmmdooo..',
-    '.qlMMMMMMMMmmmo.',
-    '.qMmmmmmmmmdddo.',
-    '..oooqMmmdoooo..',
-    '.....qMmmdo.....',
-    '.....qMmmdo.....',
-    '.....qooooo.....']), { ...GOLD, ...CORD_PAL, ...gem('0c4a24', '1a7a3a', '3ab85a', '8ae8a0', 'e8fff0') }],
+    '.....qqqqoo.....',
+    '....qlMMMMmo....',
+    '....qMq..omo....',
+    '....qMo..qmo....',
+    '....qmMooMdo....',
+    '..qqqqkhGkoooo..',
+    '..qlMMkGgkmmdo..',
+    '..qmmmkkkkdddo..',
+    '..ooooqMmooooo..',
+    '......qMmo......',
+    '.....qlMmdo.....',
+    '.....oooooo.....']), { ...GOLD, ...CORD_PAL, ...gem('0c4a24', '1a8a3e', '3cc45c', 'a8f4b0', 'e8fff0') }],
   // Wolke (Bossbeute).
   talisman_of_clouds: [charm([
-    '......qqqo......',
-    '.....qllllo.....',
-    '..qqqlllllMo....',
-    '.qlllqllllMooo..',
-    '.qllllllMMqMMmo.',
-    'qlllllllMMMMMMmo',
-    'qMlllMMMMMMMmmdo',
-    '.qMMMMMMMMmmmdo.',
-    '..odmmmdddmmdo..',
-    '...ooo.oooooo...']), { q: '7088a8', o: '4a5e80', d: '8ea4c4', m: 'b4c6dc', M: 'dce6f2', l: 'ffffff', ...CORD_PAL }],
-  // Dunkle Mondsichel mit Stern.
+    EMPTY,
+    '......qqqq......',
+    '.....qllllqoo...',
+    '..qqqlllllMMmo..',
+    '.qlllqlllMMMMo..',
+    'qlllllMlMMMMqoo.',
+    'qllllMMMMMMMMMmo',
+    'qMMMMMMqmMMMmmdo',
+    '.oddmmmmddmmddo.',
+    '..ooooo.oooooo..']), { q: '8ea2c0', o: '5a7098', d: '9cb2d0', m: 'bccde2', M: 'e2ebf5', l: 'ffffff', ...CORD_PAL }],
+  // Dunkle Mondsichel.
   talisman_of_shadows: [charm([
     '......qqqqo.....',
-    '....qqlMMmoo....',
+    '....qqlMMmo.....',
     '...qlMMmoo......',
-    '..qlMmmo........',
-    '..qMmdo.....w...',
-    '.qMmdo.....wlw..',
-    '.qMmdo......w...',
-    '..omddo.........',
-    '..odmmmo........',
-    '...oddmmoo......',
-    '....ooddddoo....',
-    '......ooooo.....']), { q: '3a2c50', o: '140e1c', d: '2e2442', m: '4a3a66', M: '6e5a94', l: 'a890d0', w: 'e0d0ff', ...CORD_PAL }],
+    '...qMMmo........',
+    '..qlMmo.........',
+    '..qMMmo.........',
+    '..qMMmo......oo.',
+    '..qMMmmo...oomo.',
+    '...qMMmmoooMmdo.',
+    '...omMMMMMMmdo..',
+    '....oodmmmdoo...',
+    '......ooooo.....']), { q: '3c2a5c', o: '1c1230', d: '3e2e60', m: '5c468a', M: '8066b4', l: 'c4aef0', ...CORD_PAL }],
   dungeon_key: [KEY, { o: '1e1e22', d: '2e3040', m: '50546e', M: '8a8eb0', l: 'd0d4f0' }],
 };
 // Das Rittergroßschwert (knight_blade) malt tools/knight-designs.js zusammen mit dem Gruftritter.
@@ -277,8 +304,8 @@ const SLOT_ICONS = {
     '....oo....oo....', '...oo......oo...', '...o........o...', '...o........o...', '...oo......oo...', '....oo....oo....',
     '.....oooooo.....', '................', '................', '................'],
   belt: [
-    '................', '................', '................', '................', '................', 'oooooo....oooooo',
-    '.....oooooo.....', 'ooooo.o..o.ooooo', 'ooooo.o..o.ooooo', '.....oooooo.....', 'oooooo....oooooo', '................',
+    '................', '................', '................', '....oooooooo....', '..oo........oo..', '.o............o.',
+    '.o.oooooooooo.o.', '.oo..........oo.', '.o....oooo....o.', '..oo..o..o..oo..', '....ooo..ooo....', '......oooo......',
     '................', '................', '................', '................'],
   charm: [
     '................', '.......oo.......', '......o..o......', '.......oo.......', '......oooo......', '.....o....o.....',

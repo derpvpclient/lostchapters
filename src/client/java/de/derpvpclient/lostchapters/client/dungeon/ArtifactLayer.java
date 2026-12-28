@@ -96,7 +96,7 @@ public class ArtifactLayer<S extends LivingEntityRenderState, M extends EntityMo
 		if (items == null || state.isInvisible) return;
 		if (this.getParentModel() instanceof HumanoidModel<?> m) {
 			// Reihenfolge wie im Fenster: Amulett, Ring, Ring, Gürtel, Talisman. Maße in Pixeln am Spielermodell.
-			this.draw(items, 0, m.body, 0, 3.0F, -2.25F, 0, 0.28F, pose, collector, light, state);
+			this.draw(items, 0, m.body, 0, 2.2F, -2.25F, 0, 0.28F, pose, collector, light, state);
 			String[] ids = state.getData(IDS);
 			if (!this.part(ids, 1, RINGS, m.rightArm, -1.0F, 8.5F, pose, collector, light))
 				this.draw(items, 1, m.rightArm, -1.0F, 10.2F, 0, 0, 0.16F, pose, collector, light, state);
