@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:feather",
+    "S": "minecraft:stick",
+    "Z": "lostchapters:moray_tooth"
+  },
+  "pattern": [
+    "Z",
+    "S",
+    "F"
+  ],
+  "result": {
+    "count": 8,
+    "id": "minecraft:arrow"
+  }
+}

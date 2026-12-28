@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "lostchapters:block/salt_crystal",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "lostchapters:block/salt_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "lostchapters:block/salt_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "lostchapters:block/salt_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "lostchapters:block/salt_crystal"
+    },
+    "facing=west": {
+      "model": "lostchapters:block/salt_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

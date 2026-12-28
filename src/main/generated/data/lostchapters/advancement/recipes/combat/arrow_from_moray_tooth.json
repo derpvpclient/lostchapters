@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_moray_tooth": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:moray_tooth"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:arrow_from_moray_tooth"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_moray_tooth"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:arrow_from_moray_tooth"
+    ]
+  }
+}

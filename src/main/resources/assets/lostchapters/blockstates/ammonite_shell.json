@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lostchapters:block/ammonite_shell"
+    },
+    "facing=east": {
+      "model": "lostchapters:block/ammonite_shell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lostchapters:block/ammonite_shell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lostchapters:block/ammonite_shell",
+      "y": 270
+    }
+  }
+}

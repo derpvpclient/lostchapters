@@ -3,6 +3,10 @@
     "lostchapters:ember_log",
     "lostchapters:ember_wood",
     "lostchapters:stripped_ember_log",
-    "lostchapters:stripped_ember_wood"
+    "lostchapters:stripped_ember_wood",
+    "lostchapters:reefwood_log",
+    "lostchapters:reefwood_wood",
+    "lostchapters:stripped_reefwood_log",
+    "lostchapters:stripped_reefwood_wood"
   ]
 }

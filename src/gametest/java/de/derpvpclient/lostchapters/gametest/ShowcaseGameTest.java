@@ -26,6 +26,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			StormCheck.run(context, System.getProperty("lostchapters.test").substring(6));
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("nether-")) {
+			DeadSeaCheck.run(context, System.getProperty("lostchapters.test").substring(7));
+			return;
+		}
 		if (System.getProperty("lostchapters.test", "").startsWith("weather-")) {
 			WeatherCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;

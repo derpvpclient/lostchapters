@@ -1,0 +1,288 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "worn": "0"
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_dot_0"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "0"
+          },
+          {
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_0"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "0"
+          },
+          {
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "0"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "0"
+          },
+          {
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "worn": "1"
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_dot_1"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "1"
+          },
+          {
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_1"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "1"
+          },
+          {
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "1"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "1"
+          },
+          {
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "worn": "2"
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_dot_2"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "2"
+          },
+          {
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_2"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "2"
+          },
+          {
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "2"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "2"
+          },
+          {
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "worn": "3"
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_dot_3"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "3"
+          },
+          {
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_3"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "3"
+          },
+          {
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "3"
+          },
+          {
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "worn": "3"
+          },
+          {
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lostchapters:block/salt_trail_line_3",
+        "y": 270
+      }
+    }
+  ]
+}

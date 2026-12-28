@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_body",
+  "textures": {
+    "all": "lostchapters:block/reefwood_shelf",
+    "particle": "lostchapters:block/stripped_reefwood_log"
+  }
+}

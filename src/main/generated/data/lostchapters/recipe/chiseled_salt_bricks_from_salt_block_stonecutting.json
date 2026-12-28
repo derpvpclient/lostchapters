@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:salt_block",
+  "result": {
+    "id": "lostchapters:chiseled_salt_bricks"
+  }
+}

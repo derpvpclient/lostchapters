@@ -65,6 +65,22 @@
     "lostchapters:waxed_weather_vane",
     "lostchapters:waxed_exposed_weather_vane",
     "lostchapters:waxed_weathered_weather_vane",
-    "lostchapters:waxed_oxidized_weather_vane"
+    "lostchapters:waxed_oxidized_weather_vane",
+    "lostchapters:salt_crust",
+    "lostchapters:salt_block",
+    "lostchapters:salt_stairs",
+    "lostchapters:salt_slab",
+    "lostchapters:salt_wall",
+    "lostchapters:salt_bricks",
+    "lostchapters:salt_brick_stairs",
+    "lostchapters:salt_brick_slab",
+    "lostchapters:salt_brick_wall",
+    "lostchapters:chiseled_salt_bricks",
+    "lostchapters:salt_crystal_block",
+    "lostchapters:salt_crystal",
+    "lostchapters:salt_lamp",
+    "lostchapters:reef_rock",
+    "lostchapters:ammonite_shell",
+    "lostchapters:petrified_heart"
   ]
 }

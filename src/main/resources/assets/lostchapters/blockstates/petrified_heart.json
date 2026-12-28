@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "beating=false": {
+      "model": "lostchapters:block/petrified_heart"
+    },
+    "beating=true": {
+      "model": "lostchapters:block/petrified_heart_beating"
+    }
+  }
+}

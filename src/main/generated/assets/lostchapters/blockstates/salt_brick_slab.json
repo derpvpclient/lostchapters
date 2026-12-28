@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/salt_brick_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/salt_bricks"
+    },
+    "type=top": {
+      "model": "lostchapters:block/salt_brick_slab_top"
+    }
+  }
+}
