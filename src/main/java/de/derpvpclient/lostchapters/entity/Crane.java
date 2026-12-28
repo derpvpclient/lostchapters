@@ -1,14 +1,22 @@
 package de.derpvpclient.lostchapters.entity;
 
 import de.derpvpclient.lostchapters.ModEntities;
+import de.derpvpclient.lostchapters.ModItems;
 import de.derpvpclient.lostchapters.ModTags;
+import de.derpvpclient.lostchapters.springs.SpringAdvancements;
+import de.derpvpclient.lostchapters.springs.SpringTags;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -23,16 +31,23 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Kranich: großer, scheuer Watvogel im Hochmoor. Watet auch durch flaches Wasser, gleitet bei Sprüngen und Stürzen
  * mit ausgebreiteten Flügeln und tanzt im Frühling... und immer dann, wenn ihm danach ist. Lässt sich mit Fisch
- * und Moosbeeren locken und züchten. Droppt Kranichfedern und rohes Kranichfleisch.
+ * und Moosbeeren locken und züchten. Droppt Kranichfedern und rohes Kranichfleisch. Bei Regen tanzt gleich die ganze Gruppe,
+ * dabei fällt manchmal eine Feder ab. Bei den heißen Quellen lebt der weiße Kranich mit roter Kappe.
  */
 public class Crane extends Animal {
+	private static final EntityDataAccessor<Boolean> RED_CROWNED = SynchedEntityData.defineId(Crane.class, EntityDataSerializers.BOOLEAN);
+	private static final int DANCE = 60, RAIN_DANCE = 160;
+	private static final byte DANCE_EVENT = 60, RAIN_DANCE_EVENT = 61;
 	public float flap;
 	public float oFlap;
 	public float flapSpeed;
@@ -63,6 +78,38 @@ public class Crane extends Animal {
 	}
 
 	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder data) {
+		super.defineSynchedData(data);
+		data.define(RED_CROWNED, false);
+	}
+
+	public boolean isRedCrowned() {
+		return this.entityData.get(RED_CROWNED);
+	}
+
+	public void setRedCrowned(boolean red) {
+		this.entityData.set(RED_CROWNED, red);
+	}
+
+	@Override
+	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
+		if (level.getBiome(this.blockPosition()).is(SpringTags.HOT_SPRINGS)) this.setRedCrowned(true);
+		return super.finalizeSpawn(level, difficulty, reason, group);
+	}
+
+	@Override
+	protected void addAdditionalSaveData(ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putBoolean("RedCrowned", this.isRedCrowned());
+	}
+
+	@Override
+	protected void readAdditionalSaveData(ValueInput input) {
+		super.readAdditionalSaveData(input);
+		this.setRedCrowned(input.getBooleanOr("RedCrowned", false));
+	}
+
+	@Override
 	public void aiStep() {
 		super.aiStep();
 		this.oFlap = this.flap;
@@ -84,21 +131,29 @@ public class Crane extends Animal {
 			if (this.danceTicks % 12 == 0 && this.onGround()) {
 				this.jumpFromGround();
 			}
-		} else if (!this.level().isClientSide() && this.onGround() && this.random.nextInt(2400) == 0) {
-			this.startDance();
+		} else if (this.level() instanceof ServerLevel level && this.onGround()) {
+			if (this.random.nextInt(2400) == 0) this.startDance(false);
+			else if (this.random.nextInt(500) == 0 && level.isRainingAt(this.blockPosition())) this.rainDance(level);
 		}
 	}
 
-	private void startDance() {
-		this.danceTicks = 60;
-		this.level().broadcastEntityEvent(this, (byte) 60);
+	private void startDance(boolean rain) {
+		this.danceTicks = rain ? RAIN_DANCE : DANCE;
+		this.level().broadcastEntityEvent(this, rain ? RAIN_DANCE_EVENT : DANCE_EVENT);
 		this.playSound(SoundEvents.PARROT_AMBIENT, 1.2F, 0.55F);
+	}
+
+	/** Einer fängt an, alle in der Nähe machen mit. */
+	private void rainDance(ServerLevel level) {
+		for (Crane c : level.getEntitiesOfClass(Crane.class, this.getBoundingBox().inflate(10), c -> c.isAlive() && c.danceTicks == 0 && c.onGround())) c.startDance(true);
+		if (!this.isBaby() && this.random.nextInt(3) == 0) this.spawnAtLocation(level, ModItems.CRANE_FEATHER);
+		SpringAdvancements.awardNear(level, this.position(), 16, "rain_dance");
 	}
 
 	@Override
 	public void handleEntityEvent(byte id) {
-		if (id == 60) {
-			this.danceTicks = 60;
+		if (id == DANCE_EVENT || id == RAIN_DANCE_EVENT) {
+			this.danceTicks = id == DANCE_EVENT ? DANCE : RAIN_DANCE;
 		} else {
 			super.handleEntityEvent(id);
 		}
@@ -116,7 +171,9 @@ public class Crane extends Animal {
 
 	@Override
 	public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
-		return ModEntities.CRANE.create(level, EntitySpawnReason.BREEDING);
+		Crane chick = ModEntities.CRANE.create(level, EntitySpawnReason.BREEDING);
+		if (chick != null) chick.setRedCrowned(this.random.nextBoolean() || !(partner instanceof Crane other) ? this.isRedCrowned() : other.isRedCrowned());
+		return chick;
 	}
 
 	@Override

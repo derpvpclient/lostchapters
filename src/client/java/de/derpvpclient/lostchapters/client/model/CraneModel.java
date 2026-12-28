@@ -63,6 +63,13 @@ public class CraneModel extends EntityModel<CraneRenderer.State> {
 		this.neck.xRot += Mth.cos(pos * 0.6662F * 2.0F) * 0.15F * speed;
 		this.neck.yRot = state.yRot * Mth.DEG_TO_RAD * 0.6F;
 		this.head.xRot += state.xRot * Mth.DEG_TO_RAD;
+		if (state.dance > 0) {
+			// Tanz: verbeugt sich tief und wirft den Kopf dann in den Nacken.
+			float bow = Mth.sin(state.ageInTicks * 0.26F) * state.dance;
+			this.neck.xRot += bow * 0.75F;
+			this.head.xRot -= bow * 0.45F;
+			this.neck.yRot += Mth.sin(state.ageInTicks * 0.13F) * 0.35F * state.dance;
+		}
 		float spread = state.flapSpeed;
 		float beat = (Mth.sin(state.flap) + 1.0F) * spread;
 		this.rightWing.zRot = beat + spread * 0.6F;

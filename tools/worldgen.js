@@ -430,6 +430,7 @@ require('./caravan-worldgen.js');
 require('./beaver-worldgen.js');
 require('./crow-worldgen.js');
 require('./roots-worldgen.js');
+require('./springs-worldgen.js');
 
 // Seit 26.4 heißt die Bedingung in Beutetabellen "condition" (einzeln). Die alte Liste "conditions" würde still übergangen.
 (function lootConditions(dir) {

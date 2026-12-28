@@ -32,6 +32,7 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 		SilkWorldTagGen.items(this::copy);
 		CaravanTagGen.items(this::copy);
 		RootTagGen.items(this::copy);
+		SpringTagGen.items(this::copy);
 		for (var id : BetaTagGen.COPIED) copy(id);
 		var cobble = BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.beta.BetaSetup.COBBLESTONE.asItem()).orElseThrow();
 		builder(ItemTags.STONE_CRAFTING_MATERIALS).add(cobble);
