@@ -15,7 +15,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-/** Meteorit. Frisch eingeschlagen glüht er und verbrennt die Füße wie Magma, nach ein, zwei Minuten ist er abgekühlt. */
+/**
+ * Meteorit. Frisch eingeschlagen glüht er und verbrennt die Füße wie Magma, nach ein, zwei Minuten ist er abgekühlt.
+ * Beim Abkühlen platzt hier und da die Kruste auf und zeigt, was im Brocken steckt.
+ */
 public class MeteoriteBlock extends Block {
 	public static final BooleanProperty HOT = BooleanProperty.create("hot");
 
@@ -37,7 +40,8 @@ public class MeteoriteBlock extends Block {
 	@Override
 	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (!state.getValue(HOT)) return;
-		level.setBlockAndUpdate(pos, state.setValue(HOT, false));
+		float f = random.nextFloat();
+		level.setBlockAndUpdate(pos, f < 0.05F ? Meteors.STAR_METEORITE.defaultBlockState() : f < 0.17F ? Meteors.IRON_METEORITE.defaultBlockState() : state.setValue(HOT, false));
 		level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.4F);
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
 	}

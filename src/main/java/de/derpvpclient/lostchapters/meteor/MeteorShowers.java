@@ -3,7 +3,6 @@ package de.derpvpclient.lostchapters.meteor;
 import de.derpvpclient.lostchapters.Ids;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -93,7 +92,7 @@ public final class MeteorShowers {
 	/** Lässt einen Meteoriten 24 bis 56 Blöcke entfernt einschlagen, wenn sich eine freie Stelle in der Natur findet. */
 	public static boolean impactNear(ServerLevel level, ServerPlayer player) {
 		RandomSource random = level.getRandom();
-		for (int i = 0; i < 10; i++) {
+		for (int i = 0; i < 20; i++) {
 			double a = random.nextDouble() * Math.PI * 2, d = 24 + random.nextDouble() * 32;
 			int x = Mth.floor(player.getX() + Math.cos(a) * d), z = Mth.floor(player.getZ() + Math.sin(a) * d);
 			BlockPos pos = findSpot(level, x, z);
@@ -111,7 +110,7 @@ public final class MeteorShowers {
 		BlockPos column = new BlockPos(x, 0, z);
 		if (!level.isPositionEntityTicking(column)) return null;
 		BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
-		return isNaturalGround(level.getBlockState(pos.below())) && isFree(level, pos) && !somethingBuilt(level, pos) ? pos : null;
+		return isNaturalGround(level.getBlockState(pos.below())) && isFree(level, pos) && isWild(level, pos) ? pos : null;
 	}
 
 	private static boolean isNaturalGround(BlockState s) {
@@ -124,9 +123,18 @@ public final class MeteorShowers {
 		return s.canBeReplaced() && s.getFluidState().isEmpty();
 	}
 
+	/** Genug Platz für einen Krater: nichts Gebautes, kein Wasser oder Lava daneben und kein Baumstamm mittendrin. */
+	private static boolean isWild(ServerLevel level, BlockPos pos) {
+		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-7, -5, -7), pos.offset(7, 3, 7))) {
+			BlockState s = level.getBlockState(p);
+			if (!s.getFluidState().isEmpty() || s.is(BlockTags.LOGS)) return false;
+		}
+		return !somethingBuilt(level, pos);
+	}
+
 	/** Sucht im Umkreis von acht Blöcken nach Spuren von Spielern oder Dörfern. */
 	public static boolean somethingBuilt(ServerLevel level, BlockPos pos) {
-		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-8, -4, -8), pos.offset(8, 6, 8))) {
+		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-8, -7, -8), pos.offset(8, 6, 8))) {
 			BlockState s = level.getBlockState(p);
 			if (s.isAir()) continue;
 			if (s.hasBlockEntity() || s.is(BlockTags.PLANKS) || s.is(BlockTags.STAIRS) || s.is(BlockTags.SLABS) || s.is(BlockTags.WALLS) || s.is(BlockTags.FENCES)
@@ -137,22 +145,65 @@ public final class MeteorShowers {
 		return false;
 	}
 
-	/** Legt den glühenden Brocken ab. Ersetzt nur Luft, Gras und den natürlichen Boden darunter. */
+	/** Schlägt den Krater und legt den glühenden Brocken hinein. Ersetzt nur Luft, kleine Pflanzen und natürlichen Boden. */
 	static void placeMeteorite(ServerLevel level, BlockPos pos) {
-		if (!isFree(level, pos) || !isNaturalGround(level.getBlockState(pos.below())) || somethingBuilt(level, pos)) return;
+		if (!isFree(level, pos) || !isNaturalGround(level.getBlockState(pos.below())) || !isWild(level, pos)) return;
 		RandomSource random = level.getRandom();
-		BlockState hot = Meteors.METEORITE.defaultBlockState().setValue(MeteoriteBlock.HOT, true);
-		level.setBlock(pos.below(), hot, Block.UPDATE_ALL);
-		level.setBlock(pos, hot, Block.UPDATE_ALL);
-		Direction gap = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-		for (Direction dir : Direction.Plane.HORIZONTAL) {
-			BlockPos side = pos.relative(dir);
-			if (dir != gap && random.nextInt(3) != 0 && isFree(level, side) && isNaturalGround(level.getBlockState(side.below()))) level.setBlock(side, hot, Block.UPDATE_ALL);
+		double turn = random.nextDouble() * Math.PI * 2;
+		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-7, 0, -7), pos.offset(7, 0, 7))) {
+			int dx = p.getX() - pos.getX(), dz = p.getZ() - pos.getZ();
+			// Leicht unrund, und der Rand ist nur in zwei, drei zusammenhängenden Bögen aufgeworfen.
+			double a = Math.atan2(dz, dx) + turn, d = Math.hypot(dx, dz) + 0.4 * Math.sin(3 * a);
+			if (d < RIM + 1.7) craterColumn(level, p.immutable(), d, Math.sin(2 * a + 1) + 0.5 * Math.sin(5 * a) > -0.1, random);
 		}
-		// Versengter Boden rundherum.
-		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-3, -2, -3), pos.offset(3, 1, 3))) {
-			double d = Math.hypot(p.getX() - pos.getX(), p.getZ() - pos.getZ());
-			if (d < 3.4 && random.nextFloat() > d * 0.25F && level.getBlockState(p).is(Blocks.GRASS_BLOCK)) level.setBlock(p, Blocks.COARSE_DIRT.defaultBlockState(), Block.UPDATE_ALL);
+		// Der Brocken steckt halb im Boden: außen Kruste, innen Eisen und zwei Blöcke mit Sternensplittern.
+		BlockPos center = pos.below();
+		int second = random.nextInt(6);
+		int inner = 0;
+		for (BlockPos p : BlockPos.betweenClosed(center.offset(-2, -2, -2), center.offset(2, 2, 2))) {
+			int dy = p.getY() - center.getY(), r = (int) p.distSqr(center);
+			if (r > 5 || r == 5 && dy >= 0 && random.nextInt(5) < 2) continue;
+			BlockState old = level.getBlockState(p);
+			if (!canClear(old) && !isNaturalGround(old) && !old.is(Meteors.SCORCHED_EARTH)) continue;
+			BlockState rock = r == 0 || r == 1 && inner++ == second ? Meteors.STAR_METEORITE.defaultBlockState()
+				: r == 1 ? Meteors.IRON_METEORITE.defaultBlockState() : Meteors.METEORITE.defaultBlockState().setValue(MeteoriteBlock.HOT, true);
+			level.setBlock(p, rock, Block.UPDATE_ALL);
 		}
+	}
+
+	/** Abstand vom Mittelpunkt, an dem der Kraterrand aufgeworfen ist. */
+	private static final double RIM = 5.5;
+
+	/** Eine Säule des Kraters: innen eine Mulde, dann ein aufgeworfener Rand, außen einzelne versengte Stellen. */
+	private static void craterColumn(ServerLevel level, BlockPos column, double d, boolean raised, RandomSource random) {
+		BlockPos ground = null;
+		for (int y = 3; y >= -4 && ground == null; y--) {
+			BlockPos p = column.above(y);
+			if (canClear(level.getBlockState(p))) continue;
+			if (y == 3 || !isNaturalGround(level.getBlockState(p))) return;
+			ground = p;
+		}
+		if (ground == null) return;
+		BlockState loose = level.getBlockState(ground).is(BlockTags.SAND) ? level.getBlockState(ground) : Blocks.COARSE_DIRT.defaultBlockState();
+		BlockState burnt = Meteors.SCORCHED_EARTH.defaultBlockState();
+		if (d >= RIM + 0.8) {
+			if (random.nextInt(5) < 2) level.setBlock(ground, random.nextInt(3) == 0 ? burnt : loose, Block.UPDATE_ALL);
+			return;
+		}
+		if (d >= RIM - 0.4) {
+			level.setBlock(ground, loose, Block.UPDATE_ALL);
+			if (raised && canClear(level.getBlockState(ground.above(2)))) level.setBlock(ground.above(), random.nextInt(6) == 0 ? burnt : loose, Block.UPDATE_ALL);
+			return;
+		}
+		int depth = (int) Math.round(3.2 * (1 - d * d / (RIM * RIM)));
+		for (int i = 0; i < depth; i++) if (!isNaturalGround(level.getBlockState(ground.below(i)))) return;
+		for (int i = 0; i < depth; i++) level.setBlock(ground.below(i), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		BlockPos floor = ground.below(depth);
+		if (isNaturalGround(level.getBlockState(floor))) level.setBlock(floor, random.nextDouble() * 3 > d - 2.5 ? burnt : loose, Block.UPDATE_ALL);
+	}
+
+	/** Luft und kleine Pflanzen dürfen weichen. */
+	private static boolean canClear(BlockState s) {
+		return s.getFluidState().isEmpty() && (s.canBeReplaced() || s.is(BlockTags.FLOWERS));
 	}
 }

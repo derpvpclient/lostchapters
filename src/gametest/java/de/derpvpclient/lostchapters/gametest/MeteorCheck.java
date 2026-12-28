@@ -96,24 +96,51 @@ final class MeteorCheck {
 			context.waitTicks(60);
 			world.getServer().runOnServer(server -> at[0] = findMeteorite(server));
 			check(at[0] != null, "kein Meteorit am Boden");
-			String near = (at[0].getX() + 5) + " " + (at[0].getY() + 2) + " " + (at[0].getZ() + 4);
-			cmd(world, "gamemode spectator @a", "tp @a " + near + " facing " + at[0].getX() + " " + at[0].getY() + " " + at[0].getZ());
+			String near = (at[0].getX() + 8) + " " + (at[0].getY() + 7) + " " + (at[0].getZ() + 8);
+			cmd(world, "gamemode spectator @a", "tp @a " + near + " facing " + at[0].getX() + " " + (at[0].getY() + 1) + " " + at[0].getZ());
 			context.waitTicks(30);
 			context.takeScreenshot("meteor-heiss");
 			world.getServer().runOnServer(server -> {
 				var level = server.overworld();
 				var state = level.getBlockState(at[0]);
 				check(state.getValue(MeteoriteBlock.HOT), "nicht heiß");
-				for (BlockPos p : BlockPos.betweenClosed(at[0].offset(-3, -3, -3), at[0].offset(3, 3, 3)))
+				int hot = 0, iron = 0, star = 0, burnt = 0;
+				for (BlockPos p : BlockPos.betweenClosed(at[0].offset(-8, -8, -8), at[0].offset(8, 8, 8))) {
+					var s = level.getBlockState(p);
+					if (s.is(Meteors.METEORITE)) hot++;
+					if (s.is(Meteors.IRON_METEORITE)) iron++;
+					if (s.is(Meteors.STAR_METEORITE)) star++;
+					if (s.is(Meteors.SCORCHED_EARTH)) burnt++;
+				}
+				System.out.println("[meteor] Brocken: Kruste " + hot + ", Eisen " + iron + ", Sterne " + star + ", verbrannte Erde " + burnt);
+				check(iron == 5 && star == 2 && hot > 25 && burnt > 15, "Brocken unvollständig");
+				for (BlockPos p : BlockPos.betweenClosed(at[0].offset(-5, -5, -5), at[0].offset(5, 5, 5)))
 					if (level.getBlockState(p).is(Meteors.METEORITE)) level.getBlockState(p).tick(level, p.immutable(), level.getRandom());
-				check(!level.getBlockState(at[0]).getValue(MeteoriteBlock.HOT), "nicht abgekühlt");
-				var drops = net.minecraft.world.level.block.Block.getDrops(level.getBlockState(at[0]), level, at[0], null, null, new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
-				System.out.println("[meteor] Beute " + drops);
-				check(drops.size() == 1 && drops.getFirst().is(Meteors.STAR_SHARD), "falsche Beute " + drops);
+				var after = level.getBlockState(at[0]);
+				check(!after.is(Meteors.METEORITE) || !after.getValue(MeteoriteBlock.HOT), "nicht abgekühlt");
+				var tool = new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+				var shards = net.minecraft.world.level.block.Block.getDrops(Meteors.STAR_METEORITE.defaultBlockState(), level, at[0], null, null, tool);
+				var raw = net.minecraft.world.level.block.Block.getDrops(Meteors.IRON_METEORITE.defaultBlockState(), level, at[0], null, null, tool);
+				System.out.println("[meteor] Beute " + shards + " " + raw);
+				check(shards.size() == 1 && shards.getFirst().is(Meteors.STAR_SHARD), "falsche Beute " + shards);
+				check(raw.size() == 1 && raw.getFirst().is(net.minecraft.world.item.Items.RAW_IRON), "falsche Beute " + raw);
 			});
-			cmd(world, "setblock " + (at[0].getX() + 2) + " " + (at[0].getY() + 1) + " " + (at[0].getZ() + 1) + " lostchapters:star_lamp", "time set noon");
+			cmd(world, "setblock " + (at[0].getX() + 5) + " " + (at[0].getY() + 4) + " " + (at[0].getZ() + 1) + " lostchapters:star_lamp", "time set noon");
 			context.waitTicks(30);
 			context.takeScreenshot("meteor-kalt");
+			// Aufgeschnitten: vorderes Viertel weg, damit man das Innere sieht. Danach die Items in der Leiste.
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				BlockPos core = null;
+				for (BlockPos p : BlockPos.betweenClosed(at[0].offset(-5, -5, -5), at[0].offset(5, 5, 5)))
+					if (level.getBlockState(p).is(Meteors.STAR_METEORITE) && java.util.stream.Stream.of(net.minecraft.core.Direction.values()).filter(d -> level.getBlockState(p.relative(d)).is(Meteors.IRON_METEORITE)).count() >= 5) core = p.immutable();
+				check(core != null, "kein Kern");
+				for (BlockPos p : BlockPos.betweenClosed(core.offset(0, 0, 0), core.offset(3, 3, 3))) if (!p.equals(core)) level.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+			});
+			cmd(world, "gamemode creative @a", "clear @a", "give @a lostchapters:endless_steak", "give @a lostchapters:endless_golden_carrot", "give @a lostchapters:star_shard",
+				"give @a lostchapters:meteorite", "give @a lostchapters:iron_meteorite", "give @a lostchapters:star_meteorite", "give @a lostchapters:scorched_earth", "give @a lostchapters:star_lamp");
+			context.waitTicks(10);
+			context.takeScreenshot("meteor-innen");
 			// Neben Gebautem schlägt nichts ein: überall Bretter, also keine freie Stelle.
 			world.getServer().runOnServer(server -> {
 				var level = server.overworld();
