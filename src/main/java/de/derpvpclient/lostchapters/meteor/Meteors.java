@@ -55,6 +55,7 @@ public final class Meteors {
 
 	public static void init() {
 		MeteorShowers.init();
+		MeteorBlocks.init();
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
 			out.accept(METEORITE);
 			out.accept(IRON_METEORITE);
@@ -97,7 +98,7 @@ public final class Meteors {
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
 	}
 
-	private static Block block(String name, java.util.function.Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
+	static Block block(String name, java.util.function.Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
 		Block block = Registry.register(BuiltInRegistries.BLOCK, Ids.of(name), factory.apply(props.setId(ResourceKey.create(Registries.BLOCK, Ids.of(name)))));
 		item(name, p -> new BlockItem(block, p.useBlockDescriptionPrefix()));
 		return block;

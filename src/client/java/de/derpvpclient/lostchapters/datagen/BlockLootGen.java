@@ -54,6 +54,12 @@ public class BlockLootGen extends FabricBlockLootSubProvider {
 		dropSelf(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_LAMP);
 		add(de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE, b -> createSilkTouchDispatchTable(b, (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(b,
 			LootItem.lootTableItem(Items.RAW_IRON).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).apply(ApplyBonusCount.addOreBonusCount(fortune)))));
+		for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
+			for (Block b : c.stone()) if (b != c.slab) dropSelf(b);
+			add(c.slab, createSlabItemTable(c.slab));
+			dropWhenSilkTouch(c.glass);
+			dropSelf(c.hangingStar);
+		}
 		// Wollgras fällt immer als Pflanze ab, daraus wird weißer Farbstoff.
 		dropSelf(ModBlocks.COTTON_GRASS);
 	}

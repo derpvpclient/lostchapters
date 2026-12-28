@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "lostchapters:block/purple_meteorite_bricks"
+  }
+}

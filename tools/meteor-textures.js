@@ -186,29 +186,135 @@ write('block/star_lamp', 16, 16, (x, y) => {
     return null;
   });
 }
+// Baublöcke aus Meteorit. Töne wie die Kruste, dazu ein kühles Blau für die Einlagen.
+{
+  const pits = (list, x, y) => { // kleine Mulde aus zwei Pixeln, unten rechts hell
+    for (const [a, b] of list) { if (y === b && (x === a || x === a + 1)) return MET[1]; if (y === b + 1 && (x === a + 1 || x === a + 2)) return MET[4]; }
+    return null;
+  };
+  const bevel = (x, y, x0, y0, x1, y1) => x === x1 || y === y1 ? MET[1] : x === x0 || y === y0 ? MET[4] : null;
+  write('block/polished_meteorite', 16, 16, (x, y) => bevel(x, y, 0, 0, 15, 15) || pits([[4, 3], [10, 5], [3, 10], [9, 11]], x, y) || MET[3]);
+  // Ziegel im Läuferverband, Fugen dunkel, jeder Stein mit heller Oberkante.
+  const brick = (x, y) => {
+    const row = y >> 3, v = y & 7, u = (x + (row ? 8 : 0)) & 15;
+    if (v === 7 || u === 15) return MET[0];
+    if (v === 0) return MET[4];
+    if (u === 0) return MET[4];
+    if (v === 6 || u === 14) return MET[2];
+    return pits(row ? [[9, 11]] : [[3, 2]], x, y) || MET[3];
+  };
+  write('block/meteorite_bricks', 16, 16, brick);
+
+  // Vierzackiger Stern, nach Abstand von der Mitte: 0 Kern bis 3 Spitze, sonst -1.
+  const star = (x, y, size) => {
+    const dx = Math.floor(Math.abs(x - 7.5)), dy = Math.floor(Math.abs(y - 7.5)), far = Math.max(dx, dy), near = Math.min(dx, dy);
+    if (far > size) return -1;
+    if (near === 0) return far <= 1 ? 0 : far <= 3 ? 1 : far < size ? 2 : 3;
+    if (size < 5) return near === 1 && far === 1 ? 1 : near === 2 && far === 2 ? 3 : -1;
+    if (near === 1) return far === 1 ? 0 : far <= 2 ? 1 : far === 3 ? 2 : -1;
+    return near === 2 && far === 2 ? 3 : -1;
+  };
+  write('block/chiseled_meteorite_bricks', 16, 16, (x, y) => {
+    const e = bevel(x, y, 0, 0, 15, 15); if (e) return e;
+    if (x === 1 || y === 1 || x === 14 || y === 14) return MET[3];
+    if (x === 2 || y === 2) return MET[0];
+    if (x === 13 || y === 13) return MET[4];
+    const s = star(x, y, 4);
+    if (s >= 0) return ['ffffff', 'c4ecff', '7cc0ee', '4684c4'][s];
+    return star(x - 1, y - 1, 4) >= 0 ? MET[0] : MET[2];
+  });
+  // Sternenfliese: polierte Platte mit eingelegtem Stern, dunkel und leuchtend.
+  const tile = lit => (x, y) => {
+    const e = bevel(x, y, 0, 0, 15, 15); if (e) return lit && e === MET[4] ? '7cc0ee' : e;
+    const s = star(x, y, 6);
+    if (s >= 0) return (lit ? ['ffffff', 'fff8d0', 'c4ecff', '7cc0ee'] : ['6a7c9c', '566888', '465674', '3a4660'])[s];
+    const corner = Math.min(x, 15 - x) + Math.min(y, 15 - y);
+    if (corner === 4) return lit ? '7cc0ee' : '465674';
+    return star(x - 1, y - 1, 6) >= 0 ? MET[1] : MET[3];
+  };
+  write('block/star_tile', 16, 16, tile(false));
+  write('block/star_tile_lit', 16, 16, tile(true));
+
+  // Nachthimmel: ruhiges dunkles Blau mit einem Hauch Milchstraße. Die Sterne funkeln nacheinander (8 Bilder).
+  const SKY = ['0e1430', '131b3e', '1a2550', '243264'];
+  const STARS = [[2, 3, 0, 2], [11, 1, 3, 1], [7, 7, 5, 2], [13, 10, 1, 1], [4, 12, 6, 1], [9, 13, 2, 2], [0, 9, 4, 0], [14, 5, 7, 0], [6, 1, 1, 0], [10, 9, 6, 0], [2, 15, 3, 0]];
+  write('block/night_sky_block', 16, 128, (x, y) => {
+    const frame = y >> 4, v = y & 15;
+    for (const [sx, sy, phase, size] of STARS) {
+      const t = (frame + phase) % 8, dx = Math.abs(wrap(x - sx + 8) - 8), dy = Math.abs(wrap(v - sy + 8) - 8);
+      if (dx + dy === 0) return size === 0 ? (t < 4 ? '8cb4e8' : '4c6cac') : t < 5 ? 'ffffff' : 'c4ecff';
+      if (dx + dy === 1 && size > 0 && t < 5) return size === 2 ? '9cd0f4' : '4c6cac';
+      if ((dx === 2 && dy === 0 || dx === 0 && dy === 2) && size === 2 && t < 2) return '4c6cac';
+    }
+    const band = wrap(x + v * 1 - 3), wobble = [0, 0, 1, 1, 0, -1, -1, 0][v & 7];
+    const d = Math.abs(band + wobble - 7);
+    return d < 2 ? SKY[3] : d < 4 ? SKY[2] : d < 6 ? SKY[1] : SKY[0];
+  });
+  fs.writeFileSync(path.join(TEX, 'block/night_sky_block.png.mcmeta'), '{\n  "animation": {\n    "interpolate": true,\n    "frametime": 10\n  }\n}\n');
+  fs.copyFileSync(path.join(TEX, 'block/night_sky_block.png.mcmeta'), path.join(TEX, 'block/purple_night_sky_block.png.mcmeta'));
+
+  // Sternenglas: heller schmaler Rahmen, leicht blaue Scheibe, darin ein paar Sternchen.
+  const GLINT = [[4, 4, 1], [11, 7, 1], [5, 11, 0], [9, 3, 0], [12, 12, 0], [7, 8, 0]];
+  write('block/star_glass', 16, 16, (x, y) => {
+    if (x === 0 || y === 0) return 'c4ecff';
+    if (x === 15 || y === 15) return '7cc0ee';
+    for (const [sx, sy, big] of GLINT) {
+      const d = Math.abs(x - sx) + Math.abs(y - sy);
+      if (d === 0) return 'ffffffff';
+      if (d === 1 && big) return 'c4ecffc0';
+    }
+    return '4684c438';
+  });
+
+  // Hängender Stern am Faden.
+  const HANG = { s: 'd8d0c0', t: 'a49c8c', k: '24406c', W: 'ffffff', a: 'b8e4fa', b: '78b4e4', c: '4c80bc', y: 'fff0b0' };
+  const art = [
+    '.......s........',
+    '.......t........',
+    '.......s........',
+    '.......t........',
+    '.......s........',
+    '......kWk.......',
+    '......kWk.......',
+    '.....kWabk......',
+    '.kkkkkWabkkkkk..',
+    '.kWWaaWyaabbck..',
+    '..kWaaWyyabck...',
+    '...kkayyabkk....',
+    '....kWaabbk.....',
+    '...kWabkbbck....',
+    '...kabk.kbck....',
+    '...kkk...kkk....'];
+  if (art.some(r => r.length !== 16)) throw new Error('hanging_star');
+  write('block/hanging_star', 16, 16, (x, y) => HANG[art[y][x]] || null);
+}
+
 // Der seltene lila Meteor: gleiche Formen, eigene Farbtafel. Neutrale Steintöne bleiben, Blau, Glut und Gelb werden zu Violett und Rosa.
 {
+  // Abgekühlt schimmert die Kruste violett.
+  const CRUST = { '1f1c26': '20162e', '2c2834': '2f2142', '3b3645': '412f59', '4d4758': '563f73', '655e70': '71568e', '837b8c': '9678b4' };
   const PURPLE = {
     // Glut
     fff2a8: 'ffe6ff', ffc244: 'f0a0ff', f5861e: 'c45cf0', c24a14: '8430b8', '7a2a16': '4a1c6c',
     // Kristall, Splitter und Lampe
     c4ecff: 'f0ccff', '7cc0ee': 'c884f0', '4684c4': '8c48c0', '1a2c54': '34144c', fff0b0: 'ffd0ec',
+    '566888': '7a5898', '6a7c9c': '9070ac', '465674': '5e407c', '3a4660': '4a3064',
+    // Nachthimmel
+    '0e1430': '180e30', '131b3e': '20123e', '1a2550': '2e1a54', '243264': '44246c', '4c6cac': '8450ac', '8cb4e8': 'c48ce8', '9cd0f4': 'dca4f4',
     '24406c': '441c68', b8e4fa: 'eac4fc', '78b4e4': 'c080ec', '4c80bc': '8c4cc0',
     fff8d0: 'ffe8fa', ffe48a: 'ffb8ea', f0b848: 'e07cd0', e8c878: 'd890e0', ffe9a0: 'ffc8f0',
     '6aa4e0': 'b070e0', '3c66ac': '7440a8', '24407c': '482474',
     // Schweif
     d8f2ff: 'f4d8ff', a8dcff: 'dca0ff', c8ecff: 'ecc0ff', '8cc8f8': 'c078f4',
     fff4b0: 'ffe6ff', ffb43c: 'd878ff', '5a2a1c': '40205c', fff0a0: 'ffdcff', e8641c: '9c3ce0' };
+  const HOT_ROCK = new Set(['block/meteorite_hot', 'entity/meteor']); // hier bleibt der Stein schwarz
   for (const [from, to] of [['block/meteorite_hot', 'block/purple_meteorite_hot'], ['block/star_meteorite', 'block/purple_star_meteorite'], ['block/star_lamp', 'block/purple_star_lamp'],
-    ['item/star_shard', 'item/purple_star_shard'], ['entity/meteor', 'entity/purple_meteor']]) {
+    ['item/star_shard', 'item/purple_star_shard'], ['entity/meteor', 'entity/purple_meteor'], ...['polished_meteorite', 'meteorite_bricks', 'chiseled_meteorite_bricks', 'star_tile', 'star_tile_lit', 'night_sky_block', 'star_glass',
+    'hanging_star'].map(n => ['block/' + n, 'block/purple_' + n])]) {
     const { w, h, at } = DRAWN[from];
-    write(to, w, h, (x, y) => { const c = at(x, y); return c && (PURPLE[c.slice(0, 6)] || c.slice(0, 6)) + c.slice(6); });
+    write(to, w, h, (x, y) => { const c = at(x, y); const k = c && c.slice(0, 6); return c && (PURPLE[k] || !HOT_ROCK.has(from) && CRUST[k] || k) + c.slice(6); });
   }
-  // Abgekühlt schimmert die Kruste violett.
-  const CRUST = { '1f1c26': '20162e', '2c2834': '2f2142', '3b3645': '412f59', '4d4758': '563f73', '655e70': '71568e', '837b8c': '9678b4' };
   const { at } = DRAWN['block/meteorite'];
   write('block/purple_meteorite', 16, 16, (x, y) => CRUST[at(x, y)]);
-  const star = DRAWN['block/purple_star_meteorite'].at;
-  write('block/purple_star_meteorite', 16, 16, (x, y) => CRUST[star(x, y)] || star(x, y));
 }
 console.log('Meteor- und Essens-Texturen geschrieben');

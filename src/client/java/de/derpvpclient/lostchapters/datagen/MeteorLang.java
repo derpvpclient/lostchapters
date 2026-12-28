@@ -2,6 +2,7 @@ package de.derpvpclient.lostchapters.datagen;
 
 import static de.derpvpclient.lostchapters.meteor.Meteors.*;
 
+import de.derpvpclient.lostchapters.meteor.MeteorBlocks;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder;
 
 /** Texte zum Meteorschauer. Wird aus LangGen (Deutsch und Englisch) aufgerufen. */
@@ -20,6 +21,26 @@ public final class MeteorLang {
 		t.add(PURPLE_STAR_METEORITE, "Lila Meteorit mit Sternensplittern");
 		t.add(PURPLE_STAR_SHARD, "Lila Sternensplitter");
 		t.add(PURPLE_STAR_LAMP, "Lila Sternenlampe");
+		t.add(MeteorBlocks.BLUE.polished, "Polierter Meteorit");
+		t.add(MeteorBlocks.PURPLE.polished, "Lila polierter Meteorit");
+		t.add(MeteorBlocks.BLUE.bricks, "Meteoritenziegel");
+		t.add(MeteorBlocks.PURPLE.bricks, "Lila Meteoritenziegel");
+		t.add(MeteorBlocks.BLUE.stairs, "Meteoritenziegeltreppe");
+		t.add(MeteorBlocks.PURPLE.stairs, "Lila Meteoritenziegeltreppe");
+		t.add(MeteorBlocks.BLUE.slab, "Meteoritenziegelstufe");
+		t.add(MeteorBlocks.PURPLE.slab, "Lila Meteoritenziegelstufe");
+		t.add(MeteorBlocks.BLUE.wall, "Meteoritenziegelmauer");
+		t.add(MeteorBlocks.PURPLE.wall, "Lila Meteoritenziegelmauer");
+		t.add(MeteorBlocks.BLUE.chiseled, "Gemeißelte Meteoritenziegel");
+		t.add(MeteorBlocks.PURPLE.chiseled, "Lila gemeißelte Meteoritenziegel");
+		t.add(MeteorBlocks.BLUE.tile, "Sternenfliese");
+		t.add(MeteorBlocks.PURPLE.tile, "Lila Sternenfliese");
+		t.add(MeteorBlocks.BLUE.sky, "Nachthimmel-Block");
+		t.add(MeteorBlocks.PURPLE.sky, "Lila Nachthimmel-Block");
+		t.add(MeteorBlocks.BLUE.glass, "Sternenglas");
+		t.add(MeteorBlocks.PURPLE.glass, "Lila Sternenglas");
+		t.add(MeteorBlocks.BLUE.hangingStar, "Hängender Stern");
+		t.add(MeteorBlocks.PURPLE.hangingStar, "Lila hängender Stern");
 		t.add("commands.lostchapters.meteorshower.purple", "Ein lila Meteor stürzt in der Nähe ab");
 		t.add("commands.lostchapters.meteorshower.no_spot", "Hier ist kein freier Platz für einen Einschlag");
 		t.add("advancements.lostchapters.purple_star_shard.title", "Seltener Besuch");
@@ -46,6 +67,26 @@ public final class MeteorLang {
 		t.add(PURPLE_STAR_METEORITE, "Purple Star Shard Meteorite");
 		t.add(PURPLE_STAR_SHARD, "Purple Star Shard");
 		t.add(PURPLE_STAR_LAMP, "Purple Star Lamp");
+		t.add(MeteorBlocks.BLUE.polished, "Polished Meteorite");
+		t.add(MeteorBlocks.PURPLE.polished, "Purple Polished Meteorite");
+		t.add(MeteorBlocks.BLUE.bricks, "Meteorite Bricks");
+		t.add(MeteorBlocks.PURPLE.bricks, "Purple Meteorite Bricks");
+		t.add(MeteorBlocks.BLUE.stairs, "Meteorite Brick Stairs");
+		t.add(MeteorBlocks.PURPLE.stairs, "Purple Meteorite Brick Stairs");
+		t.add(MeteorBlocks.BLUE.slab, "Meteorite Brick Slab");
+		t.add(MeteorBlocks.PURPLE.slab, "Purple Meteorite Brick Slab");
+		t.add(MeteorBlocks.BLUE.wall, "Meteorite Brick Wall");
+		t.add(MeteorBlocks.PURPLE.wall, "Purple Meteorite Brick Wall");
+		t.add(MeteorBlocks.BLUE.chiseled, "Chiseled Meteorite Bricks");
+		t.add(MeteorBlocks.PURPLE.chiseled, "Purple Chiseled Meteorite Bricks");
+		t.add(MeteorBlocks.BLUE.tile, "Star Tile");
+		t.add(MeteorBlocks.PURPLE.tile, "Purple Star Tile");
+		t.add(MeteorBlocks.BLUE.sky, "Night Sky Block");
+		t.add(MeteorBlocks.PURPLE.sky, "Purple Night Sky Block");
+		t.add(MeteorBlocks.BLUE.glass, "Star Glass");
+		t.add(MeteorBlocks.PURPLE.glass, "Purple Star Glass");
+		t.add(MeteorBlocks.BLUE.hangingStar, "Hanging Star");
+		t.add(MeteorBlocks.PURPLE.hangingStar, "Purple Hanging Star");
 		t.add("commands.lostchapters.meteorshower.purple", "A purple meteor is crashing nearby");
 		t.add("commands.lostchapters.meteorshower.no_spot", "There is no open space for an impact here");
 		t.add("advancements.lostchapters.purple_star_shard.title", "Rare Visitor");

@@ -47,6 +47,15 @@ public class ModelGen extends FabricModelProvider {
 			gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(meteorite)
 				.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.MeteoriteBlock.HOT, hot, cold)));
 		}
+		for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
+			gen.family(c.bricks).generateFor(c.family);
+			for (var b : new net.minecraft.world.level.block.Block[] {c.polished, c.sky, c.glass}) gen.createTrivialCube(b);
+			var off = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(c.tile, gen.modelOutput));
+			var on = BlockModelGenerators.plainVariant(gen.createSuffixedVariant(c.tile, "_lit", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+			gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(c.tile)
+				.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.StarTileBlock.LIT, on, off)));
+			gen.createCrossBlockWithDefaultItem(c.hangingStar, BlockModelGenerators.PlantType.NOT_TINTED);
+		}
 		gen.createBrushableBlock(ModBlocks.SUSPICIOUS_PEAT);
 		gen.createLantern(ModBlocks.AMBER_LANTERN);
 		gen.createTrivialBlock(ModBlocks.BOG_SOIL, TexturedModel.createDefault(

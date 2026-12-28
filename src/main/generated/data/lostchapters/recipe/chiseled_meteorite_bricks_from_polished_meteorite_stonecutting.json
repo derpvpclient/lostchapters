@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:polished_meteorite",
+  "result": {
+    "id": "lostchapters:chiseled_meteorite_bricks"
+  }
+}
