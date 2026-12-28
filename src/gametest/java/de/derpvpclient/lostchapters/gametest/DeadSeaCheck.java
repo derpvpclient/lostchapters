@@ -62,7 +62,7 @@ final class DeadSeaCheck {
 			context.waitTicks(40);
 			context.getInput().pressKey(o -> o.keyToggleGui);
 			world.getServer().runOnServer(server -> {
-				StormCheck.run(server, "gamerule spawn_mobs false", "difficulty normal", "gamemode spectator @a");
+				StormCheck.run(server, "difficulty normal", "gamemode spectator @a");
 				ServerLevel nether = server.getLevel(Level.NETHER);
 				Map<String, Integer> share = new TreeMap<>();
 				for (int x = -3000; x < 3000; x += 40) for (int z = -3000; z < 3000; z += 40)
@@ -85,6 +85,9 @@ final class DeadSeaCheck {
 				for (int i = 0; i < 4; i++) shot(context, world, "nether-" + name + "-" + i, x + " " + (i % 2 == 0 ? 44 : 60) + " " + z + " " + (i * 90 + 20) + " " + (i % 2 == 0 ? 8 : 28));
 				world.getServer().runOnServer(server -> {
 					ServerLevel nether = server.getLevel(Level.NETHER);
+					Map<String, Integer> mobs = new TreeMap<>();
+					nether.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(at).inflate(110)).forEach(m -> mobs.merge(BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath(), 1, Integer::sum));
+					out.append("  Wesen: ").append(mobs).append('\n');
 					Map<String, Integer> found = new TreeMap<>();
 					int low = 999, high = 0;
 					for (int dx = -64; dx <= 64; dx++) for (int dz = -64; dz <= 64; dz++) {

@@ -81,9 +81,8 @@ public class PickledPiglin extends Monster {
 		return !p.isCreative() && !p.isSpectator() && p.isAlive() && !PiglinAi.isWearingSafeArmor(p);
 	}
 
-	@Override
-	protected void customServerAiStep(ServerLevel level) {
-		super.customServerAiStep(level);
+	/** Läuft in aiStep, denn starre Wesen führen customServerAiStep nicht aus. */
+	private void watch(ServerLevel level) {
 		if (this.tickCount % 5 == 0 && this.getTarget() == null && level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL) {
 			Player near = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), this.isAwake() ? 14 : 5, e -> e instanceof Player p && provokes(p) && this.hasLineOfSight(p));
 			if (near != null) this.wake(near);
@@ -104,6 +103,7 @@ public class PickledPiglin extends Monster {
 	@Override
 	public void aiStep() {
 		super.aiStep();
+		if (this.level() instanceof ServerLevel level && this.isAlive() && !this.isNoAi()) this.watch(level);
 		if (this.level().isClientSide()) {
 			this.oThaw = this.thaw;
 			this.thaw = Math.clamp(this.thaw + (this.isAwake() ? 0.1F : -0.05F), 0.0F, 1.0F);
