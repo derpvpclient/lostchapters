@@ -1,0 +1,28 @@
+{
+  "parent": "lostchapters:caravan/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:sand_sailer"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.terror_of_the_dunes.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.terror_of_the_dunes.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

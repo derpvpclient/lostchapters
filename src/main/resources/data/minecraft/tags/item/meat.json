@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "lostchapters:raw_giant_haunch",
+    "lostchapters:cooked_giant_haunch",
+    "lostchapters:raw_ostrich",
+    "lostchapters:cooked_ostrich",
+    "lostchapters:raw_jerboa",
+    "lostchapters:cooked_jerboa"
+  ]
+}

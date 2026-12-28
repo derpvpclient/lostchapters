@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "sun_sail",
+  "key": {
+    "C": "minecraft:cyan_wool",
+    "S": "minecraft:stick",
+    "W": "minecraft:white_wool"
+  },
+  "pattern": [
+    "CWC",
+    "S S"
+  ],
+  "result": {
+    "count": 3,
+    "id": "lostchapters:cyan_sun_sail"
+  }
+}

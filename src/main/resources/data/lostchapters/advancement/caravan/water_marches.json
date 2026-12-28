@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:caravan/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:sluice_crank"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.water_marches.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.water_marches.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

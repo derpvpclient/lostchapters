@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "lostchapters:scorpion_stinger",
+    "S": "minecraft:stick",
+    "T": "lostchapters:scorpion_tail"
+  },
+  "pattern": [
+    "  N",
+    " T ",
+    "S  "
+  ],
+  "result": {
+    "id": "lostchapters:stinger_whip"
+  }
+}

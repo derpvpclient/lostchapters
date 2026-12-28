@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:palm_oasis",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 6,
+    "salt": 58120412,
+    "exclusion_zone": {
+      "other_set": "lostchapters:sunken_city",
+      "chunk_count": 6
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "lostchapters:block/city_well_0"
+    },
+    "stage=1": {
+      "model": "lostchapters:block/city_well_1"
+    },
+    "stage=2": {
+      "model": "lostchapters:block/city_well_2"
+    },
+    "stage=3": {
+      "model": "lostchapters:block/city_well_3"
+    }
+  }
+}

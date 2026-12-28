@@ -1,0 +1,8 @@
+{
+  "type": "lostchapters:caravan_station",
+  "city": false,
+  "biomes": "#lostchapters:has_structure/palm_oasis",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

@@ -26,6 +26,7 @@ abstract class VolcanoBiomeBuilderMixin {
 			|| de.derpvpclient.lostchapters.beta.BetaBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
 			|| de.derpvpclient.lostchapters.shroom.ShroomBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
 			|| de.derpvpclient.lostchapters.storm.StormBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
-			|| de.derpvpclient.lostchapters.prehistoric.PrehistoricBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)) ci.cancel();
+			|| de.derpvpclient.lostchapters.prehistoric.PrehistoricBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)
+			|| de.derpvpclient.lostchapters.caravan.world.CaravanBiomes.split(biomes, temperature, humidity, continentalness, erosion, weirdness, offset, second)) ci.cancel();
 	}
 }

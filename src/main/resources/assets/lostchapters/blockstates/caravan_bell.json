@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "active=false,axis=x": {
+      "model": "lostchapters:block/caravan_bell"
+    },
+    "active=false,axis=z": {
+      "model": "lostchapters:block/caravan_bell",
+      "y": 90
+    },
+    "active=true,axis=x": {
+      "model": "lostchapters:block/caravan_bell_active"
+    },
+    "active=true,axis=z": {
+      "model": "lostchapters:block/caravan_bell_active",
+      "y": 90
+    }
+  }
+}

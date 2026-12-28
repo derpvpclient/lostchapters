@@ -1,0 +1,37 @@
+{
+  "elements": [
+    {
+      "from": [
+        0,
+        10,
+        0.1
+      ],
+      "to": [
+        16,
+        14,
+        0.1
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#edge"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#edge"
+        }
+      }
+    }
+  ]
+}

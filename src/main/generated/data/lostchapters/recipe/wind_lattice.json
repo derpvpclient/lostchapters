@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:cut_sandstone",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "CSC",
+    "S S",
+    "CSC"
+  ],
+  "result": {
+    "count": 6,
+    "id": "lostchapters:wind_lattice"
+  }
+}

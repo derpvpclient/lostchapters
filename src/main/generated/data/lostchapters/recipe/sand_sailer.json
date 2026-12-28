@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": "#lostchapters:date_palm_logs",
+    "P": "lostchapters:date_palm_planks",
+    "S": "#lostchapters:sun_sails"
+  },
+  "pattern": [
+    "LS ",
+    "LS ",
+    "PPP"
+  ],
+  "result": {
+    "id": "lostchapters:sand_sailer"
+  }
+}

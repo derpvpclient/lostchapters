@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:caravan/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:date_palm_sapling"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.looked_closer.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.looked_closer.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

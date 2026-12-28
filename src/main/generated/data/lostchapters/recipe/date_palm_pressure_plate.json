@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "key": {
+    "#": "lostchapters:date_palm_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "lostchapters:date_palm_pressure_plate"
+  }
+}

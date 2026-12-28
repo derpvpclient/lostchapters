@@ -1,4 +1,5 @@
 """Malwerkzeuge für tools/storm-textures.py: feste Zufallswerte, Rampen, Sprites aus Zeichen, Quader-Netze."""
+import math
 import os
 from PIL import Image
 
@@ -101,3 +102,54 @@ def material(pal, seed, sx=3, sy=2, edge=True):
                 k = 0
         return pal[max(0, min(n - 1, k))]
     return pick
+
+
+def poly(pts, x, y):
+    c, j = False, len(pts) - 1
+    for i in range(len(pts)):
+        (a, b), (d, e) = pts[i], pts[j]
+        if (b > y) != (e > y) and x < (d - a) * (y - b) / (e - b) + a:
+            c = not c
+        j = i
+    return c
+
+
+class Icon:
+    """Bild aus Formen: jede bekommt Licht von oben links und einen dunklen Umriss in ihrer eigenen Farbe."""
+
+    def __init__(self):
+        self.px = {}
+
+    def shape(self, inside, pal, centre, size, outline=True):
+        cells = {(x, y) for x in range(16) for y in range(16) if inside(x + .5, y + .5)}
+        for x, y in cells:
+            edge = outline and any((x + a, y + b) not in cells for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            t = ((x + .5 - centre[0]) + (y + .5 - centre[1]) * 1.3) / size
+            if edge:
+                self.px[x, y] = pal[1] if t < -.55 else pal[0]
+            else:
+                self.px[x, y] = pal[5] if t < -.55 else pal[4] if t < -.05 else pal[3] if t < .55 else pal[2]
+        return self
+
+    def oval(self, cx, cy, a, b, turn, pal, outline=True):
+        c, s = math.cos(turn), math.sin(turn)
+        return self.shape(lambda x, y: (((x - cx) * c + (y - cy) * s) / a) ** 2 + ((-(x - cx) * s + (y - cy) * c) / b) ** 2 <= 1, pal, (cx, cy), min(a, b) * 1.5, outline)
+
+    def poly(self, pts, pal, outline=True):
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        return self.shape(lambda x, y: poly(pts, x, y), pal, (cx, cy), max(abs(p[0] - cx) + abs(p[1] - cy) for p in pts) * .7, outline)
+
+    def dots(self, colour, *at):
+        for p in at:
+            self.px[p] = colour
+        return self
+
+    def over(self, colour, *at):
+        """Nur dort malen, wo schon etwas ist."""
+        for p in at:
+            if p in self.px:
+                self.px[p] = colour
+        return self
+
+    def save(self, name):
+        draw('item/' + name, lambda x, y: self.px.get((x, y)))

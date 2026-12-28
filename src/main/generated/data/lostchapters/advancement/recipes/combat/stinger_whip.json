@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scorpion_tail": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:scorpion_tail"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:stinger_whip"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scorpion_tail"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:stinger_whip"
+    ]
+  }
+}

@@ -3,9 +3,9 @@ package de.derpvpclient.lostchapters.storm.world;
 import net.minecraft.util.Mth;
 
 /** Glattes Rauschen aus einem Startwert: gleiche Stelle, gleicher Wert, egal welcher Chunk gerade gebaut wird. */
-record SmoothNoise(long seed) {
+public record SmoothNoise(long seed) {
 	/** Wert zwischen 0 und 1; scale = Größe der Flecken in Blöcken. */
-	double at(double x, double z, double scale) {
+	public double at(double x, double z, double scale) {
 		double fx = x / scale, fz = z / scale;
 		int ix = Mth.floor(fx), iz = Mth.floor(fz);
 		double tx = smooth(fx - ix), tz = smooth(fz - iz);
