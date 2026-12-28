@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "lostchapters:block/mussel_bed",
+    "shell": "lostchapters:block/mussel_bed"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        -0.5,
+        7
+      ],
+      "to": [
+        10,
+        4.5,
+        9.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8.25
+        ],
+        "axis": "y",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "texture": "#shell",
+          "uv": [
+            0,
+            0,
+            4,
+            4.5
+          ]
+        },
+        "south": {
+          "texture": "#shell",
+          "uv": [
+            0,
+            0,
+            4,
+            4.5
+          ]
+        },
+        "west": {
+          "texture": "#shell",
+          "uv": [
+            0,
+            0,
+            2.5,
+            4.5
+          ]
+        },
+        "east": {
+          "texture": "#shell",
+          "uv": [
+            0,
+            0,
+            2.5,
+            4.5
+          ]
+        },
+        "up": {
+          "texture": "#shell",
+          "uv": [
+            0,
+            0,
+            4,
+            2.5
+          ]
+        }
+      }
+    }
+  ]
+}

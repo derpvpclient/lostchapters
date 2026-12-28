@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_mussel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_mussel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_mussel_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_mussel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_mussel_from_campfire_cooking"
+    ]
+  }
+}

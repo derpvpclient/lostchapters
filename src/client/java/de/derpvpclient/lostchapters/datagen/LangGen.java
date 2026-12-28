@@ -38,6 +38,7 @@ public final class LangGen {
 			SilkWorldLang.german(t);
 			SilkMobLang.german(t);
 			CaravanLang.german(t);
+			BeaverLang.german(t);
 			QueenLang.german(t);
 			MarbleGen.german(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "Neue Gegenden für Minecraft, gebaut wie echte Updates.");
@@ -225,6 +226,7 @@ public final class LangGen {
 			SilkWorldLang.english(t);
 			SilkMobLang.english(t);
 			CaravanLang.english(t);
+			BeaverLang.english(t);
 			QueenLang.english(t);
 			MarbleGen.english(t);
 			t.add("modmenu.summaryTranslation.lostchapters", "New places for Minecraft, built like real updates.");

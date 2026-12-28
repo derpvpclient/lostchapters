@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_otter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_otter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_otter_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_otter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_otter_from_smoking"
+    ]
+  }
+}

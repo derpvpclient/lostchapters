@@ -1,0 +1,9 @@
+{
+  "parent": "lostchapters:block/template_gnawed_log",
+  "textures": {
+    "particle": "lostchapters:block/gnawed_spruce_log",
+    "side": "minecraft:block/spruce_log",
+    "end": "minecraft:block/spruce_log_top",
+    "cut": "lostchapters:block/gnawed_spruce_log"
+  }
+}

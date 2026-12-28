@@ -1,5 +1,5 @@
 // 26.4	-999999999-01-01T00:00:00	Lost Chapters/Tags for minecraft:item
-efe06bea430d2b70cdde8a220416328b6fdd4508 data/lostchapters/tags/item/alder_logs.json
+a740522005fca1931cc1d6d72841e87f6c065619 data/lostchapters/tags/item/alder_logs.json
 ec32b4c798408cba267807b1f415e73c8598ee0d data/lostchapters/tags/item/date_palm_logs.json
 f7069473bda1ed6307b71971b48ec7c0fb612a83 data/lostchapters/tags/item/driftwood_logs.json
 edbde1b4d8469bff135b04cdedf6ab96a1178ea0 data/lostchapters/tags/item/ember_logs.json
@@ -21,7 +21,7 @@ f248130e0cd48f825e6162199c4da46ebfa5c98a data/minecraft/tags/item/iron_ores.json
 ffa664535b1d7ec0ed4d24661340b7de79e0aed8 data/minecraft/tags/item/jungle_logs.json
 a895199f3f8666e237b4ce604174f16eb337b0f9 data/minecraft/tags/item/lapis_ores.json
 b4938d5fc293f794d0721b05ac1816bb743a5e7a data/minecraft/tags/item/leaves.json
-c746185f52b598b7f55d09da6e62fe07fcba8347 data/minecraft/tags/item/logs_that_burn.json
+18be27a772bf992c27dc55c12179beecf2ca07b5 data/minecraft/tags/item/logs_that_burn.json
 5961af3f31e5b832ddd8e9e21e9b5f506f4c8eaf data/minecraft/tags/item/planks.json
 337b4987988569eaf08e57025e2ecdfb6b7a7955 data/minecraft/tags/item/redstone_ores.json
 d251e2d3c07ee51c6fa5fdd79a720ffbcfc3685b data/minecraft/tags/item/sand.json

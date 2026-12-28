@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "flow=0": {
+      "model": "lostchapters:block/rapids"
+    },
+    "flow=1": {
+      "model": "lostchapters:block/rapids_diagonal"
+    },
+    "flow=2": {
+      "model": "lostchapters:block/rapids",
+      "y": 90
+    },
+    "flow=3": {
+      "model": "lostchapters:block/rapids_diagonal",
+      "y": 90
+    },
+    "flow=4": {
+      "model": "lostchapters:block/rapids",
+      "y": 180
+    },
+    "flow=5": {
+      "model": "lostchapters:block/rapids_diagonal",
+      "y": 180
+    },
+    "flow=6": {
+      "model": "lostchapters:block/rapids",
+      "y": 270
+    },
+    "flow=7": {
+      "model": "lostchapters:block/rapids_diagonal",
+      "y": 270
+    }
+  }
+}

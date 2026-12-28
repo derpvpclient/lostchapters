@@ -1,0 +1,9 @@
+{
+  "parent": "lostchapters:block/template_gnawed_log",
+  "textures": {
+    "particle": "lostchapters:block/gnawed_alder_log",
+    "side": "lostchapters:block/alder_log",
+    "end": "lostchapters:block/alder_log_top",
+    "cut": "lostchapters:block/gnawed_alder_log"
+  }
+}

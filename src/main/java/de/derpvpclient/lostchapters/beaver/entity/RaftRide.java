@@ -18,16 +18,15 @@ final class RaftRide {
 	private double ridden;
 	private int calm;
 
-	/** Der Erste steuert vom hinteren Rand, die anderen sitzen vorn. */
+	/** Der Erste steuert, die anderen sitzen vor ihm. Eine Truhe steht hinten. */
 	static Vec3 seat(AbstractBoat raft, Entity passenger, double height, boolean chest) {
 		List<Entity> riders = raft.getPassengers();
 		int i = Math.max(0, riders.indexOf(passenger));
-		double x = 0, z = -0.35;
+		double x = 0, z = chest ? 0.0 : riders.size() == 1 ? -0.1 : -0.45;
 		if (i > 0) {
-			z = 0.5;
-			if (!chest) x = riders.size() < 3 ? 0 : i == 1 ? 0.42 : -0.42;
+			z = chest ? 0.62 : 0.4;
+			if (!chest && riders.size() > 2) x = i == 1 ? 0.42 : -0.42;
 		}
-		if (i == 0 && riders.size() == 1 && !chest) z = 0;
 		if (passenger instanceof Animal) z += 0.05;
 		return new Vec3(x, height, z).yRot(-raft.getYRot() * (float) (Math.PI / 180.0));
 	}

@@ -89,7 +89,7 @@ for (const a of [
   const key = 'advancements.lostchapters.beaver.' + a.name;
   const display = { icon: { id: a.icon }, title: { translate: key + '.title' }, description: { translate: key + '.description' } };
   if (a.frame) display.frame = a.frame;
-  if (!a.parent) Object.assign(display, { background: id('block/beaver_dam_side'), show_toast: true, announce_to_chat: false });
+  if (!a.parent) Object.assign(display, { background: id('block/beaver_dam'), show_toast: true, announce_to_chat: false });
   write(NS, 'advancement/beaver/' + a.name, { ...(a.parent ? { parent: id('beaver/' + a.parent) } : {}), criteria: { done: a.when || BY_CODE }, display, requirements: [['done']], ...(a.xp ? { rewards: { experience: a.xp } } : {}) });
 }
 console.log('Biberfluss-Weltgenerierung geschrieben.');

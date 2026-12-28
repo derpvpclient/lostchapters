@@ -25,7 +25,7 @@
     "description": {
       "translate": "advancements.lostchapters.beaver.root.description"
     },
-    "background": "lostchapters:block/beaver_dam_side",
+    "background": "lostchapters:block/beaver_dam",
     "show_toast": true,
     "announce_to_chat": false
   },
