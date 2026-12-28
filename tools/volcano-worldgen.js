@@ -45,13 +45,19 @@ feature('ember_tree', {
   trunk_placer: { type: 'minecraft:forking_trunk_placer', base_height: 6, height_rand_a: 2, height_rand_b: 2 },
   trunk_provider: state(id('ember_log'), { axis: 'y' }),
 });
-const trees = (name, dist) => placed(name, { feature: id('ember_tree'), placement: [
+const trees = (name, f, dist) => placed(name, { feature: id(f), placement: [
   { type: 'minecraft:count', count: { type: 'minecraft:weighted_list', distribution: dist } },
   { type: 'minecraft:in_square' }, { type: 'minecraft:surface_water_depth_filter', max_water_depth: 0 },
   { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR' }, { type: 'minecraft:biome' },
   { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:would_survive', state: { id: id('ember_sapling'), properties: { stage: '0' } } } }] });
-trees('trees_ember', [{ data: 3, weight: 3 }, { data: 5, weight: 2 }, { data: 8, weight: 1 }]);
-trees('trees_ember_sparse', [{ data: 0, weight: 6 }, { data: 1, weight: 2 }]);
+trees('trees_ember', 'ember_mix', [{ data: 3, weight: 3 }, { data: 5, weight: 2 }, { data: 8, weight: 1 }]);
+// Aschefelder: fast nur verbrannte Bäume, sie stehen auch auf Basalt und Tuff.
+placed('trees_ember_sparse', { feature: id('ember_ash_mix'), placement: [
+  { type: 'minecraft:count', count: { type: 'minecraft:weighted_list', distribution: [{ data: 1, weight: 2 }, { data: 2, weight: 1 }] } },
+  { type: 'minecraft:in_square' }, { type: 'minecraft:surface_water_depth_filter', max_water_depth: 0 },
+  { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR' }, { type: 'minecraft:biome' },
+  { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:matching_blocks', offset: [0, -1, 0],
+    blocks: [id('volcanic_ash'), id('black_sand'), id('pumice'), 'minecraft:basalt', 'minecraft:tuff', 'minecraft:dirt'] } }] });
 
 // ---------- Basaltsäulen, heiße Quellen, Schwefel ----------
 placed('basalt_columns', { feature: 'minecraft:small_basalt_columns', placement: surface({ type: 'minecraft:count', count: 2 }) });

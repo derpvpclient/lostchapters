@@ -12,5 +12,9 @@ public final class CoastTrees {
 	private CoastTrees() {}
 
 	public static final ResourceKey<Feature> TAMARISK = ResourceKey.create(Registries.FEATURE, Ids.of("tamarisk"));
-	public static final TreeGrower TAMARISK_GROWER = new TreeGrower(WeightedList.of(TAMARISK), WeightedList.of(), WeightedList.of(), TAMARISK);
+	private static final ResourceKey<Feature> CROOKED_TAMARISK = ResourceKey.create(Registries.FEATURE, Ids.of("crooked_tamarisk"));
+	private static final ResourceKey<Feature> BROAD_TAMARISK = ResourceKey.create(Registries.FEATURE, Ids.of("broad_tamarisk"));
+	/** Aus Setzlingen wachsen auch krumme und breite Formen. */
+	public static final TreeGrower TAMARISK_GROWER = new TreeGrower(WeightedList.<ResourceKey<Feature>>builder().add(TAMARISK, 6).add(CROOKED_TAMARISK, 2).add(BROAD_TAMARISK, 2).build(),
+		WeightedList.of(), WeightedList.of(), TAMARISK);
 }
