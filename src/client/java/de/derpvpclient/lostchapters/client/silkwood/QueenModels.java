@@ -27,7 +27,8 @@ final class QueenModels {
 		private final ModelPart[][] leg = new ModelPart[2][3], foot = new ModelPart[2][3];
 
 		Queen(ModelPart root) {
-			super(root);
+			// Flache Flügel: nur die zugewandte Seite zeichnen, sonst flimmern Vorder- und Rückseite.
+			super(root, net.minecraft.client.renderer.rendertype.RenderTypes::entityCutoutCull);
 			this.body = root.getChild("all").getChild("body");
 			this.head = this.body.getChild("head");
 			this.collar = this.body.getChild("collar");

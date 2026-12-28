@@ -227,7 +227,6 @@ final class QueenCheck {
 			context.takeScreenshot("fan-first");
 			server.runOnServer(s -> {
 				Dungeons.worn(player(s)).setItem(0, new ItemStack(Dungeons.MOON_BROOCH));
-				player(s).setItemInHand(InteractionHand.OFF_HAND, new ItemStack(QueenItems.WING_FAN));
 			});
 			server.runOnServer(s -> end(s).getEntitiesOfClass(NightMoth.class, new AABB(DAIS).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard));
 			context.runOnClient(c -> c.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
@@ -236,6 +235,11 @@ final class QueenCheck {
 			context.runOnClient(c -> c.options.setCameraType(CameraType.THIRD_PERSON_BACK));
 			context.waitTicks(10);
 			context.takeScreenshot("fan-third-back");
+			server.runOnServer(s -> player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+			context.runOnClient(c -> c.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+			server.runOnServer(s -> cmd(s, "tp @a " + at(0, 0, -7) + " 0 0"));
+			context.waitTicks(10);
+			context.takeScreenshot("brooch");
 			context.runOnClient(c -> c.options.setCameraType(CameraType.FIRST_PERSON));
 			server.runOnServer(s -> {
 				var inv = player(s).getInventory();
@@ -267,7 +271,6 @@ final class QueenCheck {
 
 	private static float hurt(MinecraftServer s, boolean arrow) {
 		NightQueen b = boss(s);
-		b.setInvulnerableTime(0);
 		float before = b.getHealth();
 		b.hurtServer(end(s), arrow ? end(s).damageSources().arrow(new Arrow(EntityTypes.ARROW, end(s)), player(s)) : end(s).damageSources().playerAttack(player(s)), 20);
 		return before - b.getHealth();
@@ -306,8 +309,9 @@ final class QueenCheck {
 			});
 			context.waitTicks(20);
 			float[] air = new float[2];
+			server.runOnServer(s -> air[0] = hurt(s, false));
+			context.waitTicks(24);
 			server.runOnServer(s -> {
-				air[0] = hurt(s, false);
 				air[1] = hurt(s, true);
 				click(s, lamp(4), ItemStack.EMPTY);
 				check("Rechtsklick zündet die Ringlaterne an", lit(s, 4));
@@ -349,7 +353,7 @@ final class QueenCheck {
 					server.runOnServer(s -> {
 						ServerPlayer p = player(s);
 						Vec3 to = boss(s).position().add(0, 3, 0).subtract(p.getEyePosition()).scale(looks ? 1 : -1);
-						StormCheck.run(s, "tp @p ~ ~ ~ " + Math.toDegrees(Math.atan2(-to.x, to.z)) + " " + -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
+						cmd(s, "tp @a " + at(-8, 0, 0) + " " + Math.toDegrees(Math.atan2(-to.x, to.z)) + " " + -Math.toDegrees(Math.atan2(to.y, to.horizontalDistance())));
 					});
 					context.waitTick();
 					dizzy |= server.computeOnServer(s -> player(s).hasEffect(MobEffects.NAUSEA));

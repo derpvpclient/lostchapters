@@ -284,9 +284,10 @@ def queen():
         f.part('hind_' + n, 'body', (s * 7, 2, -7.5))
         f.box('hind_' + n, 66, 84, 0, s * 33, -82, 0, lower, mirror=s < 0)
         f.part('hind_eye_' + n, 'hind_' + n, (s * 39, -23, 0))
-        for z in (-.35, .35):
-            f.box('eye_' + n, 38, 38, 0, 0, -19, z, big, big_glow, mirror=s < 0)
-            f.box('hind_eye_' + n, 26, 26, 0, 0, -13, z, small, small_glow, mirror=s < 0)
+        # Je eine Ebene nach vorn und hinten, jede nur einseitig bemalt, sonst flimmern sie.
+        for k, z in enumerate((.35, -.35)):
+            f.box('eye_' + n, 38, 38, 0, 0, -19, z, *big[k], mirror=s < 0)
+            f.box('hind_eye_' + n, 26, 26, 0, 0, -13, z, *small[k], mirror=s < 0)
         for i in range(3):
             leg = f.part('leg_%s%d' % (n, i), 'body', (s * 7, 5 - i * 4, 6 - i * 3), (-.7 + i * .25, 0, s * (.9 - i * .12)))
             f.box(leg, 3, 17, 3, 0, -16, 0, blue)
@@ -303,8 +304,8 @@ def queen():
 RAYS = [-1.28, -.98, -.72, -.46, -.2, .02]
 upper = wing(UPPER, (0, 62), (66, 31), 17, MINT, RAYS, 1)
 lower = wing(LOWER, (0, 4), (39, 25), 11.5, SILK, [.08, .42, .76, 1.08, 1.4], 2)
-big, small = wing_eye(18.5), wing_eye(12.5)
-big_glow, small_glow = lit(big), lit(small)
+one_sided = lambda pick, only: lambda face, *a: pick(face, *a) if face == only else None
+big, small = [[(one_sided(e, s), one_sided(lit(e), s)) for s in ('front', 'back')] for e in (wing_eye(18.5), wing_eye(12.5))]
 
 MOTH = ['.....ooooo.', '...oogsssgo', '.oogsssSSgo', 'ogssSeeSSgo', 'gsssSekSsgo', 'osssSSSsgo.', '.ogsssssgo.', '.oggsssgo..', '..oogggo...', '....ooo....']
 
@@ -406,19 +407,20 @@ sprite('item/cocoon_lantern', ['.......T........', '......xT........', '.......T
 
 # ---------- Blöcke ----------
 def cocoon(x, y):
-    """Links die Seite mit dem leuchtenden Spalt (8 breit, 10 hoch), rechts Ober- und Unterseite."""
-    if x < 8 and y < 10:
-        slit = {2: (4, 5), 3: (3, 5), 4: (3, 6), 5: (2, 5), 6: (2, 5), 7: (3, 4)}.get(y)
+    """Links die Seite mit dem leuchtenden Spalt (8 breit, 11 hoch), rechts Ober- und Unterseite."""
+    if x < 8 and y < 11:
+        # Schräg gewickelte Seide, durch einen schmalen Riss scheint das Licht.
+        slit = {1: (4, 4), 2: (4, 4), 3: (3, 4), 4: (3, 4), 5: (3, 4), 6: (3, 4), 7: (3, 3), 8: (3, 3)}.get(y)
         if slit and slit[0] <= x <= slit[1]:
-            return WARM[3] if y in (4, 5) and x in (3, 4) else WARM[2]
-        if slit and x in (slit[0] - 1, slit[1] + 1):
-            return WARM[1]
-        k = (x + y * 2) % 7
-        return SILK[1] if k == 0 or y == 9 else SILK[4] if k in (3, 4) and x < 5 else SILK[2] if x > 5 or y > 7 else SILK[3]
+            return WARM[3] if 3 <= y <= 6 else WARM[2]
+        if 3 <= y <= 6 and x in (2, 5):
+            return WARM[2] if x == 2 else WARM[1]
+        k = (x + y * 2) % 6
+        return SILK[1] if k == 0 else SILK[4] if k in (2, 3) and x < 5 else SILK[2] if x > 5 or y > 8 else SILK[3]
     if x >= 8 and y < 8:
         d = max(abs(x - 11.5), abs(y - 3.5))
         return SILK[1] if d > 3 and (x + y) % 3 == 0 else SILK[4] if d < 1 else SILK[3] if d < 3 else SILK[2]
-    if y >= 10:
+    if y >= 11:
         # Fäden: Aufhängung (0 bis 3) und Standfuß (4 bis 15)
         if x < 4:
             return SILK[3 if (y // 2) % 2 else 2] if x in (1, 2) else None

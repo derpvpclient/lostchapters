@@ -43,11 +43,11 @@ def strands(y0, y1):
     out = []
     for a in (45, -45):
         out.append({'from': [6, y0, 8], 'to': [10, y1, 8], 'shade': False, 'rotation': {'origin': [8, 8, 8], 'axis': 'y', 'angle': a},
-                    'faces': {f: {'texture': '#c', 'uv': [0, 10, 4, 10 + (y1 - y0)]} for f in ('north', 'south')}})
+                    'faces': {f: {'texture': '#c', 'uv': [0, 11, 4, 11 + (y1 - y0)]} for f in ('north', 'south')}})
     return out
 
 
-foot = {'from': [3, 0, 3], 'to': [13, 0.5, 13], 'faces': {**{f: {'texture': '#c', 'uv': [4, 10, 14, 16]} for f in ('up', 'down')}, **{f: {'texture': '#c', 'uv': [4, 15, 14, 15.5]} for f in ('north', 'south', 'east', 'west')}}}
+foot = {'from': [3, 0, 3], 'to': [13, 0.5, 13], 'faces': {**{f: {'texture': '#c', 'uv': [4, 11, 14, 16]} for f in ('up', 'down')}, **{f: {'texture': '#c', 'uv': [4, 15, 14, 15.5]} for f in ('north', 'south', 'east', 'west')}}}
 T = {'particle': ID + 'block/cocoon_lantern', 'c': ID + 'block/cocoon_lantern'}
 write('models/block/cocoon_lantern', {'parent': 'minecraft:block/block', 'textures': T, 'elements': [foot] + cocoon(0.5)})
 write('models/block/cocoon_lantern_hanging', {'parent': 'minecraft:block/block', 'textures': T, 'elements': cocoon(1) + strands(12, 16)})
