@@ -66,7 +66,7 @@ public record RootFeature() implements Feature {
 	static void floor(WorldGenLevel level, RandomSource random, BlockPos at, double soil) {
 		BlockPos ground = at.below();
 		if (!natural(level.getBlockState(ground))) {
-			if (level.getBlockState(ground).is(RootTags.ROOTWOOD_LOGS) && random.nextInt(9) == 0) tuber(level, random, at, Direction.UP);
+			if (level.getBlockState(ground).is(RootTags.ROOTWOOD_LOGS) && random.nextInt(16) == 0) tuber(level, random, at, Direction.UP);
 			return;
 		}
 		if (soil < 0.36) return;
@@ -74,7 +74,7 @@ public record RootFeature() implements Feature {
 		level.setBlock(ground, (moss ? Blocks.MOSS_BLOCK : RootBlocks.HUMUS).defaultBlockState(), UPDATE);
 		if (natural(level.getBlockState(ground.below()))) level.setBlock(ground.below(), RootBlocks.HUMUS.defaultBlockState(), UPDATE);
 		int r = random.nextInt(100);
-		if (r < 3) tuber(level, random, at, Direction.UP);
+		if (r < 2) tuber(level, random, at, Direction.UP);
 		else if (moss && r < 26) level.setBlock(at, Blocks.MOSS_CARPET.defaultBlockState(), UPDATE);
 		else if (moss && r < 40) level.setBlock(at, Blocks.FERN.defaultBlockState(), UPDATE);
 		else if (r < 5) level.setBlock(at, Blocks.BROWN_MUSHROOM.defaultBlockState(), UPDATE);
@@ -90,7 +90,7 @@ public record RootFeature() implements Feature {
 		int r = random.nextInt(100);
 		if (r < 7) strand(level, at, 1 + random.nextInt(7));
 		else if (r < 26 && !wood) level.setBlock(at, Blocks.HANGING_ROOTS.defaultBlockState(), UPDATE);
-		else if (r < 30) tuber(level, random, at, Direction.DOWN);
+		else if (r < 28) tuber(level, random, at, Direction.DOWN);
 	}
 
 	static void strand(WorldGenLevel level, BlockPos top, int length) {

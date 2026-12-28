@@ -245,12 +245,16 @@ sprite('item/root_strand', [
 
 # ---------- Leuchtknolle: warme Knolle mit hellem Bauch, oben runzlige Haut ----------
 def tuber(x, y):
-    # Oben 8 Zeilen Seite (Spitze oben, zur Haut hin dunkler), darunter 8 Zeilen Kuppe.
+    # Oben 8 Zeilen Seite (zur Haut hin dunkler), darunter links die helle Kuppe, rechts die Schulter.
     if y < 8:
-        k = (4, 4, 3, 3, 3, 2, 2, 1)[y]
-        spot = (x, y) in ((2, 3), (2, 4), (6, 1), (5, 5), (10, 4), (13, 2), (13, 3), (9, 6))
-        return GLOW[k - 1 if spot else k]
-    return GLOW[3 if (x % 8, y % 8) in ((1, 1), (2, 1), (5, 3), (3, 5), (6, 6), (0, 6)) else 4]
+        if (x, y) in ((1, 7), (2, 7), (2, 6), (5, 7), (8, 7), (9, 7), (9, 6), (9, 5), (13, 7)):
+            return BARK[4]
+        k = (3, 3, 2, 2, 2, 1, 1, 0)[y]
+        light, dark = ((1, 1), (1, 2), (2, 1), (6, 3), (11, 1), (11, 2)), ((4, 2), (5, 4), (8, 3), (14, 3), (14, 4))
+        return GLOW[k + ((x, y) in light) - ((x, y) in dark)]
+    if x < 8:
+        return GLOW[4 if (x, y) in ((1, 9), (2, 9), (1, 10)) else 2 if (x, y) in ((4, 12), (3, 13), (6, 10)) else 3]
+    return GLOW[1 if (x + y * 3) % 7 == 0 else 2]
 
 
 draw('block/glow_tuber', tuber)

@@ -99,7 +99,7 @@ final class RootCheck {
 				StormCheck.run(s, "fill -30 -61 -30 30 -61 30 grass_block", "summon " + N + "mole 0 -60 0 " + still, "summon " + N + "mole 1.3 -60 0 {NoAI:1b,OnGround:1b,Rotation:[215f,0f]}", "summon " + N + "mole 2.3 -60 0 {NoAI:1b,OnGround:1b,Age:-24000,Rotation:[160f,0f]}",
 					"summon " + N + "ember_beetle -1.2 -59.4 -0.6 {NoAI:1b,NoGravity:1b,Rotation:[140f,0f]}", "summon rabbit 3.4 -60 0 " + still, "summon " + N + "root_spider -4 -60 0.5 " + still, "summon spider -6.5 -60 0.5 " + still,
 					// Decke: eine Spinne auf der Lauer zwischen Wurzeln
-					"fill 6 -55 -2 14 -54 6 " + N + "rootwood_log[axis=x]", "fill 6 -60 7 14 -54 7 " + N + "humus", "summon " + N + "root_spider 10 -58 2 {NoAI:1b,ceiling:-55f,Rotation:[180f,0f]}");
+					"fill 6 -55 -2 14 -54 6 " + N + "rootwood_log[axis=x]", "fill 6 -60 7 14 -54 7 " + N + "humus", "summon " + N + "root_spider 10 -55.8 2 {NoAI:1b,ceiling:-55f,Rotation:[180f,0f]}");
 				for (int i = 0; i < 5; i++) StormCheck.run(s, "setblock " + (7 + i * 2 - (i > 1 ? 1 : 0)) + " -56 4 " + N + "root_strand[tip=false]", "setblock " + (7 + i * 2 - (i > 1 ? 1 : 0)) + " -57 4 " + N + "root_strand");
 				String w = N + "rootwood_";
 				StormCheck.run(s, "fill -20 -60 6 -18 -57 6 " + w + "log", "fill -17 -60 6 -15 -57 6 " + N + "glowing_root", "fill -14 -60 6 -12 -57 6 stripped_oak_log".replace("stripped_oak_log", N + "stripped_rootwood_log"), "fill -11 -60 6 -8 -57 6 " + w + "planks", "fill -7 -60 6 -5 -57 6 " + N + "humus",
@@ -109,9 +109,10 @@ final class RootCheck {
 				StormCheck.run(s, "setblock -3 -60 3 " + N + "molehill", "setblock -2 -60 5 " + N + "molehill", "setblock -1 -60 3 " + N + "ember_beetle_jar", "setblock 0 -58 3 oak_planks", "setblock 0 -59 3 " + N + "ember_beetle_jar[hanging=true]", "setblock 1 -60 3 lantern");
 			});
 			context.waitTicks(40);
-			shot(context, world, "tiere", 0.6, -60.4, -3.2, 0, 14);
+			shot(context, world, "tiere", 0.7, -60.9, -2.2, 0, 16);
+			shot(context, world, "kaefer", -1.2, -60.4, -2.0, 0, 16);
 			shot(context, world, "spinnen", -5, -59.6, -3.6, 0, 12);
-			shot(context, world, "lauer", 10.5, -60.2, -3.5, 0, -16);
+			shot(context, world, "lauer", 10.5, -59.2, -1.5, 0, -30);
 			shot(context, world, "bloecke", -14.5, -59.8, -3, 0, 6);
 			shot(context, world, "kleinkram", -3, -59.6, -0.6, 0, 12);
 			world.getServer().runOnServer(s -> StormCheck.run(s, "time set 18000"));
@@ -230,7 +231,7 @@ final class RootCheck {
 			for (Entity e : l.getEntities((Entity) null, new AABB(-40, -64, -40, 40, -20, 40), e -> e instanceof Mole || e instanceof EmberBeetle)) e.kill(l);
 			int grubs = 0;
 			for (int i = 0; i < 200; i++) {
-				var drops = net.minecraft.world.level.block.Block.getDrops(RootBlocks.HUMUS.defaultBlockState(), l, new BlockPos(0, -61, 0), null);
+				var drops = net.minecraft.world.level.block.Block.getDrops(RootBlocks.HUMUS.defaultBlockState(), l, new BlockPos(0, -61, 0), null, null, ItemStack.EMPTY);
 				if (drops.stream().anyMatch(d -> d.is(RootItems.GRUB))) grubs++;
 			}
 			OUT.append("      Engerlinge in 200 Humus: ").append(grubs).append(", Beute: ").append(items(l)).append('\n');
@@ -248,7 +249,7 @@ final class RootCheck {
 	private static void spider(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = CaravanCheck.flat(context)) {
 			world.getServer().runOnServer(s -> {
-				StormCheck.run(s, "fill -12 -61 -12 12 -52 12 " + N + "humus", "fill -11 -60 -11 11 -53 11 air", "fill -11 -60 -11 -11 -60 11 " + N + "glow_tuber[age=2]", "fill 11 -60 -11 11 -60 11 " + N + "glow_tuber[age=2]", "gamemode survival @a", "tp @a 0 -60 -8 0 -8",
+				StormCheck.run(s, "fill -12 -61 -12 12 -52 12 " + N + "humus", "fill -11 -60 -11 11 -53 11 air", "fill -11 -60 -11 -11 -60 11 " + N + "glow_tuber[age=2]", "fill 11 -60 -11 11 -60 11 " + N + "glow_tuber[age=2]", "fill -10 -54 -10 10 -54 10 light[level=15]", "gamemode survival @a", "tp @a 0 -60 -8 0 -8",
 					"summon " + N + "root_spider 0 -60 0 {ceiling:-52f,PersistenceRequired:1b}");
 			});
 			context.waitTicks(40);
@@ -276,11 +277,12 @@ final class RootCheck {
 			// Schatten steht: jetzt ausweichen.
 			context.waitTicks(28);
 			world.getServer().runOnServer(s -> {
-				StormCheck.run(s, "tp @a ~ ~ ~-3.5 0 10", "execute as @a at @s run tp @s ~ ~ ~ facing entity @e[type=" + N + "root_spider,limit=1] feet");
+				StormCheck.run(s, "tp @a ~ ~ ~-4.5 0 -22");
 			});
 			until(context, world, 60, 1, l -> spider(l).mode() == RootSpider.DROP);
-			context.waitTicks(3);
+			context.waitTicks(6);
 			context.takeScreenshot("roots-faellt");
+			context.runOnClient(c -> c.player.setXRot(16));
 			check("Ausgewichen: sie steckt fest", until(context, world, 40, 1, l -> spider(l).mode() == RootSpider.STUCK));
 			context.waitTicks(8);
 			context.takeScreenshot("roots-steckt");
@@ -357,20 +359,20 @@ final class RootCheck {
 				OUT.append("      Hügel ").append(hills).append(", Leuchtknollen ").append(tubers).append(", Wurzelholz ").append(logs).append(", tiefstes Holz ").append(lowest).append('\n');
 				check("Maulwurfshügel am Eingang", hills > 0);
 				check("Leuchtknollen darunter", tubers > 5);
-				return new int[] {l.getHeight(Heightmap.Types.OCEAN_FLOOR, x + 1, z + 9), lowest};
+				return new int[] {l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + 1, z + 10), lowest};
 			});
-			for (int i = 0; i < 4; i++) shot(context, world, "baum-" + i, x + new int[] {0, 30, 0, -30}[i], y[0] + 14, z + new int[] {-30, 0, 30, 0}[i], i * 90, 12);
-			shot(context, world, "eingang", x + 1, y[0], z + 11, 180, 4);
-			shot(context, world, "treppe", x + 1, y[0], z + 3, 180, 50);
+			for (int i = 0; i < 4; i++) shot(context, world, "baum-" + i, x + new int[] {0, 30, 0, -30}[i], y[0] + 12, z + new int[] {-30, 0, 30, 0}[i], i * 90, 6);
+			shot(context, world, "eingang", x + 1, y[0], z + 13, 180, 0);
+			shot(context, world, "treppe", x + 1, y[0], z + 4, 180, 35);
 			hall(context, world, x, z);
 			// Eine gewöhnliche Wurzelhöhle fern vom Baum.
 			BlockPos cave = world.getServer().computeOnServer(s -> {
 				ServerLevel l = s.overworld();
-				for (int r = 40; r < 110; r += 6) for (int a = 0; a < 24; a++) {
+				for (int r = 26; r < 120; r += 4) for (int a = 0; a < 24; a++) {
 					int cx = x + (int) (Math.cos(a * Math.PI / 12) * r), cz = z + (int) (Math.sin(a * Math.PI / 12) * r);
 					for (int cy = -40; cy < 45; cy += 4) {
 						BlockPos p = new BlockPos(cx, cy, cz);
-						if (l.getBiome(p).is(RootTags.ROOT_CAVES) && BlockPos.betweenClosedStream(p.offset(-4, 0, -4), p.offset(4, 4, 4)).allMatch(q -> !l.getBlockState(q).isSolidRender() && l.getFluidState(q).isEmpty())) return p;
+						if (l.getBiome(p).is(RootTags.ROOT_CAVES) && BlockPos.betweenClosedStream(p.offset(-2, 0, -2), p.offset(2, 3, 2)).allMatch(q -> !l.getBlockState(q).isSolidRender() && l.getFluidState(q).isEmpty())) return p;
 					}
 				}
 				return null;

@@ -120,7 +120,8 @@ def knot(seed, moss=False):
     return pick
 
 
-def spider():
+def spider(hidden=False):
+    """hidden: auf der Lauer sind Bauch, Augen und Fänge so braun wie die Rinde."""
     m = Model('root_spider', 64)
     body = m.part('body', None, (0, 7, 0))
     hump = m.part('hump', body, (0, 1, -1))
@@ -128,7 +129,7 @@ def spider():
 
     def under(face, x, y, w, h):
         # Der weiche Bauch: hell und ungeschützt, zu sehen, wenn sie feststeckt.
-        if face == 'bottom' and 0 < x < w - 1 and 0 < y < h - 1:
+        if not hidden and face == 'bottom' and 0 < x < w - 1 and 0 < y < h - 1:
             return BELLY[1 + (rnd(x // 2, y // 2, 6) > .5) - (y % 3 == 0)]
         return knotty(face, x, y, w, h)
     hump.box(10, 7, 10, 0, -3, -4, under)
@@ -136,7 +137,7 @@ def spider():
     head = m.part('head', body, (0, 0, 3.5))
 
     def face_(face, x, y, w, h):
-        if face == 'front':
+        if face == 'front' and not hidden:
             if (x, y) in EYES:
                 return DARK
             if y == 0 or y == h - 1:
@@ -144,7 +145,7 @@ def spider():
         return knot(1)(face, x, y, w, h)
     head.box(7, 5, 5, 0, -2.6, 1.5, face_)
     for n, s in (('r', -1), ('l', 1)):
-        m.part('fang_' + n, head, (1.7 * s, -2, 3.8)).box(1, 3, 1, 0, -3, 0, lambda f, x, y, w, h: BARK[1] if y == 0 else FANG[1 if f in ('front', 'left') else 0], uv='fang')
+        m.part('fang_' + n, head, (1.7 * s, -2, 3.8)).box(1, 3, 1, 0, -3, 0, lambda f, x, y, w, h: BARK[1] if y == 0 or hidden else FANG[1 if f in ('front', 'left') else 0], uv='fang')
         for i, (z, yaw) in enumerate(((2.6, .75), (.8, .25), (-1.2, -.25), (-3.4, -.8))):
             # Vorn dreht nach vorn: die Hüfte trägt nur die Richtung, das Bein nur das Heben.
             hip = m.part(f'hip_{n}{i}', body, (3.4 * s, .4, z), (0, -yaw * s, 0))
@@ -172,6 +173,7 @@ def only(m, field, cells):
 if __name__ == '__main__':
     models = [mole(), beetle(), spider()]
     skins = [m.paint() for m in models]
+    spider(True).paint('root_spider_hidden')
     save('entity/root_spider_eyes', only(models[2], 2, {p: GLOW[k] for p, k in EYES.items()}))
     # Nur der glühende Hinterleib.
     f = models[1].fields[1]

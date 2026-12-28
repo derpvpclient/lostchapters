@@ -45,7 +45,7 @@ for (const t of ['is_overworld', 'is_cave', 'has_structure/trial_chambers', 'has
 // ---------- Uralte Bäume (Bauplan in AncientTree.java). Geprüft wird das Biom unten in der Halle ----------
 write(NS, 'tags/worldgen/biome/has_structure/ancient_tree', { values: [CAVES] });
 write(NS, 'worldgen/structure/ancient_tree', { type: id('ancient_tree'), biomes: '#' + id('has_structure/ancient_tree'), spawn_overrides: {}, step: 'surface_structures', terrain_adaptation: 'none' });
-write(NS, 'worldgen/structure_set/ancient_tree', { structures: [{ structure: id('ancient_tree'), weight: 1 }], placement: { type: M('random_spread'), spacing: 10, separation: 4, salt: 60418827 } });
+write(NS, 'worldgen/structure_set/ancient_tree', { structures: [{ structure: id('ancient_tree'), weight: 1 }], placement: { type: M('random_spread'), spacing: 8, separation: 3, salt: 60418827 } });
 
 // ---------- Beute ----------
 const looting = { type: M('enchanted_count_increase'), count: { type: M('uniform'), min: 0, max: 1 }, enchantment: M('looting') };

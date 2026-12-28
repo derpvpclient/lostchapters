@@ -124,7 +124,7 @@ public final class RootClient {
 	}
 
 	private static class SpiderRenderer extends MobRenderer<RootSpider, SpiderModel.State, SpiderModel> {
-		private static final Identifier TEXTURE = MonsterClient.tex("root_spider");
+		private static final Identifier TEXTURE = MonsterClient.tex("root_spider"), HIDDEN = MonsterClient.tex("root_spider_hidden");
 		private static final RenderType EYES = RenderTypes.eyes(MonsterClient.tex("root_spider_eyes")), SHADOW = RenderTypes.entityTranslucent(MonsterClient.tex("root_spider_shadow")),
 			THREAD = RenderTypes.entityCutout(MonsterClient.tex("root_spider_thread"));
 
@@ -146,7 +146,7 @@ public final class RootClient {
 
 		@Override
 		public Identifier getTextureLocation(SpiderModel.State s) {
-			return TEXTURE;
+			return s.mode == RootSpider.LURK ? HIDDEN : TEXTURE;
 		}
 
 		@Override

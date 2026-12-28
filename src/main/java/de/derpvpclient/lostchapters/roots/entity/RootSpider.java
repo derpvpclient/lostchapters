@@ -224,6 +224,13 @@ public class RootSpider extends Monster {
 
 	private void lurk(ServerLevel level) {
 		this.setDeltaMovement(Vec3.ZERO);
+		// Versetzt, etwa durch einen Befehl: Sitz an der Decke neu suchen.
+		if (Math.abs(this.ceiling() - this.getBbHeight() - this.getY()) > 0.05) {
+			double top = this.above(level, this.getX(), this.getY() + this.getBbHeight(), this.getZ());
+			if (Double.isNaN(top)) this.mode(GROUND);
+			else this.hangUp(top);
+			return;
+		}
 		if (this.ticks < 20 || this.ticks % 4 != 0 || this.prey(level, 2.5) == null) return;
 		this.measure();
 		this.mode(WARN);

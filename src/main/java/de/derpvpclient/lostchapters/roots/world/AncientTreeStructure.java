@@ -57,7 +57,7 @@ public class AncientTreeStructure extends Structure {
 			low = Math.min(low, y);
 			high = Math.max(high, y);
 		}
-		if (low < 63 || high - low > 7) return Optional.empty();
+		if (low < 63 || high - low > 9) return Optional.empty();
 		int y = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
 		int depth = 32 + context.random().nextInt(9);
 		long seed = context.random().nextLong();

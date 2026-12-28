@@ -57,8 +57,9 @@ flat('root_strand')
 # ---------- Leuchtknolle: sitzt mit runzliger Haut auf, der Bauch leuchtet. Größe je Alter ----------
 def bulb(x, z, w, h, base=0):
     a, b = x - w / 2, z - w / 2
-    return [box([a + 1, base, b + 1], [a + w - 1, base + 1, b + w - 1], '#skin'),
-            box([a, base + 1, b], [a + w, base + h, b + w], '#tuber', uv=(0, 9 - h), top_uv=(0, 8), light_emission=12)]
+    parts = [box([a + 1, base, b + 1], [a + w - 1, base + 1, b + w - 1], '#skin'),
+             box([a, base + 1, b], [a + w, base + h - 1, b + w], '#tuber', uv=(0, 10 - h), top_uv=(8, 8), light_emission=10)]
+    return parts + [box([a + 1, base + h - 1, b + 1], [a + w - 1, base + h, b + w - 1], '#tuber', uv=(1, 0), top_uv=(0, 8), light_emission=13)]
 
 
 STAGES = [bulb(8, 8, 4, 5), bulb(8, 8, 6, 7), bulb(7, 8, 8, 9) + bulb(12.5, 11.5, 3, 5) + bulb(11.5, 4, 4, 4)]
@@ -71,7 +72,7 @@ flat('glow_tuber')
 
 # ---------- Maulwurfshügel: drei Lagen lockere Erde und ein paar herabgerollte Klumpen ----------
 write('models/block/molehill', {'parent': 'minecraft:block/block', 'textures': {'particle': B + 'molehill', 'soil': B + 'molehill'}, 'elements': [
-    box([1, 0, 1], [15, 3, 15], '#soil', uv=(1, 13), top_uv=(1, 1)), box([3, 3, 3], [13, 6, 13], '#soil', uv=(3, 10), top_uv=(3, 3)), box([5, 6, 6], [10, 7, 11], '#soil', uv=(5, 9), top_uv=(5, 6)),
+    box([1, 0, 1], [15, 3, 15], '#soil', uv=(1, 13), top_uv=(1, 1)), box([2, 3, 3], [12, 6, 13], '#soil', uv=(3, 10), top_uv=(3, 3)), box([5, 6, 5], [10, 7, 10], '#soil', uv=(5, 9), top_uv=(5, 6)),
     box([0, 0, 4], [1, 2, 8], '#soil', uv=(0, 14)), box([9, 0, 15], [13, 2, 16], '#soil', uv=(9, 14)), box([12, 3, 5], [14, 5, 9], '#soil', uv=(4, 4)), box([4, 3, 1.5], [8, 4, 3], '#soil', uv=(4, 4))]})
 write('blockstates/molehill', {'variants': {'': [{'model': B + 'molehill', **({'y': y} if y else {})} for y in (0, 90, 180, 270)]}})
 flat('molehill')
