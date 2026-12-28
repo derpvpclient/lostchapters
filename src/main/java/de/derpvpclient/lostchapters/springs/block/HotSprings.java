@@ -11,11 +11,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Wie weit Quellstein das Wasser heizt: sechs Schritte weit durch zusammenhängendes, stehendes Wasser. */
+/** Wie weit Quellstein das Wasser heizt: acht Schritte weit durch zusammenhängendes, stehendes Wasser. */
 final class HotSprings {
 	private HotSprings() {}
 
-	private static final int REACH = 6;
+	private static final int REACH = 8;
 
 	private static boolean stillWater(BlockState state) {
 		return state.is(SpringBlocks.HOT_SPRING_WATER) || state.is(Blocks.WATER) && state.getFluidState().isSource();

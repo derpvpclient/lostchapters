@@ -75,7 +75,8 @@ final class ShrinePlan {
 
 	private void path() {
 		for (int z = 2; z <= RADIUS; z++) for (int x = -1; x <= 1; x++) {
-			if (x == 0 || this.chance(55)) this.set(x, 0, z, this.chance(30) ? Blocks.MOSSY_COBBLESTONE : this.chance(40) ? Blocks.ANDESITE : Blocks.STONE);
+			// Kies statt Gras in den Lücken, sonst wachsen Büsche mitten auf dem Weg.
+			this.set(x, 0, z, x != 0 && this.chance(35) ? Blocks.GRAVEL : this.chance(30) ? Blocks.MOSSY_COBBLESTONE : this.chance(40) ? Blocks.ANDESITE : Blocks.STONE);
 			this.set(x, 1, z, Blocks.AIR);
 		}
 		for (int x : new int[] {-3, 3}) {

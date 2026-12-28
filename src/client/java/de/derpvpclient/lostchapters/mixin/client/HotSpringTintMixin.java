@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 /** Heißes Quellwasser ist in jedem Biom türkis, alles andere Wasser behält die Farbe seines Bioms. */
 @Mixin(BlockTintSources.class)
 abstract class HotSpringTintMixin {
-	private static final int LOSTCHAPTERS$TURQUOISE = 0x35D0BE;
+	private static final int LOSTCHAPTERS$TURQUOISE = 0xFF35D0BE;
 
 	@ModifyReturnValue(method = "water", at = @At("RETURN"))
 	private static BlockTintSource lostchapters$hotSpring(BlockTintSource water) {

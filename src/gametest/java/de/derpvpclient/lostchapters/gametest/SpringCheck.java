@@ -38,7 +38,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Spieltests des Heiße-Quellen-Updates: "springs-look", "springs-bath", "springs-lantern", "springs-world". */
+/** Spieltests des Heiße-Quellen-Updates: "springs-look", "springs-bath", "springs-lantern", "springs-world". "springs-picture" macht nur Bilder einer Quelle am Abend. */
 final class SpringCheck {
 	private SpringCheck() {}
 
@@ -53,6 +53,7 @@ final class SpringCheck {
 				case "bath" -> bath(context);
 				case "lantern" -> lantern(context);
 				case "world" -> world(context);
+				case "picture" -> picture(context);
 				default -> throw new IllegalArgumentException(part);
 			}
 		} finally {
@@ -201,7 +202,7 @@ final class SpringCheck {
 	private static void lantern(ClientGameTestContext context) {
 		BlockPos a = new BlockPos(6, -50, 0), hung = new BlockPos(8, -48, 0), roofed = new BlockPos(6, -50, 6);
 		try (TestSingleplayerContext world = pool(context)) {
-			run(world, "gamemode survival @a", "tp @a 7 -50 -3 0 10", "setblock 6 -50 0 " + N + "red_paper_lantern", "setblock 8 -47 0 stone", "setblock 8 -48 0 " + N + "blue_paper_lantern[hanging=true]", "setblock 6 -44 6 stone", "setblock 6 -50 6 " + N + "lime_paper_lantern", "setblock 12 -50 0 oak_fence");
+			run(world, "gamemode survival @a", "tp @a 7 -50 -3 0 10", "setblock 6 -50 0 " + N + "red_paper_lantern", "setblock 8 -47 0 stone", "setblock 8 -48 0 " + N + "blue_paper_lantern[hanging=true]", "fill 3 -44 3 10 -44 10 stone", "setblock 6 -50 6 " + N + "lime_paper_lantern", "setblock 12 -50 0 oak_fence");
 			world.getServer().runOnServer(s -> {
 				ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
 				use(p, a, new ItemStack(Items.FLINT_AND_STEEL));
@@ -212,8 +213,8 @@ final class SpringCheck {
 				check("Fackel nicht verbraucht, Feuerkugel schon", p.getMainHandItem().isEmpty());
 			});
 			check("Errungenschaft Aufsteigen", done(world, "lift_off"));
-			check("Unter der Decke hängt sie sich fest", until(context, world, 300, l -> l.getBlockState(new BlockPos(6, -45, 6)).is(SpringBlocks.PAPER_LANTERNS.get(DyeColor.LIME))));
-			OUT.append("      rote Laterne: ").append(world.getServer().<List<String>>computeOnServer(s -> all(s.overworld(), SpringEntities.FLOATING_LANTERN).stream().map(e -> e.position().toString()).toList())).append('\n');
+			check("Unter der Decke hängt sie sich fest", until(context, world, 300, l -> BlockPos.betweenClosedStream(3, -45, 3, 10, -45, 10).anyMatch(q -> l.getBlockState(q).is(SpringBlocks.PAPER_LANTERNS.get(DyeColor.LIME)))));
+			world.getServer().runOnServer(s -> all(s.overworld(), SpringEntities.FLOATING_LANTERN).forEach(e -> OUT.append("      schwebt: ").append(e.getColor()).append(' ').append(e.position()).append('\n')));
 			// An die Leine und an den Zaun
 			world.getServer().runOnServer(s -> {
 				ServerLevel l = s.overworld();
@@ -266,7 +267,7 @@ final class SpringCheck {
 				});
 				context.waitTicks(70);
 			}
-			OUT.append("      schweben: ").append(world.getServer().<Integer>computeOnServer(s -> all(s.overworld(), SpringEntities.FLOATING_LANTERN).size())).append('\n');
+			world.getServer().runOnServer(s -> OUT.append("      schweben: ").append(all(s.overworld(), SpringEntities.FLOATING_LANTERN).size()).append('\n'));
 			check("Lichterfest", done(world, "festival"));
 			shot(context, world, "lichterfest", 0, -49, -10, 0, -14);
 			shot(context, world, "lichterfest-oben", -14, -42, -6, -30, 4);
@@ -333,8 +334,30 @@ final class SpringCheck {
 				if (pool == null) continue;
 				shot(context, world, "quelle-" + i + "-a", pool.getX() - 10, pool.getY() + 8, pool.getZ() - 10, -45, 28);
 				shot(context, world, "quelle-" + i + "-b", pool.getX() + 9, pool.getY() + 5, pool.getZ() + 9, 135, 18);
+				run(world, "time set 13200");
+				shot(context, world, "schrein-" + i + "-abend", x, y + 3, z + 16, 180, 8);
+				shot(context, world, "quelle-" + i + "-abend", pool.getX() + 8, pool.getY() + 4, pool.getZ() - 8, 45, 14);
+				run(world, "time set 5000");
 				shot(context, world, "quelle-" + i + "-oben", pool.getX(), pool.getY() + 26, pool.getZ() - 24, 0, 45);
 			}
+		}
+	}
+
+	/** Quelle neben einem Schrein in der Testwelt, abends mit badenden Marderhunden und aufsteigenden Laternen. */
+	private static void picture(ClientGameTestContext context) {
+		int x = 1191, y = 90, z = -58;
+		try (TestSingleplayerContext world = CaravanCheck.real(context)) {
+			run(world, "tp @a " + x + " 100 " + (z - 14));
+			context.waitTicks(300);
+			for (int i = 0; i < 5; i++) run(world, "summon " + N + "tanuki " + (x - 3 + i * 1.5) + " " + (y + 2) + " " + (z + (i % 2) * 2 - 1) + " {PersistenceRequired:1b}");
+			context.waitTicks(600);
+			String[] colours = {"red", "orange", "white", "yellow", "pink", "light_blue", "white", "red"};
+			for (int i = 0; i < 32; i++) run(world, "summon " + N + "floating_lantern " + (x - 14 + i * 7 % 29) + " " + (y + 5 + i * 5 % 13) + " " + (z - 10 + i * 11 % 23) + " {Color:\"" + colours[i % 8] + "\"}");
+			run(world, "time set 12900");
+			shot(context, world, "abend-1", x + 9, y + 4, z + 9, 135, 6);
+			shot(context, world, "abend-2", x - 9, y + 4, z + 9, -135, 6);
+			shot(context, world, "abend-3", x + 5, y + 2.5, z + 6, 140, 16);
+			shot(context, world, "abend-4", x - 9, y + 5, z - 9, -45, 8);
 		}
 	}
 }

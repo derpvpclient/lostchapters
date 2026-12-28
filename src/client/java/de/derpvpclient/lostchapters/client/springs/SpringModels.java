@@ -54,7 +54,7 @@ final class SpringModels {
 			this.lids[0].visible = this.lids[1].visible = shut;
 			if (sit <= 0) return;
 			float breath = Mth.sin(s.ageInTicks * 0.06F) * 0.03F;
-			this.root().y -= 2.5F * sit;
+			this.root().y -= 4 * sit;
 			this.body.xRot -= (1.05F + breath) * sit;
 			this.body.zRot += Mth.sin(s.ageInTicks * 0.035F) * 0.04F * sit;
 			this.head.xRot += (0.95F + breath) * sit;

@@ -29,6 +29,11 @@ write(NS, 'worldgen/placed_feature/hot_springs_bamboo', { feature: M('bamboo_som
 write(NS, 'worldgen/placed_feature/hot_springs_trees', { feature: M('oak_bees_0002_leaf_litter'), placement: [
   { type: M('count'), count: 1 }, { type: M('in_square') }, { type: M('surface_water_depth_filter'), max_water_depth: 0 }, { type: M('heightmap'), heightmap: 'OCEAN_FLOOR' }, { type: M('biome') }] });
 
+// Rosa Blütenblätter nur stellenweise, nicht als Teppich wie im Kirschhain.
+const petals = JSON.parse(fs.readFileSync(path.join(VANILLA, 'placed_feature/flower_cherry.json'), 'utf8'));
+petals.placement.unshift({ type: M('rarity_filter'), chance: 4 });
+write(NS, 'worldgen/placed_feature/hot_springs_petals', petals);
+
 // ---------- Biom ----------
 const group = (type, lo, hi, weight) => ({ type, count: lo === hi ? lo : { type: M('uniform'), min_inclusive: lo, max_inclusive: hi }, weight });
 const b = JSON.parse(fs.readFileSync(path.join(VANILLA, 'biome/forest.json'), 'utf8'));
@@ -42,7 +47,7 @@ b.attributes['minecraft:visual/fog_color'] = '#d8dcea';
 b.attributes['minecraft:visual/water_fog_color'] = '#2c8f8a';
 b.effects = { ...b.effects, water_color: '#45b5ad', grass_color: '#7cba52', foliage_color: '#69a83f' };
 b.features[4] = [id('hot_spring_pool'), ...b.features[4]];
-b.features[9] = [M('glow_lichen'), id('hot_springs_bamboo'), id('hot_springs_trees'), M('patch_bush'), M('patch_large_fern'), M('flower_cherry'), M('patch_grass_forest'), M('brown_mushroom_normal'), M('patch_sugar_cane'), M('patch_firefly_bush_near_water')];
+b.features[9] = [M('glow_lichen'), id('hot_springs_bamboo'), id('hot_springs_trees'), M('patch_bush'), M('patch_large_fern'), id('hot_springs_petals'), M('patch_grass_forest'), M('brown_mushroom_normal'), M('patch_sugar_cane'), M('patch_firefly_bush_near_water')];
 b.temperature = 0.8;
 b.downfall = 0.9;
 b.attributes = Object.fromEntries(Object.keys(b.attributes).sort().map(k => [k, b.attributes[k]]));

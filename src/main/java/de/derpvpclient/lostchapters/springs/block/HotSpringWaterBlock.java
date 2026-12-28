@@ -76,7 +76,7 @@ public class HotSpringWaterBlock extends Block implements BucketPickup {
 		if (level.getBlockState(pos.below()).is(SpringBlocks.SPRING_STONE))
 			level.addParticle(net.minecraft.core.particles.BubbleColumnUpParticleOptions.HALF_POP, pos.getX() + random.nextDouble(), pos.getY() + 0.1, pos.getZ() + random.nextDouble(), 0, 0.04, 0);
 		if (!level.getBlockState(pos.above()).isAir()) return;
-		if (random.nextInt(3) == 0) level.addParticle(SpringParticles.STEAM, pos.getX() + random.nextDouble(), pos.getY() + 0.95, pos.getZ() + random.nextDouble(), 0, 0.018 + random.nextDouble() * 0.02, 0);
+		if (random.nextInt(5) == 0) level.addParticle(SpringParticles.STEAM, pos.getX() + random.nextDouble(), pos.getY() + 0.95, pos.getZ() + random.nextDouble(), 0, 0.018 + random.nextDouble() * 0.02, 0);
 		if (random.nextInt(260) == 0) level.playLocalSound(pos, SpringSounds.SPRING_AMBIENT, SoundSource.BLOCKS, 0.35F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.2F, false);
 	}
 

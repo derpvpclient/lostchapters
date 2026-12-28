@@ -173,7 +173,7 @@ public final class SpringClient {
 			this.xd = (this.random.nextDouble() - 0.5) * 0.01;
 			this.zd = (this.random.nextDouble() - 0.5) * 0.01;
 			this.lifetime = 50 + this.random.nextInt(50);
-			this.size = 0.16F + this.random.nextFloat() * 0.18F;
+			this.size = 0.12F + this.random.nextFloat() * 0.14F;
 			this.quadSize = this.size * 0.5F;
 			this.alpha = 0;
 		}
