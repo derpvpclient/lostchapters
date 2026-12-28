@@ -70,7 +70,10 @@ final class CaravanRideCheck {
 			for (int i = 0; i < 34; i++) {
 				if (i == 10) context.getInput().holdKeyFor(o -> o.keyUp, 6);
 				if (i == 14) context.getInput().holdKeyFor(o -> o.keyJump, 2);
-				if (i == 4 || i == 16) context.takeScreenshot("caravan-ride-" + i);
+				if (i == 3) server.runOnServer(s -> StormCheck.run(s, "rotate @a -50 12"));
+				if (i == 20) context.getInput().pressKey(o -> o.keyTogglePerspective);
+				if (i == 23) for (int k = 0; k < 2; k++) context.getInput().pressKey(o -> o.keyTogglePerspective);
+				if (i == 4 || i == 22) context.takeScreenshot("caravan-ride-" + i);
 				context.waitTicks(20);
 				String client = context.computeOnClient(mc -> {
 					for (var e : mc.level.entitiesForRendering()) if (e instanceof LoadGiant g) return local(mc.player.position(), g.position()) + (mc.player.onGround() ? " steht" : " fällt");
@@ -91,7 +94,9 @@ final class CaravanRideCheck {
 			});
 			context.waitTicks(300);
 			context.takeScreenshot("caravan-raid");
+			server.runOnServer(s -> StormCheck.run(s, "rotate @a 0 60"));
 			context.waitTicks(200);
+			context.takeScreenshot("caravan-raid-below");
 			server.runOnServer(s -> {
 				LoadGiant g = giant(s);
 				out.append("Überfall: ").append(CaravanCheck.around(s.overworld(), g.blockPosition(), 40)).append(", Leben ").append(g.getHealth()).append(" von ").append(g.getMaxHealth()).append('\n');

@@ -328,7 +328,10 @@ public class LoadGiant extends Animal implements OwnableEntity {
 					p.sendOverlayMessage(Component.translatable("entity.lostchapters.load_giant.saved"));
 				}
 			} else if (this.raidTicks == 0) this.raiders.forEach(Entity::discard);
-			else if (this.raidTicks % 40 == 0) for (Husk h : this.raiders) if (h.getTarget() == null) h.setTarget(this);
+			else if (this.raidTicks % 40 == 0) for (Husk h : this.raiders) {
+				// Wer oben auf der Plattform steht, ist für sie unerreichbar: Dann geht es gegen den Lastriesen.
+				if (h.getTarget() == null || this.carries(h.getTarget())) h.setTarget(this);
+			}
 			return;
 		}
 		long day = level.getOverworldClockTime() / 24000L;
