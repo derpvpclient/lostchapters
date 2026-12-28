@@ -146,7 +146,8 @@ public class Otter extends Animal {
 		this.moveRelative(this.getSpeed(), input);
 		if (this.mode() != SWIMS) {
 			double surface = this.surface();
-			if (!Double.isNaN(surface)) this.addDeltaMovement(new Vec3(0, Math.clamp((surface - 0.32 - this.getY()) * 0.08, -0.03, 0.04), 0));
+			// Je näher an der Oberfläche, desto langsamer, sonst springt er aus dem Wasser.
+			if (!Double.isNaN(surface)) this.setDeltaMovement(this.getDeltaMovement().with(net.minecraft.core.Direction.Axis.Y, Math.clamp((surface - 0.32 - this.getY()) * 0.15, -0.08, 0.12)));
 		}
 		this.move(MoverType.SELF, this.getDeltaMovement());
 		this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
@@ -393,6 +394,7 @@ public class Otter extends Animal {
 				}
 				return;
 			}
+			Otter.this.mode(CRACKS);
 			if (Double.isNaN(Otter.this.surface()) || Otter.this.surface() - Otter.this.getY() > 0.7) return;
 			if (++this.cracking % 14 == 0) {
 				Otter.this.playSound(BeaverSounds.OTTER_CRACK, 0.7F, 0.9F + Otter.this.random.nextFloat() * 0.2F);

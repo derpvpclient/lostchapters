@@ -1,34 +1,96 @@
 {
   "variants": {
-    "flow=0": {
-      "model": "lostchapters:block/rapids"
-    },
-    "flow=1": {
-      "model": "lostchapters:block/rapids_diagonal"
-    },
-    "flow=2": {
-      "model": "lostchapters:block/rapids",
-      "y": 90
-    },
-    "flow=3": {
-      "model": "lostchapters:block/rapids_diagonal",
-      "y": 90
-    },
-    "flow=4": {
-      "model": "lostchapters:block/rapids",
-      "y": 180
-    },
-    "flow=5": {
-      "model": "lostchapters:block/rapids_diagonal",
-      "y": 180
-    },
-    "flow=6": {
-      "model": "lostchapters:block/rapids",
-      "y": 270
-    },
-    "flow=7": {
-      "model": "lostchapters:block/rapids_diagonal",
-      "y": 270
-    }
+    "flow=0": [
+      {
+        "model": "lostchapters:block/rapids",
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_calm",
+        "weight": 3
+      }
+    ],
+    "flow=1": [
+      {
+        "model": "lostchapters:block/rapids_diagonal",
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_diagonal_calm",
+        "weight": 3
+      }
+    ],
+    "flow=2": [
+      {
+        "model": "lostchapters:block/rapids",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_calm",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "flow=3": [
+      {
+        "model": "lostchapters:block/rapids_diagonal",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_diagonal_calm",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "flow=4": [
+      {
+        "model": "lostchapters:block/rapids",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_calm",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "flow=5": [
+      {
+        "model": "lostchapters:block/rapids_diagonal",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_diagonal_calm",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "flow=6": [
+      {
+        "model": "lostchapters:block/rapids",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_calm",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "flow=7": [
+      {
+        "model": "lostchapters:block/rapids_diagonal",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "lostchapters:block/rapids_diagonal_calm",
+        "y": 270,
+        "weight": 3
+      }
+    ]
   }
 }

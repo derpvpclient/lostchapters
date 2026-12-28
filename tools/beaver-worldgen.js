@@ -51,7 +51,7 @@ for (const t of ['is_overworld', 'is_river', 'has_structure/trial_chambers', 'ha
 // ---------- Biberteiche (Formeln in BeaverPondStructure) ----------
 write(NS, 'tags/worldgen/biome/has_structure/beaver_pond', { values: [RIVER] });
 write(NS, 'worldgen/structure/beaver_pond', { type: id('beaver_pond'), biomes: '#' + id('has_structure/beaver_pond'), spawn_overrides: {}, step: 'surface_structures', terrain_adaptation: 'none' });
-write(NS, 'worldgen/structure_set/beaver_pond', { structures: [{ structure: id('beaver_pond'), weight: 1 }], placement: { type: M('random_spread'), spacing: 9, separation: 5, salt: 82740319 } });
+write(NS, 'worldgen/structure_set/beaver_pond', { structures: [{ structure: id('beaver_pond'), weight: 1 }], placement: { type: M('random_spread'), spacing: 14, separation: 6, salt: 82740319 } });
 
 // ---------- Beute ----------
 const looting = { type: M('enchanted_count_increase'), count: { type: M('uniform'), min: 0, max: 1 }, enchantment: M('looting') };

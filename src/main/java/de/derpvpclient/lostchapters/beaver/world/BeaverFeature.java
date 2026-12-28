@@ -97,11 +97,13 @@ public record BeaverFeature(Kind kind) implements Feature {
 			double c = Math.abs(Mth.lerp(tz, Mth.lerp(tx, centre[ix][iz], centre[ix + 1][iz]), Mth.lerp(tx, centre[ix][iz + 1], centre[ix + 1][iz + 1]))) / BANK + (noise.at(x, z, 9) - 0.5) * 0.25;
 			if (fade < 0.03 || c >= 1) continue;
 			int ground = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
-			if (ground < WATER - 14) continue;
+			if (ground < WATER - 30) continue;
 			double wild = rapids(noise, x, z) * fade;
 			for (var pond : ponds) wild *= pond.wild(x, z);
 			double deep = Mth.lerp(wild, 6.5, 2.6) * Math.sqrt(1 - c * c);
-			int bed = Math.min(ground, (int) Math.round(Mth.lerp(fade, ground, WATER + 1 - deep)));
+			// Zu tiefe Stellen werden aufgefüllt, sonst reicht kein Damm bis zum Grund.
+			int bed = (int) Math.round(Mth.lerp(fade, ground, WATER + 1 - deep));
+			if (bed > ground && bed > WATER) bed = ground;
 			column(level, pos, noise, x, z, ground, bed, wild, c);
 			if (wild <= 0.35) continue;
 			boolean rock = rocks(level, pos, noise, x, z, bed);
@@ -115,7 +117,7 @@ public record BeaverFeature(Kind kind) implements Feature {
 		for (int y = bed + 1; y <= top; y++) level.setBlock(pos.set(x, y, z), (y <= WATER ? Blocks.WATER : Blocks.AIR).defaultBlockState(), UPDATE);
 		BlockState floor = floor(noise, x, z, bed, wild, c), under = bed >= WATER ? Blocks.DIRT.defaultBlockState() : floor;
 		level.setBlock(pos.set(x, bed, z), floor, UPDATE);
-		for (int y = bed - 1; y > bed - 3; y--) level.setBlock(pos.set(x, y, z), under, UPDATE);
+		for (int y = bed - 1; y > Math.min(ground, bed - 3); y--) level.setBlock(pos.set(x, y, z), under, UPDATE);
 	}
 
 	/** In den Stromschnellen Kies, in der ruhigen Mitte Schlamm und Lehm, am Ufer Sand und Gras. */

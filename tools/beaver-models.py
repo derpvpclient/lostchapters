@@ -62,10 +62,11 @@ for n in range(1, 5):
 write('blockstates/mussel_bed', {'variants': {'mussels=%d' % n: [{'model': B + 'mussel_bed_%d' % n, **({'y': r} if r else {})} for r in (0, 90, 180, 270)] for n in range(1, 5)}})
 
 # ---------- Wasser ----------
-for name in ('rapids', 'rapids_diagonal'):
+for name in ('rapids', 'rapids_diagonal', 'rapids_calm', 'rapids_diagonal_calm'):
     write('models/block/' + name, {'ambientocclusion': False, 'textures': {'particle': MC + 'water_still', 'foam': B + name},
                                    'elements': [{'from': [0, 14.5, 0], 'to': [16, 14.5, 16], 'shade': False, 'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#foam'}}}]})
 # FLOW 0 zeigt nach Süden, dann im Uhrzeigersinn in Achteln.
-write('blockstates/rapids', {'variants': {'flow=%d' % f: {'model': B + ('rapids_diagonal' if f % 2 else 'rapids'), **({'y': f // 2 * 90} if f // 2 else {})} for f in range(8)}})
+# Dichter und dünner Schaum im Wechsel, damit sich nichts sichtbar wiederholt.
+write('blockstates/rapids', {'variants': {'flow=%d' % f: [{'model': B + ('rapids_diagonal' if f % 2 else 'rapids') + kind, **({'y': f // 2 * 90} if f // 2 else {}), 'weight': w} for kind, w in (('', 2), ('_calm', 3))] for f in range(8)}})
 write('models/block/pond_water', {'textures': {'particle': MC + 'water_still'}})
 write('blockstates/pond_water', {'variants': {'': {'model': B + 'pond_water'}}})

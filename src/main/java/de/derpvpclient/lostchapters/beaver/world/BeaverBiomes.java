@@ -8,16 +8,16 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 
-/** Macht Flüsse in kühlem, feuchtem Land zum Biberfluss. An der Küste, in der Wärme und in trockenem Land bleibt der Fluss, wie er ist. */
+/** Macht Flüsse in kühlem, feuchtem Land zum Biberfluss. In der Wärme und in trockenem Land bleibt der Fluss, wie er ist. */
 public final class BeaverBiomes {
 	private BeaverBiomes() {}
 
-	private static final long INLAND = Climate.quantizeCoord(-0.12F), WARM = Climate.quantizeCoord(0.2F), DAMP = Climate.quantizeCoord(-0.1F);
+	private static final long COAST = Climate.quantizeCoord(-0.19F), WARM = Climate.quantizeCoord(0.2F), DAMP = Climate.quantizeCoord(-0.1F);
 
 	/** Gibt true zurück, wenn der Eintrag ersetzt wurde. */
 	public static boolean split(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> out, Climate.Parameter temperature, Climate.Parameter humidity,
 		Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset, ResourceKey<Biome> biome) {
-		if (biome != Biomes.RIVER || continentalness.min() < INLAND || temperature.min() >= WARM || temperature.max() <= WARM || humidity.max() <= DAMP || humidity.min() >= DAMP) return false;
+		if (biome != Biomes.RIVER || continentalness.min() < COAST || temperature.min() >= WARM || temperature.max() <= WARM || humidity.max() <= DAMP || humidity.min() >= DAMP) return false;
 		Climate.Parameter cool = new Climate.Parameter(temperature.min(), WARM);
 		add(out, new Climate.Parameter(WARM, temperature.max()), humidity, continentalness, erosion, weirdness, offset, biome);
 		add(out, cool, new Climate.Parameter(humidity.min(), DAMP), continentalness, erosion, weirdness, offset, biome);

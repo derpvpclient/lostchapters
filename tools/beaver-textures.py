@@ -187,15 +187,15 @@ img.putpixel((10, 7), rgb('#674a36'))
 save('item/otter_spawn_egg', img)
 
 # ---------- Stromschnellen: Schaumstreifen, die in Fließrichtung ziehen; gerade nach unten, schräg nach links unten ----------
-STREAKS = [(1, 2, 6), (2, 4, 7), (4, 11, 4), (6, 0, 5), (7, 1, 7), (8, 3, 3), (10, 8, 6), (11, 9, 6), (13, 15, 3), (14, 5, 5), (15, 6, 3)]
+STREAKS = {'': [(1, 2, 6), (2, 4, 7), (6, 12, 4), (9, 9, 6), (10, 10, 5), (13, 1, 4)], '_calm': [(3, 6, 4), (12, 13, 6), (13, 14, 5)]}
 FRAMES = 8
 
 
-def foam(diagonal):
+def foam(diagonal, streaks):
     def f(x, yy):
         frame, y = divmod(yy, 16)
         t = frame * 2
-        for sx, sy, length in STREAKS:
+        for sx, sy, length in streaks:
             for k in range(length):
                 q = ((sx - sy - k - t) % 16, (sy + k + t) % 16) if diagonal else (sx, (sy + k + t) % 16)
                 if (x, y) == q:
@@ -203,8 +203,9 @@ def foam(diagonal):
     return f
 
 
-for name, diagonal in (('rapids', False), ('rapids_diagonal', True)):
-    draw('block/' + name, foam(diagonal), 16, 16 * FRAMES)
-    with open(os.path.join(TEX, 'block', name + '.png.mcmeta'), 'w') as h:
-        json.dump({'animation': {'frametime': 2}}, h, indent=2)
-        h.write('\n')
+for kind, streaks in STREAKS.items():
+    for name, diagonal in (('rapids' + kind, False), ('rapids_diagonal' + kind, True)):
+        draw('block/' + name, foam(diagonal, streaks), 16, 16 * FRAMES)
+        with open(os.path.join(TEX, 'block', name + '.png.mcmeta'), 'w') as h:
+            json.dump({'animation': {'frametime': 2}}, h, indent=2)
+            h.write('\n')

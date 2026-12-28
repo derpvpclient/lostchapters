@@ -5,6 +5,7 @@ import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.ModBlocks;
 import de.derpvpclient.lostchapters.ModEntities;
 import de.derpvpclient.lostchapters.beaver.BeaverBlocks;
+import de.derpvpclient.lostchapters.beaver.BeaverTags;
 import de.derpvpclient.lostchapters.entity.Beaver;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
@@ -86,6 +88,12 @@ public class BeaverPondStructure extends Structure {
 			width += v;
 		}
 		if (width < 12) return Optional.empty();
+		// Geht der Biberfluss hier in einen anderen Fluss über, passt das Bett nicht zum Damm.
+		var biomes = context.biomeSource().createUncachedResolver(context.randomState());
+		for (int u = -24; u <= 32; u += 8) for (int v = -24; v <= 24; v += 8) {
+			var biome = biomes.getNoiseBiome((int) (bx + flow.x * u - flow.z * v) >> 2, WATER >> 2, (int) (bz + flow.z * u + flow.x * v) >> 2);
+			if (!biome.is(BeaverTags.BEAVER_RIVER) && (biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_OCEAN))) return Optional.empty();
+		}
 		float turn = (float) Math.atan2(flow.z, flow.x);
 		long seed = context.random().nextLong();
 		int x = bx, z = bz;
@@ -202,7 +210,7 @@ public class BeaverPondStructure extends Structure {
 			double off = this.dam(x, z);
 			if (Math.abs(off) > 1.7) return;
 			int ground = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) - 1;
-			if (ground > WATER || ground < WATER - 12) return;
+			if (ground > WATER || ground < WATER - 26) return;
 			// Oben schmal, unten breiter, zur trockenen Seite hin schräg.
 			int top = Math.abs(off) <= 0.75 ? WATER + 1 : off > 0 ? WATER - (off > 1.2 ? 2 : 0) : WATER - 2;
 			if (this.gap(x, z)) return;
@@ -247,7 +255,7 @@ public class BeaverPondStructure extends Structure {
 				if (y > WATER + 4 || !below.isFaceSturdy(level, p.below(), Direction.UP) || log(below)) continue;
 				if (wet && u < DAM && WATER - y < 4 && i < 26) {
 					for (int h = 0; h < height + WATER - y; h++) level.setBlock(p.above(h), (kind < 6 ? Blocks.BIRCH_LOG : Blocks.OAK_LOG).defaultBlockState(), UPDATE);
-				} else if (!wet && level.getBlockState(p).canBeReplaced() && below.is(BlockTags.DIRT)) {
+				} else if (!wet && level.getBlockState(p).canBeReplaced() && below.is(BlockTags.SUBSTRATE_OVERWORLD)) {
 					Block gnawed = kind < 5 ? BeaverBlocks.GNAWED_BIRCH_LOG : kind < 8 ? BeaverBlocks.GNAWED_OAK_LOG : BeaverBlocks.GNAWED_ALDER_LOG;
 					level.setBlock(p, gnawed.defaultBlockState(), UPDATE);
 					Block log = kind < 5 ? Blocks.BIRCH_LOG : kind < 8 ? Blocks.OAK_LOG : ModBlocks.ALDER_LOG;

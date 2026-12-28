@@ -72,6 +72,8 @@ public class Beaver extends TamableAnimal {
 	private static final int LOGS_PER_TREE = 6;
 	private int gift = 2400;
 	private @Nullable DamPlan plan;
+	/** Zum Damm gehört die Burg und umgekehrt: das zweite Bauwerk, um das er sich gerade nicht kümmert. */
+	private @Nullable DamPlan other;
 	/** Nur Client: weicher Übergang fürs Aufrichten beim Nagen. */
 	public float gnaw, oGnaw;
 
@@ -153,10 +155,18 @@ public class Beaver extends TamableAnimal {
 			return;
 		}
 		if (!this.plan.middle().closerThan(this.blockPosition(), 64)) {
-			this.plan = null;
+			this.plan = this.other = null;
 			return;
 		}
-		if (this.plan.finished && this.plan.missing(level).size() * 2 > (this.plan.lodge ? 20 : this.plan.size())) this.plan = null;
+		int missing = this.plan.missing(level).size();
+		if (this.plan.finished && missing * 2 > (this.plan.lodge ? 20 : this.plan.size())) {
+			this.plan = this.other;
+			this.other = null;
+		} else if (missing == 0 && this.other != null && !this.other.missing(level).isEmpty()) {
+			DamPlan broken = this.other;
+			this.other = this.plan;
+			this.plan = broken;
+		}
 	}
 
 	private boolean griefing() {
@@ -168,7 +178,7 @@ public class Beaver extends TamableAnimal {
 		ItemStack held = this.getMainHandItem();
 		boolean busy = this.plan != null && !this.plan.finished && this.plan.middle().closerThan(this.blockPosition(), 40);
 		DamPlan next = busy ? this.plan : null;
-		if (next == null && this.plan != null && !this.plan.lodge && this.plan.middle().closerThan(player.blockPosition(), 20) && this.plan.missing(level).isEmpty()) next = this.plan.lodge(level);
+		if (next == null && this.plan != null && this.other == null && !this.plan.lodge && this.plan.middle().closerThan(player.blockPosition(), 20) && this.plan.missing(level).isEmpty()) next = this.plan.lodge(level);
 		if (next == null) {
 			BlockPos water = DamPlan.water(level, player.blockPosition(), 8);
 			if (water != null) next = DamPlan.across(level, water);
@@ -186,6 +196,7 @@ public class Beaver extends TamableAnimal {
 			take = Math.min(logs.getCount(), missing);
 		}
 		next.ordered = true;
+		if (next != this.plan) this.other = next.lodge ? this.plan : null;
 		this.plan = next;
 		if (take > 0) {
 			this.hold(logs.copyWithCount(take + held.getCount()));
@@ -297,12 +308,14 @@ public class Beaver extends TamableAnimal {
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
 		if (this.plan != null) output.putIntArray("Plan", this.plan.save());
+		if (this.other != null) output.putIntArray("OtherPlan", this.other.save());
 	}
 
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.plan = input.getIntArray("Plan").map(DamPlan::load).orElse(null);
+		this.other = input.getIntArray("OtherPlan").map(DamPlan::load).orElse(null);
 		this.setCanPickUpLoot(true);
 	}
 
@@ -487,7 +500,7 @@ public class Beaver extends TamableAnimal {
 		/** Unterster Stammblock eines gewachsenen Baums: Erde darunter, Stamm darüber und echtes Laub in der Krone. */
 		private static boolean trunk(ServerLevel level, BlockPos p) {
 			BlockState s = level.getBlockState(p);
-			if (!BeaverBlocks.GNAWING.containsKey(s.getBlock()) || !level.getBlockState(p.below()).is(BlockTags.DIRT) || !level.getBlockState(p.above()).is(s.getBlock())) return false;
+			if (!BeaverBlocks.GNAWING.containsKey(s.getBlock()) || !level.getBlockState(p.below()).is(BlockTags.SUBSTRATE_OVERWORLD) || !level.getBlockState(p.above()).is(s.getBlock())) return false;
 			for (int y = 2; y < 9; y++) for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
 				BlockState leaf = level.getBlockState(p.offset(d.getStepX(), y, d.getStepZ()));
 				if (leaf.getBlock() instanceof LeavesBlock && !leaf.getValue(LeavesBlock.PERSISTENT)) return true;

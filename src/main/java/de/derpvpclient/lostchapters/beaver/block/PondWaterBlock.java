@@ -52,9 +52,13 @@ public class PondWaterBlock extends Block implements BucketPickup {
 		return Fluids.WATER.getFlowing(Math.min(HIGH, REACH + 1 - state.getValue(DISTANCE)));
 	}
 
-	/** Über Wasser kostet ein Schritt 1, über Land 4: Wiesen werden nur am Rand nass. */
+	private static boolean overWater(LevelReader level, BlockPos pos) {
+		return level.getFluidState(pos.below()).is(FluidTags.WATER);
+	}
+
+	/** Über Wasser kostet ein Schritt 1, ans Ufer 4. Dort endet es: Sonst liefe der Teich an den Dammenden vorbei wieder in den Fluss. */
 	private static int step(LevelReader level, BlockPos pos) {
-		return level.getFluidState(pos.below()).is(FluidTags.WATER) ? 1 : OVER_LAND;
+		return overWater(level, pos) ? 1 : OVER_LAND;
 	}
 
 	public static boolean canFill(LevelReader level, BlockPos pos) {
@@ -69,7 +73,7 @@ public class PondWaterBlock extends Block implements BucketPickup {
 		for (Direction d : Direction.Plane.HORIZONTAL) {
 			BlockState beside = level.getBlockState(pos.relative(d));
 			if (beside.getBlock() instanceof DamBlock && beside.getValue(DamBlock.HOLDS)) return 1;
-			if (beside.is(BeaverBlocks.POND_WATER)) best = Math.min(best, beside.getValue(DISTANCE) + step(level, pos));
+			if (beside.is(BeaverBlocks.POND_WATER) && overWater(level, pos.relative(d))) best = Math.min(best, beside.getValue(DISTANCE) + step(level, pos));
 		}
 		return best;
 	}
@@ -96,6 +100,7 @@ public class PondWaterBlock extends Block implements BucketPickup {
 			level.setBlock(pos, state.setValue(DISTANCE, now), Block.UPDATE_ALL);
 			return;
 		}
+		if (!overWater(level, pos)) return;
 		for (Direction d : Direction.Plane.HORIZONTAL) {
 			BlockPos next = pos.relative(d);
 			if (!level.isLoaded(next) || !canFill(level, next)) continue;
