@@ -47,7 +47,7 @@ function trees(name, featureName, count, rarity) {
   placed(name, { feature: id(featureName), placement });
 }
 trees('trees_alder_carr', 'alder_bog', { type: 'minecraft:weighted_list', distribution: [{ data: 7, weight: 3 }, { data: 9, weight: 1 }] });
-trees('trees_alder_sparse', 'alder', 1, 4);
+trees('trees_alder_sparse', 'alder_mix', 1, 4);
 
 // Moortümpel: kleine Seen mit Torfrand.
 feature('bog_pond', {
@@ -103,7 +103,7 @@ feature('giant_alder', { type: 'minecraft:tree', below_trunk_provider: 'minecraf
   foliage_provider: ALDER_LEAVES, minimum_size: { type: 'minecraft:two_layers_feature_size', limit: 1, lower_size: 1, upper_size: 2 },
   trunk_placer: { type: 'minecraft:giant_trunk_placer', base_height: 20, height_rand_a: 6, height_rand_b: 8 },
   trunk_provider: { id: id('alder_log'), properties: { axis: 'y' } } });
-trees('trees_stilt_alder', 'stilt_alder', { type: 'minecraft:weighted_list', distribution: [{ data: 5, weight: 3 }, { data: 7, weight: 1 }] });
+trees('trees_stilt_alder', 'stilt_alder_mix', { type: 'minecraft:weighted_list', distribution: [{ data: 5, weight: 3 }, { data: 7, weight: 1 }] });
 trees('trees_giant_alder', 'giant_alder', 1, 3);
 feature('moss_floor', { type: 'minecraft:vegetation_patch', depth: 1, extra_bottom_block_chance: 0, extra_edge_column_chance: 0.3,
   ground_state: { id: 'minecraft:moss_block' }, replaceable: '#minecraft:moss_replaceable', surface: 'floor',
@@ -115,7 +115,7 @@ placed('moss_floor', { feature: id('moss_floor'), placement: [{ type: 'minecraft
 feature('dead_snag', { type: 'minecraft:block_column', direction: 'up', prioritize_tip: false,
   allowed_placement: { type: 'minecraft:matching_blocks', blocks: 'minecraft:air' },
   layers: [{ height: { type: 'minecraft:uniform', min_inclusive: 2, max_inclusive: 5 }, provider: { id: id('alder_log'), properties: { axis: 'y' } } }] });
-placed('dead_snags', { feature: id('dead_snag'), placement: [{ type: 'minecraft:count', count: 2 }, { type: 'minecraft:in_square' },
+placed('dead_snags', { feature: id('dead_snag_mix'), placement: [{ type: 'minecraft:count', count: 2 }, { type: 'minecraft:in_square' },
   { type: 'minecraft:heightmap', heightmap: 'WORLD_SURFACE_WG' }, { type: 'minecraft:biome' },
   { type: 'minecraft:block_predicate_filter', predicate: { type: 'minecraft:all_of', predicates: [
     { type: 'minecraft:matching_blocks', blocks: 'minecraft:air' },
