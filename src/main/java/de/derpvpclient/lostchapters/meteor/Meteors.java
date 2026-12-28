@@ -29,6 +29,13 @@ public final class Meteors {
 
 	public static final Block METEORITE = block("meteorite", MeteoriteBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
 		.requiresCorrectToolForDrops().strength(4.0F, 9.0F).sound(BlockSoundSets.DEEPSLATE).lightLevel(s -> s.getValue(MeteoriteBlock.HOT) ? 9 : 0));
+	/** Das Innere des Brockens: Eisen und Sternensplitter. */
+	public static final Block IRON_METEORITE = block("iron_meteorite", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+		.requiresCorrectToolForDrops().strength(4.5F, 9.0F).sound(BlockSoundSets.DEEPSLATE));
+	public static final Block STAR_METEORITE = block("star_meteorite", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
+		.requiresCorrectToolForDrops().strength(4.5F, 9.0F).sound(BlockSoundSets.DEEPSLATE).lightLevel(s -> 7));
+	public static final Block SCORCHED_EARTH = block("scorched_earth", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+		.strength(0.5F).sound(BlockSoundSets.GRAVEL));
 	public static final Block STAR_LAMP = block("star_lamp", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
 		.strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(s -> 15));
 	public static final Item STAR_SHARD = item("star_shard", Item::new);
@@ -39,7 +46,12 @@ public final class Meteors {
 
 	public static void init() {
 		MeteorShowers.init();
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> out.accept(METEORITE));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
+			out.accept(METEORITE);
+			out.accept(IRON_METEORITE);
+			out.accept(STAR_METEORITE);
+			out.accept(SCORCHED_EARTH);
+		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> out.accept(STAR_LAMP));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> out.accept(STAR_SHARD));
 		// Für Spielleiter: /meteorshower startet den Schauer sofort (bei Nacht und klarem Himmel zu sehen).

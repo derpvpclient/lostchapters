@@ -35,6 +35,9 @@ public class ModelGen extends FabricModelProvider {
 		gen.createTrivialBlock(ModBlocks.BOG_ALTAR, net.minecraft.client.data.models.model.TexturedModel.CUBE_BOTTOM_TOP);
 		gen.createTrivialCube(ModBlocks.AMBER_BLOCK);
 		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.STAR_METEORITE);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.SCORCHED_EARTH);
 		// Meteorit: heiß mit glühenden Rissen, abgekühlt dunkel.
 		var meteorite = de.derpvpclient.lostchapters.meteor.Meteors.METEORITE;
 		var cold = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(meteorite, gen.modelOutput));

@@ -1,6 +1,8 @@
 {
   "values": [
     "lostchapters:meteorite",
+    "lostchapters:iron_meteorite",
+    "lostchapters:star_meteorite",
     "lostchapters:beta_iron_ore",
     "lostchapters:beta_lapis_ore"
   ]

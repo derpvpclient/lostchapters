@@ -91,7 +91,7 @@ public class Meteor extends Entity {
 		level.sendParticles(ParticleTypes.EXPLOSION, true, true, x, y, z, 6, 1.2, 0.5, 1.2, 0.0);
 		level.sendParticles(ParticleTypes.LAVA, x, y, z, 30, 0.8, 0.4, 0.8, 0.0);
 		level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, true, x, y, z, 25, 1.2, 0.4, 1.2, 0.03);
-		// Trifft nur, wer wirklich danebensteht. Blöcke zerstört der Einschlag nicht.
+		// Trifft nur, wer wirklich danebensteht. Der Krater entsteht nur in freier Natur, siehe placeMeteorite.
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(3.0))) {
 			if (e.isSpectator() || !e.hurtServer(level, this.damageSources().fallingBlock(this), 6.0F)) continue;
 			Vec3 away = e.position().subtract(x, e.getY(), z).normalize().scale(0.8);
