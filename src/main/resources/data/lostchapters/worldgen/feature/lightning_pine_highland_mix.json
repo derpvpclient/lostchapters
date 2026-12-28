@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:random_selector",
+  "features": [
+    {
+      "chance": 0.55,
+      "feature": {
+        "feature": "lostchapters:wind_bent_lightning_pine",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.4444,
+      "feature": {
+        "feature": "lostchapters:young_lightning_pine",
+        "placement": []
+      }
+    }
+  ],
+  "default": {
+    "feature": "lostchapters:lightning_pine",
+    "placement": []
+  }
+}

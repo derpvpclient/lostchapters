@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:fallen_tree",
+  "log_length": {
+    "type": "minecraft:uniform",
+    "min_inclusive": 5,
+    "max_inclusive": 10
+  },
+  "log_decorators": [
+    {
+      "type": "minecraft:attached_to_logs",
+      "block_provider": {
+        "id": "minecraft:moss_carpet"
+      },
+      "directions": [
+        "up"
+      ],
+      "probability": 0.25
+    }
+  ],
+  "stump_decorators": [],
+  "trunk_provider": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "lostchapters:lightning_pine_log",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 3
+      },
+      {
+        "data": {
+          "id": "lostchapters:split_lightning_pine_log",
+          "properties": {
+            "axis": "y"
+          }
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

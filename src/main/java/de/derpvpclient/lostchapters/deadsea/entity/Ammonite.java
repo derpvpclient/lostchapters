@@ -79,9 +79,8 @@ public class Ammonite extends Animal {
 			|| e instanceof Player p && !p.isSpectator() && p.isSprinting() && !this.isFood(p.getMainHandItem()))).isEmpty();
 	}
 
-	@Override
-	protected void customServerAiStep(ServerLevel level) {
-		super.customServerAiStep(level);
+	/** Läuft in aiStep, denn im Haus (starr) wird customServerAiStep nicht ausgeführt. */
+	private void watch() {
 		if (this.tickCount % 5 == 0 && this.inDanger()) this.hide(60);
 		if (this.hideTicks > 0 && --this.hideTicks == 0) this.entityData.set(HIDING, false);
 	}
@@ -95,6 +94,7 @@ public class Ammonite extends Animal {
 	@Override
 	public void aiStep() {
 		super.aiStep();
+		if (!this.level().isClientSide() && this.isAlive() && !this.isNoAi()) this.watch();
 		if (this.level().isClientSide()) {
 			this.oHide = this.hide;
 			this.hide = Math.clamp(this.hide + (this.isHiding() ? 0.25F : -0.08F), 0.0F, 1.0F);

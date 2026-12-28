@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:random_selector",
+  "features": [
+    {
+      "chance": 0.22,
+      "feature": {
+        "feature": "lostchapters:slender_lightning_pine",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.2308,
+      "feature": {
+        "feature": "lostchapters:young_lightning_pine",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.1,
+      "feature": {
+        "feature": "lostchapters:giant_lightning_pine",
+        "placement": []
+      }
+    },
+    {
+      "chance": 0.0741,
+      "feature": {
+        "feature": "lostchapters:fallen_lightning_pine",
+        "placement": []
+      }
+    }
+  ],
+  "default": {
+    "feature": "lostchapters:lightning_pine",
+    "placement": []
+  }
+}

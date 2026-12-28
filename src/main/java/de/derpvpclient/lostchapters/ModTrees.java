@@ -13,5 +13,9 @@ public final class ModTrees {
 	public static final ResourceKey<Feature> ALDER = ResourceKey.create(Registries.FEATURE, Ids.of("alder"));
 	public static final ResourceKey<Feature> ALDER_BOG = ResourceKey.create(Registries.FEATURE, Ids.of("alder_bog"));
 
-	public static final TreeGrower ALDER_GROWER = new TreeGrower(WeightedList.of(ALDER), WeightedList.of(), WeightedList.of(), ALDER);
+	private static final ResourceKey<Feature> CROOKED_ALDER = ResourceKey.create(Registries.FEATURE, Ids.of("crooked_alder"));
+	private static final ResourceKey<Feature> BROAD_ALDER = ResourceKey.create(Registries.FEATURE, Ids.of("broad_alder"));
+	/** Aus Setzlingen wachsen auch krumme und breite Formen. */
+	public static final TreeGrower ALDER_GROWER = new TreeGrower(WeightedList.<ResourceKey<Feature>>builder().add(ALDER, 6).add(CROOKED_ALDER, 2).add(BROAD_ALDER, 2).build(),
+		WeightedList.of(), WeightedList.of(), ALDER);
 }

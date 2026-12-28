@@ -87,7 +87,7 @@ public final class PrehistoricFeatures {
 
 		@Override
 		public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
-			if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) return false;
+			if (!level.getBlockState(origin.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) return false;
 			// Mal kniehoch, mal ein richtiger Baum.
 			boolean small = random.nextInt(3) == 0;
 			int height = small ? 1 + random.nextInt(3) : 5 + random.nextInt(6);
@@ -117,7 +117,7 @@ public final class PrehistoricFeatures {
 		}
 	}
 
-	/** Schuppenbaum: turmhoher, kahler Stamm. Oben gabelt er sich zweimal, an jeder Spitze sitzt ein Büschel langer Blätter. */
+	/** Schuppenbaum: turmhoher, kahler Stamm. Oben gabelt er sich zweimal, an jeder Spitze sitzt ein Büschel langer Blätter. Junge Bäume sind ein Stab mit einem Büschel, manche alte liegen umgestürzt da. */
 	public record ScaleTree() implements Feature {
 		public static final MapCodec<ScaleTree> CODEC = MapCodec.unit(ScaleTree::new);
 
@@ -128,7 +128,10 @@ public final class PrehistoricFeatures {
 
 		@Override
 		public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
-			if (!level.getBlockState(origin.below()).is(BlockTags.DIRT)) return false;
+			if (!level.getBlockState(origin.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) return false;
+			int kind = random.nextInt(20);
+			if (kind == 0) return this.fallen(level, random, origin);
+			if (kind < 6) return this.young(level, random, origin);
 			int height = 13 + random.nextInt(8);
 			if (origin.getY() + height + 12 > level.getMaxY()) return false;
 			for (int y = 0; y < height + 6; y++) if (!free(level.getBlockState(origin.above(y)))) return false;
@@ -153,6 +156,31 @@ public final class PrehistoricFeatures {
 				}
 			}
 			tree.finish();
+			return true;
+		}
+
+		/** Junger Baum: noch ungegabelt. */
+		private boolean young(WorldGenLevel level, RandomSource random, BlockPos origin) {
+			int height = 4 + random.nextInt(5);
+			for (int y = 0; y < height + 3; y++) if (!free(level.getBlockState(origin.above(y)))) return false;
+			Tree tree = new Tree(level, PrehistoricSetup.SCALE_LEAVES);
+			for (int y = 0; y < height; y++) tree.log(origin.above(y), PrehistoricSetup.SCALE_LOG, Direction.Axis.Y);
+			this.tuft(tree, origin.above(height - 1), random);
+			tree.finish();
+			return true;
+		}
+
+		/** Umgestürzter Baum: ein Stumpf und davor der liegende Stamm, nur auf ebenem Boden. */
+		private boolean fallen(WorldGenLevel level, RandomSource random, BlockPos origin) {
+			Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+			int length = 7 + random.nextInt(5);
+			for (int i = 0; i < length + 2; i++) {
+				BlockPos pos = origin.relative(side, i);
+				if (!free(level.getBlockState(pos)) || !earth(level.getBlockState(pos.below()))) return false;
+			}
+			Tree tree = new Tree(level, PrehistoricSetup.SCALE_LEAVES);
+			for (int y = 0; y < 2; y++) tree.log(origin.above(y), PrehistoricSetup.SCALE_LOG, Direction.Axis.Y);
+			for (int i = 2; i < length + 2; i++) tree.log(origin.relative(side, i), PrehistoricSetup.SCALE_LOG, side.getAxis());
 			return true;
 		}
 
@@ -307,7 +335,7 @@ public final class PrehistoricFeatures {
 	}
 
 	private static boolean earth(BlockState state) {
-		return state.is(BlockTags.DIRT) || state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.MUD);
+		return state.is(BlockTags.SUBSTRATE_OVERWORLD) || state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.MUD);
 	}
 
 	private static boolean free(BlockState state) {

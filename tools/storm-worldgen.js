@@ -42,8 +42,8 @@ const trees = (name, f, dist) => placed(name, { feature: id(f), placement: [
   { type: 'minecraft:count', count: { type: 'minecraft:weighted_list', distribution: dist } },
   { type: 'minecraft:in_square' }, { type: 'minecraft:surface_water_depth_filter', max_water_depth: 0 },
   { type: 'minecraft:heightmap', heightmap: 'OCEAN_FLOOR' }, { type: 'minecraft:biome' }, SURVIVES] });
-trees('trees_lightning_pine', 'lightning_pine', [{ data: 7, weight: 3 }, { data: 10, weight: 2 }]);
-trees('trees_lightning_pine_sparse', 'lightning_pine', [{ data: 0, weight: 7 }, { data: 1, weight: 3 }]);
+trees('trees_lightning_pine', 'lightning_pine_mix', [{ data: 7, weight: 3 }, { data: 10, weight: 2 }]);
+trees('trees_lightning_pine_sparse', 'lightning_pine_highland_mix', [{ data: 0, weight: 7 }, { data: 1, weight: 3 }]);
 trees('trees_split_lightning_pine', 'split_lightning_pine', [{ data: 1, weight: 3 }, { data: 2, weight: 1 }]);
 trees('struck_pines', 'struck_pine', [{ data: 0, weight: 5 }, { data: 1, weight: 2 }]);
 // Schieferbrocken auf den Matten.

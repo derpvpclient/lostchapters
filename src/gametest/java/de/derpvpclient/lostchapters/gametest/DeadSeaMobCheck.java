@@ -133,6 +133,11 @@ final class DeadSeaMobCheck {
 				float before = a.get().getHealth();
 				a.get().hurtServer(s.overworld(), s.overworld().damageSources().mobAttack(b.get()), 5);
 				check("im Haus kaum Schaden (" + (before - a.get().getHealth()) + ")", before - a.get().getHealth() < 1.5F);
+				s.overworld().getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, a.get().getBoundingBox().inflate(30)).forEach(net.minecraft.world.entity.Entity::discard);
+			});
+			context.waitTicks(130);
+			server.runOnServer(s -> {
+				check("Ohne Gefahr kommt er wieder heraus", !((de.derpvpclient.lostchapters.deadsea.entity.Ammonite) a.get()).isHiding());
 				clear(s.overworld());
 				SaltRay ray = spawn(s.overworld(), DeadSeaEntities.SALT_RAY, 0, -60, 3, 0, true);
 				ray.setTame(true);
