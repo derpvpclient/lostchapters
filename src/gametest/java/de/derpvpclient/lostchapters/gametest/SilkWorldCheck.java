@@ -131,6 +131,18 @@ final class SilkWorldCheck {
 				});
 				out.append(name).append(" bei ").append(found).append(", Suche ").append((System.nanoTime() - start) / 1000000).append(" ms, Entfernung ")
 					.append(found == null ? -1 : (int) Math.hypot(found.getX() - 1100, found.getZ())).append('\n');
+				// Wie weit ist der nächste Ort im Mittel? Gesucht von acht Stellen aus.
+				server.runOnServer(s -> {
+					ServerLevel end = s.getLevel(Level.END);
+					var key = ResourceKey.create(Registries.STRUCTURE, own ? Ids.of(name) : net.minecraft.resources.Identifier.withDefaultNamespace(name));
+					List<Integer> far = new java.util.ArrayList<>();
+					for (int i = 0; i < 8; i++) {
+						BlockPos from = new BlockPos((int) (Math.cos(i * Math.PI / 4) * 4000), 64, (int) (Math.sin(i * Math.PI / 4) * 4000));
+						var hit = end.getChunkSource().getGenerator().findNearestMapStructure(end, HolderSet.direct(end.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(key)), from, 60, false);
+						far.add(hit == null ? -1 : (int) Math.hypot(hit.getFirst().getX() - from.getX(), hit.getFirst().getZ() - from.getZ()));
+					}
+					out.append("  Entfernung von acht Stellen: ").append(far).append('\n');
+				});
 				if (found == null || !own) continue;
 				server.runOnServer(s -> StormCheck.run(s, "execute in the_end run tp @a " + (found.getX() + 8) + " 110 " + (found.getZ() + 8) + " 0 40"));
 				context.waitTicks(260);
@@ -151,6 +163,11 @@ final class SilkWorldCheck {
 				if (name.equals("beetle_burrow")) {
 					shot(context, world, "end-" + name + "-0", x + 30, y + 16, z + 30, 135, 32);
 					for (int i = 0; i < 4; i++) shot(context, world, "end-" + name + "-hall-" + i, x + 0.5, y - 11, z + 0.5, i * 90 + 45, 8);
+					// Vor dem Eingang: (21, -13) in den Koordinaten des Baus, je nach Drehung.
+					for (int[] m : new int[][] {{21, -13, 10, -6}, {13, 21, 6, 10}, {-21, 13, -10, 6}, {-13, -21, -6, -10}}) {
+						boolean open = server.computeOnServer(s -> s.getLevel(Level.END).getBlockState(new BlockPos(x + m[2], y - 2, z + m[3])).isAir());
+						if (open) shot(context, world, "end-" + name + "-mouth", x + m[0] * 1.35, y + 7, z + m[1] * 1.35, Math.toDegrees(Math.atan2(m[0], -m[1])), 32);
+					}
 					server.runOnServer(s -> {
 						ServerLevel end = s.getLevel(Level.END);
 						BlockPos ball = null;
@@ -209,6 +226,10 @@ final class SilkWorldCheck {
 				Map<String, Integer> drops = new TreeMap<>();
 				for (var b : List.of(SilkBlocks.COCOON, SilkBlocks.BEETLE_BALL, SilkBlocks.MOON_TURF, SilkBlocks.MOON_LEAVES)) for (int n = 0; n < 200; n++)
 					for (var stack : net.minecraft.world.level.block.Block.getDrops(b.defaultBlockState(), level, BlockPos.ZERO, null, null, net.minecraft.world.item.ItemStack.EMPTY)) drops.merge(BuiltInRegistries.BLOCK.getKey(b).getPath() + " > " + stack.getItem(), stack.getCount(), Integer::sum);
+				BlockPos young = new BlockPos(-6, -60, 24);
+				level.setBlockAndUpdate(young, SilkBlocks.MOON_SAPLING.defaultBlockState());
+				for (int n = 0; n < 2; n++) ((net.minecraft.world.level.block.SaplingBlock) SilkBlocks.MOON_SAPLING).advanceTree(level, young, level.getBlockState(young), level.getRandom());
+				out.append("Setzling wird zu: ").append(level.getBlockState(young)).append('\n');
 				out.append("Beute aus je 200: ").append(drops).append('\n');
 			});
 			for (double[] s : new double[][] {{11, -52, -9, 0, 35}, {4.5, -57, 11, 0, 5}, {13, -57.5, 13, 0, 30}, {-14, -50, 2, -35, 5}, {4, -50, 16, 20, 5}, {40, -52, 18, -15, 5}, {10, -58, 36, 0, -30}}) {

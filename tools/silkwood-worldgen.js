@@ -103,6 +103,6 @@ place('cocooned_tower', 'tower', BIOMES);
 place('beetle_burrow', 'burrow', ['moth_meadow']);
 // Alle drei teilen sich ein Raster, damit sie nie ineinander stehen, und halten Abstand zu Endstädten.
 write(NS, 'worldgen/structure_set/silkwood_places', {
-  structures: [['ring_of_lights', 4], ['cocooned_tower', 3], ['beetle_burrow', 4]].map(([s, weight]) => ({ structure: id(s), weight })),
-  placement: { type: M('random_spread'), spacing: 10, separation: 5, salt: 90211407, exclusion_zone: { other_set: M('end_cities'), chunk_count: 5 } } });
+  structures: [['ring_of_lights', 4], ['cocooned_tower', 3], ['beetle_burrow', 10]].map(([s, weight]) => ({ structure: id(s), weight })),
+  placement: { type: M('random_spread'), spacing: 8, separation: 5, salt: 90211407, exclusion_zone: { other_set: M('end_cities'), chunk_count: 5 } } });
 console.log('Weltgenerierung des Seidenwalds geschrieben.');

@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.silkwood.SilkBlocks;
+import de.derpvpclient.lostchapters.silkwood.SilkTags;
 import de.derpvpclient.lostchapters.silkwood.block.SilkStrandsBlock;
 import de.derpvpclient.lostchapters.silkwood.queen.QueenBlocks;
 import java.util.Optional;
@@ -101,6 +102,13 @@ public class SilkwoodStructure extends Structure {
 	private int site(GenerationContext context, int x, int z) {
 		int middle = surface(context, x, z);
 		if (middle < 40) return -1;
+		// Ringsum muss Seidenwald sein, und der Lichterkreis hängt höchstens ein kleines Stück über den Inselrand.
+		int gaps = 0, wide = this.kind == Kind.BURROW ? 12 : 24;
+		for (int i = 0; i < 8; i++) {
+			int px = x + (int) (Math.cos(i * Math.PI / 4) * wide), pz = z + (int) (Math.sin(i * Math.PI / 4) * wide);
+			if (!context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(px >> 2, middle >> 2, pz >> 2))) return -1;
+			if (this.kind == Kind.RING && surface(context, px, pz) < 40 && ++gaps > 1) return -1;
+		}
 		int sum = middle, count = 1, low = middle, high = middle;
 		int[] rings = this.kind == Kind.RING ? new int[] {10, 19} : this.kind == Kind.TOWER ? new int[] {7} : new int[] {12, 21};
 		for (int r : rings) for (int i = 0; i < 8; i++) {
@@ -209,6 +217,13 @@ public class SilkwoodStructure extends Structure {
 			return ((h ^ (h >>> 32)) & 0xffffff) / (double) 0x1000000;
 		}
 
+		/** Weiche Flecken: zwischen den Gitterpunkten überblendeter Zufall. */
+		private double smooth(double x, int y, double z) {
+			int ix = Mth.floor(x), iz = Mth.floor(z);
+			double fx = x - ix, fz = z - iz;
+			return Mth.lerp(fz, Mth.lerp(fx, this.rnd(ix, y, iz), this.rnd(ix + 1, y, iz)), Mth.lerp(fx, this.rnd(ix, y, iz + 1), this.rnd(ix + 1, y, iz + 1)));
+		}
+
 		private void chest(int x, int y, int z, Direction facing, String table) {
 			this.createChest(this.level, this.bounds, this.random, this.at(x, y, z), ResourceKey.create(Registries.LOOT_TABLE, Ids.of("chests/" + table)),
 				Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing).rotate(this.rotation()));
@@ -248,10 +263,10 @@ public class SilkwoodStructure extends Structure {
 			this.level.setBlock(pos, state, Block.UPDATE_CLIENTS);
 		}
 
-		/** Oberster Bodenblock der Säule, 0 über der Leere. */
+		/** Oberster Bodenblock der Säule, 0 über der Leere. Bäume, die aus dem Nachbarchunk herüberragen, zählen nicht. */
 		private int ground(int x, int z) {
 			BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, 0, z);
-			for (int y = this.cy + 28; y > this.cy - 40 && y > 0; y--) if (!this.level.getBlockState(p.setY(y)).isAir()) return y;
+			for (int y = this.cy + 28; y > this.cy - 40 && y > 0; y--) if (this.level.getBlockState(p.setY(y)).is(SilkTags.SILK_GROUND)) return y;
 			return 0;
 		}
 
@@ -296,7 +311,7 @@ public class SilkwoodStructure extends Structure {
 				return;
 			}
 			int top = this.cy - 1 + step(d);
-			for (int y = Math.max(ground, top + 1); y > top; y--) this.raw(p.setY(y), Blocks.AIR.defaultBlockState());
+			for (int y = this.cy + 28; y > top; y--) if (!this.level.getBlockState(p.setY(y)).isAir()) this.raw(p, Blocks.AIR.defaultBlockState());
 			int thick = 4 + (int) ((26.5 - d) * 0.45 + this.rnd(x / 2, 1, z / 2) * 2);
 			for (int y = top; y > top - thick || y > ground && ground > 0 && y > this.cy - 14; y--) if (this.level.getBlockState(p.setY(y)).isAir() || y > top - 3) this.raw(p, stone);
 			this.raw(p.setY(top), this.paving(x - this.cx, z - this.cz, d));
@@ -308,7 +323,7 @@ public class SilkwoodStructure extends Structure {
 			if (d <= 20.5) {
 				if (d < 2.6 || Math.abs(d - 6) < 0.6 || Math.abs(d - 12) < 0.8 || d > 19.2) return (worn && d > 3 ? Blocks.END_STONE_BRICKS : Blocks.PURPUR_BLOCK).defaultBlockState();
 				if (line < 2.4 && d < 12) return (worn ? SilkBlocks.MOON_TURF : Blocks.END_STONE_BRICKS).defaultBlockState();
-				return (this.rnd(x / 3, 5, z / 3) < 0.7 ? SilkBlocks.MOON_TURF : Blocks.END_STONE).defaultBlockState();
+				return (this.smooth(x / 4.0, 5, z / 4.0) < 0.6 ? SilkBlocks.MOON_TURF : Blocks.END_STONE).defaultBlockState();
 			}
 			return (worn ? SilkBlocks.MOON_TURF : step(d) % 2 == 0 ? Blocks.PURPUR_BLOCK : Blocks.END_STONE_BRICKS).defaultBlockState();
 		}
@@ -519,14 +534,20 @@ public class SilkwoodStructure extends Structure {
 
 		/** Abstand zur nächsten Höhlenwand, innen negativ. */
 		private double hollow(int x, int y, int z) {
-			double best = 99;
+			double best = 99, rough = (this.rnd(x / 2, y / 2, z / 2) - 0.5) * 0.7;
 			for (int i = 0; i < ROOMS.length; i++) {
 				double[] r = ROOMS[i];
-				best = Math.min(best, (Math.sqrt((Mth.square(x - r[0]) + Mth.square(z - r[2])) / (r[3] * r[3]) + Mth.square(y - r[1]) / (r[4] * r[4])) - 1) * r[4]);
-				if (i > 0) best = Math.min(best, line(x, y, z, new double[] {0, -12.5, 0}, new double[] {r[0], r[1] - 0.8, r[2]}, 1.9));
+				// Kuppel mit ebenem Boden, die Gänge münden auf derselben Höhe.
+				double dome = (Math.sqrt((Mth.square(x - r[0]) + Mth.square(z - r[2])) / (r[3] * r[3]) + Mth.square(y - r[1]) / (r[4] * r[4])) - 1) * r[4];
+				best = Math.min(best, Math.max(dome + rough, floor(r) - y));
+				if (i > 0) best = Math.min(best, Math.max(line(x, y, z, new double[] {0, floor(ROOMS[0]) + 1.2, 0}, new double[] {r[0], floor(r) + 1.2, r[2]}, 2.0) + rough, floor(r) - y));
 			}
-			best = Math.min(best, line(x, y, z, new double[] {3, -12, -2}, MOUTH, 2.1));
-			return best + (this.rnd(x / 2, y / 2, z / 2) - 0.5) * 0.7;
+			return Math.min(best, Math.max(line(x, y, z, new double[] {3, floor(ROOMS[0]) + 1.4, -2}, MOUTH, 2.2) + rough, floor(ROOMS[0]) - y));
+		}
+
+		/** Höhe der ersten Luft über dem Kammerboden. */
+		private static double floor(double[] room) {
+			return Math.ceil(room[1] - room[4] * 0.62);
 		}
 
 		/** Weltsäule in eigene Koordinaten, Umkehrung von at(). */
@@ -593,7 +614,12 @@ public class SilkwoodStructure extends Structure {
 					}
 					this.strands(0, my + 3, 0, 1, true);
 				}
-				this.guard("ball_beetle", mx, my, mz, 0);
+				else {
+					int top = my;
+					while (top < my + 8 && this.bounds.isInside(this.at(mx, my, mz)) && this.level.getBlockState(this.at(mx, top, mz)).isAir()) top++;
+					this.strands(mx, top - 1, mz, 0, true);
+				}
+				this.guard("ball_beetle", mx + 1, (int) floor(r), mz, 0);
 			}
 			for (int[] c : new int[][] {{1, 14, 7}, {2, -11, 12}, {3, 2, -15}}) {
 				int y = this.bottom(c[1], (int) ROOMS[c[0]][1], c[2]);

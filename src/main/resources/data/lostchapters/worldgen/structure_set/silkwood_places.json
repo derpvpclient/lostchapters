@@ -10,12 +10,12 @@
     },
     {
       "structure": "lostchapters:beetle_burrow",
-      "weight": 4
+      "weight": 10
     }
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 10,
+    "spacing": 8,
     "separation": 5,
     "salt": 90211407,
     "exclusion_zone": {
