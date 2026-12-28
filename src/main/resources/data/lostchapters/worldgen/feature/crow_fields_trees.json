@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "minecraft:yellow_poplar_leaf_litter",
+  "features": [
+    {
+      "chance": 0.45,
+      "feature": "minecraft:orange_poplar_leaf_litter"
+    }
+  ]
+}

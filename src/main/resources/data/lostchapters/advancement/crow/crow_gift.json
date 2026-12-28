@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:crow/tame_crow",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_nugget"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.crow.crow_gift.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.crow.crow_gift.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

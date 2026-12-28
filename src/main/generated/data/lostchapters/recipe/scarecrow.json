@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "H": "minecraft:hay_block",
+    "S": "minecraft:stick",
+    "W": "minecraft:wheat"
+  },
+  "pattern": [
+    " W ",
+    "SHS",
+    " S "
+  ],
+  "result": {
+    "id": "lostchapters:scarecrow"
+  }
+}

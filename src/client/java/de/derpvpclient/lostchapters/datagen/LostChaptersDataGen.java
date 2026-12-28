@@ -42,6 +42,9 @@ public class LostChaptersDataGen implements DataGeneratorEntrypoint {
 		pack.addProvider(BeaverModelGen::new);
 		pack.addProvider(BeaverLootGen::new);
 		pack.addProvider(BeaverRecipeGen::new);
+		pack.addProvider(CrowModelGen::new);
+		pack.addProvider(CrowLootGen::new);
+		pack.addProvider(CrowRecipeGen::new);
 		pack.addProvider(QueenModelGen::new);
 		pack.addProvider(QueenRecipeGen::new);
 		pack.addProvider(QueenLootGen::new);

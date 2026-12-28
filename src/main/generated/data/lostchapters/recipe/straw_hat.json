@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:string",
+    "W": "minecraft:wheat"
+  },
+  "pattern": [
+    " W ",
+    "WSW"
+  ],
+  "result": {
+    "id": "lostchapters:straw_hat"
+  }
+}

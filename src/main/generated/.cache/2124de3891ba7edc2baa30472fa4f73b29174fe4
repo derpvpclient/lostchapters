@@ -35,9 +35,9 @@ a895199f3f8666e237b4ce604174f16eb337b0f9 data/minecraft/tags/block/lapis_ores.js
 b4938d5fc293f794d0721b05ac1816bb743a5e7a data/minecraft/tags/block/leaves.json
 7205c19764efaa3edf94bf1ac80f90317c47998a data/minecraft/tags/block/logs.json
 18be27a772bf992c27dc55c12179beecf2ca07b5 data/minecraft/tags/block/logs_that_burn.json
-3a71622735fe5e2dfca6536b13b4b81eba37365f data/minecraft/tags/block/mineable/axe.json
-fa4dd9f486fbd5abc34cd04b8f8b346771fcdd2e data/minecraft/tags/block/mineable/hoe.json
-d2ebb84b0b7bf177a2f60afa6d3b23a0a2f64993 data/minecraft/tags/block/mineable/pickaxe.json
+f51fbec0f3bb6f9e81575e1e068deff632d03994 data/minecraft/tags/block/mineable/axe.json
+1c820db66ac0790b7cba7d96a32cb4b9695766b0 data/minecraft/tags/block/mineable/hoe.json
+77e8bee6e0a485e354e89d75f361512213a9f83a data/minecraft/tags/block/mineable/pickaxe.json
 ee8900229dcde04e8b3cd247d2e665c77cef9763 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
@@ -49,12 +49,12 @@ b5da845456fdc6f5be93f5644b7dc7a949343d1d data/minecraft/tags/block/needs_stone_t
 07483a65a5cf599b1fe766b141a110017d414770 data/minecraft/tags/block/replaceable_by_trees.json
 6f1020f0716eabc7a4137d88f879e715c7cf6dbe data/minecraft/tags/block/sand.json
 b975d2aa22c5f1b2661941d15d6f991ab45697c5 data/minecraft/tags/block/saplings.json
-df0aa805ffaaa80ccf31656630c03f931991e3c3 data/minecraft/tags/block/slabs.json
+ea52544657c41128081752ab261e65fd2baac2a5 data/minecraft/tags/block/slabs.json
 a9a6c00e8699c9ebefcdd2babb420027ccb371c8 data/minecraft/tags/block/small_flowers.json
 6f1020f0716eabc7a4137d88f879e715c7cf6dbe data/minecraft/tags/block/smelts_to_glass.json
 107eedb851db55bfb3c8ae1009127f298eefc483 data/minecraft/tags/block/snow.json
 1b1fe34db822e0153151414c4b9d663cf7b72b09 data/minecraft/tags/block/spruce_logs.json
-b9af71a62f73e54a325b4dfd29ac048fcbe17819 data/minecraft/tags/block/stairs.json
+3174e36fdf2457547b86d52b5559a3a544618df9 data/minecraft/tags/block/stairs.json
 5dc190f935e0ef625defbf92c93c30e665641889 data/minecraft/tags/block/standing_signs.json
 5200e16da812775af7cffddb3ed7922f6bd939c8 data/minecraft/tags/block/stone_ore_replaceables.json
 0159bb6dc35393651564dbb62ecc0ec7ccd9a312 data/minecraft/tags/block/supports_vegetation.json

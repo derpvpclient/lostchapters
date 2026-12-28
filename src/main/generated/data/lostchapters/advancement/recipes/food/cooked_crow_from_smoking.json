@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_crow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_crow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_crow_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_crow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_crow_from_smoking"
+    ]
+  }
+}
