@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": "lostchapters:dark_dust",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    " G ",
+    "GDG",
+    " G "
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:tinted_glass"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "minecraft:elytra",
+  "material": "lostchapters:wing_case",
+  "result": {
+    "id": "minecraft:elytra",
+    "components": {
+      "minecraft:equippable": {
+        "slot": "chest",
+        "equip_sound": "minecraft:item.armor.equip_elytra",
+        "asset_id": "lostchapters:chitin_elytra",
+        "damage_on_hurt": false
+      },
+      "minecraft:item_model": "lostchapters:chitin_elytra"
+    }
+  }
+}
