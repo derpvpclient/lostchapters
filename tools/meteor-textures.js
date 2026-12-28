@@ -8,8 +8,10 @@ const TEX = path.join(__dirname, '..', 'src', 'main', 'resources', 'assets', 'lo
 const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc = buf => { let c = 0xffffffff; for (const b of buf) c = CRC[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([len, td, c]); };
+const DRAWN = {};
 /** at(x, y) liefert 'rrggbb' oder 'rrggbbaa' oder null. */
 function write(name, w, h, at) {
+  DRAWN[name] = { w, h, at };
   const raw = Buffer.alloc((w * 4 + 1) * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const c = at(x, y); if (!c) continue;
@@ -24,48 +26,48 @@ function rows(name, art, pal) {
   write(name, 16, 16, (x, y) => art[y][x] === '.' ? null : pal[art[y][x]]);
 }
 
-// Unendliches Essen: schlicht wie Vanilla-Essen, aber der Umriss ist aus Gold statt dunkel (oben links hell, unten rechts dunkel).
-const GOLD = { 1: 'fdf27a', 2: 'e9b115', 3: 'b26411', 4: '752802' };
+// Unendliches Essen: schlicht wie Vanilla-Essen, schräg liegend und mit schmalem Goldrand (oben links hell, unten rechts dunkel).
+const GOLD = { 1: 'fff9b8', 2: 'fbd63c', 3: 'e39a1a', 4: 'b8650c' };
 
-// Unendliches Steak: dicke gebratene Scheibe mit ruhigen Bratflächen und zwei Grillstreifen.
+// Unendliches Steak: längliche gebratene Scheibe mit drei kurzen Grillstreifen.
 rows('item/endless_steak', [
   '................',
   '................',
-  '.......11112....',
-  '.....11mlmmb2...',
-  '....1lmmldmmb3..',
-  '...1lmlmdmmlb3..',
-  '..1mllmdmmmmb3..',
-  '..1lmmdmmldmb3..',
-  '.1mlmmmlmdmbo4..',
-  '.1lmmlmmdmbbo4..',
-  '.2mmlmmdmmbo4...',
-  '.2bmmmmmbboo4...',
-  '..3bbbbbboo4....',
-  '...3ooooo44.....',
-  '....44444.......',
+  '.........1122...',
+  '.......12eeee3..',
+  '......1eelmdb3..',
+  '....12eldmmmbo4.',
+  '...1eemmdmlmbo4.',
+  '..1emlmmmdmmbo4.',
+  '.1emmdmlmmmbo4..',
+  '.2elmmdmmmbbo4..',
+  '.2emmmmdmbbo4...',
+  '.2emlmmmbbo4....',
+  '.3bbmmbbbo4.....',
+  '..3oobooo4......',
+  '...344444.......',
   '................'],
-{ ...GOLD, o: '3a1d13', b: '5c3323', m: '834734', l: '9f6248', d: '4a2618' });
+{ ...GOLD, e: '5f3123', o: '2f170e', b: '55301f', m: '7e4632', l: '9a5e45', d: '4a2618' });
 
-// Unendliche goldene Karotte: kurze dicke Rübe mit zwei Rillen, das Grün in drei Büscheln.
+// Unendliche goldene Karotte: schlanke Rübe mit dunklen Rillen, das Kraut erdig wie bei der goldenen Karotte aus Vanilla.
 rows('item/endless_golden_carrot', [
   '................',
-  '...........G....',
-  '.........G.LG.G.',
-  '.........LGMGLD.',
-  '.........GMMMD..',
-  '......1111GMDGG.',
-  '.....1hhhmGMMLD.',
-  '....1hwhmmoDDD..',
-  '....1hwmrrob4...',
-  '...1hhmmmmo4....',
-  '...1rrmmmo4.....',
-  '..1hhmmmo4......',
-  '..2hmrro4.......',
-  '.2hmmo44........',
-  '.2mo44..........',
-  '.444............'],
-{ ...GOLD, w: 'ffffff', h: 'fbe85a', m: 'eeb422', o: 'cf8514', b: 'cf8514', r: 'b26411', G: '2f7a1e', L: '6cc43c', M: '46992a', D: '1f5516' });
+  '..........K.....',
+  '........K.LK.K..',
+  '........LKMLKL..',
+  '......111MLMMK..',
+  '.....1mmmMMKLMK.',
+  '....1mhhmbKMMKD.',
+  '....1hwhmmbKD...',
+  '...1mhwmrro4....',
+  '...1mhhmmbo4....',
+  '..1mrrmmbo4.....',
+  '..1mhmmbo4......',
+  '.2mhmrro4.......',
+  '.2mmmbo4........',
+  '.2mbo44.........',
+  '.3444...........'],
+{ ...GOLD, o: '8a430a', w: 'ffffff', h: 'fbe85a', m: 'eeb422', b: 'cf8514', r: 'a8580c', K: '4e5a14', L: '93a02c', M: '6e7c1e', D: '363f0c' });
 
 // Sternensplitter: ein kleiner fünfzackiger Stern, dem unten rechts ein Zacken abgebrochen ist.
 rows('item/star_shard', [
@@ -183,5 +185,30 @@ write('block/star_lamp', 16, 16, (x, y) => {
     }
     return null;
   });
+}
+// Der seltene lila Meteor: gleiche Formen, eigene Farbtafel. Neutrale Steintöne bleiben, Blau, Glut und Gelb werden zu Violett und Rosa.
+{
+  const PURPLE = {
+    // Glut
+    fff2a8: 'ffe6ff', ffc244: 'f0a0ff', f5861e: 'c45cf0', c24a14: '8430b8', '7a2a16': '4a1c6c',
+    // Kristall, Splitter und Lampe
+    c4ecff: 'f0ccff', '7cc0ee': 'c884f0', '4684c4': '8c48c0', '1a2c54': '34144c', fff0b0: 'ffd0ec',
+    '24406c': '441c68', b8e4fa: 'eac4fc', '78b4e4': 'c080ec', '4c80bc': '8c4cc0',
+    fff8d0: 'ffe8fa', ffe48a: 'ffb8ea', f0b848: 'e07cd0', e8c878: 'd890e0', ffe9a0: 'ffc8f0',
+    '6aa4e0': 'b070e0', '3c66ac': '7440a8', '24407c': '482474',
+    // Schweif
+    d8f2ff: 'f4d8ff', a8dcff: 'dca0ff', c8ecff: 'ecc0ff', '8cc8f8': 'c078f4',
+    fff4b0: 'ffe6ff', ffb43c: 'd878ff', '5a2a1c': '40205c', fff0a0: 'ffdcff', e8641c: '9c3ce0' };
+  for (const [from, to] of [['block/meteorite_hot', 'block/purple_meteorite_hot'], ['block/star_meteorite', 'block/purple_star_meteorite'], ['block/star_lamp', 'block/purple_star_lamp'],
+    ['item/star_shard', 'item/purple_star_shard'], ['entity/meteor', 'entity/purple_meteor']]) {
+    const { w, h, at } = DRAWN[from];
+    write(to, w, h, (x, y) => { const c = at(x, y); return c && (PURPLE[c.slice(0, 6)] || c.slice(0, 6)) + c.slice(6); });
+  }
+  // Abgekühlt schimmert die Kruste violett.
+  const CRUST = { '1f1c26': '20162e', '2c2834': '2f2142', '3b3645': '412f59', '4d4758': '563f73', '655e70': '71568e', '837b8c': '9678b4' };
+  const { at } = DRAWN['block/meteorite'];
+  write('block/purple_meteorite', 16, 16, (x, y) => CRUST[at(x, y)]);
+  const star = DRAWN['block/purple_star_meteorite'].at;
+  write('block/purple_star_meteorite', 16, 16, (x, y) => CRUST[star(x, y)] || star(x, y));
 }
 console.log('Meteor- und Essens-Texturen geschrieben');

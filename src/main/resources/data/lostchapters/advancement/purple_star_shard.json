@@ -1,0 +1,31 @@
+{
+	"parent": "lostchapters:star_shard",
+	"criteria": {
+		"shard": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "lostchapters:purple_star_shard"
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "lostchapters:purple_star_shard"
+		},
+		"title": {
+			"translate": "advancements.lostchapters.purple_star_shard.title"
+		},
+		"description": {
+			"translate": "advancements.lostchapters.purple_star_shard.description"
+		}
+	},
+	"requirements": [
+		[
+			"shard"
+		]
+	]
+}

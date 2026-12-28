@@ -40,6 +40,15 @@ public final class Meteors {
 		.strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(s -> 15));
 	public static final Item STAR_SHARD = item("star_shard", Item::new);
 
+	/** Der seltene lila Meteor. */
+	public static final Block PURPLE_METEORITE = block("purple_meteorite", MeteoriteBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+		.requiresCorrectToolForDrops().strength(4.0F, 9.0F).sound(BlockSoundSets.DEEPSLATE).lightLevel(s -> s.getValue(MeteoriteBlock.HOT) ? 9 : 0));
+	public static final Block PURPLE_STAR_METEORITE = block("purple_star_meteorite", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+		.requiresCorrectToolForDrops().strength(4.5F, 9.0F).sound(BlockSoundSets.DEEPSLATE).lightLevel(s -> 7));
+	public static final Block PURPLE_STAR_LAMP = block("purple_star_lamp", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+		.strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(s -> 15));
+	public static final Item PURPLE_STAR_SHARD = item("purple_star_shard", Item::new);
+
 	public static final SoundEvent SHOWER = sound("event.meteor_shower.start");
 	public static final SoundEvent FALL = sound("event.meteor.fall");
 	public static final SoundEvent IMPACT = sound("event.meteor.impact");
@@ -50,18 +59,37 @@ public final class Meteors {
 			out.accept(METEORITE);
 			out.accept(IRON_METEORITE);
 			out.accept(STAR_METEORITE);
+			out.accept(PURPLE_METEORITE);
+			out.accept(PURPLE_STAR_METEORITE);
 			out.accept(SCORCHED_EARTH);
 		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> out.accept(STAR_LAMP));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> out.accept(STAR_SHARD));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> {
+			out.accept(STAR_LAMP);
+			out.accept(PURPLE_STAR_LAMP);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(out -> {
+			out.accept(STAR_SHARD);
+			out.accept(PURPLE_STAR_SHARD);
+		});
 		// Für Spielleiter: /meteorshower startet den Schauer sofort (bei Nacht und klarem Himmel zu sehen).
+		// /meteorshower purple lässt dazu gleich einen lila Meteoriten in der Nähe einschlagen.
 		CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) -> dispatcher.register(Commands.literal("meteorshower")
 			.requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.executes(context -> {
 				MeteorShowers.force(context.getSource().getServer().overworld());
 				context.getSource().sendSuccess(() -> Component.translatable("commands.lostchapters.meteorshower.start"), true);
 				return 1;
-			})));
+			})
+			.then(Commands.literal("purple").executes(context -> {
+				var player = context.getSource().getPlayerOrException();
+				MeteorShowers.force(context.getSource().getServer().overworld());
+				if (player.level().dimension() != net.minecraft.world.level.Level.OVERWORLD || !MeteorShowers.impactNear(player.level(), player, true)) {
+					context.getSource().sendFailure(Component.translatable("commands.lostchapters.meteorshower.no_spot"));
+					return 0;
+				}
+				context.getSource().sendSuccess(() -> Component.translatable("commands.lostchapters.meteorshower.purple"), true);
+				return 1;
+			}))));
 	}
 
 	private static EntityType<Meteor> entity(String name, EntityType.Builder<Meteor> builder) {

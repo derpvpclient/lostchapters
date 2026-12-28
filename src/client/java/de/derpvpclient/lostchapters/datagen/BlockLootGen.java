@@ -48,6 +48,10 @@ public class BlockLootGen extends FabricBlockLootSubProvider {
 		dropSelf(de.derpvpclient.lostchapters.meteor.Meteors.SCORCHED_EARTH);
 		add(de.derpvpclient.lostchapters.meteor.Meteors.STAR_METEORITE, b -> createSilkTouchDispatchTable(b, (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(b,
 			LootItem.lootTableItem(de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(fortune)))));
+		add(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_METEORITE, b -> createSilkTouchDispatchTable(b, (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(b,
+			LootItem.lootTableItem(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_SHARD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(fortune)))));
+		dropSelf(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_METEORITE);
+		dropSelf(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_LAMP);
 		add(de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE, b -> createSilkTouchDispatchTable(b, (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(b,
 			LootItem.lootTableItem(Items.RAW_IRON).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).apply(ApplyBonusCount.addOreBonusCount(fortune)))));
 		// Wollgras fällt immer als Pflanze ab, daraus wird weißer Farbstoff.

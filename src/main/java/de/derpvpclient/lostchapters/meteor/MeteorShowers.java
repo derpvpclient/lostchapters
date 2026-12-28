@@ -30,6 +30,9 @@ public final class MeteorShowers {
 	/** Im Schnitt alle anderthalb Minuten ein Meteorit je Spieler, also drei bis vier pro Schauer. */
 	private static final int IMPACT_CHANCE = 1800;
 
+	/** Jeder fünfte Meteorit ist lila, am Himmel jede zehnte Sternschnuppe. */
+	private static final int PURPLE_IMPACT = 5, PURPLE_STAR = 10;
+
 	/** Mit dem Befehl gestartet: läuft bis zu dieser Spielzeit. */
 	private static long forcedUntil;
 	private static boolean wasActive;
@@ -86,11 +89,15 @@ public final class MeteorShowers {
 		double yaw = 0.7 + random.nextGaussian() * 0.15, speed = 1.6 + random.nextDouble() * 1.4;
 		Vec3 velocity = new Vec3(Math.cos(yaw) * speed, -0.35 * speed, Math.sin(yaw) * speed);
 		int life = 18 + random.nextInt(18);
-		Meteor.shootingStar(level, new Vec3(x, y, z).subtract(velocity.scale(life / 2.0)), velocity, life);
+		Meteor.shootingStar(level, new Vec3(x, y, z).subtract(velocity.scale(life / 2.0)), velocity, life, random.nextInt(PURPLE_STAR) == 0);
 	}
 
 	/** Lässt einen Meteoriten 24 bis 56 Blöcke entfernt einschlagen, wenn sich eine freie Stelle in der Natur findet. */
 	public static boolean impactNear(ServerLevel level, ServerPlayer player) {
+		return impactNear(level, player, level.getRandom().nextInt(PURPLE_IMPACT) == 0);
+	}
+
+	public static boolean impactNear(ServerLevel level, ServerPlayer player, boolean purple) {
 		RandomSource random = level.getRandom();
 		for (int i = 0; i < 20; i++) {
 			double a = random.nextDouble() * Math.PI * 2, d = 24 + random.nextDouble() * 32;
@@ -100,7 +107,7 @@ public final class MeteorShowers {
 			boolean close = level.players().stream().anyMatch(p -> p.blockPosition().closerThan(pos, 16));
 			if (close) continue;
 			double yaw = 0.7 + random.nextGaussian() * 0.2;
-			Meteor.falling(level, pos, new Vec3(Math.cos(yaw) * 0.6, -1.5, Math.sin(yaw) * 0.6), 80);
+			Meteor.falling(level, pos, new Vec3(Math.cos(yaw) * 0.6, -1.5, Math.sin(yaw) * 0.6), 80, purple);
 			return true;
 		}
 		return false;
@@ -146,7 +153,7 @@ public final class MeteorShowers {
 	}
 
 	/** Schlägt den Krater und legt den glühenden Brocken hinein. Ersetzt nur Luft, kleine Pflanzen und natürlichen Boden. */
-	static void placeMeteorite(ServerLevel level, BlockPos pos) {
+	static void placeMeteorite(ServerLevel level, BlockPos pos, boolean purple) {
 		if (!isFree(level, pos) || !isNaturalGround(level.getBlockState(pos.below())) || !isWild(level, pos)) return;
 		RandomSource random = level.getRandom();
 		double turn = random.nextDouble() * Math.PI * 2;
@@ -165,8 +172,8 @@ public final class MeteorShowers {
 			if (r > 5 || r == 5 && dy >= 0 && random.nextInt(5) < 2) continue;
 			BlockState old = level.getBlockState(p);
 			if (!canClear(old) && !isNaturalGround(old) && !old.is(Meteors.SCORCHED_EARTH)) continue;
-			BlockState rock = r == 0 || r == 1 && inner++ == second ? Meteors.STAR_METEORITE.defaultBlockState()
-				: r == 1 ? Meteors.IRON_METEORITE.defaultBlockState() : Meteors.METEORITE.defaultBlockState().setValue(MeteoriteBlock.HOT, true);
+			BlockState rock = r == 0 || r == 1 && inner++ == second ? (purple ? Meteors.PURPLE_STAR_METEORITE : Meteors.STAR_METEORITE).defaultBlockState()
+				: r == 1 ? Meteors.IRON_METEORITE.defaultBlockState() : (purple ? Meteors.PURPLE_METEORITE : Meteors.METEORITE).defaultBlockState().setValue(MeteoriteBlock.HOT, true);
 			level.setBlock(p, rock, Block.UPDATE_ALL);
 		}
 	}

@@ -41,7 +41,7 @@ public class MeteoriteBlock extends Block {
 	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (!state.getValue(HOT)) return;
 		float f = random.nextFloat();
-		level.setBlockAndUpdate(pos, f < 0.05F ? Meteors.STAR_METEORITE.defaultBlockState() : f < 0.17F ? Meteors.IRON_METEORITE.defaultBlockState() : state.setValue(HOT, false));
+		level.setBlockAndUpdate(pos, f < 0.05F ? (state.is(Meteors.PURPLE_METEORITE) ? Meteors.PURPLE_STAR_METEORITE : Meteors.STAR_METEORITE).defaultBlockState() : f < 0.17F ? Meteors.IRON_METEORITE.defaultBlockState() : state.setValue(HOT, false));
 		level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.4F);
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
 	}

@@ -82,7 +82,7 @@ final class MeteorCheck {
 				check(wish != null && server.overworld().players().getFirst().getAdvancements().getOrStartProgress(wish).isDone(), "Errungenschaft fehlt");
 			});
 			// Einschlag: anfliegen lassen, dann ansehen und abbauen.
-			world.getServer().runOnServer(server -> check(MeteorShowers.impactNear(server.overworld(), server.overworld().players().getFirst()), "keine Einschlagstelle"));
+			world.getServer().runOnServer(server -> check(MeteorShowers.impactNear(server.overworld(), server.overworld().players().getFirst(), false), "keine Einschlagstelle"));
 			context.waitTicks(5);
 			BlockPos[] at = new BlockPos[1];
 			world.getServer().runOnServer(server -> {
@@ -141,6 +141,41 @@ final class MeteorCheck {
 				"give @a lostchapters:meteorite", "give @a lostchapters:iron_meteorite", "give @a lostchapters:star_meteorite", "give @a lostchapters:scorched_earth", "give @a lostchapters:star_lamp");
 			context.waitTicks(10);
 			context.takeScreenshot("meteor-innen");
+			// Der lila Meteor, über den Befehl gerufen.
+			cmd(world, "gamemode spectator @a", "time set midnight", "execute as @a at @s run tp @s ~ ~12 ~ 0 20", "execute as @a at @s run meteorshower purple");
+			context.waitTicks(3);
+			BlockPos[] purple = new BlockPos[1];
+			world.getServer().runOnServer(server -> {
+				for (var e : server.overworld().getAllEntities()) if (e instanceof de.derpvpclient.lostchapters.meteor.Meteor m && m.isFalling() && m.isPurple()) purple[0] = BlockPos.containing(m.position().add(m.getDeltaMovement().scale(80 - m.tickCount)));
+			});
+			check(purple[0] != null, "kein lila Meteor");
+			cmd(world, "tp @a " + (purple[0].getX() + 9) + " " + (purple[0].getY() + 7) + " " + (purple[0].getZ() + 9) + " facing " + purple[0].getX() + " " + (purple[0].getY() + 12) + " " + purple[0].getZ());
+			context.waitTicks(66);
+			context.takeScreenshot("lila-anflug");
+			context.waitTicks(20);
+			cmd(world, "tp @a " + (purple[0].getX() + 8) + " " + (purple[0].getY() + 6) + " " + (purple[0].getZ() + 8) + " facing " + purple[0].getX() + " " + purple[0].getY() + " " + purple[0].getZ());
+			context.waitTicks(40);
+			context.takeScreenshot("lila-heiss");
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				int rock = 0, star = 0;
+				for (BlockPos p : BlockPos.betweenClosed(purple[0].offset(-6, -6, -6), purple[0].offset(6, 6, 6))) {
+					var s = level.getBlockState(p);
+					if (s.is(Meteors.PURPLE_STAR_METEORITE)) star++;
+					if (s.is(Meteors.PURPLE_METEORITE)) {
+						rock++;
+						s.tick(level, p.immutable(), level.getRandom());
+					}
+				}
+				check(rock > 25 && star == 2, "lila Brocken unvollständig: " + rock + " " + star);
+				var drops = net.minecraft.world.level.block.Block.getDrops(Meteors.PURPLE_STAR_METEORITE.defaultBlockState(), level, purple[0], null, null, new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+				System.out.println("[meteor] lila Beute " + drops);
+				check(drops.size() == 1 && drops.getFirst().is(Meteors.PURPLE_STAR_SHARD), "falsche Beute " + drops);
+			});
+			cmd(world, "gamemode creative @a", "clear @a", "give @a lostchapters:purple_star_shard", "give @a lostchapters:purple_star_lamp", "give @a lostchapters:purple_star_meteorite", "give @a lostchapters:purple_meteorite",
+				"setblock " + (purple[0].getX() + 5) + " " + (purple[0].getY() + 1) + " " + (purple[0].getZ() + 1) + " lostchapters:purple_star_lamp", "time set noon");
+			context.waitTicks(40);
+			context.takeScreenshot("lila-kalt");
 			// Neben Gebautem schlägt nichts ein: überall Bretter, also keine freie Stelle.
 			world.getServer().runOnServer(server -> {
 				var level = server.overworld();
