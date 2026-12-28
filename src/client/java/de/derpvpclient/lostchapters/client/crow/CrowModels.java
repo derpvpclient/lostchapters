@@ -108,9 +108,10 @@ final class CrowModels {
 		public void setupAnim(State s) {
 			super.setupAnim(s);
 			float rest = 86 * Mth.DEG_TO_RAD, pace = Math.min(1, s.walkAnimationSpeed) * s.awake, step = s.walkAnimationPos * 0.7F;
-			this.armR.zRot = Mth.lerp(s.awake, rest, 0.45F);
-			this.armL.zRot = -this.armR.zRot;
-			this.armR.xRot = this.armL.xRot = s.awake * (-2.3F + Mth.sin(step) * 0.15F * pace);
+			// Schräg nach oben und außen, damit die Arme die glühenden Augen nicht verdecken.
+			this.armR.zRot = Mth.lerp(s.awake, rest, 2.4F) + Mth.sin(step) * 0.12F * pace;
+			this.armL.zRot = -Mth.lerp(s.awake, rest, 2.4F) + Mth.sin(step) * 0.12F * pace;
+			this.armR.xRot = this.armL.xRot = s.awake * -0.45F;
 			this.head.zRot = Mth.sin(step) * 0.14F * pace + s.awake * 0.12F;
 			this.head.xRot = s.xRot * Mth.DEG_TO_RAD * s.awake;
 			this.head.yRot = s.yRot * Mth.DEG_TO_RAD * s.awake;
