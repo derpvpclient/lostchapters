@@ -426,8 +426,7 @@ def chain(x, y):
 draw('entity/deadsea/harpoon_chain', chain)
 
 # ---------- Laugenring: heller Knochenreif, statt des Steins ein Tropfen Lauge ----------
-sprite('item/brine_ring', ['.......t', '......tut', '.....tuuut', '.....uwuuT', '.....uuuuT', '....b.TTT.bo', '...beb...bBo', '..beb.....bBo', '..be.......Bo', '..be.......Bo', '..bB.......Bo', '..oBb.....bBo', '...oBbb.bbBo', '....oBBBBBo', '.....ooooo'],
-       {'t': TURQ[1], 'u': TURQ[2], 'w': '#f0fffb', 'T': TURQ[0], 'b': BONE[3], 'e': BONE[4], 'B': BONE[2], 'o': BONE[0]})
+# item/brine_ring zeichnet tools/dungeon-textures.js zusammen mit den anderen Ringen.
 worn = Image.open(os.path.join(TEX, 'entity', 'artifact_worn.png')).convert('RGBA')
 for y in range(6):
     for x in range(20):
