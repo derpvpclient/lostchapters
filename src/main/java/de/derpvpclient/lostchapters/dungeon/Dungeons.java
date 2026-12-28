@@ -78,6 +78,9 @@ public final class Dungeons {
 	/** Laugenring des Leviathans: löscht den Träger, sobald er nicht mehr im Feuer steht (siehe Tick unten). */
 	public static final ArtifactItem BRINE_RING = artifact("brine_ring", Rarity.EPIC, ArtifactItem.Kind.RING);
 
+	/** Mondbrosche der Königin der Nacht: im Dunkeln bemerken Monster den Träger erst aus der Nähe (siehe MoonBroochMixin). */
+	public static final ArtifactItem MOON_BROOCH = artifact("moon_brooch", Rarity.EPIC, ArtifactItem.Kind.AMULET);
+
 	/** Öffnet den Tresor ganz unten im Dungeon. Fällt aus den Prüfungsspawnern. */
 	public static final Item DUNGEON_KEY = register("dungeon_key", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 

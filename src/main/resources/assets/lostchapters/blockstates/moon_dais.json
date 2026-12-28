@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lostchapters:block/moon_dais"
+      }
+    },
+    {
+      "when": {
+        "awake": "true"
+      },
+      "apply": {
+        "model": "lostchapters:block/moon_dais_lantern"
+      }
+    }
+  ]
+}
