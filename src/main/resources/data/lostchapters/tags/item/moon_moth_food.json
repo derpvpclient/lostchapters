@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:flowers",
+    {
+      "id": "lostchapters:moonbloom",
+      "required": false
+    }
+  ]
+}
