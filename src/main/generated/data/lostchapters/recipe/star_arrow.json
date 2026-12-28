@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:arrow",
+    "S": [
+      "lostchapters:star_shard",
+      "lostchapters:purple_star_shard"
+    ]
+  },
+  "pattern": [
+    "AAA",
+    "ASA",
+    "AAA"
+  ],
+  "result": {
+    "count": 8,
+    "id": "lostchapters:star_arrow"
+  }
+}

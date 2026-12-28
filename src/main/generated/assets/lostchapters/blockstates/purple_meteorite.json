@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hot=false": {
+      "model": "lostchapters:block/purple_meteorite"
+    },
+    "hot=true": {
+      "model": "lostchapters:block/purple_meteorite_hot"
+    }
+  }
+}

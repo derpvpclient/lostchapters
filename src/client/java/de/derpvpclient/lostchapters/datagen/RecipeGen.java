@@ -44,6 +44,27 @@ public class RecipeGen extends FabricRecipeProvider {
 				var shard = de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD;
 				shaped(RecipeCategory.DECORATIONS, de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP).define('S', shard).define('G', Items.GLASS)
 					.pattern(" S ").pattern("SGS").pattern(" S ").unlockedBy("has_star_shard", has(shard)).save(output());
+				var purpleShard = de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_SHARD;
+				shaped(RecipeCategory.DECORATIONS, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_LAMP).define('S', purpleShard).define('G', Items.GLASS)
+					.pattern(" S ").pattern("SGS").pattern(" S ").unlockedBy("has_purple_star_shard", has(purpleShard)).save(output());
+				var anyShard = net.minecraft.world.item.crafting.Ingredient.of(shard, purpleShard);
+				shaped(RecipeCategory.COMBAT, de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW, 8).define('S', anyShard).define('A', Items.ARROW).pattern("AAA").pattern("ASA").pattern("AAA").unlockedBy("has_shard", has(shard)).unlockedBy("has_purple_shard", has(purpleShard)).save(output());
+				shaped(RecipeCategory.TOOLS, de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_COMPASS).define('S', anyShard).define('C', Items.COMPASS).pattern(" S ").pattern("SCS").pattern(" S ").unlockedBy("has_shard", has(shard)).unlockedBy("has_purple_shard", has(purpleShard)).save(output());
+				for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
+					generateRecipes(c.family, FeatureFlags.VANILLA_SET);
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.polished, 4).define('#', c.raw).pattern("##").pattern("##").unlockedBy("has_meteorite", has(c.raw)).save(output());
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.bricks, 4).define('#', c.polished).pattern("##").pattern("##").unlockedBy("has_meteorite", has(c.raw)).save(output());
+					for (var from : new net.minecraft.world.level.block.Block[] {c.raw, c.polished, c.bricks}) {
+						if (from == c.raw) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, c.polished, from);
+						if (from != c.bricks) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, c.bricks, from);
+						for (var to : new net.minecraft.world.level.block.Block[] {c.stairs, c.wall, c.chiseled}) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, to, from);
+						stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, c.slab, from, 2);
+					}
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.tile, 4).define('S', c.shard).define('#', c.polished).pattern(" # ").pattern("#S#").pattern(" # ").unlockedBy("has_shard", has(c.shard)).save(output());
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.sky, 4).define('S', c.shard).define('#', c.polished).pattern("S#").pattern("#S").unlockedBy("has_shard", has(c.shard)).save(output());
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.glass, 8).define('S', c.shard).define('#', Items.GLASS).pattern("###").pattern("#S#").pattern("###").unlockedBy("has_shard", has(c.shard)).save(output());
+					shaped(RecipeCategory.DECORATIONS, c.hangingStar).define('S', c.shard).define('F', Items.STRING).pattern("F").pattern("S").unlockedBy("has_shard", has(c.shard)).save(output());
+				}
 				shaped(RecipeCategory.BUILDING_BLOCKS, BEAVER_DAM, 2).define('S', Items.STICK).define('M', Items.MUD)
 					.pattern("SM").pattern("MS").unlockedBy("has_mud", has(Items.MUD)).save(output());
 				for (var pair : new net.minecraft.world.item.Item[][] {{ModItems.RAW_CRANE, ModItems.COOKED_CRANE}, {ModItems.RAW_BEAVER, ModItems.COOKED_BEAVER}, {ModItems.RAW_GROUSE, ModItems.COOKED_GROUSE}}) {

@@ -26,6 +26,7 @@ import net.minecraft.world.phys.Vec3;
 public class MeteorRenderer extends EntityRenderer<Meteor, MeteorRenderer.State> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(Ids.of("meteor"), "main");
 	private static final RenderType TYPE = RenderTypes.eyes(Ids.of("textures/entity/meteor.png"));
+	private static final RenderType PURPLE = RenderTypes.eyes(Ids.of("textures/entity/purple_meteor.png"));
 	private static final int FULL_BRIGHT = 0xF000F0;
 	private final ModelPart parts;
 
@@ -50,6 +51,7 @@ public class MeteorRenderer extends EntityRenderer<Meteor, MeteorRenderer.State>
 	public void submit(State state, PoseStack stack, SubmitNodeCollector out, CameraRenderState camera) {
 		if (state.glow > 0) {
 			String kind = state.falling ? "rock" : "star";
+			RenderType type = state.purple ? PURPLE : TYPE;
 			float size = state.falling ? 2.2F : 3.6F * state.glow;
 			stack.pushPose();
 			// Der Schweif (Modellachse +Y) zeigt entgegen der Flugrichtung.
@@ -57,12 +59,12 @@ public class MeteorRenderer extends EntityRenderer<Meteor, MeteorRenderer.State>
 			stack.rotateDegrees(Axis.XP, state.pitch);
 			stack.pushPose();
 			stack.scale(size, size * (state.falling ? 2.0F : 3.0F) * state.glow, size);
-			out.submitModelPart(this.parts.getChild(kind + "_tail"), stack, TYPE, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null);
+			out.submitModelPart(this.parts.getChild(kind + "_tail"), stack, type, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null);
 			stack.popPose();
 			float head = state.falling ? size : size * 0.6F;
 			stack.scale(head, head, head);
 			if (state.falling) stack.rotateDegrees(Axis.YP, state.ageInTicks * 15.0F);
-			out.submitModelPart(this.parts.getChild(kind), stack, TYPE, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null);
+			out.submitModelPart(this.parts.getChild(kind), stack, type, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null);
 			stack.popPose();
 		}
 		super.submit(state, stack, out, camera);
@@ -78,6 +80,7 @@ public class MeteorRenderer extends EntityRenderer<Meteor, MeteorRenderer.State>
 		super.extractRenderState(entity, state, partialTicks);
 		Vec3 back = entity.getDeltaMovement().scale(-1);
 		state.falling = entity.isFalling();
+		state.purple = entity.isPurple();
 		state.glow = entity.glow(partialTicks);
 		state.yaw = (float) Math.toDegrees(Math.atan2(back.x, back.z));
 		state.pitch = (float) Math.toDegrees(Math.atan2(back.horizontalDistance(), back.y));
@@ -91,6 +94,7 @@ public class MeteorRenderer extends EntityRenderer<Meteor, MeteorRenderer.State>
 
 	public static class State extends EntityRenderState {
 		boolean falling;
+		boolean purple;
 		float glow;
 		float yaw;
 		float pitch;

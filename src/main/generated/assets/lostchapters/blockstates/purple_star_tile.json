@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "lostchapters:block/purple_star_tile"
+    },
+    "lit=true": {
+      "model": "lostchapters:block/purple_star_tile_lit"
+    }
+  }
+}

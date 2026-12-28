@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "lostchapters:polished_meteorite",
+    "S": "lostchapters:star_shard"
+  },
+  "pattern": [
+    "S#",
+    "#S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lostchapters:night_sky_block"
+  }
+}
