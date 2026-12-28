@@ -1,0 +1,25 @@
+{
+  "parent": "lostchapters:beaver/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:beaver_dam"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.beaver.master_builder.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.beaver.master_builder.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

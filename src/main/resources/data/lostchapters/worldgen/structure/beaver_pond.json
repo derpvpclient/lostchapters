@@ -1,0 +1,7 @@
+{
+  "type": "lostchapters:beaver_pond",
+  "biomes": "#lostchapters:has_structure/beaver_pond",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

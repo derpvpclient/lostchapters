@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:beaver_river"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:reeds"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.beaver.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.beaver.root.description"
+    },
+    "background": "lostchapters:block/beaver_dam_side",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

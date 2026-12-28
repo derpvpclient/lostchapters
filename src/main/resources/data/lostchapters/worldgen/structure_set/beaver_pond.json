@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:beaver_pond",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 9,
+    "separation": 5,
+    "salt": 82740319
+  }
+}

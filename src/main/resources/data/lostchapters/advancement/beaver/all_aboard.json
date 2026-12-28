@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:beaver/wild_water",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.beaver.all_aboard.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.beaver.all_aboard.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
