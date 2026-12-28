@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "dyed_paper_lantern",
+  "ingredients": [
+    "#lostchapters:paper_lanterns",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "lostchapters:cyan_paper_lantern"
+  }
+}

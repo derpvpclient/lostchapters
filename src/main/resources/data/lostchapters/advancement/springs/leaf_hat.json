@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:springs/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_leaves"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.springs.leaf_hat.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.springs.leaf_hat.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

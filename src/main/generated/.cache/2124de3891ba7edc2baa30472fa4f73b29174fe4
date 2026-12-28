@@ -9,6 +9,7 @@ a2769b90c97553b524f27cf4232f87e4e5e5e807 data/lostchapters/tags/block/dune_groun
 edbde1b4d8469bff135b04cdedf6ab96a1178ea0 data/lostchapters/tags/block/ember_logs.json
 cc543f3d8349693e53785f930664d7543b2b634b data/lostchapters/tags/block/lightning_pine_logs.json
 df35630b63236a8ef26e110ee8184cb2956ecfcf data/lostchapters/tags/block/moonwood_logs.json
+272660873e78d733069168116a0aadb54e09b95f data/lostchapters/tags/block/paper_lanterns.json
 483a1ffd905387f2875d99ce7ccc2b682a9379f3 data/lostchapters/tags/block/reed_ground.json
 fd29dd0beb5d31235f466114b4dd009db58d15c4 data/lostchapters/tags/block/reefwood_logs.json
 8ea76c03d16c94f8e3d63acf5ab74245e76a1383 data/lostchapters/tags/block/rootwood_logs.json
@@ -38,7 +39,7 @@ b4938d5fc293f794d0721b05ac1816bb743a5e7a data/minecraft/tags/block/leaves.json
 caa58b255deedef15d869f6e9b80621cd493ff94 data/minecraft/tags/block/logs_that_burn.json
 f51fbec0f3bb6f9e81575e1e068deff632d03994 data/minecraft/tags/block/mineable/axe.json
 1c820db66ac0790b7cba7d96a32cb4b9695766b0 data/minecraft/tags/block/mineable/hoe.json
-77e8bee6e0a485e354e89d75f361512213a9f83a data/minecraft/tags/block/mineable/pickaxe.json
+ef71fd9b74c6e1b77ea9ada867bae1cb7c8e616e data/minecraft/tags/block/mineable/pickaxe.json
 2fc245c8c3e708842dec4a59f2e6c1ea6a856593 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json

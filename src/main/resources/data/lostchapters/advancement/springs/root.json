@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:hot_springs"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:spring_stone"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.springs.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.springs.root.description"
+    },
+    "background": "minecraft:block/bamboo_mosaic",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

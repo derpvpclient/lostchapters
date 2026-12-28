@@ -3045,5 +3045,113 @@
         "volume": 0.8
       }
     ]
+  },
+  "block.hot_spring_water.ambient": {
+    "subtitle": "subtitles.lostchapters.block.hot_spring_water.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/block_hot_spring_water_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:heisse_quellen/block_hot_spring_water_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:heisse_quellen/block_hot_spring_water_ambient3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.paper_lantern.light": {
+    "subtitle": "subtitles.lostchapters.block.paper_lantern.light",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/block_paper_lantern_light1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:heisse_quellen/block_paper_lantern_light2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.floating_lantern.rise": {
+    "subtitle": "subtitles.lostchapters.entity.floating_lantern.rise",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/floating_lantern_rise1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:heisse_quellen/floating_lantern_rise2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.floating_lantern.fade": {
+    "subtitle": "subtitles.lostchapters.entity.floating_lantern.fade",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/floating_lantern_fade",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.tanuki.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.tanuki.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_ambient1",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_ambient2",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_ambient3",
+        "volume": 0.55
+      }
+    ]
+  },
+  "entity.tanuki.relax": {
+    "subtitle": "subtitles.lostchapters.entity.tanuki.relax",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_relax1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_relax2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_relax3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.tanuki.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.tanuki.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.tanuki.death": {
+    "subtitle": "subtitles.lostchapters.entity.tanuki.death",
+    "sounds": [
+      {
+        "name": "lostchapters:heisse_quellen/tanuki_death",
+        "volume": 0.7
+      }
+    ]
   }
 }

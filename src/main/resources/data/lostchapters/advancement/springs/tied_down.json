@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:springs/lift_off",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.springs.tied_down.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.springs.tied_down.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

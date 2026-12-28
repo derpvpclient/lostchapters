@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:stone_brick_slab",
+    "T": "minecraft:torch",
+    "W": "minecraft:stone_brick_wall"
+  },
+  "pattern": [
+    "S",
+    "T",
+    "W"
+  ],
+  "result": {
+    "id": "lostchapters:stone_lantern"
+  }
+}
