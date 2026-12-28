@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lostchapters:moon_silk"
+  ],
+  "result": {
+    "count": 3,
+    "id": "lostchapters:silk_strands"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:silkwood/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:moon_leaves"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.silkwood.hungry_caterpillar.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.silkwood.hungry_caterpillar.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

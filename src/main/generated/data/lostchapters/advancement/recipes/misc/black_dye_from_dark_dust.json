@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dark_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:dark_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:black_dye_from_dark_dust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dark_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:black_dye_from_dark_dust"
+    ]
+  }
+}

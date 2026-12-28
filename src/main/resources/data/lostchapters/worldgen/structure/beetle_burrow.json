@@ -1,0 +1,8 @@
+{
+  "type": "lostchapters:silkwood",
+  "kind": "burrow",
+  "biomes": "#lostchapters:has_structure/beetle_burrow",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

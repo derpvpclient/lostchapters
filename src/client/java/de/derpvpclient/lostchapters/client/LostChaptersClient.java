@@ -58,6 +58,7 @@ public class LostChaptersClient implements ClientModInitializer {
 		de.derpvpclient.lostchapters.client.storm.StormClient.init();
 		de.derpvpclient.lostchapters.client.weather.WeatherClient.init();
 		de.derpvpclient.lostchapters.client.deadsea.DeadSeaClient.init();
+		de.derpvpclient.lostchapters.client.silkwood.SilkwoodClient.init();
 		ModelLayerRegistry.registerModelLayer(de.derpvpclient.lostchapters.client.meteor.MeteorRenderer.LAYER, de.derpvpclient.lostchapters.client.meteor.MeteorRenderer::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, de.derpvpclient.lostchapters.meteor.Meteors.METEOR, de.derpvpclient.lostchapters.client.meteor.MeteorRenderer::new);
 	}

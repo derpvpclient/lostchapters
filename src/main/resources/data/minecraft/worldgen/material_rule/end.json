@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "lostchapters:silkwood",
+          "lostchapters:moth_meadow"
+        ]
+      },
+      "then_run": {
+        "type": "minecraft:condition",
+        "if_true": "minecraft:on_floor",
+        "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "minecraft:surface",
+                "min_threshold": -0.035,
+                "max_threshold": 0.035
+              },
+              "then_run": {
+                "type": "minecraft:block",
+                "result_state": "minecraft:end_stone"
+              }
+            },
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:noise_threshold",
+                "noise": "minecraft:patch",
+                "min_threshold": 0.62,
+                "max_threshold": 10
+              },
+              "then_run": {
+                "type": "minecraft:block",
+                "result_state": "minecraft:end_stone"
+              }
+            },
+            {
+              "type": "minecraft:block",
+              "result_state": "lostchapters:moon_turf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:block",
+      "result_state": "minecraft:end_stone"
+    }
+  ]
+}

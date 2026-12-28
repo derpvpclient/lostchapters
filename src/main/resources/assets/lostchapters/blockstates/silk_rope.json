@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "knot=true,tip=true": {
+      "model": "lostchapters:block/silk_rope_knot_end"
+    },
+    "knot=true,tip=false": {
+      "model": "lostchapters:block/silk_rope_knot"
+    },
+    "knot=false,tip=true": {
+      "model": "lostchapters:block/silk_rope_end"
+    },
+    "knot=false,tip=false": {
+      "model": "lostchapters:block/silk_rope"
+    }
+  }
+}

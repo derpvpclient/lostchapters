@@ -1531,5 +1531,578 @@
         "volume": 0.6
       }
     ]
+  },
+  "entity.silkworm.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.silkworm.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silkworm_ambient1",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:silkwood/silkworm_ambient2",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:silkwood/silkworm_ambient3",
+        "volume": 0.35
+      }
+    ]
+  },
+  "entity.silkworm.eat": {
+    "subtitle": "subtitles.lostchapters.entity.silkworm.eat",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silkworm_eat1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/silkworm_eat2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/silkworm_eat3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.silkworm.spin": {
+    "subtitle": "subtitles.lostchapters.entity.silkworm.spin",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silkworm_spin1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:silkwood/silkworm_spin2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.silkworm.hatch": {
+    "subtitle": "subtitles.lostchapters.entity.silkworm.hatch",
+    "sounds": [
+      "lostchapters:silkwood/silkworm_hatch"
+    ]
+  },
+  "entity.silkworm.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.silkworm.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silkworm_hurt1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:silkwood/silkworm_hurt2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.silkworm.death": {
+    "subtitle": "subtitles.lostchapters.entity.silkworm.death",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silkworm_death",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.moon_moth.flutter": {
+    "subtitle": "subtitles.lostchapters.entity.moon_moth.flutter",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/moon_moth_flutter1",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:silkwood/moon_moth_flutter2",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:silkwood/moon_moth_flutter3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.moon_moth.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.moon_moth.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/moon_moth_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:silkwood/moon_moth_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.moon_moth.death": {
+    "subtitle": "subtitles.lostchapters.entity.moon_moth.death",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/moon_moth_death",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.ball_beetle.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.ball_beetle.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/ball_beetle_ambient1",
+        "volume": 0.3
+      },
+      {
+        "name": "lostchapters:silkwood/ball_beetle_ambient2",
+        "volume": 0.3
+      },
+      {
+        "name": "lostchapters:silkwood/ball_beetle_ambient3",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.ball_beetle.roll": {
+    "subtitle": "subtitles.lostchapters.entity.ball_beetle.roll",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/ball_beetle_roll1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/ball_beetle_roll2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/ball_beetle_roll3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.ball_beetle.ball_break": {
+    "subtitle": "subtitles.lostchapters.entity.ball_beetle.ball_break",
+    "sounds": [
+      "lostchapters:silkwood/ball_beetle_ball_break1",
+      "lostchapters:silkwood/ball_beetle_ball_break2"
+    ]
+  },
+  "entity.ball_beetle.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.ball_beetle.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/ball_beetle_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/ball_beetle_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.ball_beetle.death": {
+    "subtitle": "subtitles.lostchapters.entity.ball_beetle.death",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/ball_beetle_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.light_eater.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.light_eater.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/light_eater_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:silkwood/light_eater_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:silkwood/light_eater_ambient3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.light_eater.drain": {
+    "subtitle": "subtitles.lostchapters.entity.light_eater.drain",
+    "sounds": [
+      "lostchapters:silkwood/light_eater_drain1",
+      "lostchapters:silkwood/light_eater_drain2"
+    ]
+  },
+  "entity.light_eater.bite": {
+    "subtitle": "subtitles.lostchapters.entity.light_eater.bite",
+    "sounds": [
+      "lostchapters:silkwood/light_eater_bite1",
+      "lostchapters:silkwood/light_eater_bite2"
+    ]
+  },
+  "entity.light_eater.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.light_eater.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/light_eater_hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/light_eater_hurt2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.light_eater.death": {
+    "subtitle": "subtitles.lostchapters.entity.light_eater.death",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/light_eater_death",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.drained_lamp.return": {
+    "subtitle": "subtitles.lostchapters.block.drained_lamp.return",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/block_drained_lamp_return",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.silk_spinner.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.silk_spinner.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silk_spinner_ambient1",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:silkwood/silk_spinner_ambient2",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:silkwood/silk_spinner_ambient3",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.silk_spinner.drop": {
+    "subtitle": "subtitles.lostchapters.entity.silk_spinner.drop",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silk_spinner_drop1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/silk_spinner_drop2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.silk_spinner.thread_cut": {
+    "subtitle": "subtitles.lostchapters.entity.silk_spinner.thread_cut",
+    "sounds": [
+      "lostchapters:silkwood/silk_spinner_thread_cut1",
+      "lostchapters:silkwood/silk_spinner_thread_cut2"
+    ]
+  },
+  "entity.silk_spinner.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.silk_spinner.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silk_spinner_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:silkwood/silk_spinner_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.silk_spinner.death": {
+    "subtitle": "subtitles.lostchapters.entity.silk_spinner.death",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silk_spinner_death",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.empty_husk.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.empty_husk.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/empty_husk_ambient1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:silkwood/empty_husk_ambient2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:silkwood/empty_husk_ambient3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.empty_husk.block": {
+    "subtitle": "subtitles.lostchapters.entity.empty_husk.block",
+    "sounds": [
+      "lostchapters:silkwood/empty_husk_block1",
+      "lostchapters:silkwood/empty_husk_block2",
+      "lostchapters:silkwood/empty_husk_block3"
+    ]
+  },
+  "entity.empty_husk.open": {
+    "subtitle": "subtitles.lostchapters.entity.empty_husk.open",
+    "sounds": [
+      "lostchapters:silkwood/empty_husk_open1",
+      "lostchapters:silkwood/empty_husk_open2"
+    ]
+  },
+  "entity.empty_husk.stab": {
+    "subtitle": "subtitles.lostchapters.entity.empty_husk.stab",
+    "sounds": [
+      "lostchapters:silkwood/empty_husk_stab1",
+      "lostchapters:silkwood/empty_husk_stab2"
+    ]
+  },
+  "entity.empty_husk.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.empty_husk.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/empty_husk_hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/empty_husk_hurt2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.empty_husk.death": {
+    "subtitle": "subtitles.lostchapters.entity.empty_husk.death",
+    "sounds": [
+      "lostchapters:silkwood/empty_husk_death"
+    ]
+  },
+  "entity.shrouded_enderman.listen": {
+    "subtitle": "subtitles.lostchapters.entity.shrouded_enderman.listen",
+    "sounds": [
+      "lostchapters:silkwood/shrouded_enderman_listen1",
+      "lostchapters:silkwood/shrouded_enderman_listen2"
+    ]
+  },
+  "entity.night_queen.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_queen_ambient1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/night_queen_ambient2",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/night_queen_ambient3",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.night_queen.flap": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.flap",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_queen_flap1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/night_queen_flap2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/night_queen_flap3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.night_queen.screech": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.screech",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_screech1",
+      "lostchapters:silkwood/night_queen_screech2"
+    ]
+  },
+  "entity.night_queen.dive": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.dive",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_dive"
+    ]
+  },
+  "entity.night_queen.crash": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.crash",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_crash1",
+      "lostchapters:silkwood/night_queen_crash2"
+    ]
+  },
+  "entity.night_queen.dust": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.dust",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_dust"
+    ]
+  },
+  "entity.night_queen.gaze": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.gaze",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_gaze"
+    ]
+  },
+  "entity.night_queen.weave": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.weave",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_queen_weave1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/night_queen_weave2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.night_queen.gust": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.gust",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_gust"
+    ]
+  },
+  "entity.night_queen.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_queen_hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/night_queen_hurt2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.night_queen.death": {
+    "subtitle": "subtitles.lostchapters.entity.night_queen.death",
+    "sounds": [
+      "lostchapters:silkwood/night_queen_death"
+    ]
+  },
+  "entity.night_moth.flutter": {
+    "subtitle": "subtitles.lostchapters.entity.night_moth.flutter",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_moth_flutter1",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:silkwood/night_moth_flutter2",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:silkwood/night_moth_flutter3",
+        "volume": 0.35
+      }
+    ]
+  },
+  "entity.night_moth.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.night_moth.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_moth_hurt1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:silkwood/night_moth_hurt2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.night_moth.death": {
+    "subtitle": "subtitles.lostchapters.entity.night_moth.death",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/night_moth_death",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.silk_thread.snap": {
+    "subtitle": "subtitles.lostchapters.entity.silk_thread.snap",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/silk_thread_snap1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:silkwood/silk_thread_snap2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.ring_lantern.light": {
+    "subtitle": "subtitles.lostchapters.block.ring_lantern.light",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/ring_lantern_light",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.ring_lantern.fade": {
+    "subtitle": "subtitles.lostchapters.block.ring_lantern.fade",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/ring_lantern_fade",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.moon_dais.call": {
+    "subtitle": "subtitles.lostchapters.block.moon_dais.call",
+    "sounds": [
+      "lostchapters:silkwood/moon_dais_call"
+    ]
+  },
+  "item.wing_fan.gust": {
+    "subtitle": "subtitles.lostchapters.item.wing_fan.gust",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/wing_fan_gust1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:silkwood/wing_fan_gust2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "item.wing_fan.sweep": {
+    "subtitle": "subtitles.lostchapters.item.wing_fan.sweep",
+    "sounds": [
+      {
+        "name": "lostchapters:silkwood/wing_fan_sweep1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:silkwood/wing_fan_sweep2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:silkwood/wing_fan_sweep3",
+        "volume": 0.7
+      }
+    ]
   }
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "lostchapters:block/cocoon_lantern"
+    },
+    "hanging=true": {
+      "model": "lostchapters:block/cocoon_lantern_hanging"
+    }
+  }
+}

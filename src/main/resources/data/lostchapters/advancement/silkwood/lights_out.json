@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:silkwood/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:dark_dust"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.silkwood.lights_out.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.silkwood.lights_out.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

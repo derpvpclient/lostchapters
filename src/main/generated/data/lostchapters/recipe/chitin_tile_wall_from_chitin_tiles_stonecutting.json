@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:chitin_tiles",
+  "result": {
+    "id": "lostchapters:chitin_tile_wall"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "lostchapters:silkwood/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "lostchapters:empty_husk"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:beetle_plate"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.silkwood.nobody_home.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.silkwood.nobody_home.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

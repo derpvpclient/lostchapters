@@ -37,6 +37,7 @@ public class ArtifactLayer<S extends LivingEntityRenderState, M extends EntityMo
 	private static final RenderType WORN = RenderTypes.entityCutout(Ids.of("textures/entity/artifact_worn.png"));
 	private static final String[] BELTS = {"feather_belt", "giants_belt", "climbers_belt"};
 	private static final String[] RINGS = {"ring_of_strength", "ring_of_haste", "ring_of_fortune", "ring_of_the_miner", "ring_of_reach", "drum_ring", "brine_ring"};
+	private static final String[] BROOCHES = {"moon_brooch"};
 	/** Getragene Gürtel und Ringe als echte Teile am Körper (Textur artifact_worn.png, 64 x 64); Amulett und Talisman bleiben Anhänger. */
 	private static final ModelPart PARTS = createParts();
 
@@ -60,6 +61,8 @@ public class ArtifactLayer<S extends LivingEntityRenderState, M extends EntityMo
 		// Laugenring: Knochenreif mit einem Tropfen darauf.
 		root.addOrReplaceChild("brine_ring", CubeListBuilder.create().texOffs(40, 46).addBox(-2.5F, 0, -2.5F, 5, 1, 5, new net.minecraft.client.model.geom.builders.CubeDeformation(-0.25F, 0, -0.25F))
 			.texOffs(40, 53).addBox(-1.0F, -0.5F, -3.5F, 2, 2, 1), PartPose.ZERO);
+		// Mondbrosche: Mondsichel, vorn an die linke Brust gesteckt.
+		root.addOrReplaceChild("moon_brooch", CubeListBuilder.create().texOffs(52, 58).addBox(-2.5F, -2.5F, -2.6F, 5, 5, 0), PartPose.ZERO);
 		return LayerDefinition.create(mesh, 64, 64).bakeRoot();
 	}
 
@@ -96,8 +99,9 @@ public class ArtifactLayer<S extends LivingEntityRenderState, M extends EntityMo
 		if (items == null || state.isInvisible) return;
 		if (this.getParentModel() instanceof HumanoidModel<?> m) {
 			// Reihenfolge wie im Fenster: Amulett, Ring, Ring, Gürtel, Talisman. Maße in Pixeln am Spielermodell.
-			this.draw(items, 0, m.body, 0, 2.2F, -2.25F, 0, 0.28F, pose, collector, light, state);
 			String[] ids = state.getData(IDS);
+			if (!this.part(ids, 0, BROOCHES, m.body, 1.2F, 3.5F, pose, collector, light))
+				this.draw(items, 0, m.body, 0, 2.2F, -2.25F, 0, 0.28F, pose, collector, light, state);
 			if (!this.part(ids, 1, RINGS, m.rightArm, -1.0F, 8.5F, pose, collector, light))
 				this.draw(items, 1, m.rightArm, -1.0F, 10.2F, 0, 0, 0.16F, pose, collector, light, state);
 			if (!this.part(ids, 2, RINGS, m.leftArm, 1.0F, 8.5F, pose, collector, light))

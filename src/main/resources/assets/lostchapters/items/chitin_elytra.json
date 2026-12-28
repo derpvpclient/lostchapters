@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:broken",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "lostchapters:item/chitin_elytra"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "lostchapters:item/chitin_elytra_broken"
+    }
+  }
+}

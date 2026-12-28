@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "lostchapters:temple_guard",
-    "lostchapters:ball_lightning"
+    "lostchapters:ball_lightning",
+    "lostchapters:moon_moth",
+    "lostchapters:light_eater"
   ]
 }
