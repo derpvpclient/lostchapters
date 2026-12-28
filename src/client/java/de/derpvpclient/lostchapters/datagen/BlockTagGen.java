@@ -54,8 +54,10 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 		tag(BlockTags.MINEABLE_WITH_SHOVEL, PEAT, DRIED_PEAT, BOG_SOIL, SUSPICIOUS_PEAT, BOG_IRON_ORE);
 		tag(BlockTags.MINEABLE_WITH_PICKAXE, PEAT_BRICKS, PEAT_BRICK_STAIRS, PEAT_BRICK_SLAB, PEAT_BRICK_WALL, CRACKED_PEAT_BRICKS,
 			CHISELED_PEAT_BRICKS, MOSSY_PEAT_BRICKS, MOSSY_PEAT_BRICK_STAIRS, MOSSY_PEAT_BRICK_SLAB, MOSSY_PEAT_BRICK_WALL, AMBER_BLOCK, AMBER_LANTERN,
-			de.derpvpclient.lostchapters.meteor.Meteors.METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP);
-		tag(BlockTags.NEEDS_STONE_TOOL, de.derpvpclient.lostchapters.meteor.Meteors.METEORITE);
+			de.derpvpclient.lostchapters.meteor.Meteors.METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.STAR_METEORITE,
+			de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP);
+		tag(BlockTags.NEEDS_STONE_TOOL, de.derpvpclient.lostchapters.meteor.Meteors.METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.STAR_METEORITE);
+		tag(BlockTags.MINEABLE_WITH_SHOVEL, de.derpvpclient.lostchapters.meteor.Meteors.SCORCHED_EARTH);
 		tag(BlockTags.MINEABLE_WITH_HOE, ALDER_LEAVES, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL);
 
 		tag(ModTags.BOG_PLANTABLE, PEAT, DRIED_PEAT, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL, Blocks.MUD, Blocks.MOSS_BLOCK);

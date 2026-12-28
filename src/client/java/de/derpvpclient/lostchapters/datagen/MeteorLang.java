@@ -11,6 +11,9 @@ public final class MeteorLang {
 	public static void german(TranslationBuilder t) {
 		t.add(METEOR, "Sternschnuppe");
 		t.add(METEORITE, "Meteorit");
+		t.add(IRON_METEORITE, "Eisenmeteorit");
+		t.add(STAR_METEORITE, "Meteorit mit Sternensplittern");
+		t.add(SCORCHED_EARTH, "Verbrannte Erde");
 		t.add(STAR_SHARD, "Sternensplitter");
 		t.add(STAR_LAMP, "Sternenlampe");
 		t.add("subtitles.lostchapters.event.meteor_shower.start", "Sternschnuppen funkeln");
@@ -26,6 +29,9 @@ public final class MeteorLang {
 	public static void english(TranslationBuilder t) {
 		t.add(METEOR, "Shooting Star");
 		t.add(METEORITE, "Meteorite");
+		t.add(IRON_METEORITE, "Iron Meteorite");
+		t.add(STAR_METEORITE, "Star Shard Meteorite");
+		t.add(SCORCHED_EARTH, "Scorched Earth");
 		t.add(STAR_SHARD, "Star Shard");
 		t.add(STAR_LAMP, "Star Lamp");
 		t.add("subtitles.lostchapters.event.meteor_shower.start", "Shooting stars shimmer");

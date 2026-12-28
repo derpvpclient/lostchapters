@@ -2,38 +2,13 @@
   "type": "minecraft:block",
   "pools": [
     {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
-          "type": "minecraft:alternatives",
-          "children": [
-            {
-              "type": "minecraft:item",
-              "condition": "minecraft:tool/can_silk_touch",
-              "name": "lostchapters:meteorite"
-            },
-            {
-              "type": "minecraft:item",
-              "modifier": [
-                {
-                  "type": "minecraft:set_count",
-                  "count": {
-                    "type": "minecraft:uniform",
-                    "max": 2,
-                    "min": 1
-                  }
-                },
-                {
-                  "type": "minecraft:apply_bonus",
-                  "enchantment": "minecraft:fortune",
-                  "formula": "minecraft:ore_drops"
-                },
-                {
-                  "type": "minecraft:explosion_decay"
-                }
-              ],
-              "name": "lostchapters:star_shard"
-            }
-          ]
+          "type": "minecraft:item",
+          "name": "lostchapters:meteorite"
         }
       ],
       "rolls": 1
