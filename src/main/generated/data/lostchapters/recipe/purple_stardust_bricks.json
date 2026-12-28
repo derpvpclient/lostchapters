@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "lostchapters:purple_meteorite_bricks",
+    "S": "lostchapters:purple_star_shard"
+  },
+  "pattern": [
+    "###",
+    "#S#",
+    "###"
+  ],
+  "result": {
+    "count": 8,
+    "id": "lostchapters:purple_stardust_bricks"
+  }
+}

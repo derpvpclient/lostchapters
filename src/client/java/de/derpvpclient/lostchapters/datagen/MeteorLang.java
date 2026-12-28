@@ -48,6 +48,10 @@ public final class MeteorLang {
 		t.add(MeteorBlocks.PURPLE.glass, "Lila Sternenglas");
 		t.add(MeteorBlocks.BLUE.hangingStar, "Hängender Stern");
 		t.add(MeteorBlocks.PURPLE.hangingStar, "Lila hängender Stern");
+		t.add(MeteorBlocks.BLUE.stardustBricks, "Sternenstaub-Ziegel");
+		t.add(MeteorBlocks.PURPLE.stardustBricks, "Lila Sternenstaub-Ziegel");
+		t.add(MeteorBlocks.BLUE.pillar, "Meteoritensäule");
+		t.add(MeteorBlocks.PURPLE.pillar, "Lila Meteoritensäule");
 		t.add("commands.lostchapters.meteorshower.purple", "Ein lila Meteor stürzt in der Nähe ab");
 		t.add("commands.lostchapters.meteorshower.no_spot", "Hier ist kein freier Platz für einen Einschlag");
 		t.add("advancements.lostchapters.purple_star_shard.title", "Seltener Besuch");
@@ -100,6 +104,10 @@ public final class MeteorLang {
 		t.add(MeteorBlocks.PURPLE.glass, "Purple Star Glass");
 		t.add(MeteorBlocks.BLUE.hangingStar, "Hanging Star");
 		t.add(MeteorBlocks.PURPLE.hangingStar, "Purple Hanging Star");
+		t.add(MeteorBlocks.BLUE.stardustBricks, "Stardust Bricks");
+		t.add(MeteorBlocks.PURPLE.stardustBricks, "Purple Stardust Bricks");
+		t.add(MeteorBlocks.BLUE.pillar, "Meteorite Pillar");
+		t.add(MeteorBlocks.PURPLE.pillar, "Purple Meteorite Pillar");
 		t.add("commands.lostchapters.meteorshower.purple", "A purple meteor is crashing nearby");
 		t.add("commands.lostchapters.meteorshower.no_spot", "There is no open space for an impact here");
 		t.add("advancements.lostchapters.purple_star_shard.title", "Rare Visitor");

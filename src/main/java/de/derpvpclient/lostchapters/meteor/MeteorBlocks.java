@@ -8,6 +8,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HangingRootsBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TransparentBlock;
@@ -24,7 +25,7 @@ public final class MeteorBlocks {
 	public static final class Colour {
 		public final Block raw;
 		public final Item shard;
-		public final Block polished, bricks, stairs, slab, wall, chiseled;
+		public final Block polished, bricks, stairs, slab, wall, chiseled, stardustBricks, pillar;
 		public final Block tile, sky, glass, hangingStar;
 		public final BlockFamily family;
 
@@ -37,6 +38,8 @@ public final class MeteorBlocks {
 			this.slab = rock(prefix + "meteorite_brick_slab", SlabBlock::new, map);
 			this.wall = rock(prefix + "meteorite_brick_wall", WallBlock::new, map);
 			this.chiseled = rock(prefix + "chiseled_meteorite_bricks", Block::new, map);
+			this.stardustBricks = rock(prefix + "stardust_bricks", Block::new, map);
+			this.pillar = rock(prefix + "meteorite_pillar", RotatedPillarBlock::new, map);
 			this.tile = Meteors.block(prefix + "star_tile", StarTileBlock::new, stoneProps(map).lightLevel(s -> s.getValue(StarTileBlock.LIT) ? 12 : 0)
 				.emissiveRendering(s -> s.getValue(StarTileBlock.LIT)));
 			// Leuchtet kaum, wird aber immer voll hell gezeichnet: ein Stück Nachthimmel, das auch im Dunkeln funkelt.
@@ -50,7 +53,7 @@ public final class MeteorBlocks {
 
 		/** Alles, was eine Spitzhacke braucht und sich selbst fallen lässt (die Stufe zählt doppelt, siehe BlockLootGen). */
 		public List<Block> stone() {
-			return List.of(this.polished, this.bricks, this.stairs, this.slab, this.wall, this.chiseled, this.tile, this.sky);
+			return List.of(this.polished, this.bricks, this.stairs, this.slab, this.wall, this.chiseled, this.stardustBricks, this.pillar, this.tile, this.sky);
 		}
 	}
 

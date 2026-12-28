@@ -318,6 +318,50 @@ write('block/star_lamp', 16, 16, (x, y) => {
   const { at } = DRAWN['block/meteorite'];
   write('block/purple_meteorite', 16, 16, (x, y) => CRUST[at(x, y)]);
 }
+// Sternenstaub-Ziegel und Meteoritensäule, je normal und lila. STONE von dunkel nach hell, DUST ist der Glitzer.
+for (const [prefix, STONE, DUST] of [
+  ['', ['23202a', '312d39', '3d3846', '474151', '514a5c', '5d5568', '6d6479'], ['3c5680', '5878a8', '7c9ec8', 'a8c6e2']],
+  ['purple_', ['251a33', '34254a', '423056', '4d3964', '583f73', '664b83', '785a96'], ['643488', '8c4cb4', 'b47cd8', 'dcb4f0']]]) {
+  const dust = { '4,7': 3, '11,15': 3, '3,7': 1, '5,7': 1, '10,15': 1, '12,15': 1, '7,10': 1, '6,7': 0, '9,15': 0, '7,11': 0, '15,3': 0, '4,6': 0, '11,14': 0 };
+  const chips = { '3,2': 1, '4,2': 1, '5,2': 1, '9,4': 1, '10,4': 1, '8,3': -1, '9,3': -1, '4,5': -1, '5,5': -1, '12,2': -1 };
+  write('block/' + prefix + 'stardust_bricks', 16, 16, (x, y) => {
+    const u = (x + (y < 8 ? 0 : 8)) % 16, v = y % 8, d = dust[x + ',' + y];
+    if (d !== undefined) return DUST[d];
+    if (v === 7 || u === 15) return STONE[0];
+    if (v === 0) return STONE[u < 9 ? 6 : 5];
+    if (u === 0) return STONE[5];
+    if (v === 6) return STONE[2];
+    if (u === 14) return STONE[3];
+    return STONE[4 + (chips[u + ',' + v] || 0)];
+  });
+  const flutes = [6, 5, 4, 2, 5, 4, 3, 2, 6, 5, 3, 2, 5, 4, 3, 1];
+  const marks = { '1,6': 1, '1,7': 1, '12,4': 1, '5,5': -1, '9,7': -1, '13,10': -1, '2,11': -1 };
+  write('block/' + prefix + 'meteorite_pillar_side', 16, 16, (x, y) => {
+    if (y === 0) return STONE[x < 15 ? 6 : 2];
+    if (y === 15) return STONE[2];
+    if (y === 1 || y === 14) return STONE[y === 1 ? 4 : 3];
+    if (y === 2 || y === 13) return STONE[1];
+    return STONE[flutes[x] + (marks[x + ',' + y] || 0)];
+  });
+  rows('block/' + prefix + 'meteorite_pillar_top', [
+    '6666666666666661',
+    '6444444444444431',
+    '6422222222222431',
+    '6424444444442531',
+    '6424555555542531',
+    '6424533333542531',
+    '6424533a33542531',
+    '642453abd3542531',
+    '6424533a33542531',
+    '6424533333542531',
+    '6424555555542531',
+    '6424444444442531',
+    '6422222222222531',
+    '6455555555555531',
+    '6333333333333331',
+    '1111111111111111'],
+  { 1: STONE[1], 2: STONE[2], 3: STONE[3], 4: STONE[4], 5: STONE[5], 6: STONE[6], a: DUST[0], b: DUST[1], d: DUST[3] });
+}
 // Sternenpfeil: Meteoritenschaft, helle Federn, als Spitze ein kleiner Stern.
 rows('item/star_arrow', [
   '...........k....',

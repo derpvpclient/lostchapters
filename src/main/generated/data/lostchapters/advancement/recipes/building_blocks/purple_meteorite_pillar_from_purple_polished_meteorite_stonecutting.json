@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_purple_polished_meteorite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:purple_polished_meteorite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:purple_meteorite_pillar_from_purple_polished_meteorite_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_purple_polished_meteorite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:purple_meteorite_pillar_from_purple_polished_meteorite_stonecutting"
+    ]
+  }
+}

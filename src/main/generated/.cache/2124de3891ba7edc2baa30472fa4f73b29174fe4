@@ -28,7 +28,7 @@ cabf66808cb2ed7b604db80213e0a657504582cb data/minecraft/tags/block/logs.json
 a710006e552dbc29ddfd83a930f6718a402ea50d data/minecraft/tags/block/logs_that_burn.json
 3d0b7137032a40607cec10d3343e3b0ac8414d86 data/minecraft/tags/block/mineable/axe.json
 aa1419c97976f677c81f9675817ea056ad1543f7 data/minecraft/tags/block/mineable/hoe.json
-7421483e03eaf2a2c5eba4902da66fb8a5cfd8bb data/minecraft/tags/block/mineable/pickaxe.json
+add20ae05500cd132918a9cc18b377f894d484d8 data/minecraft/tags/block/mineable/pickaxe.json
 18de10bee2fed2b1102aaca57d93896b77709073 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
