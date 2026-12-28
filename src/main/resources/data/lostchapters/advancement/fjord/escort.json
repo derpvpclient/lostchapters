@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:fjord/set_sail",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:salmon"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.fjord.escort.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.fjord.escort.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

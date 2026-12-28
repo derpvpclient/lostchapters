@@ -1,0 +1,28 @@
+{
+  "parent": "lostchapters:fjord/set_sail",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:white_banner"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.fjord.full_ship.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.fjord.full_ship.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 80
+  }
+}

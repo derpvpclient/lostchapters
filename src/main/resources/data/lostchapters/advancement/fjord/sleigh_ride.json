@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:fjord/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:saddle"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.fjord.sleigh_ride.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.fjord.sleigh_ride.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

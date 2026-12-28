@@ -14,6 +14,10 @@
     "lostchapters:raw_mole",
     "lostchapters:cooked_mole",
     "lostchapters:raw_tanuki",
-    "lostchapters:cooked_tanuki"
+    "lostchapters:cooked_tanuki",
+    "lostchapters:raw_reindeer",
+    "lostchapters:cooked_reindeer",
+    "lostchapters:raw_orca",
+    "lostchapters:cooked_orca"
   ]
 }

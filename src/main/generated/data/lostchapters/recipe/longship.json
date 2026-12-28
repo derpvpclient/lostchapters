@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "#minecraft:boats",
+    "L": "#minecraft:logs",
+    "P": "#minecraft:planks",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WWW",
+    "BLB",
+    "PPP"
+  ],
+  "result": {
+    "id": "lostchapters:longship"
+  }
+}

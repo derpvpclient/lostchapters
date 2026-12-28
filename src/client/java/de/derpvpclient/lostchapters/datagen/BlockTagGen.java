@@ -82,6 +82,7 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 		CrowTagGen.blocks(this::tag, this::tag);
 		RootTagGen.blocks(this::tag, this::tag);
 		SpringTagGen.blocks(this::tag, this::tag);
+		FjordTagGen.blocks(this::tag, this::tag);
 		QueenTagGen.blocks(this::tag);
 		MarbleGen.blockTags(this::tag, this::tag);
 	}

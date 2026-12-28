@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:fjord/sleigh_ride",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:name_tag"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.fjord.red_nose.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.fjord.red_nose.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

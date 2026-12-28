@@ -1,0 +1,7 @@
+{
+  "type": "lostchapters:boathouse",
+  "biomes": "#lostchapters:has_structure/boathouse",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

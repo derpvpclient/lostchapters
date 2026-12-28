@@ -1,0 +1,28 @@
+{
+  "parent": "lostchapters:fjord/runes",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:troll_statue"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.fjord.statue.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.fjord.statue.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

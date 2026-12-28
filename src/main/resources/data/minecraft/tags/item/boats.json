@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "lostchapters:log_raft"
+    "lostchapters:log_raft",
+    "lostchapters:longship"
   ]
 }

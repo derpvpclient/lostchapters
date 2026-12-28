@@ -3153,5 +3153,280 @@
         "volume": 0.7
       }
     ]
+  },
+  "entity.reindeer.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.reindeer.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/reindeer_ambient1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:fjord/reindeer_ambient2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:fjord/reindeer_ambient3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.reindeer.angry": {
+    "subtitle": "subtitles.lostchapters.entity.reindeer.angry",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/reindeer_angry1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:fjord/reindeer_angry2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.reindeer.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.reindeer.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/reindeer_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:fjord/reindeer_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.reindeer.death": {
+    "subtitle": "subtitles.lostchapters.entity.reindeer.death",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/reindeer_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.orca.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.orca.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/orca_ambient1",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:fjord/orca_ambient2",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:fjord/orca_ambient3",
+        "volume": 0.55
+      }
+    ]
+  },
+  "entity.orca.blow": {
+    "subtitle": "subtitles.lostchapters.entity.orca.blow",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/orca_blow1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/orca_blow2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.orca.splash": {
+    "subtitle": "subtitles.lostchapters.entity.orca.splash",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/orca_splash1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/orca_splash2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.orca.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.orca.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/orca_hurt1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:fjord/orca_hurt2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.orca.death": {
+    "subtitle": "subtitles.lostchapters.entity.orca.death",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/orca_death",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.troll.snore": {
+    "subtitle": "subtitles.lostchapters.entity.troll.snore",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_snore1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:fjord/troll_snore2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.troll.crunch": {
+    "subtitle": "subtitles.lostchapters.entity.troll.crunch",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_crunch1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/troll_crunch2",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/troll_crunch3",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/troll_crunch4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.troll.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.troll.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_ambient1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/troll_ambient2",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/troll_ambient3",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.troll.windup": {
+    "subtitle": "subtitles.lostchapters.entity.troll.windup",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_windup1",
+        "volume": 0.95
+      },
+      {
+        "name": "lostchapters:fjord/troll_windup2",
+        "volume": 0.95
+      }
+    ]
+  },
+  "entity.troll.slam": {
+    "subtitle": "subtitles.lostchapters.entity.troll.slam",
+    "sounds": [
+      "lostchapters:fjord/troll_slam1",
+      "lostchapters:fjord/troll_slam2"
+    ]
+  },
+  "entity.troll.harden": {
+    "subtitle": "subtitles.lostchapters.entity.troll.harden",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_harden",
+        "volume": 0.95
+      }
+    ]
+  },
+  "entity.troll.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.troll.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:fjord/troll_hurt2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.troll.death": {
+    "subtitle": "subtitles.lostchapters.entity.troll.death",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/troll_death",
+        "volume": 0.95
+      }
+    ]
+  },
+  "block.rune_stone.glow": {
+    "subtitle": "subtitles.lostchapters.block.rune_stone.glow",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/block_rune_stone_glow1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:fjord/block_rune_stone_glow2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.rune_stone.fade": {
+    "subtitle": "subtitles.lostchapters.block.rune_stone.fade",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/block_rune_stone_fade",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.longship.row": {
+    "subtitle": "subtitles.lostchapters.entity.longship.row",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/longship_row1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:fjord/longship_row2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:fjord/longship_row3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.longship.creak": {
+    "subtitle": "subtitles.lostchapters.entity.longship.creak",
+    "sounds": [
+      {
+        "name": "lostchapters:fjord/longship_creak1",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:fjord/longship_creak2",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:fjord/longship_creak3",
+        "volume": 0.4
+      }
+    ]
   }
 }

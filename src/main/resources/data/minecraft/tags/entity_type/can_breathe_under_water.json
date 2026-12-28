@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "lostchapters:otter"
+    "lostchapters:otter",
+    "lostchapters:orca"
   ]
 }

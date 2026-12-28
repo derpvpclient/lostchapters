@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:mossy_cobblestone_from_troll_moss"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_troll_moss": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:troll_moss"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_troll_moss"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:mossy_cobblestone_from_troll_moss"
+    ]
+  }
+}
