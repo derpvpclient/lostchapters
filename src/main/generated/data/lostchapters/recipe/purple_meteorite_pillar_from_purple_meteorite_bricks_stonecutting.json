@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:purple_meteorite_bricks",
+  "result": {
+    "id": "lostchapters:purple_meteorite_pillar"
+  }
+}

@@ -57,9 +57,11 @@ public class RecipeGen extends FabricRecipeProvider {
 					for (var from : new net.minecraft.world.level.block.Block[] {c.raw, c.polished, c.bricks}) {
 						if (from == c.raw) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, c.polished, from);
 						if (from != c.bricks) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, c.bricks, from);
-						for (var to : new net.minecraft.world.level.block.Block[] {c.stairs, c.wall, c.chiseled}) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, to, from);
+						for (var to : new net.minecraft.world.level.block.Block[] {c.stairs, c.wall, c.chiseled, c.pillar}) stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, to, from);
 						stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, c.slab, from, 2);
 					}
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.pillar, 2).define('#', c.polished).pattern("#").pattern("#").unlockedBy("has_meteorite", has(c.raw)).save(output());
+					shaped(RecipeCategory.BUILDING_BLOCKS, c.stardustBricks, 8).define('S', c.shard).define('#', c.bricks).pattern("###").pattern("#S#").pattern("###").unlockedBy("has_shard", has(c.shard)).save(output());
 					shaped(RecipeCategory.BUILDING_BLOCKS, c.tile, 4).define('S', c.shard).define('#', c.polished).pattern(" # ").pattern("#S#").pattern(" # ").unlockedBy("has_shard", has(c.shard)).save(output());
 					shaped(RecipeCategory.BUILDING_BLOCKS, c.sky, 4).define('S', c.shard).define('#', c.polished).pattern("S#").pattern("#S").unlockedBy("has_shard", has(c.shard)).save(output());
 					shaped(RecipeCategory.BUILDING_BLOCKS, c.glass, 8).define('S', c.shard).define('#', Items.GLASS).pattern("###").pattern("#S#").pattern("###").unlockedBy("has_shard", has(c.shard)).save(output());

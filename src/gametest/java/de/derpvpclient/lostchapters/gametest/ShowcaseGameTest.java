@@ -42,6 +42,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			MeteorCheck.run(context);
 			return;
 		}
+		if ("bausteine".equals(System.getProperty("lostchapters.test"))) {
+			StarBlocksCheck.run(context);
+			return;
+		}
 		if ("sterne".equals(System.getProperty("lostchapters.test"))) {
 			StarItemsCheck.run(context);
 			return;
