@@ -54,10 +54,17 @@ public class BoathouseStructure extends Structure {
 		return c.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, c.heightAccessor(), c.randomState());
 	}
 
+	/** Billige Vorprüfung, denn Höhen auszurechnen ist teuer und die meisten Chunks liegen nicht am Fjord. */
+	private static boolean fjord(GenerationContext c, int x, int z) {
+		int sea = c.chunkGenerator().getSeaLevel();
+		return c.couldStructureExistInColumn(x, z, sea, sea);
+	}
+
 	/** Sucht von der Chunkmitte aus in alle vier Richtungen das nächste Ufer, hinter dem es rasch tief wird. */
 	@Override
 	public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
 		int mx = context.chunkPos().getMiddleBlockX(), mz = context.chunkPos().getMiddleBlockZ(), sea = context.chunkGenerator().getSeaLevel();
+		if (!fjord(context, mx, mz) && Direction.Plane.HORIZONTAL.stream().noneMatch(d -> fjord(context, mx + d.getStepX() * 20, mz + d.getStepZ() * 20))) return Optional.empty();
 		if (height(context, mx, mz) < sea - 1) return Optional.empty();
 		Direction first = Direction.from2DDataValue(context.random().nextInt(4));
 		for (Direction water = first; ; ) {

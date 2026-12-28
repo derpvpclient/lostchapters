@@ -37,7 +37,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Spieltests des Fjord-Updates: "fjord-land" zeigt die Landschaft, "fjord-look" alle Figuren und Blöcke, "fjord-troll", "fjord-boat" und "fjord-animals" das Verhalten, "fjord-world" Bootshäuser und Trollhöhlen. */
+/** Spieltests des Fjord-Updates: "fjord-land" zeigt die Landschaft, "fjord-look" alle Figuren und Blöcke, "fjord-troll", "fjord-boat" und "fjord-animals" das Verhalten, "fjord-world" Trollhöhlen, "fjord-houses" Bootshäuser. */
 final class FjordCheck {
 	private FjordCheck() {}
 
@@ -51,6 +51,7 @@ final class FjordCheck {
 				case "land" -> land(context);
 				case "look" -> look(context);
 				case "troll" -> troll(context);
+				case "houses" -> houses(context);
 				case "boat" -> boat(context);
 				case "animals" -> animals(context);
 				case "world" -> world(context);
@@ -75,11 +76,11 @@ final class FjordCheck {
 	}
 
 	/** Mitten auf dem Wasser, möglichst weit vom Rand des Bioms: die nächsten Fjorde beim Ursprung. */
-	private static List<BlockPos> fjords(ServerLevel level, int count) {
+	private static List<BlockPos> fjords(ServerLevel level, int count, int reach) {
 		Map<String, Integer> share = new TreeMap<>();
 		List<BlockPos> hits = new java.util.ArrayList<>();
 		int all = 0;
-		for (int x = -9600; x < 9600; x += 64) for (int z = -9600; z < 9600; z += 64) {
+		for (int x = -reach; x < reach; x += 64) for (int z = -reach; z < reach; z += 64) {
 			var biome = level.getUncachedBiome(x, 80, z);
 			share.merge(biome.unwrapKey().orElseThrow().identifier().getPath(), 1, Integer::sum);
 			all++;
@@ -107,7 +108,7 @@ final class FjordCheck {
 	private static void land(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = CaravanCheck.real(context)) {
 			long from = System.nanoTime();
-			List<BlockPos> at = world.getServer().computeOnServer(s -> fjords(s.overworld(), 3));
+			List<BlockPos> at = world.getServer().computeOnServer(s -> fjords(s.overworld(), 3, 9600));
 			OUT.append("      ").append(at).append(" Suche ").append((System.nanoTime() - from) / 1000000).append(" ms\n");
 			int i = 0;
 			for (BlockPos p : at) {
@@ -223,13 +224,18 @@ final class FjordCheck {
 			// Hinaus ins Freie locken, dann geht die Sonne auf.
 			run(world, "tp @a 0 -60 -40 0 0", "gamemode survival @a", "tp @e[type=" + N + "troll] 0 -60 -30");
 			context.waitTicks(40);
-			run(world, "time set 1000");
-			check("Erstarrt in der Sonne", until(context, world, 60, l -> all(l, FjordEntities.TROLL).getFirst().mode() == Troll.HARDENS));
 			world.getServer().runOnServer(s -> {
-				Vec3 t = all(s.overworld(), FjordEntities.TROLL).getFirst().position();
-				StormCheck.run(s, "gamemode spectator @a", "tp @a " + t.x + " -58 " + (t.z - 6) + " 0 5");
+				for (Entity e : s.overworld().getAllEntities()) OUT.append("      ").append(e.getType().toShortString()).append(" bei ").append(e.position()).append(e instanceof Troll t ? " Zustand " + t.mode() + " Leben " + t.getHealth() : "").append('\n');
 			});
-			context.waitTicks(22);
+			run(world, "time set 1000");
+			check("Erstarrt in der Sonne", until(context, world, 60, l -> all(l, FjordEntities.TROLL).stream().allMatch(t -> t.mode() == Troll.HARDENS)));
+			world.getServer().runOnServer(s -> {
+				List<Entity> now = new ArrayList<>(all(s.overworld(), FjordEntities.TROLL));
+				now.addAll(all(s.overworld(), FjordEntities.TROLL_STATUE));
+				Vec3 t = now.getFirst().position();
+				StormCheck.run(s, "gamemode creative @a", "tp @a " + t.x + " -58 " + (t.z - 6) + " 0 5");
+			});
+			context.waitTicks(12);
 			context.takeScreenshot("fjord-erstarrt-halb");
 			check("Wird zur Statue", until(context, world, 60, l -> all(l, FjordEntities.TROLL).isEmpty() && all(l, FjordEntities.TROLL_STATUE).size() == 1));
 			context.waitTicks(20);
@@ -266,7 +272,10 @@ final class FjordCheck {
 			run(world, "time set 6000", "gamemode survival @a", "tp @a 0 -60 -5 0 0");
 			context.waitTicks(60);
 			check("Stillstehen weckt ihn nicht", world.getServer().computeOnServer(s -> all(s.overworld(), FjordEntities.TROLL).getFirst().mode() == Troll.SLEEPS));
-			context.getInput().holdKeyFor(o -> o.keyRight, 60);
+			for (int i = 0; i < 3; i++) {
+				context.getInput().holdKeyFor(o -> o.keyRight, 14);
+				context.getInput().holdKeyFor(o -> o.keyLeft, 14);
+			}
 			check("Herumlaufen weckt ihn", until(context, world, 60, l -> all(l, FjordEntities.TROLL).getFirst().mode() != Troll.SLEEPS));
 		}
 	}
@@ -394,10 +403,11 @@ final class FjordCheck {
 		context.waitTicks(20);
 		context.getInput().holdKey(o -> o.keyUp);
 		context.waitTicks(20);
-		double from = world.getServer().computeOnServer(s -> all(s.overworld(), FjordEntities.REINDEER).getFirst().getZ());
+		double from = context.computeOnClient(c -> c.player.getVehicle().getZ());
 		context.waitTicks(40);
-		double to = world.getServer().computeOnServer(s -> all(s.overworld(), FjordEntities.REINDEER).getFirst().getZ());
+		double to = context.computeOnClient(c -> c.player.getVehicle().getZ());
 		context.takeScreenshot("fjord-ritt-" + x);
+		OUT.append("      Ritt bei ").append(x).append(" von ").append(from).append(" bis ").append(to).append(", Tempo ").append(world.getServer().computeOnServer(s -> all(s.overworld(), FjordEntities.REINDEER).getFirst().getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)).doubleValue()).append('\n');
 		context.getInput().releaseKey(o -> o.keyUp);
 		return (to - from) / 2;
 	}
@@ -449,7 +459,7 @@ final class FjordCheck {
 
 	private static void world(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = CaravanCheck.real(context)) {
-			List<BlockPos> at = world.getServer().computeOnServer(s -> fjords(s.overworld(), 2));
+			List<BlockPos> at = world.getServer().computeOnServer(s -> fjords(s.overworld(), 2, 4800));
 			run(world, "gamerule advance_time false", "time set 3000", "gamemode spectator @a");
 			int shots = 0;
 			Set<String> seen = new HashSet<>();
@@ -479,12 +489,19 @@ final class FjordCheck {
 					shots++;
 				}
 			}
+		}
+	}
+
+	private static void houses(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = CaravanCheck.real(context)) {
+			List<BlockPos> at = world.getServer().computeOnServer(s -> fjords(s.overworld(), 2, 4800));
+			run(world, "gamerule advance_time false", "time set 3000", "gamemode spectator @a");
 			List<BlockPos> houses = world.getServer().computeOnServer(s -> {
 				var set = s.overworld().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
 				var house = set.getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, Ids.of("boathouse")));
 				List<BlockPos> out = new ArrayList<>();
 				for (BlockPos p : at) {
-					var hit = s.overworld().getChunkSource().getGenerator().findNearestMapStructure(s.overworld(), net.minecraft.core.HolderSet.direct(house), p, 40, false);
+					var hit = s.overworld().getChunkSource().getGenerator().findNearestMapStructure(s.overworld(), net.minecraft.core.HolderSet.direct(house), p, 12, false);
 					if (hit != null && !out.contains(hit.getFirst())) out.add(hit.getFirst());
 				}
 				return out;
