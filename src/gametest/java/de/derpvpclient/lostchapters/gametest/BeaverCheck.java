@@ -46,6 +46,7 @@ final class BeaverCheck {
 				case "look" -> look(context);
 				case "build" -> build(context);
 				case "gnaw" -> gnaw(context);
+				case "both" -> both(context);
 				case "life" -> life(context);
 				case "world" -> world(context);
 				default -> throw new IllegalArgumentException(part);
@@ -208,6 +209,41 @@ final class BeaverCheck {
 			shot(context, world, "genagt", -16, -49.5, 1, -60, 12);
 			check("Damm ausgebessert", until(context, world, 1200, l -> l.getBlockState(new BlockPos(1, -50, 0)).is(ModBlocks.BEAVER_DAM)));
 			check("Wasser gestaut", until(context, world, 400, l -> count(l, b -> b.is(BeaverBlocks.POND_WATER)) > 60));
+		}
+	}
+
+	/** Damm und Burg stehen, dann fehlt ein Stück Damm: der Biber muss von der Burg zum Damm wechseln. */
+	private static void both(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = river(context)) {
+			world.getServer().runOnServer(s -> {
+				ServerLevel l = s.overworld();
+				StormCheck.run(s, "gamemode survival @a", "tp @a -9 -50 -3 -90 20", "summon lostchapters:beaver -8 -50 1 {PersistenceRequired:1b}");
+				var plan = de.derpvpclient.lostchapters.beaver.world.DamPlan.across(l, new BlockPos(0, -51, 0));
+				plan.missing(l).forEach(part -> part.forEach(p -> l.setBlockAndUpdate(p, ModBlocks.BEAVER_DAM.defaultBlockState())));
+				plan.complete(l);
+				one(l, ModEntities.BEAVER).setWork(plan, ItemStack.EMPTY);
+			});
+			context.waitTicks(200);
+			give(world, new ItemStack(Items.OAK_LOG, 64));
+			check("Burg fertig", until(context, world, 2400, l -> one(l, ModEntities.BEAVER).getPlan().finished && one(l, ModEntities.BEAVER).getPlan().lodge));
+			world.getServer().runOnServer(s -> {
+				ServerLevel l = s.overworld();
+				OUT.append("      Biber bei ").append(one(l, ModEntities.BEAVER).position()).append(", Burg bei ").append(one(l, ModEntities.BEAVER).getPlan().middle()).append(", übrig: ").append(one(l, ModEntities.BEAVER).getMainHandItem()).append('\n');
+				one(l, ModEntities.BEAVER).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				l.destroyBlock(new BlockPos(1, -50, 0), false);
+				StormCheck.run(s, "clear @a", "tp @a -20 -50 -15", "place feature minecraft:birch -10 -50 4", "place feature minecraft:oak -13 -50 7");
+			});
+			for (int i = 0; i < 12; i++) {
+				context.waitTicks(100);
+				world.getServer().runOnServer(s -> {
+					ServerLevel l = s.overworld();
+					Beaver b = one(l, ModEntities.BEAVER);
+					OUT.append("      bei ").append(b.position()).append(" Burg ").append(b.getPlan() == null ? "kein Plan" : b.getPlan().lodge + " fehlen " + b.getPlan().missing(l).size()).append(" trägt ").append(b.getMainHandItem()).append(" genagt ").append(count(l, q -> BeaverBlocks.GNAWING.containsValue(q.getBlock()))).append(' ')
+						.append(l.getBlockState(new BlockPos(1, -50, 0))).append('\n');
+				});
+			}
+			check("Damm ausgebessert", world.getServer().computeOnServer(s -> s.overworld().getBlockState(new BlockPos(1, -50, 0)).is(ModBlocks.BEAVER_DAM)));
+			shot(context, world, "beides", -12, -44, 10, -150, 28);
 		}
 	}
 

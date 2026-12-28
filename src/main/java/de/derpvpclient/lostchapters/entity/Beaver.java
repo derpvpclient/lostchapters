@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -150,6 +151,8 @@ public class Beaver extends TamableAnimal {
 
 	/** Sieht ab und zu nach dem Damm. Wer mehr als die Hälfte wegnimmt, will ihn nicht haben, dann lässt er ihn. */
 	private void inspect(ServerLevel level) {
+		this.leaveLodge(level, this.plan);
+		this.leaveLodge(level, this.other);
 		if (this.plan == null) {
 			this.plan = DamPlan.adopt(level, this.blockPosition());
 			return;
@@ -167,6 +170,18 @@ public class Beaver extends TamableAnimal {
 			this.other = this.plan;
 			this.plan = broken;
 		}
+	}
+
+	/** Beim Bauen mauert er sich in der Kammer ein. Hinaus geht es nur durch den Tunnel unter Wasser, und den findet die Wegsuche nicht: also taucht er draußen auf. */
+	private void leaveLodge(ServerLevel level, @Nullable DamPlan lodge) {
+		if (lodge == null || !lodge.lodge || this.isPassenger() || !this.getMainHandItem().isEmpty() && !lodge.missing(level).isEmpty()) return;
+		BlockPos centre = lodge.middle(), at = this.blockPosition();
+		if (Math.abs(at.getX() - centre.getX()) > 1 || Math.abs(at.getZ() - centre.getZ()) > 1 || at.getY() < centre.getY() - 2 || at.getY() > centre.getY() + 2) return;
+		BlockPos out = DamPlan.find(centre.above(), 9, 1, p -> p.distSqr(centre) > 20 && level.getFluidState(p).is(FluidTags.WATER) && level.getBlockState(p.above()).isAir());
+		if (out == null) return;
+		this.getNavigation().stop();
+		this.teleportTo(out.getX() + 0.5, out.getY() + 0.2, out.getZ() + 0.5);
+		level.sendParticles(ParticleTypes.SPLASH, this.getX(), out.getY() + 1, this.getZ(), 12, 0.3, 0.1, 0.3, 0.1);
 	}
 
 	private boolean griefing() {
@@ -214,6 +229,7 @@ public class Beaver extends TamableAnimal {
 		if (done == null) return;
 		boolean first = !done.finished;
 		done.complete(level);
+		this.leaveLodge(level, done);
 		level.broadcastEntityEvent(this, (byte) 7);
 		this.playSound(BeaverSounds.TAIL_SLAP, 1.0F, 1.0F);
 		if (first && done.ordered) for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < 32 * 32)) BeaverAdvancements.award(p, done.lodge ? "own_home" : "master_builder");
