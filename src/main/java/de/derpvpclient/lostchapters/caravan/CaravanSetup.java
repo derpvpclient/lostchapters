@@ -41,6 +41,7 @@ public final class CaravanSetup {
 		CaravanFeature.init();
 		CaravanStructure.init();
 		CaravanRoutes.init();
+		de.derpvpclient.lostchapters.caravan.world.Mirages.init();
 
 		BlockEntityTypes.SIGN.addValidBlock(CaravanBlocks.DATE_PALM.sign);
 		BlockEntityTypes.SIGN.addValidBlock(CaravanBlocks.DATE_PALM.wallSign);
