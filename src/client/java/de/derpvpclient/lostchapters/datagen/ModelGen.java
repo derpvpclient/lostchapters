@@ -47,6 +47,7 @@ public class ModelGen extends FabricModelProvider {
 			gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(meteorite)
 				.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.MeteoriteBlock.HOT, hot, cold)));
 		}
+		gen.createAirLikeBlock(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_GLOW, de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD);
 		for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
 			gen.family(c.bricks).generateFor(c.family);
 			for (var b : new net.minecraft.world.level.block.Block[] {c.polished, c.sky, c.glass}) gen.createTrivialCube(b);
@@ -74,6 +75,9 @@ public class ModelGen extends FabricModelProvider {
 		for (var item : de.derpvpclient.lostchapters.dungeon.Dungeons.CREATIVE) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD, ModelTemplates.FLAT_ITEM);
+		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW, ModelTemplates.FLAT_ITEM);
+		gen.itemModelOutput.accept(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_COMPASS, net.minecraft.client.data.models.model.ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CompassAngle(true,
+			net.minecraft.client.renderer.item.properties.numeric.CompassAngleState.CompassTarget.LODESTONE), 32.0F, gen.createCompassModels(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_COMPASS)));
 		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_SHARD, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.PEAT_BRICK, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.BOG_AMBER, ModelTemplates.FLAT_ITEM);

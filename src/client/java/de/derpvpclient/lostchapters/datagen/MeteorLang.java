@@ -3,6 +3,7 @@ package de.derpvpclient.lostchapters.datagen;
 import static de.derpvpclient.lostchapters.meteor.Meteors.*;
 
 import de.derpvpclient.lostchapters.meteor.MeteorBlocks;
+import de.derpvpclient.lostchapters.meteor.MeteorItems;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider.TranslationBuilder;
 
 /** Texte zum Meteorschauer. Wird aus LangGen (Deutsch und Englisch) aufgerufen. */
@@ -21,6 +22,12 @@ public final class MeteorLang {
 		t.add(PURPLE_STAR_METEORITE, "Lila Meteorit mit Sternensplittern");
 		t.add(PURPLE_STAR_SHARD, "Lila Sternensplitter");
 		t.add(PURPLE_STAR_LAMP, "Lila Sternenlampe");
+		t.add(MeteorItems.STAR_ARROW, "Sternenpfeil");
+		t.add(MeteorItems.STAR_ARROW_ENTITY, "Sternenpfeil");
+		t.add(MeteorItems.STAR_COMPASS, "Sternenkompass");
+		t.add("trim_material.lostchapters.star", "Sternensplitter-Material");
+		t.add("trim_material.lostchapters.purple_star", "Lila-Sternensplitter-Material");
+		t.add(MeteorItems.STAR_GLOW, "Sternenlicht");
 		t.add(MeteorBlocks.BLUE.polished, "Polierter Meteorit");
 		t.add(MeteorBlocks.PURPLE.polished, "Lila polierter Meteorit");
 		t.add(MeteorBlocks.BLUE.bricks, "Meteoritenziegel");
@@ -67,6 +74,12 @@ public final class MeteorLang {
 		t.add(PURPLE_STAR_METEORITE, "Purple Star Shard Meteorite");
 		t.add(PURPLE_STAR_SHARD, "Purple Star Shard");
 		t.add(PURPLE_STAR_LAMP, "Purple Star Lamp");
+		t.add(MeteorItems.STAR_ARROW, "Star Arrow");
+		t.add(MeteorItems.STAR_ARROW_ENTITY, "Star Arrow");
+		t.add(MeteorItems.STAR_COMPASS, "Star Compass");
+		t.add("trim_material.lostchapters.star", "Star Shard Material");
+		t.add("trim_material.lostchapters.purple_star", "Purple Star Shard Material");
+		t.add(MeteorItems.STAR_GLOW, "Star Glow");
 		t.add(MeteorBlocks.BLUE.polished, "Polished Meteorite");
 		t.add(MeteorBlocks.PURPLE.polished, "Purple Polished Meteorite");
 		t.add(MeteorBlocks.BLUE.bricks, "Meteorite Bricks");

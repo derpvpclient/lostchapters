@@ -165,6 +165,7 @@ public final class MeteorShowers {
 		}
 		// Der Brocken steckt halb im Boden: außen Kruste, innen Eisen und zwei Blöcke mit Sternensplittern.
 		BlockPos center = pos.below();
+		MeteorImpacts.of(level).add(center);
 		int second = random.nextInt(6);
 		int inner = 0;
 		for (BlockPos p : BlockPos.betweenClosed(center.offset(-2, -2, -2), center.offset(2, 2, 2))) {

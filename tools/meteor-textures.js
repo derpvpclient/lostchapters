@@ -19,6 +19,7 @@ function write(name, w, h, at) {
     for (let i = 0; i < 4; i++) raw[o + i] = i < 3 || c.length === 8 ? parseInt(c.slice(i * 2, i * 2 + 2), 16) : 255;
   }
   const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  fs.mkdirSync(path.dirname(path.join(TEX, name)), { recursive: true });
   fs.writeFileSync(path.join(TEX, name + '.png'), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
 }
 function rows(name, art, pal) {
@@ -316,5 +317,62 @@ write('block/star_lamp', 16, 16, (x, y) => {
   }
   const { at } = DRAWN['block/meteorite'];
   write('block/purple_meteorite', 16, 16, (x, y) => CRUST[at(x, y)]);
+}
+// Sternenpfeil: Meteoritenschaft, helle Federn, als Spitze ein kleiner Stern.
+rows('item/star_arrow', [
+  '...........k....',
+  '...........kk...',
+  '..........kWk...',
+  '........kkkWakkk',
+  '.........kaWWak.',
+  '.........kWWak..',
+  '.........haakak.',
+  '........hmkk.kk.',
+  '.......hmk......',
+  '......hmk.......',
+  '..kk.hmk........',
+  '.kWahmk.........',
+  '.kaWmaakk.......',
+  '.kahWaWak.......',
+  '..kaaakk........',
+  '...kkk..........'],
+{ k: '24406c', W: 'ffffff', a: '8cc8f0', h: '837b8c', m: '4d4758', K: '2c2834' });
+// Aufteilung wie beim Vanilla-Pfeil: oben der Schaft von der Seite, darunter das Ende mit den Federn.
+{
+  const art = [
+    'ab...........a..',
+    'Wab.........aWa.',
+    'mmhWabhmhmhmWWWW',
+    'Wab.........aWa.',
+    'ab...........a..',
+    '..a..',
+    '..b..',
+    'abmba',
+    '..b..',
+    '..a..'];
+  const pal = { W: 'ffffff', a: 'b8e4fa', b: '5c9cd8', m: '4d4758', h: '837b8c' };
+  write('entity/projectiles/star_arrow', 32, 32, (x, y) => art[y] ? pal[art[y][x]] || null : null);
+}
+// Rüstungsverzierung: acht Töne von hell nach dunkel.
+const TRIM = { star: ['f4fcff', 'c4ecff', '9cd6f8', '7cc0ee', '5c9cd8', '4684c4', '34629c', '24406c'], purple_star: ['fff4ff', 'f0ccff', 'dca4f8', 'c884f0', 'a864d8', '8c48c0', '683494', '441c68'] };
+for (const n in TRIM) write('palettes/trim/' + n, 8, 1, x => TRIM[n][x]);
+
+// Sternenkompass: Nachthimmel hinter Glas, Fassung aus Meteorit mit Goldecken. Bild 16 zeigt nach oben, dann im Uhrzeigersinn.
+for (let k = 0; k < 32; k++) {
+  const a = (k - 16) / 32 * Math.PI * 2, C = 7.5, needle = {};
+  for (let t = -2.6; t <= 4.4; t += 0.25) {
+    const x = Math.round(C + Math.sin(a) * t), y = Math.round(C - Math.cos(a) * t);
+    needle[x + ',' + y] = t > 3.2 ? 'ffffff' : t > 0.8 ? 'fff0b0' : t > -0.8 ? 'f4cc58' : '4684c4';
+  }
+  write('item/star_compass_' + String(k).padStart(2, '0'), 16, 16, (x, y) => {
+    const r = Math.hypot(x - C, y - C);
+    if (r > 7.6) return null;
+    const lit = x + y < 14;
+    if (r > 6.7) return Math.abs(x - C) < 1 || Math.abs(y - C) < 1 ? (lit ? 'd49c30' : '8a5a14') : lit ? '4d4758' : '1f1c26';
+    if (r > 5.7) return Math.abs(x - C) < 1 || Math.abs(y - C) < 1 ? (lit ? 'fff0a0' : 'f4cc58') : lit ? '837b8c' : '4d4758';
+    if (needle[x + ',' + y]) return needle[x + ',' + y];
+    if (r > 4.9) return lit ? '0e1430' : '243264';
+    return [[4, 5], [10, 4], [11, 10], [5, 11]].some(([sx, sy]) => sx === x && sy === y) ? '8cb4e8' : '131b3e';
+  });
 }
 console.log('Meteor- und Essens-Texturen geschrieben');

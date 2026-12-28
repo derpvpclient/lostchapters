@@ -408,6 +408,7 @@
   "block.lostchapters.sphagnum_moss": "Sphagnum Moss",
   "block.lostchapters.split_lightning_pine_log": "Split Lightning Pine Log",
   "block.lostchapters.star_glass": "Star Glass",
+  "block.lostchapters.star_glow": "Star Glow",
   "block.lostchapters.star_lamp": "Star Lamp",
   "block.lostchapters.star_meteorite": "Star Shard Meteorite",
   "block.lostchapters.star_tile": "Star Tile",
@@ -554,6 +555,7 @@
   "entity.lostchapters.seat": "Seat",
   "entity.lostchapters.shark": "Shark",
   "entity.lostchapters.spore_pouch": "Spore Pouch",
+  "entity.lostchapters.star_arrow": "Star Arrow",
   "entity.lostchapters.storm_bison": "Storm Bison",
   "entity.lostchapters.storm_creeper": "Storm Creeper",
   "entity.lostchapters.storm_researcher": "Storm Researcher",
@@ -815,6 +817,8 @@
   "item.lostchapters.smoked_eel": "Cooked Eel",
   "item.lostchapters.spark_core": "Spark Core",
   "item.lostchapters.spore_pouch": "Spore Pouch",
+  "item.lostchapters.star_arrow": "Star Arrow",
+  "item.lostchapters.star_compass": "Star Compass",
   "item.lostchapters.star_shard": "Star Shard",
   "item.lostchapters.storm_anchor": "Storm Anchor",
   "item.lostchapters.storm_anchor.desc": "Heavy and rusty. Right-click: whirlpool and geyser. Stronger in rain.",
@@ -1008,5 +1012,7 @@
   "subtitles.lostchapters.weather.hail.helmet": "Hail knocks on helmet",
   "subtitles.lostchapters.weather.hail.hit": "Hailstone hits",
   "subtitles.lostchapters.weather.sandstorm": "Sandstorm rages",
-  "subtitles.lostchapters.weather.storm.approach": "Storm approaches"
+  "subtitles.lostchapters.weather.storm.approach": "Storm approaches",
+  "trim_material.lostchapters.purple_star": "Purple Star Shard Material",
+  "trim_material.lostchapters.star": "Star Shard Material"
 }

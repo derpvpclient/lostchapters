@@ -47,6 +47,9 @@ public class RecipeGen extends FabricRecipeProvider {
 				var purpleShard = de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_SHARD;
 				shaped(RecipeCategory.DECORATIONS, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_LAMP).define('S', purpleShard).define('G', Items.GLASS)
 					.pattern(" S ").pattern("SGS").pattern(" S ").unlockedBy("has_purple_star_shard", has(purpleShard)).save(output());
+				var anyShard = net.minecraft.world.item.crafting.Ingredient.of(shard, purpleShard);
+				shaped(RecipeCategory.COMBAT, de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW, 8).define('S', anyShard).define('A', Items.ARROW).pattern("AAA").pattern("ASA").pattern("AAA").unlockedBy("has_shard", has(shard)).unlockedBy("has_purple_shard", has(purpleShard)).save(output());
+				shaped(RecipeCategory.TOOLS, de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_COMPASS).define('S', anyShard).define('C', Items.COMPASS).pattern(" S ").pattern("SCS").pattern(" S ").unlockedBy("has_shard", has(shard)).unlockedBy("has_purple_shard", has(purpleShard)).save(output());
 				for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
 					generateRecipes(c.family, FeatureFlags.VANILLA_SET);
 					shaped(RecipeCategory.BUILDING_BLOCKS, c.polished, 4).define('#', c.raw).pattern("##").pattern("##").unlockedBy("has_meteorite", has(c.raw)).save(output());

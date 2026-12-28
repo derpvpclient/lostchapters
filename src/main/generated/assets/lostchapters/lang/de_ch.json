@@ -408,6 +408,7 @@
   "block.lostchapters.sphagnum_moss": "Torfmoos",
   "block.lostchapters.split_lightning_pine_log": "Gespaltener Blitzkiefernstamm",
   "block.lostchapters.star_glass": "Sternenglas",
+  "block.lostchapters.star_glow": "Sternenlicht",
   "block.lostchapters.star_lamp": "Sternenlampe",
   "block.lostchapters.star_meteorite": "Meteorit mit Sternensplittern",
   "block.lostchapters.star_tile": "Sternenfliese",
@@ -554,6 +555,7 @@
   "entity.lostchapters.seat": "Sitz",
   "entity.lostchapters.shark": "Hai",
   "entity.lostchapters.spore_pouch": "Sporenbeutel",
+  "entity.lostchapters.star_arrow": "Sternenpfeil",
   "entity.lostchapters.storm_bison": "Gewitterbison",
   "entity.lostchapters.storm_creeper": "Sturmcreeper",
   "entity.lostchapters.storm_researcher": "Sturmforscher",
@@ -815,6 +817,8 @@
   "item.lostchapters.smoked_eel": "Gebratener Aal",
   "item.lostchapters.spark_core": "Funkenkern",
   "item.lostchapters.spore_pouch": "Sporenbeutel",
+  "item.lostchapters.star_arrow": "Sternenpfeil",
+  "item.lostchapters.star_compass": "Sternenkompass",
   "item.lostchapters.star_shard": "Sternensplitter",
   "item.lostchapters.storm_anchor": "Sturmanker",
   "item.lostchapters.storm_anchor.desc": "Schwer und rostig. Rechtsklick: Strudel und Fontäne. Im Regen stärker.",
@@ -1008,5 +1012,7 @@
   "subtitles.lostchapters.weather.hail.helmet": "Hagel klopft auf Helm",
   "subtitles.lostchapters.weather.hail.hit": "Hagelkorn schlägt auf",
   "subtitles.lostchapters.weather.sandstorm": "Sandsturm tobt",
-  "subtitles.lostchapters.weather.storm.approach": "Sturm zieht auf"
+  "subtitles.lostchapters.weather.storm.approach": "Sturm zieht auf",
+  "trim_material.lostchapters.purple_star": "Lila-Sternensplitter-Material",
+  "trim_material.lostchapters.star": "Sternensplitter-Material"
 }

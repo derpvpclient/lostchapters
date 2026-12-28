@@ -38,7 +38,7 @@ public final class Meteors {
 		.strength(0.5F).sound(BlockSoundSets.GRAVEL));
 	public static final Block STAR_LAMP = block("star_lamp", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
 		.strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(s -> 15));
-	public static final Item STAR_SHARD = item("star_shard", Item::new);
+	public static final Item STAR_SHARD = item("star_shard", p -> new Item(p.trimMaterial(MeteorItems.STAR_TRIM)));
 
 	/** Der seltene lila Meteor. */
 	public static final Block PURPLE_METEORITE = block("purple_meteorite", MeteoriteBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
@@ -47,7 +47,7 @@ public final class Meteors {
 		.requiresCorrectToolForDrops().strength(4.5F, 9.0F).sound(BlockSoundSets.DEEPSLATE).lightLevel(s -> 7));
 	public static final Block PURPLE_STAR_LAMP = block("purple_star_lamp", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
 		.strength(0.3F).sound(BlockSoundSets.GLASS).lightLevel(s -> 15));
-	public static final Item PURPLE_STAR_SHARD = item("purple_star_shard", Item::new);
+	public static final Item PURPLE_STAR_SHARD = item("purple_star_shard", p -> new Item(p.trimMaterial(MeteorItems.PURPLE_STAR_TRIM)));
 
 	public static final SoundEvent SHOWER = sound("event.meteor_shower.start");
 	public static final SoundEvent FALL = sound("event.meteor.fall");
@@ -56,6 +56,7 @@ public final class Meteors {
 	public static void init() {
 		MeteorShowers.init();
 		MeteorBlocks.init();
+		MeteorItems.init();
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
 			out.accept(METEORITE);
 			out.accept(IRON_METEORITE);
@@ -104,7 +105,7 @@ public final class Meteors {
 		return block;
 	}
 
-	private static Item item(String name, java.util.function.Function<Item.Properties, Item> factory) {
+	static Item item(String name, java.util.function.Function<Item.Properties, Item> factory) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Ids.of(name));
 		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(new Item.Properties().setId(key)));
 	}
