@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:roots/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:grub"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.roots.feed_mole.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.roots.feed_mole.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

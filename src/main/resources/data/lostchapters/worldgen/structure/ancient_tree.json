@@ -1,0 +1,7 @@
+{
+  "type": "lostchapters:ancient_tree",
+  "biomes": "#lostchapters:has_structure/ancient_tree",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

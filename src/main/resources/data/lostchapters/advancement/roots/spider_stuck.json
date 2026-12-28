@@ -1,0 +1,25 @@
+{
+  "parent": "lostchapters:roots/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:root_strand"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.roots.spider_stuck.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.roots.spider_stuck.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

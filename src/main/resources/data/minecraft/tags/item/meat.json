@@ -10,6 +10,8 @@
     "lostchapters:raw_otter",
     "lostchapters:cooked_otter",
     "lostchapters:raw_crow",
-    "lostchapters:cooked_crow"
+    "lostchapters:cooked_crow",
+    "lostchapters:raw_mole",
+    "lostchapters:cooked_mole"
   ]
 }
