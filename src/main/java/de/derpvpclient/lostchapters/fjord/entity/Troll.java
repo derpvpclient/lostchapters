@@ -56,7 +56,7 @@ public class Troll extends Monster {
 	private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(Troll.class, EntityDataSerializers.INT);
 	private @Nullable BlockPos home;
 	/** Ticks im jetzigen Zustand. */
-	private int since, angry, disturbed;
+	private int since, angry, disturbed, sunlit;
 	/** Nur Client: 0 steht, 1 eingerollt; 0 lebendig, 1 Stein; laufender Schlag in Ticks, -1 keiner. */
 	public float curl = 1, oCurl = 1, stone, oStone;
 	public int swing = -1;
@@ -139,8 +139,11 @@ public class Troll extends Monster {
 		return level.isBrightOutside() && level.canSeeSky(pos);
 	}
 
+	/** Erst nach einer halben Sekunde: gleich nach Umbauten stimmt das Himmelslicht noch nicht. */
 	private boolean sunTouches(ServerLevel level) {
-		return !this.isInWater() && this.inSun(level, BlockPos.containing(this.getX(), this.getEyeY(), this.getZ()));
+		boolean sun = !this.isInWater() && this.inSun(level, BlockPos.containing(this.getX(), this.getEyeY(), this.getZ()));
+		this.sunlit = sun ? this.sunlit + 1 : 0;
+		return this.sunlit > 10;
 	}
 
 	/** Kurz vor Sonnenaufgang wird es Zeit für den Heimweg. */
