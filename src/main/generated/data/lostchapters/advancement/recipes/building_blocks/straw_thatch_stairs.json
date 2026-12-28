@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_straw_thatch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:straw_thatch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:straw_thatch_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_straw_thatch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:straw_thatch_stairs"
+    ]
+  }
+}

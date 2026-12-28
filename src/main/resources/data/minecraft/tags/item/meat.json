@@ -8,6 +8,8 @@
     "lostchapters:raw_jerboa",
     "lostchapters:cooked_jerboa",
     "lostchapters:raw_otter",
-    "lostchapters:cooked_otter"
+    "lostchapters:cooked_otter",
+    "lostchapters:raw_crow",
+    "lostchapters:cooked_crow"
   ]
 }

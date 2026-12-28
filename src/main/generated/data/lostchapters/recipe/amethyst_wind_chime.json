@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "#minecraft:wooden_slabs",
+    "F": "minecraft:string",
+    "P": "minecraft:amethyst_shard"
+  },
+  "pattern": [
+    " F ",
+    " B ",
+    "PPP"
+  ],
+  "result": {
+    "id": "lostchapters:amethyst_wind_chime"
+  }
+}

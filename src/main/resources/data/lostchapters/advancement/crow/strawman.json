@@ -1,0 +1,25 @@
+{
+  "parent": "lostchapters:crow/dress_up",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.crow.strawman.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.crow.strawman.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

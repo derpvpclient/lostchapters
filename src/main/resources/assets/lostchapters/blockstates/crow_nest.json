@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "full=false": {
+      "model": "lostchapters:block/crow_nest"
+    },
+    "full=true": {
+      "model": "lostchapters:block/crow_nest_full"
+    }
+  }
+}

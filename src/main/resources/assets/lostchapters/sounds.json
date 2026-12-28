@@ -2554,5 +2554,271 @@
     "sounds": [
       "lostchapters:biberfluss/block_beaver_dam_drain"
     ]
+  },
+  "entity.crow.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.crow.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/crow_ambient1",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_ambient2",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_ambient3",
+        "volume": 0.55
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_ambient4",
+        "volume": 0.55
+      }
+    ]
+  },
+  "entity.crow.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.crow.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/crow_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.crow.death": {
+    "subtitle": "subtitles.lostchapters.entity.crow.death",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/crow_death",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.crow.alarm": {
+    "subtitle": "subtitles.lostchapters.entity.crow.alarm",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/crow_alarm1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_alarm2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.crow.flap": {
+    "subtitle": "subtitles.lostchapters.entity.crow.flap",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/crow_flap1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_flap2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_flap3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.crow.peck": {
+    "subtitle": "subtitles.lostchapters.entity.crow.peck",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/crow_peck1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_peck2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/crow_peck3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.scarecrow.place": {
+    "subtitle": "subtitles.lostchapters.entity.scarecrow.place",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/scarecrow_place",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.scarecrow.hit": {
+    "subtitle": "subtitles.lostchapters.entity.scarecrow.hit",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/scarecrow_hit1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:kraehenfelder/scarecrow_hit2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.scarecrow.break": {
+    "subtitle": "subtitles.lostchapters.entity.scarecrow.break",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/scarecrow_break",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.strawman.rustle": {
+    "subtitle": "subtitles.lostchapters.entity.strawman.rustle",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/strawman_rustle1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_rustle2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_rustle3",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_rustle4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.strawman.wake": {
+    "subtitle": "subtitles.lostchapters.entity.strawman.wake",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/strawman_wake1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_wake2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.strawman.freeze": {
+    "subtitle": "subtitles.lostchapters.entity.strawman.freeze",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/strawman_freeze1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_freeze2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.strawman.attack": {
+    "subtitle": "subtitles.lostchapters.entity.strawman.attack",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/strawman_attack1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_attack2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.strawman.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.strawman.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/strawman_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:kraehenfelder/strawman_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.strawman.death": {
+    "subtitle": "subtitles.lostchapters.entity.strawman.death",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/strawman_death",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.bamboo_wind_chime.ring": {
+    "subtitle": "subtitles.lostchapters.block.bamboo_wind_chime.ring",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/block_bamboo_wind_chime_ring1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_bamboo_wind_chime_ring2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_bamboo_wind_chime_ring3",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_bamboo_wind_chime_ring4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.copper_wind_chime.ring": {
+    "subtitle": "subtitles.lostchapters.block.copper_wind_chime.ring",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/block_copper_wind_chime_ring1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_copper_wind_chime_ring2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_copper_wind_chime_ring3",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_copper_wind_chime_ring4",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.amethyst_wind_chime.ring": {
+    "subtitle": "subtitles.lostchapters.block.amethyst_wind_chime.ring",
+    "sounds": [
+      {
+        "name": "lostchapters:kraehenfelder/block_amethyst_wind_chime_ring1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_amethyst_wind_chime_ring2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_amethyst_wind_chime_ring3",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:kraehenfelder/block_amethyst_wind_chime_ring4",
+        "volume": 0.5
+      }
+    ]
   }
 }

@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "lostchapters:crow_fields"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:wild_grain"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.crow.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.crow.root.description"
+    },
+    "background": "lostchapters:block/straw_thatch",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

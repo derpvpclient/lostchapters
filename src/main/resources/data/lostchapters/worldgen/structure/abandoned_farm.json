@@ -1,0 +1,7 @@
+{
+  "type": "lostchapters:abandoned_farm",
+  "biomes": "#lostchapters:has_structure/abandoned_farm",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

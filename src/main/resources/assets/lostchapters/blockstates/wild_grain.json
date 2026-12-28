@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostchapters:block/wild_grain"
+      },
+      {
+        "model": "lostchapters:block/wild_grain",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/wild_grain_1"
+      },
+      {
+        "model": "lostchapters:block/wild_grain_1",
+        "y": 90
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lostchapters:item/strawman_spawn_egg"
+  }
+}

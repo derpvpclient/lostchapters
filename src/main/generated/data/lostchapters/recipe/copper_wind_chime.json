@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "#minecraft:wooden_slabs",
+    "F": "minecraft:string",
+    "P": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    " F ",
+    " B ",
+    "PPP"
+  ],
+  "result": {
+    "id": "lostchapters:copper_wind_chime"
+  }
+}

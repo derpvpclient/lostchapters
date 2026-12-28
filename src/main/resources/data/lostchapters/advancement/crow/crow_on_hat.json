@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:crow/tame_crow",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:straw_hat"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.crow.crow_on_hat.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.crow.crow_on_hat.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
