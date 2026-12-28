@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "lostchapters:polished_nebula_stone",
-  "result": {
-    "id": "lostchapters:polished_nebula_stone_stairs"
-  }
-}

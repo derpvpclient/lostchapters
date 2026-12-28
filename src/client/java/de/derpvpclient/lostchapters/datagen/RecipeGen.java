@@ -65,17 +65,6 @@ public class RecipeGen extends FabricRecipeProvider {
 					shaped(RecipeCategory.BUILDING_BLOCKS, c.glass, 8).define('S', c.shard).define('#', Items.GLASS).pattern("###").pattern("#S#").pattern("###").unlockedBy("has_shard", has(c.shard)).save(output());
 					shaped(RecipeCategory.DECORATIONS, c.hangingStar).define('S', c.shard).define('F', Items.STRING).pattern("F").pattern("S").unlockedBy("has_shard", has(c.shard)).save(output());
 				}
-				var blue = de.derpvpclient.lostchapters.meteor.MeteorBlocks.BLUE;
-				var purple = de.derpvpclient.lostchapters.meteor.MeteorBlocks.PURPLE;
-				var nebulaStone = de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_STONE;
-				generateRecipes(de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_FAMILY, FeatureFlags.VANILLA_SET);
-				shaped(RecipeCategory.BUILDING_BLOCKS, nebulaStone, 8).define('S', purpleShard).define('#', net.minecraft.world.item.crafting.Ingredient.of(blue.polished, purple.polished))
-					.pattern("###").pattern("#S#").pattern("###").unlockedBy("has_purple_star_shard", has(purpleShard)).save(output());
-				shaped(RecipeCategory.BUILDING_BLOCKS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA, 4).define('L', purpleShard).define('S', shard).define('#', nebulaStone)
-					.pattern("S#").pattern("#L").unlockedBy("has_nebula_stone", has(nebulaStone)).save(output());
-				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_STAIRS, nebulaStone);
-				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_WALL, nebulaStone);
-				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_SLAB, nebulaStone, 2);
 				shaped(RecipeCategory.BUILDING_BLOCKS, BEAVER_DAM, 2).define('S', Items.STICK).define('M', Items.MUD)
 					.pattern("SM").pattern("MS").unlockedBy("has_mud", has(Items.MUD)).save(output());
 				for (var pair : new net.minecraft.world.item.Item[][] {{ModItems.RAW_CRANE, ModItems.COOKED_CRANE}, {ModItems.RAW_BEAVER, ModItems.COOKED_BEAVER}, {ModItems.RAW_GROUSE, ModItems.COOKED_GROUSE}}) {

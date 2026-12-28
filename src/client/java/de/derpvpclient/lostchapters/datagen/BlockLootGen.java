@@ -60,8 +60,6 @@ public class BlockLootGen extends FabricBlockLootSubProvider {
 			dropWhenSilkTouch(c.glass);
 			dropSelf(c.hangingStar);
 		}
-		for (Block b : de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_ALL) if (b != de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_SLAB) dropSelf(b);
-		add(de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_SLAB, createSlabItemTable(de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_SLAB));
 		// Wollgras fällt immer als Pflanze ab, daraus wird weißer Farbstoff.
 		dropSelf(ModBlocks.COTTON_GRASS);
 	}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "lostchapters:block/polished_nebula_stone",
-    "side": "lostchapters:block/polished_nebula_stone",
-    "top": "lostchapters:block/polished_nebula_stone"
-  }
-}

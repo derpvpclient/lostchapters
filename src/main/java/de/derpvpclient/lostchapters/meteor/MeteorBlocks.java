@@ -66,17 +66,7 @@ public final class MeteorBlocks {
 	public static final Colour PURPLE = new Colour("purple_", Meteors.PURPLE_METEORITE, Meteors.PURPLE_STAR_SHARD, MapColor.COLOR_PURPLE);
 	public static final List<Colour> ALL = List.of(BLUE, PURPLE);
 
-	/** Der Sternennebel und der polierte Stein, der dazu passt. */
-	public static final Block NEBULA = Meteors.block("nebula_block", NebulaBlock::new, stoneProps(MapColor.COLOR_PURPLE).lightLevel(s -> 6).emissiveRendering(s -> true));
-	public static final Block NEBULA_STONE = rock("polished_nebula_stone", Block::new, MapColor.COLOR_PURPLE);
-	public static final Block NEBULA_STAIRS = rock("polished_nebula_stone_stairs", p -> new StairBlock(NEBULA_STONE.defaultBlockState(), p), MapColor.COLOR_PURPLE);
-	public static final Block NEBULA_SLAB = rock("polished_nebula_stone_slab", SlabBlock::new, MapColor.COLOR_PURPLE);
-	public static final Block NEBULA_WALL = rock("polished_nebula_stone_wall", WallBlock::new, MapColor.COLOR_PURPLE);
-	public static final BlockFamily NEBULA_FAMILY = new BlockFamily.Builder(NEBULA_STONE).stairs(NEBULA_STAIRS).slab(NEBULA_SLAB).wall(NEBULA_WALL).getFamily();
-	public static final List<Block> NEBULA_ALL = List.of(NEBULA, NEBULA_STONE, NEBULA_STAIRS, NEBULA_SLAB, NEBULA_WALL);
-
 	static void init() {
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> NEBULA_ALL.forEach(out::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(out -> ALL.forEach(c -> c.stone().forEach(out::accept)));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COLORED_BLOCKS).register(out -> ALL.forEach(c -> out.accept(c.glass)));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(out -> ALL.forEach(c -> {

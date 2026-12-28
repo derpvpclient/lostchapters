@@ -64,10 +64,6 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 			tag(BlockItemTags.WALLS, c.wall);
 			tag(BlockTags.MINEABLE_WITH_PICKAXE, c.stone().toArray(net.minecraft.world.level.block.Block[]::new));
 		}
-		tag(BlockItemTags.STAIRS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_STAIRS);
-		tag(BlockItemTags.SLABS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_SLAB);
-		tag(BlockItemTags.WALLS, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_WALL);
-		tag(BlockTags.MINEABLE_WITH_PICKAXE, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_ALL.toArray(net.minecraft.world.level.block.Block[]::new));
 		tag(BlockTags.MINEABLE_WITH_HOE, ALDER_LEAVES, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL);
 
 		tag(ModTags.BOG_PLANTABLE, PEAT, DRIED_PEAT, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL, Blocks.MUD, Blocks.MOSS_BLOCK);
