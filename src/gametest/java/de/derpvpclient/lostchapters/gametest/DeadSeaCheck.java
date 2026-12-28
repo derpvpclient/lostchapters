@@ -20,6 +20,7 @@ final class DeadSeaCheck {
 	static void run(ClientGameTestContext context, String part) {
 		switch (part) {
 			case "biomes" -> biomes(context);
+			case "places" -> DeadSeaPlaces.run(context);
 			case "boss" -> LeviathanCheck.run(context);
 			case "harpoon" -> LeviathanCheck.harpoon(context);
 			case "mobs" -> DeadSeaMobCheck.run(context);

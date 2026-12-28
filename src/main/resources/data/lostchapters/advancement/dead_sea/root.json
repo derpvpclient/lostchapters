@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": [
+                "lostchapters:salt_sea",
+                "lostchapters:bone_reef"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:salt_crystal"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dead_sea.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dead_sea.root.description"
+    },
+    "background": "lostchapters:block/salt_bricks",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

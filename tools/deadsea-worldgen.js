@@ -136,4 +136,51 @@ const itemTag = (name, values) => write(NS, 'tags/item/' + name, { values });
 itemTag('salt_ray_food', [id('reef_sprout')]);
 itemTag('ammonite_food', [id('reef_polyps')]);
 addToTag('entity_type/skeletons', [id('fishbone_skeleton')]);
+
+// ---------- Orte (Formeln in DeadSeaStructure) ----------
+const item = (name, weight, lo, hi, ...extra) => ({ type: M('item'), name, weight, modifier: [{ type: M('set_count'), count: uni(lo, hi) }, ...extra] });
+const chest = (name, pools) => write(NS, 'loot_table/chests/' + name, { type: M('chest'), pools, random_sequence: id('chests/' + name) });
+const enchanted = { type: M('enchant_randomly'), options: '#' + M('on_random_loot') };
+const heart = chance => ({ rolls: 1, entries: [item(id('salt_heart'), chance, 1, 1), { type: M('empty'), weight: 10 - chance }] });
+chest('salt_harbor', [heart(4),
+  { rolls: uni(3, 6), entries: [item(M('gold_ingot'), 10, 2, 5), item(M('iron_ingot'), 8, 2, 5), item(M('iron_chain'), 8, 2, 5), item(id('salt'), 10, 4, 12), item(id('cooked_ray'), 8, 1, 3), item(M('string'), 6, 2, 6),
+    item(id('brine_bucket'), 5, 1, 1), item(M('lodestone'), 1, 1, 1), item(M('obsidian'), 4, 2, 4)] },
+  { rolls: 1, entries: [item(M('book'), 3, 1, 1, enchanted), item(M('golden_apple'), 2, 1, 1), { type: M('empty'), weight: 5 }] }]);
+chest('great_carcass', [heart(8),
+  { rolls: uni(3, 6), entries: [item(M('bone_block'), 10, 3, 8), item(id('moray_tooth'), 10, 1, 4), item(id('salt_crystal'), 8, 2, 6), item(M('gold_ingot'), 6, 2, 6), item(M('diamond'), 3, 1, 3), item(M('ancient_debris'), 1, 1, 1)] },
+  { rolls: 1, entries: [item(M('book'), 4, 1, 1, enchanted), item(M('golden_apple'), 3, 1, 1), { type: M('empty'), weight: 3 }] }]);
+chest('saltworks', [heart(3),
+  { rolls: uni(3, 6), entries: [item(id('salt'), 12, 6, 16), item(M('gold_nugget'), 10, 5, 16), item(M('gold_ingot'), 8, 2, 6), item(id('salt_crystal'), 8, 2, 5), item(id('salt_lamp'), 5, 1, 2), item(M('golden_pickaxe'), 5, 1, 1, enchanted),
+    item(id('cooked_ammonite'), 6, 1, 3), item(M('quartz'), 6, 3, 9)] }]);
+const place = (name, kind, biomes) => {
+  write(NS, 'tags/worldgen/biome/has_structure/' + name, { values: biomes });
+  write(NS, 'worldgen/structure/' + name, { type: id('dead_sea'), kind, biomes: '#' + id('has_structure/' + name), spawn_overrides: {}, step: 'surface_structures', terrain_adaptation: 'none' });
+};
+place('great_carcass', 'carcass', [id('salt_sea'), id('bone_reef')]);
+place('salt_harbor', 'harbor', [id('salt_sea')]);
+place('saltworks', 'saltworks', [id('salt_sea')]);
+write(NS, 'worldgen/structure_set/great_carcass', { structures: [{ structure: id('great_carcass'), weight: 1 }], placement: { type: M('random_spread'), spacing: 11, separation: 6, salt: 82640311 } });
+// Hafen und Salzwerk teilen sich ein Raster, damit sie nie ineinander stehen.
+write(NS, 'worldgen/structure_set/salt_harbor', { structures: [{ structure: id('salt_harbor'), weight: 1 }, { structure: id('saltworks'), weight: 1 }],
+  placement: { type: M('random_spread'), spacing: 9, separation: 5, salt: 82640312, exclusion_zone: { other_set: id('great_carcass'), chunk_count: 5 } } });
+
+// ---------- Errungenschaften (eigener Reiter) ----------
+const inBiomes = biomes => ({ trigger: M('location'), conditions: { player: { type: M('entity_properties'), entity: 'this', predicate: { [M('location')]: { biomes } } } } });
+const killed = type => ({ trigger: M('player_killed_entity'), conditions: { entity: { type: M('entity_properties'), entity: 'this', predicate: { [M('entity_type')]: type } } } });
+// Vom Mod selbst vergeben (DeadSeaAdvancements.award).
+const BY_CODE = { trigger: M('impossible') };
+for (const a of [
+  { name: 'root', icon: id('salt_crystal'), when: inBiomes([id('salt_sea'), id('bone_reef')]) },
+  { name: 'squeaky_clean', parent: 'root', icon: id('brine_bucket'), when: BY_CODE },
+  { name: 'well_cured', parent: 'root', icon: id('pickled_piglin_spawn_egg'), when: BY_CODE },
+  { name: 'ray_taxi', parent: 'root', icon: id('reef_sprout'), when: BY_CODE },
+  { name: 'pinch_of_salt', parent: 'root', icon: id('salt'), when: BY_CODE },
+  { name: 'big_catch', parent: 'well_cured', icon: id('bone_harpoon'), frame: 'challenge', xp: 150, when: killed(id('leviathan')) },
+]) {
+  const key = 'advancements.lostchapters.dead_sea.' + a.name;
+  const display = { icon: { id: a.icon }, title: { translate: key + '.title' }, description: { translate: key + '.description' } };
+  if (a.frame) display.frame = a.frame;
+  if (!a.parent) Object.assign(display, { background: id('block/salt_bricks'), show_toast: true, announce_to_chat: false });
+  write(NS, 'advancement/dead_sea/' + a.name, { ...(a.parent ? { parent: id('dead_sea/' + a.parent) } : {}), criteria: { done: a.when }, display, requirements: [['done']], ...(a.xp ? { rewards: { experience: a.xp } } : {}) });
+}
 console.log('Nether-Weltgenerierung geschrieben.');

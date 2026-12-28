@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "lostchapters:salt_harbor",
+      "weight": 1
+    },
+    {
+      "structure": "lostchapters:saltworks",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 9,
+    "separation": 5,
+    "salt": 82640312,
+    "exclusion_zone": {
+      "other_set": "lostchapters:great_carcass",
+      "chunk_count": 5
+    }
+  }
+}

@@ -34,6 +34,7 @@ public final class DeadSeaSetup {
 		DeadSeaSounds.init();
 		DeadSeaItems.init();
 		DeadSeaEntities.init();
+		de.derpvpclient.lostchapters.deadsea.world.DeadSeaStructure.init();
 		DeadSeaBiomes.init();
 		DeadSeaFeature.init();
 
