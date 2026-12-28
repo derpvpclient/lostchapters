@@ -36,7 +36,7 @@ public class ArtifactLayer<S extends LivingEntityRenderState, M extends EntityMo
 	static final RenderStateDataKey<String[]> IDS = RenderStateDataKey.create(() -> "lostchapters:artifact_ids");
 	private static final RenderType WORN = RenderTypes.entityCutout(Ids.of("textures/entity/artifact_worn.png"));
 	private static final String[] BELTS = {"feather_belt", "giants_belt", "climbers_belt"};
-	private static final String[] RINGS = {"ring_of_strength", "ring_of_haste", "ring_of_fortune", "ring_of_the_miner", "ring_of_reach"};
+	private static final String[] RINGS = {"ring_of_strength", "ring_of_haste", "ring_of_fortune", "ring_of_the_miner", "ring_of_reach", "drum_ring"};
 	/** Getragene Gürtel und Ringe als echte Teile am Körper (Textur artifact_worn.png, 64 x 64); Amulett und Talisman bleiben Anhänger. */
 	private static final ModelPart PARTS = createParts();
 
@@ -54,6 +54,9 @@ public class ArtifactLayer<S extends LivingEntityRenderState, M extends EntityMo
 			root.addOrReplaceChild(RINGS[i], CubeListBuilder.create().texOffs(0, 32 + i * 6).addBox(-2.5F, 0, -2.5F, 5, 1, 5, new net.minecraft.client.model.geom.builders.CubeDeformation(-0.25F, 0, -0.25F))
 				.texOffs(24, 32 + i * 6).addBox(-0.5F, -0.5F, -3.0F, 1, 1, 1), PartPose.ZERO);
 		}
+		// Trommelring: eigenes Feld, statt des Steins eine kleine Trommel.
+		root.addOrReplaceChild("drum_ring", CubeListBuilder.create().texOffs(40, 32).addBox(-2.5F, 0, -2.5F, 5, 1, 5, new net.minecraft.client.model.geom.builders.CubeDeformation(-0.25F, 0, -0.25F))
+			.texOffs(40, 40).addBox(-1.5F, -1.0F, -4.0F, 3, 2, 2), PartPose.ZERO);
 		return LayerDefinition.create(mesh, 64, 64).bakeRoot();
 	}
 

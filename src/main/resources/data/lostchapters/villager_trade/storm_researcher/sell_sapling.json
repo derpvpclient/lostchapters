@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "id": "lostchapters:lightning_pine_sapling",
+    "count": 1
+  },
+  "max_uses": 8,
+  "reputation_discount": 0,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "D": "minecraft:red_dye",
+    "L": "minecraft:leather",
+    "S": "lostchapters:schist_bricks"
+  },
+  "pattern": [
+    "SCS",
+    "CLC",
+    "SDS"
+  ],
+  "result": {
+    "id": "lostchapters:shrine_drum_red"
+  }
+}

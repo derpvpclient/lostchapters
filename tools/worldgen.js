@@ -196,7 +196,7 @@ write(NS, 'worldgen/material_rule/bog_surface', cond(biomeIs(BIOMES), seq(
 // Die Oberflächenregel der Oberwelt bekommt die Moorregel vorangestellt.
 const overworld = JSON.parse(fs.readFileSync(path.join(__dirname, 'overworld_material_rule.json'), 'utf8'));
 for (const step of overworld.sequence) {
-  if (step && step.then_run === 'minecraft:overworld/surface') step.then_run = seq(id('bog_surface'), id('coast_surface'), id('volcano_surface'), id('shroom_surface'), id('prehistoric_surface'), 'minecraft:overworld/surface');
+  if (step && step.then_run === 'minecraft:overworld/surface') step.then_run = seq(id('bog_surface'), id('coast_surface'), id('volcano_surface'), id('shroom_surface'), id('prehistoric_surface'), id('storm_surface'), 'minecraft:overworld/surface');
 }
 write('minecraft', 'worldgen/material_rule/overworld', overworld);
 console.log('Weltgenerierung geschrieben.');
@@ -425,3 +425,23 @@ require('./beta-worldgen.js');
 require('./shroom-worldgen.js');
 require('./prehistoric-worldgen.js');
 require('./sea-worldgen.js');
+require('./storm-worldgen.js');
+
+// Seit 26.4 heißt die Bedingung in Beutetabellen "condition" (einzeln). Die alte Liste "conditions" würde still übergangen.
+(function lootConditions(dir) {
+  const fix = o => {
+    if (Array.isArray(o)) return o.map(fix);
+    if (!o || typeof o !== 'object') return o;
+    const r = {};
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'conditions' && Array.isArray(v)) r.condition = v.length === 1 ? fix(v[0]) : { type: 'minecraft:all_of', terms: fix(v) };
+      else r[k] = fix(v);
+    }
+    return r;
+  };
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) lootConditions(f);
+    else if (fs.readFileSync(f, 'utf8').includes('"conditions"')) fs.writeFileSync(f, JSON.stringify(fix(JSON.parse(fs.readFileSync(f, 'utf8'))), null, 2) + '\n');
+  }
+})(path.join(__dirname, '..', 'src', 'main', 'resources', 'data', 'lostchapters', 'loot_table'));

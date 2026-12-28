@@ -668,5 +668,277 @@
         "attenuation_distance": 64
       }
     ]
+  },
+  "block.lightning.crackle": {
+    "subtitle": "subtitles.lostchapters.block.lightning.crackle",
+    "sounds": [
+      "lostchapters:storm/block_lightning_crackle1",
+      "lostchapters:storm/block_lightning_crackle2",
+      "lostchapters:storm/block_lightning_crackle3"
+    ]
+  },
+  "ambient.storm.wind": {
+    "subtitle": "subtitles.lostchapters.ambient.storm.wind",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/ambient_storm_wind1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:storm/ambient_storm_wind2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.thunder_god.drum_blue": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.drum_blue",
+    "sounds": [
+      "lostchapters:storm/thunder_god_drum_blue"
+    ]
+  },
+  "entity.thunder_god.drum_yellow": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.drum_yellow",
+    "sounds": [
+      "lostchapters:storm/thunder_god_drum_yellow"
+    ]
+  },
+  "entity.thunder_god.drum_red": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.drum_red",
+    "sounds": [
+      "lostchapters:storm/thunder_god_drum_red"
+    ]
+  },
+  "entity.thunder_god.drum_green": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.drum_green",
+    "sounds": [
+      "lostchapters:storm/thunder_god_drum_green"
+    ]
+  },
+  "entity.thunder_god.thunder": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.thunder",
+    "sounds": [
+      "lostchapters:storm/thunder_god_thunder1",
+      "lostchapters:storm/thunder_god_thunder2"
+    ]
+  },
+  "entity.thunder_god.drum_break": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.drum_break",
+    "sounds": [
+      "lostchapters:storm/thunder_god_drum_break"
+    ]
+  },
+  "entity.thunder_god.step": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.step",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/thunder_god_step1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:storm/thunder_god_step2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.thunder_god.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.hurt",
+    "sounds": [
+      "lostchapters:storm/thunder_god_hurt1",
+      "lostchapters:storm/thunder_god_hurt2"
+    ]
+  },
+  "entity.thunder_god.death": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.death",
+    "sounds": [
+      "lostchapters:storm/thunder_god_death"
+    ]
+  },
+  "entity.thunder_god.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.thunder_god.ambient",
+    "sounds": [
+      "lostchapters:storm/thunder_god_ambient1",
+      "lostchapters:storm/thunder_god_ambient2"
+    ]
+  },
+  "entity.storm_bison.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.storm_bison.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/storm_bison_ambient1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:storm/storm_bison_ambient2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:storm/storm_bison_ambient3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.storm_bison.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.storm_bison.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/storm_bison_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:storm/storm_bison_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.storm_bison.death": {
+    "subtitle": "subtitles.lostchapters.entity.storm_bison.death",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/storm_bison_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.marmot.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.marmot.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/marmot_ambient1",
+        "volume": 0.25
+      },
+      {
+        "name": "lostchapters:storm/marmot_ambient2",
+        "volume": 0.25
+      }
+    ]
+  },
+  "entity.marmot.whistle": {
+    "subtitle": "subtitles.lostchapters.entity.marmot.whistle",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/marmot_whistle1",
+        "volume": 0.45
+      },
+      {
+        "name": "lostchapters:storm/marmot_whistle2",
+        "volume": 0.45
+      }
+    ]
+  },
+  "entity.marmot.dig": {
+    "subtitle": "subtitles.lostchapters.entity.marmot.dig",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/marmot_dig1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:storm/marmot_dig2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.marmot.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.marmot.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/marmot_hurt1",
+        "volume": 0.4
+      },
+      {
+        "name": "lostchapters:storm/marmot_hurt2",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.marmot.death": {
+    "subtitle": "subtitles.lostchapters.entity.marmot.death",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/marmot_death",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.ball_lightning.hum": {
+    "subtitle": "subtitles.lostchapters.entity.ball_lightning.hum",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/ball_lightning_hum1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:storm/ball_lightning_hum2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.ball_lightning.pop": {
+    "subtitle": "subtitles.lostchapters.entity.ball_lightning.pop",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/ball_lightning_pop1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:storm/ball_lightning_pop2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.temple_guard.step": {
+    "subtitle": "subtitles.lostchapters.entity.temple_guard.step",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/temple_guard_step1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:storm/temple_guard_step2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.temple_guard.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.temple_guard.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/temple_guard_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:storm/temple_guard_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.temple_guard.death": {
+    "subtitle": "subtitles.lostchapters.entity.temple_guard.death",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/temple_guard_death",
+        "volume": 0.9
+      }
+    ]
+  },
+  "item.thunder_wedge.throw": {
+    "subtitle": "subtitles.lostchapters.item.thunder_wedge.throw",
+    "sounds": [
+      {
+        "name": "lostchapters:storm/item_thunder_wedge_throw1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:storm/item_thunder_wedge_throw2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.thunder_wedge.recall": {
+    "subtitle": "subtitles.lostchapters.item.thunder_wedge.recall",
+    "sounds": [
+      "lostchapters:storm/item_thunder_wedge_recall1",
+      "lostchapters:storm/item_thunder_wedge_recall2"
+    ]
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "lostchapters:block/schist_bricks",
+    "side": "lostchapters:block/schist_bricks",
+    "top": "lostchapters:block/schist_bricks"
+  }
+}

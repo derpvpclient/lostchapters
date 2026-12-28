@@ -27,6 +27,7 @@ public class ThemedBossBarMixin {
 			case "entity.lostchapters.storm_warden" -> event.getColor() == BossEvent.BossBarColor.PURPLE ? "storm_warden_progress_flood" : "storm_warden_progress";
 			case "entity.lostchapters.crater_lord" -> event.getColor() == BossEvent.BossBarColor.YELLOW ? "crater_lord_progress_rage" : "crater_lord_progress";
 			case "entity.lostchapters.crypt_knight" -> event.getColor() == BossEvent.BossBarColor.BLUE ? "crypt_knight_progress_rage" : "crypt_knight_progress";
+			case "entity.lostchapters.thunder_god" -> event.getColor() == BossEvent.BossBarColor.BLUE ? "thunder_god_progress_rage" : "thunder_god_progress";
 			default -> null;
 		};
 		if (progress == null) return;
@@ -36,6 +37,14 @@ public class ThemedBossBarMixin {
 		if (width > 0) {
 			graphics.blitSprite(GuiPipeline.TEXTURED, Ids.of("boss_bar/" + progress), 182, 5, 0, 0, x, y, width, 5);
 			if (width < 182) graphics.blitSprite(GuiPipeline.TEXTURED, Ids.of("boss_bar/" + name + "_tip"), x + width - 3, y - 2, 5, 9);
+		}
+		if (name.equals("thunder_god")) {
+			// Links Blau und Gelb, rechts Rot und Grün. Welche zerbrochen sind, reist als Wert im Namen mit.
+			int broken = t.getArgs().length > 0 && t.getArgs()[0] instanceof Number n ? n.intValue() : 0;
+			String[] drums = {"blue", "yellow", "red", "green"};
+			int[] dx = {-34, -18, 184, 200}, dy = {2, -7, -7, 2};
+			for (int i = 0; i < 4; i++)
+				graphics.blitSprite(GuiPipeline.TEXTURED, Ids.of("boss_bar/thunder_god_drum_" + drums[i] + ((broken >> i & 1) == 1 ? "_broken" : "")), x + dx[i], y + dy[i], 16, 16);
 		}
 		ci.cancel();
 	}

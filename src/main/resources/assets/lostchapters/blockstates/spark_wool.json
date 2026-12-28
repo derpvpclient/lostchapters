@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "lostchapters:block/spark_wool"
+    },
+    "powered=true": {
+      "model": "lostchapters:block/spark_wool_powered"
+    }
+  }
+}

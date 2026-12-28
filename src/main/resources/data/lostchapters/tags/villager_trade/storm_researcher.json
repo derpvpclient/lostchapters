@@ -1,0 +1,11 @@
+{
+  "values": [
+    "lostchapters:storm_researcher/buy_lightning_glass",
+    "lostchapters:storm_researcher/buy_spark_wool",
+    "lostchapters:storm_researcher/buy_copper",
+    "lostchapters:storm_researcher/sell_lightning_rod",
+    "lostchapters:storm_researcher/sell_storm_lamp",
+    "lostchapters:storm_researcher/sell_spark_core",
+    "lostchapters:storm_researcher/sell_sapling"
+  ]
+}

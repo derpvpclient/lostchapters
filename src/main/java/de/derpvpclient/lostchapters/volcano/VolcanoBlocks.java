@@ -77,24 +77,25 @@ public final class VolcanoBlocks {
 		public final Block log, wood, strippedLog, strippedWood, planks, stairs, slab, fence, fenceGate, door, trapdoor, pressurePlate, button,
 			sign, wallSign, hangingSign, wallHangingSign;
 
-		WoodSet(String name, MapColor inner, MapColor bark) {
+		/** @param creative Liste des Kreativ-Reiters, in den der Satz gehört (auch andere Gebiete nutzen diese Klasse). */
+		public WoodSet(String name, MapColor inner, MapColor bark, List<Item> creative) {
 			this.name = name;
 			this.setType = BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build();
 			this.woodType = WoodTypeBuilder.copyOf(WoodType.OAK).build(Ids.of(name), setType);
-			log = register(name + "_log", RotatedPillarBlock::new, wood(bark).strength(2.0f));
-			wood = register(name + "_wood", RotatedPillarBlock::new, wood(bark).strength(2.0f));
-			strippedLog = register("stripped_" + name + "_log", RotatedPillarBlock::new, wood(inner).strength(2.0f));
-			strippedWood = register("stripped_" + name + "_wood", RotatedPillarBlock::new, wood(inner).strength(2.0f));
-			planks = register(name + "_planks", Block::new, wood(inner).strength(2.0f, 3.0f));
+			log = register(creative, name + "_log", RotatedPillarBlock::new, wood(bark).strength(2.0f));
+			wood = register(creative, name + "_wood", RotatedPillarBlock::new, wood(bark).strength(2.0f));
+			strippedLog = register(creative, "stripped_" + name + "_log", RotatedPillarBlock::new, wood(inner).strength(2.0f));
+			strippedWood = register(creative, "stripped_" + name + "_wood", RotatedPillarBlock::new, wood(inner).strength(2.0f));
+			planks = register(creative, name + "_planks", Block::new, wood(inner).strength(2.0f, 3.0f));
 			Block p = planks;
-			stairs = register(name + "_stairs", props -> new StairBlock(p.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(planks));
-			slab = register(name + "_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(planks));
-			fence = register(name + "_fence", FenceBlock::new, wood(inner).strength(2.0f, 3.0f));
-			fenceGate = register(name + "_fence_gate", props -> new FenceGateBlock(woodType, props), wood(inner).forceSolidOn().strength(2.0f, 3.0f));
+			stairs = register(creative, name + "_stairs", props -> new StairBlock(p.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(planks));
+			slab = register(creative, name + "_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(planks));
+			fence = register(creative, name + "_fence", FenceBlock::new, wood(inner).strength(2.0f, 3.0f));
+			fenceGate = register(creative, name + "_fence_gate", props -> new FenceGateBlock(woodType, props), wood(inner).forceSolidOn().strength(2.0f, 3.0f));
 			door = registerNoItem(name + "_door", props -> new DoorBlock(setType, props), wood(inner).strength(3.0f).noOcclusion().pushReaction(PushReaction.POPPED));
-			trapdoor = register(name + "_trapdoor", props -> new TrapDoorBlock(setType, props), wood(inner).strength(3.0f).noOcclusion().isValidSpawn((s, l, pos, e) -> false));
-			pressurePlate = register(name + "_pressure_plate", props -> new PressurePlateBlock(setType, props), wood(inner).forceSolidOn().noCollision().strength(0.5f).pushReaction(PushReaction.POPPED));
-			button = register(name + "_button", props -> new ButtonBlock(setType, 30, props), BlockBehaviour.Properties.of().noCollision().strength(0.5f).pushReaction(PushReaction.POPPED));
+			trapdoor = register(creative, name + "_trapdoor", props -> new TrapDoorBlock(setType, props), wood(inner).strength(3.0f).noOcclusion().isValidSpawn((s, l, pos, e) -> false));
+			pressurePlate = register(creative, name + "_pressure_plate", props -> new PressurePlateBlock(setType, props), wood(inner).forceSolidOn().noCollision().strength(0.5f).pushReaction(PushReaction.POPPED));
+			button = register(creative, name + "_button", props -> new ButtonBlock(setType, 30, props), BlockBehaviour.Properties.of().noCollision().strength(0.5f).pushReaction(PushReaction.POPPED));
 			sign = registerNoItem(name + "_sign", props -> new StandingSignBlock(woodType, props), signProps(inner));
 			Block s = sign;
 			wallSign = registerNoItem(name + "_wall_sign", props -> new WallSignBlock(woodType, props), signProps(inner).overrideLootTable(s.getLootTable()).overrideDescription(s.getDescriptionId()));
@@ -129,7 +130,7 @@ public final class VolcanoBlocks {
 	}
 
 	// --- Glutbaum ---
-	public static final WoodSet EMBER = new WoodSet("ember", MapColor.COLOR_ORANGE, MapColor.TERRACOTTA_RED);
+	public static final WoodSet EMBER = new WoodSet("ember", MapColor.COLOR_ORANGE, MapColor.TERRACOTTA_RED, CREATIVE);
 	public static final Block EMBER_LEAVES = register("ember_leaves", p -> new TintedParticleLeavesBlock(0.01f, p), leaves(), COMPOST_LOW);
 	public static final Block EMBER_SAPLING = register("ember_sapling", p -> new SaplingBlock(VolcanoTrees.EMBER_GROWER, p) {
 		@Override
@@ -228,15 +229,26 @@ public final class VolcanoBlocks {
 		return block;
 	}
 
-	static Block registerNoItem(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
+	/** Block mit Item in der Liste eines anderen Reiters. */
+	public static Block register(List<Item> creative, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
+		Block block = registerNoItem(name, factory, props);
+		registerItem(creative, name, p -> new BlockItem(block, p.useBlockDescriptionPrefix()), new Item.Properties());
+		return block;
+	}
+
+	public static Block registerNoItem(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Ids.of(name));
 		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
 	}
 
 	public static Item registerItem(String name, Function<Item.Properties, Item> factory, Item.Properties props) {
+		return registerItem(CREATIVE, name, factory, props);
+	}
+
+	public static Item registerItem(List<Item> creative, String name, Function<Item.Properties, Item> factory, Item.Properties props) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Ids.of(name));
 		Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(props.setId(key)));
-		CREATIVE.add(item);
+		creative.add(item);
 		return item;
 	}
 

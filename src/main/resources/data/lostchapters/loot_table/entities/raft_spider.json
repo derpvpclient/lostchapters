@@ -37,21 +37,24 @@
           "name": "minecraft:spider_eye"
         }
       ],
-      "conditions": [
-        {
-          "type": "minecraft:killed_by_player"
-        },
-        {
-          "type": "minecraft:random_chance_with_enchanted_bonus",
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.33,
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.43000000000000005,
-            "per_level_above_first": 0.1
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.33,
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.43000000000000005,
+              "per_level_above_first": 0.1
+            }
           }
-        }
-      ]
+        ]
+      }
     }
   ],
   "random_sequence": "lostchapters:entities/raft_spider"

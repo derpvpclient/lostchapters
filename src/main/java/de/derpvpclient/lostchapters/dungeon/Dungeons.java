@@ -72,6 +72,9 @@ public final class Dungeons {
 	public static final ArtifactItem TALISMAN_OF_SHADOWS = artifact("talisman_of_shadows", Rarity.UNCOMMON, ArtifactItem.Kind.CHARM,
 		mod(Attributes.SNEAKING_SPEED, 0.2, Operation.ADD_VALUE));
 
+	/** Trommelring des Donnergottes: wer aus mindestens drei Blöcken Höhe landet, schlägt eine Druckwelle (siehe Tick unten). */
+	public static final ArtifactItem DRUM_RING = artifact("drum_ring", Rarity.EPIC, ArtifactItem.Kind.RING);
+
 	/** Öffnet den Tresor ganz unten im Dungeon. Fällt aus den Prüfungsspawnern. */
 	public static final Item DUNGEON_KEY = register("dungeon_key", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
@@ -152,6 +155,7 @@ public final class Dungeons {
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) drumLanding(player);
 			JUMPED.removeIf(p -> p.onGround() || p.isInWater() || p.onClimbable());
 			// Jede Sekunde: getragene Artefakte wirken, abgelegte hören auf.
 			if (server.getTickCount() % 20 != 0) return;
@@ -192,6 +196,25 @@ public final class Dungeons {
 			Containers.dropContents(level, player, worn);
 			worn.clearContent();
 		});
+	}
+
+	/** Fallhöhe im letzten Tick, für den Trommelring. */
+	private static final java.util.Map<ServerPlayer, Double> FALLING = new java.util.WeakHashMap<>();
+
+	private static void drumLanding(ServerPlayer player) {
+		double before = FALLING.getOrDefault(player, 0.0);
+		FALLING.put(player, player.fallDistance);
+		if (before < 3 || player.fallDistance > 0 || !player.onGround() || !player.isAlive() || player.isSpectator() || !wears(player, DRUM_RING)) return;
+		ServerLevel level = player.level();
+		float radius = (float) Math.min(8, 4 + before * 0.25);
+		de.derpvpclient.lostchapters.storm.entity.StormEffect.ring(level, player.position(), radius, 0, null);
+		level.playSound(null, player.blockPosition(), de.derpvpclient.lostchapters.storm.StormSounds.DRUMS[0], net.minecraft.sounds.SoundSource.PLAYERS, 1.2F, 1.1F);
+		for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, player.getBoundingBox().inflate(radius, 2, radius),
+			e -> e instanceof net.minecraft.world.entity.monster.Enemy && e.distanceToSqr(player) < radius * radius)) {
+			var out = new net.minecraft.world.phys.Vec3(e.getX() - player.getX(), 0, e.getZ() - player.getZ()).normalize().scale(1.3 * (1 - e.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)));
+			e.setDeltaMovement(out.x, 0.45, out.z);
+			e.needsSync = true;
+		}
 	}
 
 	private static boolean isBoss(net.minecraft.world.entity.Entity e) {

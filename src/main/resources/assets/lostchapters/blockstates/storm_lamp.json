@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "storm=0": {
+      "model": "lostchapters:block/storm_lamp_0"
+    },
+    "storm=1": {
+      "model": "lostchapters:block/storm_lamp_1"
+    },
+    "storm=2": {
+      "model": "lostchapters:block/storm_lamp_2"
+    },
+    "storm=3": {
+      "model": "lostchapters:block/storm_lamp_3"
+    }
+  }
+}

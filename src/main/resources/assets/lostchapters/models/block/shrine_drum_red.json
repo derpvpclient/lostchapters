@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "lostchapters:block/shrine_drum_red",
+    "side": "lostchapters:block/schist",
+    "top": "lostchapters:block/schist"
+  }
+}

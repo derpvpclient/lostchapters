@@ -9,6 +9,11 @@
     "lostchapters:tamarisk_wood",
     "lostchapters:stripped_tamarisk_log",
     "lostchapters:stripped_tamarisk_wood",
-    "lostchapters:beta_oak_log"
+    "lostchapters:beta_oak_log",
+    "lostchapters:lightning_pine_log",
+    "lostchapters:lightning_pine_wood",
+    "lostchapters:stripped_lightning_pine_log",
+    "lostchapters:stripped_lightning_pine_wood",
+    "lostchapters:split_lightning_pine_log"
   ]
 }

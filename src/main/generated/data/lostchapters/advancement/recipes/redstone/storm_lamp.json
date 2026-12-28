@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spark_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:spark_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:storm_lamp"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spark_core"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:storm_lamp"
+    ]
+  }
+}

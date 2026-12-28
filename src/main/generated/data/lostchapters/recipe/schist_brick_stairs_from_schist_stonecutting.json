@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:schist",
+  "result": {
+    "id": "lostchapters:schist_brick_stairs"
+  }
+}

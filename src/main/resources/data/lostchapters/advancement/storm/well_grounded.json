@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:storm/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.storm.well_grounded.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.storm.well_grounded.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
