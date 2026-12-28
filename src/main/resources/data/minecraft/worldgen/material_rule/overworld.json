@@ -18,6 +18,7 @@
           "lostchapters:shroom_surface",
           "lostchapters:prehistoric_surface",
           "lostchapters:storm_surface",
+          "lostchapters:caravan_surface",
           "minecraft:overworld/surface"
         ]
       }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:gold_block",
+    "P": "lostchapters:date_palm_planks",
+    "W": "lostchapters:shaggy_wool"
+  },
+  "pattern": [
+    "PPP",
+    "WGW",
+    "P P"
+  ],
+  "result": {
+    "id": "lostchapters:caravan_bell"
+  }
+}

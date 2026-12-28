@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "hatch=0": [
+      {
+        "model": "lostchapters:block/ostrich_egg_0"
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_0",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_0",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_0",
+        "y": 270
+      }
+    ],
+    "hatch=1": [
+      {
+        "model": "lostchapters:block/ostrich_egg_1"
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_1",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_1",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_1",
+        "y": 270
+      }
+    ],
+    "hatch=2": [
+      {
+        "model": "lostchapters:block/ostrich_egg_2"
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_2",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_2",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/ostrich_egg_2",
+        "y": 270
+      }
+    ]
+  }
+}

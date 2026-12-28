@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_1",
+  "textures": {
+    "all": "lostchapters:block/date_palm_sign",
+    "particle": "lostchapters:block/date_palm_planks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/date_palm_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/date_palm_planks"
+    },
+    "type=top": {
+      "model": "lostchapters:block/date_palm_slab_top"
+    }
+  }
+}

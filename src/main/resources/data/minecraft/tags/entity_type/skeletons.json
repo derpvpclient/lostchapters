@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "lostchapters:storm_skeleton",
-    "lostchapters:fishbone_skeleton"
+    "lostchapters:fishbone_skeleton",
+    "lostchapters:storm_skeleton"
   ]
 }

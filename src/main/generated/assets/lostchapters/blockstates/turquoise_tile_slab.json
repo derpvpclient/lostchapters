@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostchapters:block/turquoise_tile_slab"
+    },
+    "type=double": {
+      "model": "lostchapters:block/turquoise_tiles"
+    },
+    "type=top": {
+      "model": "lostchapters:block/turquoise_tile_slab_top"
+    }
+  }
+}

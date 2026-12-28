@@ -1,0 +1,7 @@
+{
+  "parent": "lostchapters:block/template_sun_sail",
+  "textures": {
+    "particle": "lostchapters:block/light_blue_sun_sail",
+    "cloth": "lostchapters:block/light_blue_sun_sail"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "lostchapters:caravan/water_marches",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:ornate_turquoise_tiles"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.out_of_the_sand.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.out_of_the_sand.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -101,16 +101,6 @@ class Figure:
         return '\n'.join(out + ['\t\treturn LayerDefinition.create(mesh, %d, %d);' % (self.width, self.height), '\t}'])
 
 
-def poly(pts, x, y):
-    c, j = False, len(pts) - 1
-    for i in range(len(pts)):
-        (a, b), (d, e) = pts[i], pts[j]
-        if (b > y) != (e > y) and x < (d - a) * (y - b) / (e - b) + a:
-            c = not c
-        j = i
-    return c
-
-
 def wing(pts, s, paint):
     """Flügelfläche: Koordinaten vom Ansatz zur Spitze und von hinten nach vorn (oder oben nach unten), Rand dunkler."""
     def pick(face, x, y, w, h):
@@ -353,47 +343,6 @@ egg('shrouded_enderman', P['ender'], [P['silk'][4], P['silk'][2]])
 
 
 # ---------- Items ----------
-class Icon:
-    """Bild aus Formen: jede bekommt Licht von oben links und einen dunklen Umriss in ihrer eigenen Farbe."""
-
-    def __init__(self):
-        self.px = {}
-
-    def shape(self, inside, pal, centre, size, outline=True):
-        cells = {(x, y) for x in range(16) for y in range(16) if inside(x + .5, y + .5)}
-        for x, y in cells:
-            edge = outline and any((x + a, y + b) not in cells for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            t = ((x + .5 - centre[0]) + (y + .5 - centre[1]) * 1.3) / size
-            if edge:
-                self.px[x, y] = pal[1] if t < -.55 else pal[0]
-            else:
-                self.px[x, y] = pal[5] if t < -.55 else pal[4] if t < -.05 else pal[3] if t < .55 else pal[2]
-        return self
-
-    def oval(self, cx, cy, a, b, turn, pal, outline=True):
-        c, s = math.cos(turn), math.sin(turn)
-        return self.shape(lambda x, y: (((x - cx) * c + (y - cy) * s) / a) ** 2 + ((-(x - cx) * s + (y - cy) * c) / b) ** 2 <= 1, pal, (cx, cy), min(a, b) * 1.5, outline)
-
-    def poly(self, pts, pal, outline=True):
-        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-        return self.shape(lambda x, y: poly(pts, x, y), pal, (cx, cy), max(abs(p[0] - cx) + abs(p[1] - cy) for p in pts) * .7, outline)
-
-    def dots(self, colour, *at):
-        for p in at:
-            self.px[p] = colour
-        return self
-
-    def over(self, colour, *at):
-        """Nur dort malen, wo schon etwas ist."""
-        for p in at:
-            if p in self.px:
-                self.px[p] = colour
-        return self
-
-    def save(self, name):
-        draw('item/' + name, lambda x, y: self.px.get((x, y)))
-
-
 GREEN = ['#4c6340', '#64804f', '#86a571', '#a3c08a', '#bdd6a4', '#dcecc8']
 ROAST = ['#4e2a14', '#6b3b1b', '#8d5426', '#ad6f34', '#c98d49', '#e5b46c']
 PINK = ['#8a4a56', '#a8606a', '#c98088', '#dd9fa2', '#edbfbc', '#fadcd6']

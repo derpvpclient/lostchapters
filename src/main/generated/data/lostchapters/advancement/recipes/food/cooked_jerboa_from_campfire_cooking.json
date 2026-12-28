@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_jerboa": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:raw_jerboa"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_jerboa_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_jerboa"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_jerboa_from_campfire_cooking"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shaggy_wool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:shaggy_wool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:shaggy_carpet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shaggy_wool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:shaggy_carpet"
+    ]
+  }
+}

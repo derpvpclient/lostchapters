@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lostchapters:sluice_crank"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "lostchapters:gameplay/clay_jar_crank"
+}

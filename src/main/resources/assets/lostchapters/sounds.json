@@ -2104,5 +2104,287 @@
         "volume": 0.7
       }
     ]
+  },
+  "entity.load_giant.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.load_giant.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/load_giant_ambient1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/load_giant_ambient2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/load_giant_ambient3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.load_giant.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.load_giant.hurt",
+    "sounds": [
+      "lostchapters:karawane/load_giant_hurt1",
+      "lostchapters:karawane/load_giant_hurt2"
+    ]
+  },
+  "entity.load_giant.death": {
+    "subtitle": "subtitles.lostchapters.entity.load_giant.death",
+    "sounds": [
+      "lostchapters:karawane/load_giant_death"
+    ]
+  },
+  "entity.load_giant.step": {
+    "subtitle": "subtitles.lostchapters.entity.load_giant.step",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/load_giant_step1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:karawane/load_giant_step2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:karawane/load_giant_step3",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:karawane/load_giant_step4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.caravan_bell.ring": {
+    "subtitle": "subtitles.lostchapters.block.caravan_bell.ring",
+    "sounds": [
+      "lostchapters:karawane/block_caravan_bell_ring1",
+      "lostchapters:karawane/block_caravan_bell_ring2"
+    ]
+  },
+  "entity.ostrich.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.ostrich.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/ostrich_ambient1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:karawane/ostrich_ambient2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:karawane/ostrich_ambient3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.ostrich.stomp": {
+    "subtitle": "subtitles.lostchapters.entity.ostrich.stomp",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/ostrich_stomp1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:karawane/ostrich_stomp2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.ostrich.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.ostrich.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/ostrich_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/ostrich_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.ostrich.death": {
+    "subtitle": "subtitles.lostchapters.entity.ostrich.death",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/ostrich_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.jerboa.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.jerboa.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/jerboa_ambient1",
+        "volume": 0.3
+      },
+      {
+        "name": "lostchapters:karawane/jerboa_ambient2",
+        "volume": 0.3
+      },
+      {
+        "name": "lostchapters:karawane/jerboa_ambient3",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.jerboa.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.jerboa.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/jerboa_hurt1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:karawane/jerboa_hurt2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.jar_crawler.rattle": {
+    "subtitle": "subtitles.lostchapters.entity.jar_crawler.rattle",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/jar_crawler_rattle1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:karawane/jar_crawler_rattle2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:karawane/jar_crawler_rattle3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.jar_crawler.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.jar_crawler.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/jar_crawler_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/jar_crawler_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.jar_crawler.break": {
+    "subtitle": "subtitles.lostchapters.entity.jar_crawler.break",
+    "sounds": [
+      "lostchapters:karawane/jar_crawler_break1",
+      "lostchapters:karawane/jar_crawler_break2"
+    ]
+  },
+  "entity.sand_scorpion.clack": {
+    "subtitle": "subtitles.lostchapters.entity.sand_scorpion.clack",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/sand_scorpion_clack1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/sand_scorpion_clack2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/sand_scorpion_clack3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.sand_scorpion.sting": {
+    "subtitle": "subtitles.lostchapters.entity.sand_scorpion.sting",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/sand_scorpion_sting1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:karawane/sand_scorpion_sting2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.sand_scorpion.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.sand_scorpion.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/sand_scorpion_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/sand_scorpion_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.stinger_whip.crack": {
+    "subtitle": "subtitles.lostchapters.item.stinger_whip.crack",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/item_stinger_whip_crack1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/item_stinger_whip_crack2",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/item_stinger_whip_crack3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.sluice.open": {
+    "subtitle": "subtitles.lostchapters.block.sluice.open",
+    "sounds": [
+      "lostchapters:karawane/block_sluice_open"
+    ]
+  },
+  "block.city.sand_rush": {
+    "subtitle": "subtitles.lostchapters.block.city.sand_rush",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/block_city_sand_rush1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/block_city_sand_rush2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.canal.turn": {
+    "subtitle": "subtitles.lostchapters.block.canal.turn",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/block_canal_turn1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:karawane/block_canal_turn2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.sand_sailer.glide": {
+    "subtitle": "subtitles.lostchapters.entity.sand_sailer.glide",
+    "sounds": [
+      {
+        "name": "lostchapters:karawane/sand_sailer_glide1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:karawane/sand_sailer_glide2",
+        "volume": 0.5
+      }
+    ]
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "lostchapters:block/turquoise_tiles",
+    "side": "lostchapters:block/turquoise_tiles",
+    "top": "lostchapters:block/turquoise_tiles"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": [
+                "lostchapters:dune_sea",
+                "lostchapters:palm_oasis",
+                "lostchapters:painted_gorge"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:dates"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.root.description"
+    },
+    "background": "lostchapters:block/turquoise_tiles",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

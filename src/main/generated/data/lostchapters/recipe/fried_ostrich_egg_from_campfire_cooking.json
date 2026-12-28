@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "lostchapters:ostrich_egg",
+  "result": {
+    "id": "lostchapters:fried_ostrich_egg"
+  }
+}

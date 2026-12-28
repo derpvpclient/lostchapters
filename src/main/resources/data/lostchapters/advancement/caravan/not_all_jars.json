@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:caravan/water_marches",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:clay_jar"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.not_all_jars.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.not_all_jars.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

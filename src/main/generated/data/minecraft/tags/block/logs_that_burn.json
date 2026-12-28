@@ -14,6 +14,10 @@
     "lostchapters:lightning_pine_wood",
     "lostchapters:stripped_lightning_pine_log",
     "lostchapters:stripped_lightning_pine_wood",
-    "lostchapters:split_lightning_pine_log"
+    "lostchapters:split_lightning_pine_log",
+    "lostchapters:date_palm_log",
+    "lostchapters:date_palm_wood",
+    "lostchapters:stripped_date_palm_log",
+    "lostchapters:stripped_date_palm_wood"
   ]
 }

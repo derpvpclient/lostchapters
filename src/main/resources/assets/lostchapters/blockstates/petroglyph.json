@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,sign=giant": {
+      "model": "lostchapters:block/petroglyph_giant"
+    },
+    "facing=north,sign=left": {
+      "model": "lostchapters:block/petroglyph_left"
+    },
+    "facing=north,sign=right": {
+      "model": "lostchapters:block/petroglyph_right"
+    },
+    "facing=north,sign=city": {
+      "model": "lostchapters:block/petroglyph_city"
+    },
+    "facing=east,sign=giant": {
+      "model": "lostchapters:block/petroglyph_giant",
+      "y": 90
+    },
+    "facing=east,sign=left": {
+      "model": "lostchapters:block/petroglyph_left",
+      "y": 90
+    },
+    "facing=east,sign=right": {
+      "model": "lostchapters:block/petroglyph_right",
+      "y": 90
+    },
+    "facing=east,sign=city": {
+      "model": "lostchapters:block/petroglyph_city",
+      "y": 90
+    },
+    "facing=south,sign=giant": {
+      "model": "lostchapters:block/petroglyph_giant",
+      "y": 180
+    },
+    "facing=south,sign=left": {
+      "model": "lostchapters:block/petroglyph_left",
+      "y": 180
+    },
+    "facing=south,sign=right": {
+      "model": "lostchapters:block/petroglyph_right",
+      "y": 180
+    },
+    "facing=south,sign=city": {
+      "model": "lostchapters:block/petroglyph_city",
+      "y": 180
+    },
+    "facing=west,sign=giant": {
+      "model": "lostchapters:block/petroglyph_giant",
+      "y": 270
+    },
+    "facing=west,sign=left": {
+      "model": "lostchapters:block/petroglyph_left",
+      "y": 270
+    },
+    "facing=west,sign=right": {
+      "model": "lostchapters:block/petroglyph_right",
+      "y": 270
+    },
+    "facing=west,sign=city": {
+      "model": "lostchapters:block/petroglyph_city",
+      "y": 270
+    }
+  }
+}

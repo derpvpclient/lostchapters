@@ -1,0 +1,25 @@
+{
+  "parent": "lostchapters:caravan/hitched_ride",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:caravan_bell"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.caravan.next_stop_home.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.caravan.next_stop_home.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

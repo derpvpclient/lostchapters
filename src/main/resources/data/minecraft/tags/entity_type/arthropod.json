@@ -1,11 +1,12 @@
 {
   "replace": false,
   "values": [
-    "lostchapters:storm_spider",
     "lostchapters:silkworm",
     "lostchapters:moon_moth",
     "lostchapters:ball_beetle",
     "lostchapters:light_eater",
-    "lostchapters:silk_spinner"
+    "lostchapters:silk_spinner",
+    "lostchapters:storm_spider",
+    "lostchapters:sand_scorpion"
   ]
 }

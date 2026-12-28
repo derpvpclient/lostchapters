@@ -1,0 +1,8 @@
+{
+  "type": "lostchapters:caravan_station",
+  "city": true,
+  "biomes": "#lostchapters:has_structure/sunken_city",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

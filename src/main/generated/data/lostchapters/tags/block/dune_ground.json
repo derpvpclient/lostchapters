@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:smooth_red_sandstone",
+    "minecraft:grass_block",
+    "minecraft:terracotta",
+    "lostchapters:city_sand"
+  ]
+}

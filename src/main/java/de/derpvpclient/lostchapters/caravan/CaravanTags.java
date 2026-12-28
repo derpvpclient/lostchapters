@@ -31,6 +31,7 @@ public final class CaravanTags {
 	/** Datteln: Futter für Lastriesen, Strauße und Springmäuse. */
 	public static final TagKey<Item> DESERT_ANIMAL_FOOD = TagKey.create(Registries.ITEM, Ids.of("desert_animal_food"));
 	public static final TagKey<Block> SUN_SAILS = TagKey.create(Registries.BLOCK, Ids.of("sun_sails"));
+	public static final TagKey<Item> SUN_SAILS_ITEM = TagKey.create(Registries.ITEM, Ids.of("sun_sails"));
 
 	private static ResourceKey<Biome> biome(String name) {
 		return ResourceKey.create(Registries.BIOME, Ids.of(name));

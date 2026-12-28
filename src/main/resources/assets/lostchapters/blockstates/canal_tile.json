@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,filled=false,shape=straight": {
+      "model": "lostchapters:block/canal_straight"
+    },
+    "facing=north,filled=false,shape=corner": {
+      "model": "lostchapters:block/canal_corner"
+    },
+    "facing=north,filled=false,shape=end": {
+      "model": "lostchapters:block/canal_end"
+    },
+    "facing=north,filled=false,shape=spring": {
+      "model": "lostchapters:block/canal_spring"
+    },
+    "facing=north,filled=true,shape=straight": {
+      "model": "lostchapters:block/canal_straight_filled"
+    },
+    "facing=north,filled=true,shape=corner": {
+      "model": "lostchapters:block/canal_corner_filled"
+    },
+    "facing=north,filled=true,shape=end": {
+      "model": "lostchapters:block/canal_end_filled"
+    },
+    "facing=north,filled=true,shape=spring": {
+      "model": "lostchapters:block/canal_spring_filled"
+    },
+    "facing=east,filled=false,shape=straight": {
+      "model": "lostchapters:block/canal_straight",
+      "y": 90
+    },
+    "facing=east,filled=false,shape=corner": {
+      "model": "lostchapters:block/canal_corner",
+      "y": 90
+    },
+    "facing=east,filled=false,shape=end": {
+      "model": "lostchapters:block/canal_end",
+      "y": 90
+    },
+    "facing=east,filled=false,shape=spring": {
+      "model": "lostchapters:block/canal_spring",
+      "y": 90
+    },
+    "facing=east,filled=true,shape=straight": {
+      "model": "lostchapters:block/canal_straight_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,shape=corner": {
+      "model": "lostchapters:block/canal_corner_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,shape=end": {
+      "model": "lostchapters:block/canal_end_filled",
+      "y": 90
+    },
+    "facing=east,filled=true,shape=spring": {
+      "model": "lostchapters:block/canal_spring_filled",
+      "y": 90
+    },
+    "facing=south,filled=false,shape=straight": {
+      "model": "lostchapters:block/canal_straight",
+      "y": 180
+    },
+    "facing=south,filled=false,shape=corner": {
+      "model": "lostchapters:block/canal_corner",
+      "y": 180
+    },
+    "facing=south,filled=false,shape=end": {
+      "model": "lostchapters:block/canal_end",
+      "y": 180
+    },
+    "facing=south,filled=false,shape=spring": {
+      "model": "lostchapters:block/canal_spring",
+      "y": 180
+    },
+    "facing=south,filled=true,shape=straight": {
+      "model": "lostchapters:block/canal_straight_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,shape=corner": {
+      "model": "lostchapters:block/canal_corner_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,shape=end": {
+      "model": "lostchapters:block/canal_end_filled",
+      "y": 180
+    },
+    "facing=south,filled=true,shape=spring": {
+      "model": "lostchapters:block/canal_spring_filled",
+      "y": 180
+    },
+    "facing=west,filled=false,shape=straight": {
+      "model": "lostchapters:block/canal_straight",
+      "y": 270
+    },
+    "facing=west,filled=false,shape=corner": {
+      "model": "lostchapters:block/canal_corner",
+      "y": 270
+    },
+    "facing=west,filled=false,shape=end": {
+      "model": "lostchapters:block/canal_end",
+      "y": 270
+    },
+    "facing=west,filled=false,shape=spring": {
+      "model": "lostchapters:block/canal_spring",
+      "y": 270
+    },
+    "facing=west,filled=true,shape=straight": {
+      "model": "lostchapters:block/canal_straight_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,shape=corner": {
+      "model": "lostchapters:block/canal_corner_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,shape=end": {
+      "model": "lostchapters:block/canal_end_filled",
+      "y": 270
+    },
+    "facing=west,filled=true,shape=spring": {
+      "model": "lostchapters:block/canal_spring_filled",
+      "y": 270
+    }
+  }
+}

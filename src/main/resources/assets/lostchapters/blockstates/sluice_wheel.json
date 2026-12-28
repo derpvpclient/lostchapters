@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,lock=none,open=false": {
+      "model": "lostchapters:block/sluice_wheel_none"
+    },
+    "facing=north,lock=none,open=true": {
+      "model": "lostchapters:block/sluice_wheel_none_open"
+    },
+    "facing=north,lock=canal,open=false": {
+      "model": "lostchapters:block/sluice_wheel_canal"
+    },
+    "facing=north,lock=canal,open=true": {
+      "model": "lostchapters:block/sluice_wheel_canal_open"
+    },
+    "facing=north,lock=crank,open=false": {
+      "model": "lostchapters:block/sluice_wheel_crank"
+    },
+    "facing=north,lock=crank,open=true": {
+      "model": "lostchapters:block/sluice_wheel_crank_open"
+    },
+    "facing=east,lock=none,open=false": {
+      "model": "lostchapters:block/sluice_wheel_none",
+      "y": 90
+    },
+    "facing=east,lock=none,open=true": {
+      "model": "lostchapters:block/sluice_wheel_none_open",
+      "y": 90
+    },
+    "facing=east,lock=canal,open=false": {
+      "model": "lostchapters:block/sluice_wheel_canal",
+      "y": 90
+    },
+    "facing=east,lock=canal,open=true": {
+      "model": "lostchapters:block/sluice_wheel_canal_open",
+      "y": 90
+    },
+    "facing=east,lock=crank,open=false": {
+      "model": "lostchapters:block/sluice_wheel_crank",
+      "y": 90
+    },
+    "facing=east,lock=crank,open=true": {
+      "model": "lostchapters:block/sluice_wheel_crank_open",
+      "y": 90
+    },
+    "facing=south,lock=none,open=false": {
+      "model": "lostchapters:block/sluice_wheel_none",
+      "y": 180
+    },
+    "facing=south,lock=none,open=true": {
+      "model": "lostchapters:block/sluice_wheel_none_open",
+      "y": 180
+    },
+    "facing=south,lock=canal,open=false": {
+      "model": "lostchapters:block/sluice_wheel_canal",
+      "y": 180
+    },
+    "facing=south,lock=canal,open=true": {
+      "model": "lostchapters:block/sluice_wheel_canal_open",
+      "y": 180
+    },
+    "facing=south,lock=crank,open=false": {
+      "model": "lostchapters:block/sluice_wheel_crank",
+      "y": 180
+    },
+    "facing=south,lock=crank,open=true": {
+      "model": "lostchapters:block/sluice_wheel_crank_open",
+      "y": 180
+    },
+    "facing=west,lock=none,open=false": {
+      "model": "lostchapters:block/sluice_wheel_none",
+      "y": 270
+    },
+    "facing=west,lock=none,open=true": {
+      "model": "lostchapters:block/sluice_wheel_none_open",
+      "y": 270
+    },
+    "facing=west,lock=canal,open=false": {
+      "model": "lostchapters:block/sluice_wheel_canal",
+      "y": 270
+    },
+    "facing=west,lock=canal,open=true": {
+      "model": "lostchapters:block/sluice_wheel_canal_open",
+      "y": 270
+    },
+    "facing=west,lock=crank,open=false": {
+      "model": "lostchapters:block/sluice_wheel_crank",
+      "y": 270
+    },
+    "facing=west,lock=crank,open=true": {
+      "model": "lostchapters:block/sluice_wheel_crank_open",
+      "y": 270
+    }
+  }
+}
