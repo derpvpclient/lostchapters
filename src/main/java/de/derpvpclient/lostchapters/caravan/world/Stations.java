@@ -61,7 +61,7 @@ public final class Stations {
 			ChunkPos chunk = grid.getPotentialStructureChunk(level.getSeed(), cx + x * step, cz + z * step);
 			BlockPos middle = chunk.getMiddleBlockPosition(64);
 			if (flat(middle, at) > (double) range * range) continue;
-			KNOWN.computeIfAbsent(new Key(level.getSeed(), key, chunk), k -> find(level, structure, chunk)).ifPresent(found::add);
+			KNOWN.computeIfAbsent(new Key(level.getSeed(), key, chunk), k -> grid.isStructureChunk(level.getChunkSource().getGeneratorState(), chunk.x(), chunk.z()) ? find(level, structure, chunk) : Optional.<BlockPos>empty()).ifPresent(found::add);
 		}
 		return found;
 	}

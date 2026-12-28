@@ -44,7 +44,7 @@ function biome(name, o) {
   const spawns = b.attributes['minecraft:gameplay/natural_mob_spawns'].argument.spawns_by_category;
   spawns.creature = o.creatures;
   spawns.monster = [...spawns.monster.filter(m => m.type !== M('slime')), group(id('sand_scorpion'), 1, 2, o.scorpions)];
-  if (o.water) b.effects = { ...b.effects, water_color: o.water };
+  if (o.water) b.effects = { ...b.effects, water_color: o.water, grass_color: '#8db44e', foliage_color: '#86ad48' };
   b.features[0] = o.ground;
   b.features[4] = o.wells ? b.features[4] : [];
   b.features[9] = [...o.own.map(id), ...b.features[9].filter(f => !o.drop.map(M).includes(f))];
@@ -139,8 +139,8 @@ const place = (name, city, biomes, spacing, separation, salt, more) => {
   write(NS, 'worldgen/structure/' + name, { type: id('caravan_station'), city, biomes: '#' + id('has_structure/' + name), spawn_overrides: {}, step: 'surface_structures', terrain_adaptation: 'none' });
   write(NS, 'worldgen/structure_set/' + name, { structures: [{ structure: id(name), weight: 1 }], placement: { type: M('random_spread'), spacing, separation, salt, ...more } });
 };
-place('sunken_city', true, [DUNES, GORGE, M('desert')], 44, 20, 58120411);
-place('palm_oasis', false, [DUNES, GORGE, M('desert')], 19, 9, 58120412, { exclusion_zone: { other_set: id('sunken_city'), chunk_count: 9 } });
+place('sunken_city', true, [DUNES, GORGE, M('desert')], 26, 12, 58120411);
+place('palm_oasis', false, [DUNES, GORGE, M('desert')], 14, 6, 58120412, { exclusion_zone: { other_set: id('sunken_city'), chunk_count: 6 } });
 write(NS, 'tags/worldgen/structure/caravan_stations', { values: ['palm_oasis', 'sunken_city'].map(id) });
 
 // ---------- Errungenschaften (eigener Reiter) ----------

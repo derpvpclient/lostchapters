@@ -81,7 +81,7 @@ public class CaravanStructure extends Structure {
 			high = Math.max(high, y);
 			sum += y;
 		}
-		if (low < 62 || high - low > (this.city ? 14 : 12)) return Optional.empty();
+		if (low < 62 || high - low > (this.city ? 20 : 14)) return Optional.empty();
 		int y = sum / 9;
 		long seed = context.random().nextLong();
 		return Optional.of(new GenerationStub(new BlockPos(x, y, z), builder -> builder.addPiece(this.city ? new CityPiece(x, y, z, seed) : new OasisPiece(x, y, z, seed))));
@@ -159,8 +159,10 @@ public class CaravanStructure extends Structure {
 				if (t >= 1) continue;
 				int ground = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
 				int want = (int) Math.round(this.y + (ground - this.y) * t * t * (3 - 2 * t));
+				// Am Rand zu Savanne oder Wald bleibt die Wiese stehen und franst in den Sand aus.
+				boolean meadow = d > this.radius - 2 + new java.util.Random(x * 31L + z * 17L).nextInt(6) && level.getBlockState(pos.set(x, ground, z)).is(Blocks.GRASS_BLOCK);
 				for (int y = want + 1; y <= Math.max(ground, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z)); y++) level.setBlock(pos.set(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-				for (int y = Math.min(ground, want) - 3; y <= want; y++) level.setBlock(pos.set(x, y, z), y > want - 3 ? top : under, Block.UPDATE_CLIENTS);
+				for (int y = Math.min(ground, want) - 3; y <= want; y++) level.setBlock(pos.set(x, y, z), meadow ? (y == want ? Blocks.GRASS_BLOCK : Blocks.DIRT).defaultBlockState() : y > want - 3 ? top : under, Block.UPDATE_CLIENTS);
 			}
 		}
 
