@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:springs/leaf_hat",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:tanuki_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.springs.bath_company.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.springs.bath_company.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

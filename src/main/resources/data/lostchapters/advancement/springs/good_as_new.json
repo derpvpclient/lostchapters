@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:springs/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.springs.good_as_new.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.springs.good_as_new.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

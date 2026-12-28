@@ -13,7 +13,7 @@ import net.minecraft.util.Mth;
 
 public class CraneRenderer extends MobRenderer<Crane, CraneRenderer.State, CraneModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(Ids.of("crane"), "main");
-	private static final Identifier TEXTURE = Ids.of("textures/entity/crane.png");
+	private static final Identifier TEXTURE = Ids.of("textures/entity/crane.png"), RED_CROWNED = Ids.of("textures/entity/crane_red_crowned.png");
 
 	public CraneRenderer(EntityRendererProvider.Context context) {
 		super(context, new CraneModel(context.bakeLayer(LAYER)), 0.4F);
@@ -21,7 +21,7 @@ public class CraneRenderer extends MobRenderer<Crane, CraneRenderer.State, Crane
 
 	@Override
 	public Identifier getTextureLocation(State state) {
-		return TEXTURE;
+		return state.redCrowned ? RED_CROWNED : TEXTURE;
 	}
 
 	@Override
@@ -34,6 +34,8 @@ public class CraneRenderer extends MobRenderer<Crane, CraneRenderer.State, Crane
 		super.extractRenderState(entity, state, partialTicks);
 		state.flap = Mth.lerp(partialTicks, entity.oFlap, entity.flap);
 		state.flapSpeed = Mth.lerp(partialTicks, entity.oFlapSpeed, entity.flapSpeed);
+		state.redCrowned = entity.isRedCrowned();
+		state.dance = Math.clamp(entity.danceTicks - partialTicks, 0.0F, 20.0F) / 20.0F;
 	}
 
 	@Override
@@ -44,5 +46,8 @@ public class CraneRenderer extends MobRenderer<Crane, CraneRenderer.State, Crane
 	public static class State extends LivingEntityRenderState {
 		public float flap;
 		public float flapSpeed;
+		public boolean redCrowned;
+		/** 0 bis 1, klingt am Ende des Tanzes aus. */
+		public float dance;
 	}
 }

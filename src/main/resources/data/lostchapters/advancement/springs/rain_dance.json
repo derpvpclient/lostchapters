@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:springs/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:crane_feather"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.springs.rain_dance.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.springs.rain_dance.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

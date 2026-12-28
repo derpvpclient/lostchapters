@@ -1,0 +1,9 @@
+{
+  "feature": "lostchapters:hot_spring_pool",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    }
+  ]
+}
