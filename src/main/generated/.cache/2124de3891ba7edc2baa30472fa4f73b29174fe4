@@ -32,7 +32,7 @@ a895199f3f8666e237b4ce604174f16eb337b0f9 data/minecraft/tags/block/lapis_ores.js
 a710006e552dbc29ddfd83a930f6718a402ea50d data/minecraft/tags/block/logs_that_burn.json
 3d0b7137032a40607cec10d3343e3b0ac8414d86 data/minecraft/tags/block/mineable/axe.json
 ad54aeaf4a7520df01c20f2984a977db0825ee17 data/minecraft/tags/block/mineable/hoe.json
-7ff493145fe92d4ccd7a6cecd9677eb8ae0d136d data/minecraft/tags/block/mineable/pickaxe.json
+b714e2ef4dc78397810c78ae82aac4120d930d7a data/minecraft/tags/block/mineable/pickaxe.json
 5dd1af8be3364f09f19e6914c268cb59fbbbf925 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
