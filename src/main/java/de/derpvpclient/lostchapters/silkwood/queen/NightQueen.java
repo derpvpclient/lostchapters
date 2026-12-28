@@ -396,7 +396,8 @@ public class NightQueen extends Monster {
 			if (age % 10 == 0) for (LivingEntity e : this.victims(level, new AABB(c.at, c.at.add(0, 3, 0)).inflate(r, 0, r))) {
 				if (e.position().subtract(c.at).horizontalDistance() > r) continue;
 				e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1), this);
-				e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0), this);
+				// Kurze Stöße: die Sicht pulsiert dunkler, wird aber nie ganz schwarz.
+				if (!e.hasEffect(MobEffects.DARKNESS)) e.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 34, 0), this);
 				if (age % 20 == 0) e.hurtServer(level, this.damageSources().indirectMagic(this, this), 1.5F);
 			}
 			return age > 170;

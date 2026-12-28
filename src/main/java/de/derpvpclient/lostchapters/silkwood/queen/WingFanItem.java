@@ -85,7 +85,7 @@ public class WingFanItem extends Item {
 			this.blow(server, player, 3.5, -1, 0.9);
 			server.sendParticles(ParticleTypes.GUST_EMITTER_SMALL, player.getX(), player.getY() + 0.2, player.getZ(), 1, 0, 0, 0, 0);
 		} else {
-			this.blow(server, player, WIND, 0.45, 1.7);
+			this.blow(server, player, WIND, 0.45, 1.35);
 			player.getCooldowns().addCooldown(stack, 50);
 			breeze(server, player.getEyePosition().add(look.scale(1.5)), look);
 		}

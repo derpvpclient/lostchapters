@@ -90,7 +90,7 @@ final class QueenCheck {
 			level.setBlockAndUpdate(DAIS.offset(x, -2, z), Blocks.END_STONE.defaultBlockState());
 		}
 		level.setBlockAndUpdate(DAIS, QueenBlocks.MOON_DAIS.defaultBlockState());
-		Block post = de.derpvpclient.lostchapters.silkwood.SilkBlocks.MOONWOOD.log;
+		Block post = Blocks.POLISHED_DEEPSLATE;
 		for (int i = 0; i < 8; i++) {
 			level.setBlockAndUpdate(lamp(i), QueenBlocks.RING_LANTERN.defaultBlockState());
 			for (int y = 1; y < 4; y++) level.setBlockAndUpdate(lamp(i).below(y), post.defaultBlockState());
@@ -131,23 +131,22 @@ final class QueenCheck {
 			// Blöcke: Laterne an und aus, Sockel, Kokonlaterne stehend und hängend
 			server.runOnServer(s -> {
 				ServerLevel level = end(s);
-				for (int i = 0; i < 6; i++) level.setBlockAndUpdate(DAIS.offset(-3 + i, 0, -9), i == 5 ? Blocks.LANTERN.defaultBlockState() : i % 2 == 0 ? Blocks.AIR.defaultBlockState() : Blocks.AIR.defaultBlockState());
-				level.setBlockAndUpdate(DAIS.offset(2, 0, -10), QueenBlocks.RING_LANTERN.defaultBlockState());
-				level.setBlockAndUpdate(DAIS.offset(0, 0, -10), QueenBlocks.RING_LANTERN.defaultBlockState().setValue(RingLanternBlock.LIT, true));
-				level.setBlockAndUpdate(DAIS.offset(-2, 0, -10), QueenBlocks.MOON_DAIS.defaultBlockState());
-				level.setBlockAndUpdate(DAIS.offset(-3, 0, -10), QueenBlocks.COCOON_LANTERN.defaultBlockState());
-				level.setBlockAndUpdate(DAIS.offset(1, 2, -10), Blocks.END_STONE.defaultBlockState());
-				level.setBlockAndUpdate(DAIS.offset(1, 1, -10), QueenBlocks.COCOON_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
-				cmd(s, "effect clear @a night_vision", "tp @a " + at(-0.3, 0.3, -14) + " 0 14");
+				level.setBlockAndUpdate(DAIS.offset(2, 0, -6), QueenBlocks.RING_LANTERN.defaultBlockState());
+				level.setBlockAndUpdate(DAIS.offset(0, 0, -6), QueenBlocks.RING_LANTERN.defaultBlockState().setValue(RingLanternBlock.LIT, true));
+				level.setBlockAndUpdate(DAIS.offset(-2, 0, -6), QueenBlocks.MOON_DAIS.defaultBlockState());
+				level.setBlockAndUpdate(DAIS.offset(-3, 0, -6), QueenBlocks.COCOON_LANTERN.defaultBlockState());
+				level.setBlockAndUpdate(DAIS.offset(1, 2, -6), Blocks.END_STONE.defaultBlockState());
+				level.setBlockAndUpdate(DAIS.offset(1, 1, -6), QueenBlocks.COCOON_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
+				cmd(s, "effect clear @a night_vision", "tp @a " + at(-0.3, 0.6, -9) + " 0 24");
 				player(s).setNoGravity(true);
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("queen-blocks");
 			server.runOnServer(s -> {
-				for (BlockPos p : BlockPos.betweenClosed(DAIS.offset(-3, 0, -10), DAIS.offset(3, 2, -9))) end(s).setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+				for (BlockPos p : BlockPos.betweenClosed(DAIS.offset(-3, 0, -6), DAIS.offset(3, 2, -6))) end(s).setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
 				cmd(s, "tp @a " + at(0, 0, -2) + " 0 5");
 				click(s, DAIS, new ItemStack(QueenBlocks.COCOON_LANTERN));
-				cmd(s, "tp @a " + at(0, 0.5, -13) + " 0 -8");
+				cmd(s, "tp @a " + at(-4, 0.5, -14) + " -8 -8");
 				player(s).setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 			});
 			context.waitTicks(20);
@@ -171,7 +170,7 @@ final class QueenCheck {
 			context.waitTicks(60);
 			context.takeScreenshot("queen-dust");
 			server.runOnServer(s -> {
-				cmd(s, "effect clear @a darkness", "effect clear @a slowness", "tp @a " + at(2, 0.5, -9) + " -40 -15");
+				cmd(s, "effect clear @a darkness", "effect clear @a slowness", "tp @a " + at(3, 3, -14) + " 0 -14");
 				click(s, lamp(0), ItemStack.EMPTY);
 			});
 			until(context, world, 700, s -> boss(s).state() == NightQueen.AIM);
@@ -194,7 +193,7 @@ final class QueenCheck {
 			context.waitTicks(5);
 			context.takeScreenshot("queen-swoop");
 			server.runOnServer(s -> {
-				cmd(s, "tp @a " + at(0, 0.5, -13) + " 0 -8");
+				cmd(s, "tp @a " + at(-4, 0.5, -14) + " -8 -8");
 				boss(s).setHealth(boss(s).getMaxHealth() * 0.6F);
 			});
 			context.waitTicks(45);
@@ -207,7 +206,7 @@ final class QueenCheck {
 			server.runOnServer(s -> {
 				boss(s).snapTo(DAIS.getX() + 0.5, DAIS.getY() + 4, DAIS.getZ() + 6, 180, 0);
 				boss(s).begin(NightQueen.WEAVE, player(s));
-				cmd(s, "effect clear @a", "tp @a " + at(0, 0.5, -13) + " 0 -8");
+				cmd(s, "effect clear @a", "tp @a " + at(-4, 0.5, -14) + " -8 -8");
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("queen-phase3");
@@ -219,13 +218,18 @@ final class QueenCheck {
 			server.runOnServer(s -> {
 				ServerPlayer p = player(s);
 				p.setNoGravity(false);
+				Mob moth = DeadSeaMobCheck.spawn(end(s), de.derpvpclient.lostchapters.silkwood.queen.QueenEntities.NIGHT_MOTH, DAIS.getX() - 1.2, DAIS.getY() + 1.2, DAIS.getZ() - 4.2, 160, false);
 				for (int i = 0; i < 8; i++) RingLanternCheck.light(end(s), lamp(i));
 				cmd(s, "effect give @a night_vision infinite 0 true", "tp @a " + at(0, 0, -7) + " 30 5");
 				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(QueenItems.WING_FAN));
 			});
 			context.waitTicks(30);
 			context.takeScreenshot("fan-first");
-			server.runOnServer(s -> Dungeons.worn(player(s)).setItem(0, new ItemStack(Dungeons.MOON_BROOCH)));
+			server.runOnServer(s -> {
+				Dungeons.worn(player(s)).setItem(0, new ItemStack(Dungeons.MOON_BROOCH));
+				player(s).setItemInHand(InteractionHand.OFF_HAND, new ItemStack(QueenItems.WING_FAN));
+			});
+			server.runOnServer(s -> end(s).getEntitiesOfClass(NightMoth.class, new AABB(DAIS).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard));
 			context.runOnClient(c -> c.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
 			context.waitTicks(30);
 			context.takeScreenshot("fan-third-front");
@@ -541,7 +545,7 @@ final class QueenCheck {
 				StormCheck.run(s, "tp @a 0.5 60 0.5 0 0");
 			});
 			context.waitTicks(6);
-			context.getInput().pressKey(o -> o.keyJump);
+			context.getInput().holdKeyFor(o -> o.keyJump, 3);
 			context.waitTicks(25);
 			context.runOnClient(c -> c.options.setCameraType(CameraType.THIRD_PERSON_BACK));
 			double[] speed = new double[2];

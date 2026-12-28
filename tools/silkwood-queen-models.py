@@ -95,9 +95,9 @@ for y in range(32):
         if any(not solid(i, y + 1) for i in range(a, x)):
             faces['down'] = {'texture': '#0', 'uv': uv(a, y, x, y + 1)}
         elements.append({'from': [OX + a, OY - y - 1, Z0], 'to': [OX + x, OY - y, Z1], 'faces': faces})
-hand = {'thirdperson_righthand': {'rotation': [0, -90, 20], 'translation': [0, 5, 1.5], 'scale': [0.7, 0.7, 0.7]}, 'firstperson_righthand': {'rotation': [0, -15, 8], 'translation': [-1.5, 3.5, -1], 'scale': [0.55, 0.55, 0.55]}}
-hand['thirdperson_lefthand'] = {**hand['thirdperson_righthand'], 'rotation': [0, 90, -20]}
-hand['firstperson_lefthand'] = {**hand['firstperson_righthand'], 'rotation': [0, 15, -8]}
+hand = {'thirdperson_righthand': {'rotation': [65, 0, 0], 'translation': [0, 6, 2], 'scale': [0.7, 0.7, 0.7]}, 'firstperson_righthand': {'rotation': [0, -20, 6], 'translation': [1.5, 3.2, 0], 'scale': [0.36, 0.36, 0.36]}}
+hand['thirdperson_lefthand'] = {**hand['thirdperson_righthand'], 'rotation': [65, 0, 0]}
+hand['firstperson_lefthand'] = {**hand['firstperson_righthand'], 'rotation': [0, 20, -6]}
 write('models/item/wing_fan_in_hand', {'textures': {'0': ID + 'item/wing_fan_in_hand', 'particle': ID + 'item/wing_fan'}, 'elements': elements, 'display': hand})
 for n in ('wing_fan',):
     write('models/item/' + n, {'parent': 'minecraft:item/handheld', 'textures': {'layer0': ID + 'item/' + n}})

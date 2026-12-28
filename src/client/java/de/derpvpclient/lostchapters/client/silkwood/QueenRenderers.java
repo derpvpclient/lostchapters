@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
@@ -99,6 +100,12 @@ final class QueenRenderers {
 		protected int getModelTint(QueenModels.State s) {
 			int k = (int) (255 * (1 - s.dark * 0.8F));
 			return 0xFF000000 | k << 16 | k << 8 | Math.min(255, k + (int) (s.dark * 26));
+		}
+
+		/** Im Dämmerlicht des Ends sähe man sonst kaum die Farben der Flügel. */
+		@Override
+		protected int getBlockLightLevel(NightQueen e, BlockPos pos) {
+			return Math.max(super.getBlockLightLevel(e, pos), e.phase() == 3 ? 4 : 11);
 		}
 
 		@Override

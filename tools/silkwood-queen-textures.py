@@ -74,18 +74,18 @@ def fur(face, x, y, w, h):
     """Büschel in versetzten Reihen."""
     if face == 'bottom':
         return FUR[1 if rnd(x // 3, y // 2, 9) < .7 else 0]
-    row = y // 4
-    tx, ty = (x + 3 * (row % 2)) % 6, y % 4
-    plain = rnd((x + 3 * (row % 2)) // 6, row, 5) < .3
-    k = 3 if ty < 2 else 2
-    if ty == 3 and not plain:
-        k = 2 if tx in (2, 3) else 1 if tx in (1, 4) else 0
-    elif ty == 2 and tx in (0, 5) and not plain:
+    # Spitze Büschel, je Spalte versetzt, damit keine Streifen entstehen
+    col = x // 4
+    tx, ty = x % 4, (y + int(rnd(col, 0, 5) * 6)) % 6
+    k = 3 if ty < 3 else 2
+    if ty == 5:
+        k = 1 if tx in (1, 2) else 0
+    elif ty == 4 and tx in (0, 3):
         k = 1
-    if y == 0 or face == 'top' and ty == 0:
+    elif tx == 3 and ty > 1:
+        k = 2 if ty < 4 else 1
+    if y == 0:
         k = 4
-    if y == h - 1 and face != 'top':
-        k = min(k, 1)
     return FUR[k]
 
 
@@ -528,14 +528,14 @@ save('entity/artifact_worn', worn)
 BAR = os.path.join(ROOT, 'resourcepacks', 'storm_warden_bar', 'assets', 'lostchapters', 'textures', 'gui', 'sprites', 'boss_bar')
 BU = rounded([(34, 17), (28, 7), (18, 1), (6, 0), (1, 4), (4, 12), (12, 18), (34, 21)], 2)
 BL = rounded([(34, 17), (14, 18), (10, 23), (14, 28), (17, 34), (21, 33), (22, 27), (30, 24), (34, 21)], 2)
-CROWN = ['.....g.....', '..g..g..g..', 'g.gg.g.gg.g', 'gghgqWqghgg', 'ghhhQqQhhhG', 'GGGGGGGGGGG']
+PENDANT = ['ghhGGGGhhG', '.ghqWqqhG.', '..gqqqQG..', '...gqQG...', '....gG....']
 
 
 def bar_frame(x, y):
     if 34 <= x < 216 and 9 <= y < 14:
         return '#0c1024' if y == 9 else '#141a35'
-    if 120 <= x < 131 and 3 <= y < 9 and CROWN[y - 3][x - 120] != '.':
-        return I[CROWN[y - 3][x - 120]]
+    if 120 <= x < 130 and 15 <= y < 20 and PENDANT[y - 15][x - 120] != '.':
+        return I[PENDANT[y - 15][x - 120]]
     if 33 <= x < 217 and 7 <= y < 16:
         # Nachtblaue Fassung mit Goldfaden, alle 26 Pixel ein Knoten
         knot = (x - 34) % 26 in (0, 1)
