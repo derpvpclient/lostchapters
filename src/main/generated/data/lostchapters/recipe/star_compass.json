@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:compass",
+    "S": [
+      "lostchapters:star_shard",
+      "lostchapters:purple_star_shard"
+    ]
+  },
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "result": {
+    "id": "lostchapters:star_compass"
+  }
+}

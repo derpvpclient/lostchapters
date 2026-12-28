@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:string",
+    "S": "lostchapters:star_shard"
+  },
+  "pattern": [
+    "F",
+    "S"
+  ],
+  "result": {
+    "id": "lostchapters:hanging_star"
+  }
+}

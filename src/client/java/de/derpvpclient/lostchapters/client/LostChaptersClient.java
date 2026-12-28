@@ -29,6 +29,7 @@ public class LostChaptersClient implements ClientModInitializer {
 		});
 		ModelLayerRegistry.registerModelLayer(CraneRenderer.LAYER, CraneModel::createBodyLayer);
 		ModelLayerRegistry.registerModelLayer(BeaverRenderer.LAYER, BeaverModel::createBodyLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW_ENTITY, de.derpvpclient.lostchapters.client.meteor.StarArrowRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CRANE, CraneRenderer::new);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BEAVER, BeaverRenderer::new);
 		ModelLayerRegistry.registerModelLayer(WispRenderer.LAYER, WispModel::createBodyLayer);

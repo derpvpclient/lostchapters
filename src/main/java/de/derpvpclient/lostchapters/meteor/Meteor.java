@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 public class Meteor extends Entity {
 	private static final EntityDataAccessor<Boolean> FALLING = SynchedEntityData.defineId(Meteor.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> LIFE = SynchedEntityData.defineId(Meteor.class, EntityDataSerializers.INT);
+	private static final EntityDataAccessor<Boolean> PURPLE = SynchedEntityData.defineId(Meteor.class, EntityDataSerializers.BOOLEAN);
 	/** Ab hier (Ticks vor dem Einschlag) hört man ihn am Boden pfeifen. */
 	private static final int WARNING = 40;
 
@@ -34,20 +35,21 @@ public class Meteor extends Entity {
 	}
 
 	/** Verglüht nach life Ticks am Himmel. */
-	static void shootingStar(ServerLevel level, Vec3 from, Vec3 velocity, int life) {
-		launch(level, from, velocity, life, null);
+	static void shootingStar(ServerLevel level, Vec3 from, Vec3 velocity, int life, boolean purple) {
+		launch(level, from, velocity, life, null, purple);
 	}
 
 	/** Kommt nach life Ticks auf dem Block target an. */
-	static void falling(ServerLevel level, BlockPos target, Vec3 velocity, int life) {
-		launch(level, Vec3.atBottomCenterOf(target).subtract(velocity.scale(life)), velocity, life, target);
+	static void falling(ServerLevel level, BlockPos target, Vec3 velocity, int life, boolean purple) {
+		launch(level, Vec3.atBottomCenterOf(target).subtract(velocity.scale(life)), velocity, life, target, purple);
 	}
 
-	private static void launch(ServerLevel level, Vec3 from, Vec3 velocity, int life, @Nullable BlockPos target) {
+	private static void launch(ServerLevel level, Vec3 from, Vec3 velocity, int life, @Nullable BlockPos target, boolean purple) {
 		Meteor m = new Meteor(Meteors.METEOR, level);
 		m.target = target;
 		m.entityData.set(FALLING, target != null);
 		m.entityData.set(LIFE, life);
+		m.entityData.set(PURPLE, purple);
 		m.snapTo(from.x, from.y, from.z, 0.0F, 0.0F);
 		m.setDeltaMovement(velocity);
 		level.addFreshEntity(m);
@@ -55,6 +57,10 @@ public class Meteor extends Entity {
 
 	public boolean isFalling() {
 		return this.entityData.get(FALLING);
+	}
+
+	public boolean isPurple() {
+		return this.entityData.get(PURPLE);
 	}
 
 	/** Länge des Schweifs, 0 bis 1: wächst beim Aufleuchten, schrumpft beim Verglühen. */
@@ -72,7 +78,7 @@ public class Meteor extends Entity {
 			this.setPos(next);
 			if (this.isFalling()) for (int i = 0; i < 3; i++) {
 				Vec3 p = this.position().subtract(this.getDeltaMovement().scale(this.random.nextDouble()));
-				this.level().addAlwaysVisibleParticle(i == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.FLAME, true, p.x, p.y, p.z, 0, 0.01, 0);
+				this.level().addAlwaysVisibleParticle(i == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : this.isPurple() ? ParticleTypes.WITCH : ParticleTypes.FLAME, true, p.x, p.y, p.z, 0, 0.01, 0);
 			}
 			return;
 		}
@@ -89,7 +95,7 @@ public class Meteor extends Entity {
 		double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
 		level.playSound(null, pos, Meteors.IMPACT, SoundSource.AMBIENT, 4.0F, 1.0F);
 		level.sendParticles(ParticleTypes.EXPLOSION, true, true, x, y, z, 6, 1.2, 0.5, 1.2, 0.0);
-		level.sendParticles(ParticleTypes.LAVA, x, y, z, 30, 0.8, 0.4, 0.8, 0.0);
+		level.sendParticles(this.isPurple() ? ParticleTypes.WITCH : ParticleTypes.LAVA, x, y, z, 30, 0.8, 0.4, 0.8, 0.0);
 		level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, true, x, y, z, 25, 1.2, 0.4, 1.2, 0.03);
 		// Trifft nur, wer wirklich danebensteht. Der Krater entsteht nur in freier Natur, siehe placeMeteorite.
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(3.0))) {
@@ -98,7 +104,7 @@ public class Meteor extends Entity {
 			e.push(away.x, 0.4, away.z);
 			e.needsSync = true;
 		}
-		MeteorShowers.placeMeteorite(level, pos);
+		MeteorShowers.placeMeteorite(level, pos, this.isPurple());
 	}
 
 	@Override
@@ -108,7 +114,7 @@ public class Meteor extends Entity {
 
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder data) {
-		data.define(FALLING, false).define(LIFE, 40);
+		data.define(FALLING, false).define(LIFE, 40).define(PURPLE, false);
 	}
 
 	@Override

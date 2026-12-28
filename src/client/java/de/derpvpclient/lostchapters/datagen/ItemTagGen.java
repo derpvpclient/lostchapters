@@ -33,6 +33,9 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 		var cobble = BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.beta.BetaSetup.COBBLESTONE.asItem()).orElseThrow();
 		builder(ItemTags.STONE_CRAFTING_MATERIALS).add(cobble);
 		builder(ItemTags.STONE_TOOL_MATERIALS).add(cobble);
+		builder(ItemTags.ARROWS).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW).orElseThrow());
+		builder(ItemTags.TRIM_MATERIALS).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD).orElseThrow(),
+			BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_SHARD).orElseThrow());
 		builder(ModTags.PREVENTS_SINKING).add(BuiltInRegistries.ITEM.getResourceKey(de.derpvpclient.lostchapters.ModItems.BOG_BOOTS).orElseThrow());
 	}
 }

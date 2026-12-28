@@ -38,12 +38,25 @@ public class ModelGen extends FabricModelProvider {
 		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE);
 		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.STAR_METEORITE);
 		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.SCORCHED_EARTH);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_METEORITE);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_LAMP);
 		// Meteorit: heiß mit glühenden Rissen, abgekühlt dunkel.
-		var meteorite = de.derpvpclient.lostchapters.meteor.Meteors.METEORITE;
-		var cold = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(meteorite, gen.modelOutput));
-		var hot = BlockModelGenerators.plainVariant(gen.createSuffixedVariant(meteorite, "_hot", ModelTemplates.CUBE_ALL, TextureMapping::cube));
-		gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(meteorite)
-			.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.MeteoriteBlock.HOT, hot, cold)));
+		for (var meteorite : new net.minecraft.world.level.block.Block[] {de.derpvpclient.lostchapters.meteor.Meteors.METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_METEORITE}) {
+			var cold = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(meteorite, gen.modelOutput));
+			var hot = BlockModelGenerators.plainVariant(gen.createSuffixedVariant(meteorite, "_hot", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+			gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(meteorite)
+				.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.MeteoriteBlock.HOT, hot, cold)));
+		}
+		gen.createAirLikeBlock(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_GLOW, de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD);
+		for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
+			gen.family(c.bricks).generateFor(c.family);
+			for (var b : new net.minecraft.world.level.block.Block[] {c.polished, c.sky, c.glass}) gen.createTrivialCube(b);
+			var off = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(c.tile, gen.modelOutput));
+			var on = BlockModelGenerators.plainVariant(gen.createSuffixedVariant(c.tile, "_lit", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+			gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(c.tile)
+				.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.StarTileBlock.LIT, on, off)));
+			gen.createCrossBlockWithDefaultItem(c.hangingStar, BlockModelGenerators.PlantType.NOT_TINTED);
+		}
 		gen.createBrushableBlock(ModBlocks.SUSPICIOUS_PEAT);
 		gen.createLantern(ModBlocks.AMBER_LANTERN);
 		gen.createTrivialBlock(ModBlocks.BOG_SOIL, TexturedModel.createDefault(
@@ -62,6 +75,10 @@ public class ModelGen extends FabricModelProvider {
 		for (var item : de.derpvpclient.lostchapters.dungeon.Dungeons.CREATIVE) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD, ModelTemplates.FLAT_ITEM);
+		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_ARROW, ModelTemplates.FLAT_ITEM);
+		gen.itemModelOutput.accept(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_COMPASS, net.minecraft.client.data.models.model.ItemModelUtils.rangeSelect(new net.minecraft.client.renderer.item.properties.numeric.CompassAngle(true,
+			net.minecraft.client.renderer.item.properties.numeric.CompassAngleState.CompassTarget.LODESTONE), 32.0F, gen.createCompassModels(de.derpvpclient.lostchapters.meteor.MeteorItems.STAR_COMPASS)));
+		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_SHARD, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.PEAT_BRICK, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.BOG_AMBER, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.CRANBERRY_PIE, ModelTemplates.FLAT_ITEM);
