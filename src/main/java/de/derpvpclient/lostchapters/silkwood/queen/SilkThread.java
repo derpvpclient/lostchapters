@@ -32,7 +32,7 @@ public class SilkThread extends Entity {
 		this.noPhysics = true;
 	}
 
-	static void span(ServerLevel level, NightQueen queen, Vec3 from, Vec3 to) {
+	public static void span(ServerLevel level, NightQueen queen, Vec3 from, Vec3 to) {
 		SilkThread t = new SilkThread(QueenEntities.SILK_THREAD, level);
 		t.queen = queen;
 		t.setPos(from);

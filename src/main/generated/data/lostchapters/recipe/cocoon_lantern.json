@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:torch",
+    "S": "lostchapters:moon_silk"
+  },
+  "pattern": [
+    " S ",
+    "SFS",
+    " S "
+  ],
+  "result": {
+    "id": "lostchapters:cocoon_lantern"
+  }
+}
