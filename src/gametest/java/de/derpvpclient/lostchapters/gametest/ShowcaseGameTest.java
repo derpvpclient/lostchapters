@@ -34,6 +34,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			DeadSeaCheck.run(context, System.getProperty("lostchapters.test").substring(7));
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("end-")) {
+			SilkwoodCheck.run(context, System.getProperty("lostchapters.test").substring(4));
+			return;
+		}
 		if (System.getProperty("lostchapters.test", "").startsWith("weather-")) {
 			WeatherCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;

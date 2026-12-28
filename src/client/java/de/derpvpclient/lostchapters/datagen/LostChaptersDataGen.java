@@ -31,6 +31,12 @@ public class LostChaptersDataGen implements DataGeneratorEntrypoint {
 		pack.addProvider(DeadSeaModelGen::new);
 		pack.addProvider(DeadSeaLootGen::new);
 		pack.addProvider(DeadSeaRecipeGen::new);
+		pack.addProvider(SilkWorldModelGen::new);
+		pack.addProvider(SilkWorldRecipeGen::new);
+		pack.addProvider(SilkMobModelGen::new);
+		pack.addProvider(SilkMobRecipeGen::new);
+		pack.addProvider(QueenModelGen::new);
+		pack.addProvider(QueenRecipeGen::new);
 		pack.addProvider(LangGen.German::new);
 		pack.addProvider(LangGen.Austrian::new);
 		pack.addProvider(LangGen.Swiss::new);
