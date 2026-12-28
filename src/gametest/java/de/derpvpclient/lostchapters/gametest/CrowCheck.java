@@ -75,7 +75,7 @@ final class CrowCheck {
 	}
 
 	private static <T extends Entity> List<T> all(ServerLevel level, EntityType<T> type) {
-		return level.getEntities(type, new AABB(-40, -64, -40, 40, -20, 40), e -> true).stream().map(e -> (T) e).toList();
+		return level.getEntities(type, new AABB(-40, -64, -40, 40, -20, 40), Entity::isAlive).stream().map(e -> (T) e).toList();
 	}
 
 	private static ServerPlayer player(ServerLevel level) {
@@ -90,10 +90,10 @@ final class CrowCheck {
 	// ---------- Aussehen ----------
 
 	private static void look(ClientGameTestContext context) {
-		String n = "lostchapters:", still = "{NoAI:1b,Rotation:[160f,0f]}";
+		String n = "lostchapters:", still = "{NoAI:1b,OnGround:1b,Rotation:[160f,0f]}";
 		try (TestSingleplayerContext world = CaravanCheck.flat(context)) {
 			world.getServer().runOnServer(s -> {
-				StormCheck.run(s, "fill -30 -61 -30 30 -61 30 grass_block", "summon " + n + "crow 0 -60 0 " + still, "summon " + n + "crow 1.2 -60 0 {NoAI:1b,Rotation:[230f,0f],equipment:{mainhand:{id:\"minecraft:emerald\"}}}", "summon " + n + "crow 2.2 -60 0 {NoAI:1b,Age:-24000,Rotation:[160f,0f]}",
+				StormCheck.run(s, "fill -30 -61 -30 30 -61 30 grass_block", "summon " + n + "crow 0 -60 0 " + still, "summon " + n + "crow 1.2 -60 0 {NoAI:1b,OnGround:1b,Rotation:[230f,0f],equipment:{mainhand:{id:\"minecraft:emerald\"}}}", "summon " + n + "crow 2.2 -60 0 {NoAI:1b,OnGround:1b,Age:-24000,Rotation:[160f,0f]}",
 					"summon " + n + "crow 0.6 -58.4 1.5 {NoAI:1b,NoGravity:1b,Rotation:[120f,0f]}", "summon chicken -1.2 -60 0 " + still, "summon parrot -2.2 -60 0 " + still,
 					"summon " + n + "scarecrow 5 -60 2 {Rotation:[180f,0f]}", "summon " + n + "strawman 7.5 -60 2 {NoAI:1b,Rotation:[180f,0f]}",
 					"summon " + n + "scarecrow 10 -60 2 {Rotation:[180f,0f],equipment:{head:{id:\"" + n + "straw_hat\"},chest:{id:\"leather_chestplate\"},mainhand:{id:\"iron_hoe\"}}}",
@@ -115,7 +115,7 @@ final class CrowCheck {
 			world.getServer().runOnServer(s -> {
 				ServerPlayer p = player(s.overworld());
 				StormCheck.run(s, "gamemode creative @a", "tp @a 20 -60 0 0 0", "item replace entity @a armor.head with " + n + "straw_hat");
-				Crow crow = all(s.overworld(), CrowEntities.CROW).stream().filter(c -> !c.isBaby() && c.onGround()).findFirst().orElseThrow();
+				Crow crow = all(s.overworld(), CrowEntities.CROW).stream().filter(c -> !c.isBaby()).findFirst().orElseThrow();
 				crow.tame(p);
 				crow.setNoAi(false);
 				crow.teleportTo(20, -60, 1);
@@ -222,9 +222,12 @@ final class CrowCheck {
 			world.getServer().runOnServer(s -> {
 				Strawman m = all(s.overworld(), CrowEntities.STRAWMAN).getFirst();
 				check("Nachts wach, aber angesehen erstarrt", m.isAwake() && m.distanceToSqr(0, -60, 4) < 1);
-				StormCheck.run(s, "tp @a 0 -60 -12 180 0");
+				StormCheck.run(s, "tp @a 0 -60 0.5 0 0");
 			});
-			context.waitTicks(30);
+			context.waitTicks(10);
+			context.takeScreenshot("crow-strohmann-augen");
+			world.getServer().runOnServer(s -> StormCheck.run(s, "tp @a 0 -60 -12 180 0"));
+			context.waitTicks(50);
 			double[] z = {0};
 			world.getServer().runOnServer(s -> {
 				ServerLevel l = s.overworld();
@@ -257,7 +260,7 @@ final class CrowCheck {
 				ServerLevel l = s.overworld();
 				OUT.append("      Beute: ").append(all(l, net.minecraft.world.entity.EntityTypes.ITEM).stream().map(ItemEntity::getItem).toList()).append(player(l).getInventory().getNonEquipmentItems().stream().filter(i -> !i.isEmpty()).toList()).append('\n');
 				// Vogelscheuche abbauen: beim zweiten Schlag kommt alles zurück.
-				StormCheck.run(s, "kill @e[type=item]", "clear @a", "gamemode spectator @a", "summon " + n + "scarecrow 10 -60 10 {equipment:{head:{id:\"" + n + "straw_hat\"}}}");
+				StormCheck.run(s, "kill @e[type=item]", "clear @a", "summon " + n + "scarecrow 10 -60 10 {equipment:{head:{id:\"" + n + "straw_hat\"}}}");
 				Scarecrow c = all(l, CrowEntities.SCARECROW).getFirst();
 				c.hurtServer(l, l.damageSources().playerAttack(player(l)), 1);
 				check("Erster Schlag wackelt nur", c.isAlive());
@@ -269,6 +272,10 @@ final class CrowCheck {
 	}
 
 	// ---------- Welt ----------
+
+	private static int ground(TestSingleplayerContext world, int x, int z) {
+		return world.getServer().computeOnServer(s -> s.overworld().getHeight(Heightmap.Types.OCEAN_FLOOR, x, z));
+	}
 
 	private static void world(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = CaravanCheck.real(context)) {
@@ -305,17 +312,14 @@ final class CrowCheck {
 			});
 			for (int i = 0; i < 4; i++) shot(context, world, "hof-" + i, x + new int[] {0, 34, 0, -34}[i], y + 14, z + new int[] {-34, 0, 34, 0}[i], i * 90, 22);
 			shot(context, world, "hof-oben", x, y + 46, z - 20, 0, 68);
-			// Weite: von oben über die Felder und einmal auf Augenhöhe.
-			shot(context, world, "land", x + 60, y + 24, z + 60, 45, 18);
-			context.waitTicks(100);
-			shot(context, world, "land-2", x + 60, y + 24, z + 60, 45, 18);
-			for (int i = 0; i < 3; i++) {
-				int px = x + 50 + i * 24, pz = z - 40;
-				int h = world.getServer().computeOnServer(s -> s.overworld().getHeight(Heightmap.Types.WORLD_SURFACE, px, pz));
-				shot(context, world, "boden-" + i, px, h + 1, pz, 200 + i * 60, 6);
-			}
-			world.getServer().runOnServer(s -> StormCheck.run(s, "time set 14500"));
-			shot(context, world, "nacht", x + 20, y + 4, z + 20, 135, 8);
+			// Auf Augenhöhe: der Weg zum Hof, dann das Feld in der Dämmerung und nachts.
+			shot(context, world, "weg", x + 24, ground(world, x + 24, z), z + 0.5, 90, 4);
+			shot(context, world, "feld", x + 40, ground(world, x + 40, z + 14) + 1, z + 14, 110, 6);
+			world.getServer().runOnServer(s -> StormCheck.run(s, "time set 12800"));
+			context.waitTicks(20);
+			shot(context, world, "abend", x + 24, ground(world, x + 24, z), z + 0.5, 90, 4);
+			var man = world.getServer().computeOnServer(s -> s.overworld().getEntitiesOfClass(Strawman.class, new AABB(x - 24, -64, z - 24, x + 24, 320, z + 24)).getFirst().position());
+			for (int i = 0; i < 4; i++) shot(context, world, "strohmann-" + i, man.x + new int[] {4, 0, -4, 0}[i], man.y + 0.2, man.z + new int[] {0, 4, 0, -4}[i], new int[] {90, 180, -90, 0}[i], 2);
 		}
 	}
 }

@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
@@ -98,6 +99,8 @@ public class Strawman extends Monster {
 			}
 			this.frozen = stop;
 			if (this.angry == 0 && level.isBrightOutside() && this.getTarget() != null) this.setTarget(null);
+			// Eingefroren ruhen die Ziele. Wer ihn zuerst ansieht, soll trotzdem sehen, dass seine Augen glühen.
+			if (stop && level.isDarkOutside() && this.tickCount % 10 == 0) this.setTarget(this.findNear(level));
 			boolean awake = this.getTarget() != null;
 			if (awake != this.isAwake()) {
 				this.entityData.set(AWAKE, awake);
@@ -108,6 +111,11 @@ public class Strawman extends Monster {
 			this.awake = Math.clamp(this.awake + (this.isAwake() ? 0.1F : -0.1F), 0.0F, 1.0F);
 		}
 		super.aiStep();
+	}
+
+	private @Nullable Player findNear(ServerLevel level) {
+		TargetingConditions near = TargetingConditions.forCombat().range(this.getAttributeValue(Attributes.FOLLOW_RANGE));
+		return level.getNearestPlayer(near, this);
 	}
 
 	/** Eingefroren: kein Schritt, keine Kopfbewegung. */

@@ -12,7 +12,7 @@ import net.minecraft.world.level.biome.Climate;
 public final class CrowBiomes {
 	private CrowBiomes() {}
 
-	private static final long COOL_MIN = Climate.quantizeCoord(-0.45F), COOL_MAX = Climate.quantizeCoord(-0.15F), INLAND = Climate.quantizeCoord(-0.11F), DRY = Climate.quantizeCoord(-0.35F);
+	private static final long COOL_MIN = Climate.quantizeCoord(-0.45F), COOL_MAX = Climate.quantizeCoord(-0.15F), INLAND = Climate.quantizeCoord(-0.19F), DRY = Climate.quantizeCoord(-0.1F);
 
 	/** Gibt true zurück, wenn der Eintrag ersetzt wurde. */
 	public static boolean split(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> out, Climate.Parameter temperature, Climate.Parameter humidity,

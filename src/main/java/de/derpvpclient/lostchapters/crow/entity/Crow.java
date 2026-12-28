@@ -501,6 +501,7 @@ public class Crow extends TamableAnimal {
 		@Override
 		public void tick() {
 			this.ticks++;
+			if (Crow.this.gift > 0) return;
 			if (!(Crow.this.level() instanceof ServerLevel level) || !(Crow.this.getOwner() instanceof LivingEntity owner)) return;
 			if (Crow.this.getMainHandItem().isEmpty()) {
 				if (this.digging == 0 && !this.flyTo(this.place.x, this.place.y, this.place.z, 1.5, 1.2) && this.ticks < 200) return;
@@ -548,6 +549,7 @@ public class Crow extends TamableAnimal {
 		@Override
 		public void tick() {
 			this.ticks++;
+			if (this.loot == null) return;
 			Crow.this.getLookControl().setLookAt(this.loot);
 			if (!this.flyTo(this.loot.getX(), this.loot.getY() + 0.1, this.loot.getZ(), 1.1, 1.3)) return;
 			ItemStack pile = this.loot.getItem();
@@ -581,6 +583,7 @@ public class Crow extends TamableAnimal {
 		@Override
 		public void tick() {
 			this.ticks++;
+			if (this.nest == null) return;
 			if (!this.flyTo(this.nest.getX() + 0.5, this.nest.getY() + 0.5, this.nest.getZ() + 0.5, 1.3, 1.2)) return;
 			if (Crow.this.level().getBlockEntity(this.nest) instanceof CrowNestBlockEntity nest) {
 				ItemStack held = Crow.this.getMainHandItem().copy();
@@ -628,7 +631,8 @@ public class Crow extends TamableAnimal {
 		@Override
 		public void tick() {
 			this.ticks++;
-			if (!(Crow.this.level() instanceof ServerLevel level)) return;
+			// Goals ticken noch einmal, bevor sie enden: Dann ist die Saat schon weg.
+			if (this.crop == null || !(Crow.this.level() instanceof ServerLevel level)) return;
 			Crow.this.getLookControl().setLookAt(this.crop.getX() + 0.5, this.crop.getY(), this.crop.getZ() + 0.5);
 			if (this.eating == 0 && !this.flyTo(this.crop.getX() + 0.5, this.crop.getY() + 0.1, this.crop.getZ() + 0.5, 0.9, 1.0)) return;
 			Crow.this.entityData.set(PECKING, true);
@@ -686,7 +690,7 @@ public class Crow extends TamableAnimal {
 				if (Crow.this.random.nextInt(60) == 0) Crow.this.getLookControl().setLookAt(Crow.this.getX() + Crow.this.random.nextGaussian(), Crow.this.getEyeY() + Crow.this.random.nextGaussian() * 0.3, Crow.this.getZ() + Crow.this.random.nextGaussian());
 				return;
 			}
-			if (this.flyTo(this.perch.getX(), this.perch.getY() + 1.6, this.perch.getZ(), 1.4, 1.0) && Crow.this.startRiding(this.perch)) {
+			if (this.perch != null && this.flyTo(this.perch.getX(), this.perch.getY() + 1.6, this.perch.getZ(), 1.4, 1.0) && Crow.this.startRiding(this.perch)) {
 				Crow.this.setYRot(this.perch.getYRot());
 				this.ticks = 0;
 			}
