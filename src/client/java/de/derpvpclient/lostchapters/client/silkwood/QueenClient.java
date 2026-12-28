@@ -4,5 +4,7 @@ package de.derpvpclient.lostchapters.client.silkwood;
 final class QueenClient {
 	private QueenClient() {}
 
-	static void init() {}
+	static void init() {
+		QueenRenderers.init();
+	}
 }

@@ -108,6 +108,8 @@
     "lostchapters:chitin_tile_stairs",
     "lostchapters:chitin_tile_slab",
     "lostchapters:chitin_tile_wall",
-    "lostchapters:chiseled_chitin_tiles"
+    "lostchapters:chiseled_chitin_tiles",
+    "lostchapters:ring_lantern",
+    "lostchapters:moon_dais"
   ]
 }

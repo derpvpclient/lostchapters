@@ -31,6 +31,18 @@ public final class SilkWorldLang {
 		{"block.lostchapters.chitin_tile_wall", "Panzerkachelmauer", "Chitin Tile Wall"},
 		{"block.lostchapters.chiseled_chitin_tiles", "Gemeißelte Panzerkacheln", "Chiseled Chitin Tiles"},
 		{"item.lostchapters.moon_silk", "Mondseide", "Moon Silk"},
+		{"advancements.lostchapters.silkwood.root.title", "Am seidenen Faden", "Hanging by a Thread"},
+		{"advancements.lostchapters.silkwood.root.description", "Finde den Seidenwald oder die Falterwiese im End", "Find the Silkwood or the Moth Meadow in the End"},
+		{"advancements.lostchapters.silkwood.hungry_caterpillar.title", "Raupe Nimmersatt", "The Very Hungry Silkworm"},
+		{"advancements.lostchapters.silkwood.hungry_caterpillar.description", "Füttere eine Seidenraupe, bis sie ein Mondfalter wird", "Feed a silkworm until it becomes a moon moth"},
+		{"advancements.lostchapters.silkwood.lights_out.title", "Licht aus!", "Lights Out!"},
+		{"advancements.lostchapters.silkwood.lights_out.description", "Sieh einem Lichtfresser beim Fressen zu", "Watch a light eater have its meal"},
+		{"advancements.lostchapters.silkwood.nobody_home.title", "Keiner zu Hause", "Nobody Home"},
+		{"advancements.lostchapters.silkwood.nobody_home.description", "Besiege eine leere Hülle", "Defeat an empty husk"},
+		{"advancements.lostchapters.silkwood.good_night.title", "Gute Nacht", "Good Night"},
+		{"advancements.lostchapters.silkwood.good_night.description", "Stelle eine Kokonlaterne auf den Mondsockel im Lichterkreis und besiege die Königin der Nacht", "Place a Cocoon Lantern on the moon dais in the Ring of Lights and defeat the Queen of the Night"},
+		{"advancements.lostchapters.silkwood.fresh_air.title", "Frischer Wind", "A Breath of Fresh Air"},
+		{"advancements.lostchapters.silkwood.fresh_air.description", "Benutze den Flügelfächer beim Fliegen mit Elytren", "Use the Wing Fan while gliding with elytra"},
 	};
 
 	public static void german(TranslationBuilder t) {

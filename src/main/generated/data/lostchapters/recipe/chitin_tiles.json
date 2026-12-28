@@ -2,16 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "E": "minecraft:end_stone_bricks",
     "P": "lostchapters:beetle_plate"
   },
   "pattern": [
-    "EEE",
-    "EPE",
-    "EEE"
+    "PP",
+    "PP"
   ],
   "result": {
-    "count": 8,
+    "count": 4,
     "id": "lostchapters:chitin_tiles"
   }
 }

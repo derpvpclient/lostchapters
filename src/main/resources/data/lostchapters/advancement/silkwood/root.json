@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": [
+                "lostchapters:silkwood",
+                "lostchapters:moth_meadow"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:moon_silk"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.silkwood.root.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.silkwood.root.description"
+    },
+    "background": "lostchapters:block/moonwood_planks",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

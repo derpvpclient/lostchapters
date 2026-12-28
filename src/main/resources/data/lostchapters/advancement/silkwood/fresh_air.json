@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:silkwood/good_night",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:wing_fan"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.silkwood.fresh_air.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.silkwood.fresh_air.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

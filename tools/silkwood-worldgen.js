@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 // Erst einschalten, wenn die Tiere und Gegner registriert sind, sonst lädt das Spiel die Biome nicht.
-const MOBS = false;
+const MOBS = true;
 const ROOT = path.join(__dirname, '..', 'src', 'main', 'resources', 'data');
 const VANILLA = path.join(__dirname, '..', '..', 'vanilla', 'data', 'minecraft', 'worldgen');
 const NS = 'lostchapters';
@@ -85,7 +85,7 @@ const levels = (lo, hi) => ({ type: M('enchant_with_levels'), levels: uni(lo, hi
 const lantern = (weight, none) => ({ rolls: 1, entries: [item(id('cocoon_lantern'), weight, 1, 1), nothing(none)] });
 chest('cocooned_tower', [lantern(1, 5),
   { rolls: uni(3, 6), entries: [item(id('moon_silk'), 12, 3, 9), item(id('beetle_plate'), 8, 1, 3), item(M('iron_ingot'), 8, 3, 7), item(M('gold_ingot'), 8, 2, 6), item(M('ender_pearl'), 6, 1, 3), item(id('silk_rope'), 6, 1, 2),
-    item(M('diamond'), 4, 1, 4), item(M('chorus_fruit'), 6, 2, 6), item(M('emerald'), 3, 2, 5)] },
+    item(id('wing_case'), 5, 1, 2), item(M('diamond'), 4, 1, 4), item(M('chorus_fruit'), 6, 2, 6), item(M('emerald'), 3, 2, 5)] },
   { rolls: 1, entries: [item(M('iron_chestplate'), 2, 1, 1, levels(15, 30)), item(M('iron_sword'), 2, 1, 1, levels(15, 30)), item(M('book'), 3, 1, 1, levels(15, 30)), nothing(4)] }]);
 chest('cocooned_tower_top', [lantern(2, 3),
   { rolls: uni(3, 5), entries: [item(M('diamond'), 10, 2, 6), item(id('beetle_plate'), 10, 2, 5), item(id('moon_silk'), 8, 6, 14), item(M('gold_ingot'), 8, 4, 10), item(M('golden_apple'), 4, 1, 2), item(M('ender_pearl'), 6, 2, 4)] },
@@ -105,4 +105,23 @@ place('beetle_burrow', 'burrow', ['moth_meadow']);
 write(NS, 'worldgen/structure_set/silkwood_places', {
   structures: [['ring_of_lights', 4], ['cocooned_tower', 3], ['beetle_burrow', 10]].map(([s, weight]) => ({ structure: id(s), weight })),
   placement: { type: M('random_spread'), spacing: 8, separation: 5, salt: 90211407, exclusion_zone: { other_set: M('end_cities'), chunk_count: 5 } } });
+// ---------- Errungenschaften (eigener Reiter) ----------
+const inBiomes = biomes => ({ trigger: M('location'), conditions: { player: { type: M('entity_properties'), entity: 'this', predicate: { [M('location')]: { biomes } } } } });
+const killed = type => ({ trigger: M('player_killed_entity'), conditions: { entity: { type: M('entity_properties'), entity: 'this', predicate: { [M('entity_type')]: type } } } });
+// Vom Mod selbst vergeben (SilkAdvancements.award).
+const BY_CODE = { trigger: M('impossible') };
+for (const a of [
+  { name: 'root', icon: id('moon_silk'), when: inBiomes(BIOMES.map(id)) },
+  { name: 'hungry_caterpillar', parent: 'root', icon: id('moon_leaves'), when: BY_CODE },
+  { name: 'lights_out', parent: 'root', icon: id('dark_dust'), when: BY_CODE },
+  { name: 'nobody_home', parent: 'root', icon: id('beetle_plate'), when: killed(id('empty_husk')) },
+  { name: 'good_night', parent: 'nobody_home', icon: id('cocoon_lantern'), frame: 'challenge', xp: 150, when: killed(id('night_queen')) },
+  { name: 'fresh_air', parent: 'good_night', icon: id('wing_fan'), when: BY_CODE },
+]) {
+  const key = 'advancements.lostchapters.silkwood.' + a.name;
+  const display = { icon: { id: a.icon }, title: { translate: key + '.title' }, description: { translate: key + '.description' } };
+  if (a.frame) display.frame = a.frame;
+  if (!a.parent) Object.assign(display, { background: id('block/moonwood_planks'), show_toast: true, announce_to_chat: false });
+  write(NS, 'advancement/silkwood/' + a.name, { ...(a.parent ? { parent: id('silkwood/' + a.parent) } : {}), criteria: { done: a.when }, display, requirements: [['done']], ...(a.xp ? { rewards: { experience: a.xp } } : {}) });
+}
 console.log('Weltgenerierung des Seidenwalds geschrieben.');

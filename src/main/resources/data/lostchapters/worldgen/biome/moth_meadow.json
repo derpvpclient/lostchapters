@@ -4,7 +4,64 @@
       "argument": {
         "spawn_costs": {},
         "spawns_by_category": {
+          "creature": [
+            {
+              "type": "lostchapters:moon_moth",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 5
+              },
+              "weight": 12
+            },
+            {
+              "type": "lostchapters:ball_beetle",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 10
+            },
+            {
+              "type": "lostchapters:silkworm",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 3
+            }
+          ],
           "monster": [
+            {
+              "type": "lostchapters:light_eater",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 30
+            },
+            {
+              "type": "lostchapters:empty_husk",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 12
+            },
+            {
+              "type": "lostchapters:shrouded_enderman",
+              "count": 1,
+              "weight": 14
+            },
+            {
+              "type": "lostchapters:silk_spinner",
+              "count": 1,
+              "weight": 6
+            },
             {
               "type": "minecraft:enderman",
               "count": {
@@ -12,7 +69,7 @@
                 "min_inclusive": 1,
                 "max_inclusive": 2
               },
-              "weight": 10
+              "weight": 6
             }
           ]
         }

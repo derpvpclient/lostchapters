@@ -1,0 +1,300 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "lostchapters:block/cocoon_lantern",
+    "c": "lostchapters:block/cocoon_lantern"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        12,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            1,
+            0,
+            7,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            1,
+            0,
+            7,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            1,
+            0,
+            7,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            1,
+            0,
+            7,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#c",
+          "uv": [
+            8,
+            0,
+            14,
+            6
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        10,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            0,
+            1,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            0,
+            1,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            0,
+            1,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            0,
+            1,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#c",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ]
+        }
+      },
+      "light_emission": 10
+    },
+    {
+      "from": [
+        7,
+        12,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            11,
+            1,
+            13,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            11,
+            1,
+            13,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            11,
+            1,
+            13,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            11,
+            1,
+            13,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#c",
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ]
+        }
+      },
+      "light_emission": 0
+    },
+    {
+      "from": [
+        6,
+        12,
+        8
+      ],
+      "to": [
+        10,
+        16,
+        8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            0,
+            11,
+            4,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            0,
+            11,
+            4,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        12,
+        8
+      ],
+      "to": [
+        10,
+        16,
+        8
+      ],
+      "shade": false,
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            0,
+            11,
+            4,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            0,
+            11,
+            4,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}
