@@ -106,6 +106,22 @@
     "lostchapters:salt_lamp",
     "lostchapters:reef_rock",
     "lostchapters:ammonite_shell",
-    "lostchapters:petrified_heart"
+    "lostchapters:petrified_heart",
+    "lostchapters:raw_marble",
+    "lostchapters:marble",
+    "lostchapters:marble_stairs",
+    "lostchapters:marble_slab",
+    "lostchapters:marble_wall",
+    "lostchapters:chiseled_marble",
+    "lostchapters:marble_pillar",
+    "lostchapters:polished_marble",
+    "lostchapters:polished_marble_stairs",
+    "lostchapters:polished_marble_slab",
+    "lostchapters:polished_marble_wall",
+    "lostchapters:marble_bricks",
+    "lostchapters:cracked_marble_bricks",
+    "lostchapters:marble_brick_stairs",
+    "lostchapters:marble_brick_slab",
+    "lostchapters:marble_brick_wall"
   ]
 }
