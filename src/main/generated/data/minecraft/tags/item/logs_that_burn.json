@@ -19,6 +19,11 @@
     "lostchapters:date_palm_wood",
     "lostchapters:stripped_date_palm_log",
     "lostchapters:stripped_date_palm_wood",
-    "lostchapters:gnawed_alder_log"
+    "lostchapters:gnawed_alder_log",
+    "lostchapters:rootwood_log",
+    "lostchapters:rootwood_wood",
+    "lostchapters:stripped_rootwood_log",
+    "lostchapters:stripped_rootwood_wood",
+    "lostchapters:glowing_root"
   ]
 }

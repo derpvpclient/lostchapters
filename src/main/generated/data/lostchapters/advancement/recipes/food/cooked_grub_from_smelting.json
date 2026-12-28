@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_grub": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:grub"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:cooked_grub_from_smelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_grub"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:cooked_grub_from_smelting"
+    ]
+  }
+}

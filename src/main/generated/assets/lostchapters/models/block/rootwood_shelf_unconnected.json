@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unconnected",
+  "textures": {
+    "all": "lostchapters:block/rootwood_shelf",
+    "particle": "lostchapters:block/stripped_rootwood_log"
+  }
+}

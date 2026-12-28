@@ -1,0 +1,369 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "lostchapters:block/ember_beetle_jar",
+    "glass": "lostchapters:block/ember_beetle_jar",
+    "beetle": "lostchapters:block/ember_beetle_jar_beetle",
+    "cord": "lostchapters:block/root_strand"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            8,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            9,
+            0,
+            15,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            9,
+            0,
+            15,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            9,
+            0,
+            15,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            9,
+            0,
+            15,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#glass",
+          "uv": [
+            9,
+            0,
+            15,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#glass",
+          "uv": [
+            9,
+            0,
+            15,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        3.5,
+        5.5
+      ],
+      "to": [
+        9.5,
+        5.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beetle",
+          "uv": [
+            0,
+            0,
+            3.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#beetle",
+          "uv": [
+            0,
+            0,
+            3.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#beetle",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#beetle",
+          "uv": [
+            0,
+            0,
+            2.5,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#beetle",
+          "uv": [
+            0,
+            0,
+            3.0,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#beetle",
+          "uv": [
+            0,
+            0,
+            3.0,
+            2.5
+          ]
+        }
+      },
+      "light_emission": 6
+    },
+    {
+      "from": [
+        6,
+        3,
+        8
+      ],
+      "to": [
+        10,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#beetle",
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#beetle",
+          "uv": [
+            4,
+            0,
+            8,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#beetle",
+          "uv": [
+            4,
+            0,
+            7,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#beetle",
+          "uv": [
+            4,
+            0,
+            7,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#beetle",
+          "uv": [
+            4,
+            0,
+            8,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#beetle",
+          "uv": [
+            4,
+            0,
+            8,
+            3
+          ]
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        5,
+        13,
+        8
+      ],
+      "to": [
+        11,
+        16,
+        8
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {
+          "texture": "#cord",
+          "uv": [
+            5,
+            5,
+            11,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#cord",
+          "uv": [
+            5,
+            5,
+            11,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        13,
+        5
+      ],
+      "to": [
+        8,
+        16,
+        11
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "texture": "#cord",
+          "uv": [
+            5,
+            5,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cord",
+          "uv": [
+            5,
+            5,
+            11,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

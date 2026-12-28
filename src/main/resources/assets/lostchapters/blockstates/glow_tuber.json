@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "age=0,facing=up": {
+      "model": "lostchapters:block/glow_tuber_0"
+    },
+    "age=0,facing=down": {
+      "model": "lostchapters:block/glow_tuber_0",
+      "x": 180
+    },
+    "age=0,facing=north": {
+      "model": "lostchapters:block/glow_tuber_0",
+      "x": 90
+    },
+    "age=0,facing=south": {
+      "model": "lostchapters:block/glow_tuber_0",
+      "x": 90,
+      "y": 180
+    },
+    "age=0,facing=west": {
+      "model": "lostchapters:block/glow_tuber_0",
+      "x": 90,
+      "y": 270
+    },
+    "age=0,facing=east": {
+      "model": "lostchapters:block/glow_tuber_0",
+      "x": 90,
+      "y": 90
+    },
+    "age=1,facing=up": {
+      "model": "lostchapters:block/glow_tuber_1"
+    },
+    "age=1,facing=down": {
+      "model": "lostchapters:block/glow_tuber_1",
+      "x": 180
+    },
+    "age=1,facing=north": {
+      "model": "lostchapters:block/glow_tuber_1",
+      "x": 90
+    },
+    "age=1,facing=south": {
+      "model": "lostchapters:block/glow_tuber_1",
+      "x": 90,
+      "y": 180
+    },
+    "age=1,facing=west": {
+      "model": "lostchapters:block/glow_tuber_1",
+      "x": 90,
+      "y": 270
+    },
+    "age=1,facing=east": {
+      "model": "lostchapters:block/glow_tuber_1",
+      "x": 90,
+      "y": 90
+    },
+    "age=2,facing=up": {
+      "model": "lostchapters:block/glow_tuber_2"
+    },
+    "age=2,facing=down": {
+      "model": "lostchapters:block/glow_tuber_2",
+      "x": 180
+    },
+    "age=2,facing=north": {
+      "model": "lostchapters:block/glow_tuber_2",
+      "x": 90
+    },
+    "age=2,facing=south": {
+      "model": "lostchapters:block/glow_tuber_2",
+      "x": 90,
+      "y": 180
+    },
+    "age=2,facing=west": {
+      "model": "lostchapters:block/glow_tuber_2",
+      "x": 90,
+      "y": 270
+    },
+    "age=2,facing=east": {
+      "model": "lostchapters:block/glow_tuber_2",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

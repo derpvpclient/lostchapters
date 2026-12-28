@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "lostchapters:block/root_strand"
+    },
+    "tip=true": {
+      "model": "lostchapters:block/root_strand_tip"
+    }
+  }
+}

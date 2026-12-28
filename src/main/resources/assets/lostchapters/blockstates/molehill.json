@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostchapters:block/molehill"
+      },
+      {
+        "model": "lostchapters:block/molehill",
+        "y": 90
+      },
+      {
+        "model": "lostchapters:block/molehill",
+        "y": 180
+      },
+      {
+        "model": "lostchapters:block/molehill",
+        "y": 270
+      }
+    ]
+  }
+}

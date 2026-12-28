@@ -50,8 +50,8 @@ public class RootSpider extends Monster {
 	public static final byte GROUND = 0, LURK = 1, WARN = 2, DROP = 3, STUCK = 4, CLIMB = 5;
 	private static final int REACH = 18, FOLLOW = 26, LOCKED = 10, STUCK_TIME = 60;
 	private int ticks, rest;
-	/** Nur Client: 1 = Schatten voll da, 1 = steckt fest. */
-	public float shade, oShade, stuck, oStuck;
+	/** Nur Client, je 0 bis 1: Schatten voll da, steckt fest, Beine eingeklappt. */
+	public float shade, oShade, stuck, oStuck, fold, oFold;
 
 	public RootSpider(EntityType<? extends RootSpider> type, Level level) {
 		super(type, level);
@@ -161,6 +161,9 @@ public class RootSpider extends Monster {
 			this.shade = this.mode() == WARN || this.mode() == DROP ? Math.min(1, this.shade + 1.0F / FOLLOW) : 0;
 			this.oStuck = this.stuck;
 			this.stuck = Math.clamp(this.stuck + (this.mode() == STUCK ? 0.25F : -0.1F), 0.0F, 1.0F);
+			this.oFold = this.fold;
+			float rest = this.mode() == LURK ? 1 : this.mode() == WARN ? 0.75F : this.mode() == CLIMB ? 0.5F : 0;
+			this.fold = this.tickCount < 3 ? rest : Math.clamp(rest, this.fold - 0.15F, this.fold + 0.08F);
 			return;
 		}
 		if (!this.isAlive() || this.isNoAi()) return;

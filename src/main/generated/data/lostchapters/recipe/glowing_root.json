@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "lostchapters:rootwood_log",
+    "lostchapters:glow_tuber"
+  ],
+  "result": {
+    "id": "lostchapters:glowing_root"
+  }
+}

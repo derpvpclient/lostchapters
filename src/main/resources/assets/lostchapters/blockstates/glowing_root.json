@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lostchapters:block/glowing_root"
+    },
+    "axis=x": {
+      "model": "lostchapters:block/glowing_root_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "lostchapters:block/glowing_root_horizontal",
+      "x": 90
+    }
+  }
+}
