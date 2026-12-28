@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "key": {
+    "#": "lostchapters:rootwood_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "lostchapters:rootwood_pressure_plate"
+  }
+}

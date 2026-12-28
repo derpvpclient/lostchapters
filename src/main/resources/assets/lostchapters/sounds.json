@@ -2820,5 +2820,230 @@
         "volume": 0.5
       }
     ]
+  },
+  "entity.mole.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.mole.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_ambient1",
+        "volume": 0.45
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_ambient2",
+        "volume": 0.45
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_ambient3",
+        "volume": 0.45
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_ambient4",
+        "volume": 0.45
+      }
+    ]
+  },
+  "entity.mole.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.mole.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_hurt1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_hurt2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.mole.death": {
+    "subtitle": "subtitles.lostchapters.entity.mole.death",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_death",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.mole.eat": {
+    "subtitle": "subtitles.lostchapters.entity.mole.eat",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_eat1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_eat2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_eat3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.mole.sniff": {
+    "subtitle": "subtitles.lostchapters.entity.mole.sniff",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_sniff1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_sniff2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_sniff3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.mole.dig": {
+    "subtitle": "subtitles.lostchapters.entity.mole.dig",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_dig1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_dig2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_dig3",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_dig4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.mole.find": {
+    "subtitle": "subtitles.lostchapters.entity.mole.find",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_find1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/mole_find2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.ember_beetle.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.ember_beetle.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_ambient1",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_ambient2",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_ambient3",
+        "volume": 0.35
+      }
+    ]
+  },
+  "entity.ember_beetle.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.ember_beetle.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_hurt1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_hurt2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.ember_beetle.death": {
+    "subtitle": "subtitles.lostchapters.entity.ember_beetle.death",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_death",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.ember_beetle.catch": {
+    "subtitle": "subtitles.lostchapters.entity.ember_beetle.catch",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/ember_beetle_catch",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.root_spider.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.root_spider.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_ambient1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_ambient2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_ambient3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.root_spider.warn": {
+    "subtitle": "subtitles.lostchapters.entity.root_spider.warn",
+    "sounds": [
+      "lostchapters:wurzelhoehlen/root_spider_warn1",
+      "lostchapters:wurzelhoehlen/root_spider_warn2"
+    ]
+  },
+  "entity.root_spider.drop": {
+    "subtitle": "subtitles.lostchapters.entity.root_spider.drop",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_drop1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_drop2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.root_spider.stuck": {
+    "subtitle": "subtitles.lostchapters.entity.root_spider.stuck",
+    "sounds": [
+      "lostchapters:wurzelhoehlen/root_spider_stuck1",
+      "lostchapters:wurzelhoehlen/root_spider_stuck2"
+    ]
+  },
+  "entity.root_spider.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.root_spider.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_hurt1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_hurt2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.root_spider.death": {
+    "subtitle": "subtitles.lostchapters.entity.root_spider.death",
+    "sounds": [
+      {
+        "name": "lostchapters:wurzelhoehlen/root_spider_death",
+        "volume": 0.8
+      }
+    ]
   }
 }

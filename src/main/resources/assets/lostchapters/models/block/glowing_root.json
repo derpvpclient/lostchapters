@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "lostchapters:block/glowing_root",
+    "end": "lostchapters:block/glowing_root_top",
+    "particle": "lostchapters:block/glowing_root"
+  }
+}

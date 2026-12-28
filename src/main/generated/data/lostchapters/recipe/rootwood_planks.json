@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#lostchapters:rootwood_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lostchapters:rootwood_planks"
+  }
+}

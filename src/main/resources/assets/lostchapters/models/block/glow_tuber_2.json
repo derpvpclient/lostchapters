@@ -1,0 +1,716 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "lostchapters:block/glow_tuber",
+    "tuber": "lostchapters:block/glow_tuber",
+    "skin": "lostchapters:block/glow_tuber_skin",
+    "roots": "lostchapters:block/glow_tuber_roots"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        0,
+        5.0
+      ],
+      "to": [
+        10.0,
+        1,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            6.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            6.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            6.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            6.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            6.0,
+            6.0
+          ]
+        },
+        "down": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            6.0,
+            6.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        3.0,
+        1,
+        4.0
+      ],
+      "to": [
+        11.0,
+        8,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            1,
+            8.0,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            1,
+            8.0,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            1,
+            8.0,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            1,
+            8.0,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#tuber",
+          "uv": [
+            8,
+            8,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#tuber",
+          "uv": [
+            8,
+            8,
+            16.0,
+            16.0
+          ]
+        }
+      },
+      "light_emission": 10
+    },
+    {
+      "from": [
+        4.0,
+        8,
+        5.0
+      ],
+      "to": [
+        10.0,
+        9,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            7.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            7.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            7.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            7.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            8,
+            6.0,
+            14.0
+          ]
+        },
+        "down": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            8,
+            6.0,
+            14.0
+          ]
+        }
+      },
+      "light_emission": 13
+    },
+    {
+      "from": [
+        12.0,
+        0,
+        11.0
+      ],
+      "to": [
+        13.0,
+        1,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            1.0,
+            1.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        11.0,
+        1,
+        10.0
+      ],
+      "to": [
+        14.0,
+        4,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            5,
+            3.0,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            5,
+            3.0,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            5,
+            3.0,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            5,
+            3.0,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#tuber",
+          "uv": [
+            8,
+            8,
+            11.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#tuber",
+          "uv": [
+            8,
+            8,
+            11.0,
+            11.0
+          ]
+        }
+      },
+      "light_emission": 10
+    },
+    {
+      "from": [
+        12.0,
+        4,
+        11.0
+      ],
+      "to": [
+        13.0,
+        5,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            8,
+            1.0,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            8,
+            1.0,
+            9.0
+          ]
+        }
+      },
+      "light_emission": 13
+    },
+    {
+      "from": [
+        10.5,
+        0,
+        3.0
+      ],
+      "to": [
+        12.5,
+        1,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            2.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            2.0,
+            2.0
+          ]
+        },
+        "down": {
+          "texture": "#skin",
+          "uv": [
+            0,
+            0,
+            2.0,
+            2.0
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        9.5,
+        1,
+        2.0
+      ],
+      "to": [
+        13.5,
+        3,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            6,
+            4.0,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            6,
+            4.0,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            6,
+            4.0,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            6,
+            4.0,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#tuber",
+          "uv": [
+            8,
+            8,
+            12.0,
+            12.0
+          ]
+        },
+        "down": {
+          "texture": "#tuber",
+          "uv": [
+            8,
+            8,
+            12.0,
+            12.0
+          ]
+        }
+      },
+      "light_emission": 10
+    },
+    {
+      "from": [
+        10.5,
+        3,
+        3.0
+      ],
+      "to": [
+        12.5,
+        4,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            3.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            3.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            3.0,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#tuber",
+          "uv": [
+            1,
+            0,
+            3.0,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            8,
+            2.0,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#tuber",
+          "uv": [
+            0,
+            8,
+            2.0,
+            10.0
+          ]
+        }
+      },
+      "light_emission": 13
+    },
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        2,
+        8
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {
+          "texture": "#roots",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#roots",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "to": [
+        8,
+        2,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade_direction_override": "up",
+      "faces": {
+        "west": {
+          "texture": "#roots",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#roots",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

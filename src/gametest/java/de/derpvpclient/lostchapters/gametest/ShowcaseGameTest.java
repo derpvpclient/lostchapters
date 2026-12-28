@@ -50,6 +50,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			CrowCheck.run(context, System.getProperty("lostchapters.test").substring(5));
 			return;
 		}
+		if (System.getProperty("lostchapters.test", "").startsWith("roots-")) {
+			RootCheck.run(context, System.getProperty("lostchapters.test").substring(6));
+			return;
+		}
 		if (System.getProperty("lostchapters.test", "").startsWith("caravan-")) {
 			CaravanCheck.run(context, System.getProperty("lostchapters.test").substring(8));
 			return;

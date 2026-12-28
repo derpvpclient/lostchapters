@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "lostchapters:block/ember_beetle_jar"
+    },
+    "hanging=true": {
+      "model": "lostchapters:block/ember_beetle_jar_hanging"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "lostchapters:rootwood_planks"
+  ],
+  "result": {
+    "id": "lostchapters:rootwood_button"
+  }
+}
