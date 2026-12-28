@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "lostchapters:block/nebula_block_1_0",
+    "east": "lostchapters:block/nebula_block_0_1",
+    "north": "lostchapters:block/nebula_block_2_1",
+    "particle": "lostchapters:block/nebula_block_1_1",
+    "south": "lostchapters:block/nebula_block_1_1",
+    "up": "lostchapters:block/nebula_block_1_3",
+    "west": "lostchapters:block/nebula_block_3_1"
+  }
+}

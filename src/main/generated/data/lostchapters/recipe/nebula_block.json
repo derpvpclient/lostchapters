@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "lostchapters:polished_nebula_stone",
+    "L": "lostchapters:purple_star_shard",
+    "S": "lostchapters:star_shard"
+  },
+  "pattern": [
+    "S#",
+    "#L"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lostchapters:nebula_block"
+  }
+}

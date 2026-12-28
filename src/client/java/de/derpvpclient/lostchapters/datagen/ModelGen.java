@@ -57,6 +57,8 @@ public class ModelGen extends FabricModelProvider {
 				.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.StarTileBlock.LIT, on, off)));
 			gen.createCrossBlockWithDefaultItem(c.hangingStar, BlockModelGenerators.PlantType.NOT_TINTED);
 		}
+		gen.family(de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_STONE).generateFor(de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA_FAMILY);
+		nebula(gen, de.derpvpclient.lostchapters.meteor.MeteorBlocks.NEBULA);
 		gen.createBrushableBlock(ModBlocks.SUSPICIOUS_PEAT);
 		gen.createLantern(ModBlocks.AMBER_LANTERN);
 		gen.createTrivialBlock(ModBlocks.BOG_SOIL, TexturedModel.createDefault(
@@ -68,6 +70,23 @@ public class ModelGen extends FabricModelProvider {
 		gen.createCrossBlockWithDefaultItem(ModBlocks.COTTON_GRASS, BlockModelGenerators.PlantType.NOT_TINTED);
 		gen.createCrossBlockWithDefaultItem(ModBlocks.SUNDEW, BlockModelGenerators.PlantType.NOT_TINTED);
 		gen.createCrossBlock(ModBlocks.CRANBERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, BlockStateProperties.AGE_3, 0, 1, 2, 3);
+	}
+
+	/** Je Position im 4x4x4-Würfel ein Modell, dessen sechs Seiten den passenden Ausschnitt zeigen. */
+	private static void nebula(BlockModelGenerators gen, net.minecraft.world.level.block.Block block) {
+		int last = de.derpvpclient.lostchapters.meteor.NebulaBlock.SIZE - 1;
+		gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(block).with(
+			net.minecraft.client.data.models.blockstates.PropertyDispatch.initial(de.derpvpclient.lostchapters.meteor.NebulaBlock.X, de.derpvpclient.lostchapters.meteor.NebulaBlock.Y,
+				de.derpvpclient.lostchapters.meteor.NebulaBlock.Z).generate((x, y, z) -> {
+					java.util.function.BiFunction<Integer, Integer, net.minecraft.client.resources.model.sprite.Material> part = (col, row) -> TextureMapping.getBlockTexture(block, "_" + col + "_" + row);
+					var textures = new TextureMapping().put(TextureSlot.PARTICLE, part.apply(x, last - y))
+						.put(TextureSlot.SOUTH, part.apply(x, last - y)).put(TextureSlot.NORTH, part.apply(last - x, last - y))
+						.put(TextureSlot.WEST, part.apply(z, last - y)).put(TextureSlot.EAST, part.apply(last - z, last - y))
+						.put(TextureSlot.UP, part.apply(x, z)).put(TextureSlot.DOWN, part.apply(x, last - z));
+					return BlockModelGenerators.plainVariant(ModelTemplates.CUBE.createWithSuffix(block, "_" + x + "_" + y + "_" + z, textures, gen.modelOutput));
+				})));
+		// In der Hand der Ausschnitt mit dem hellen Kern.
+		gen.registerSimpleItemModel(block, net.minecraft.client.data.models.model.ModelLocationUtils.getModelLocation(block, "_2_2_2"));
 	}
 
 	@Override
