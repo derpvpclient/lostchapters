@@ -24,59 +24,48 @@ function rows(name, art, pal) {
   write(name, 16, 16, (x, y) => art[y][x] === '.' ? null : pal[art[y][x]]);
 }
 
-// Alles Unendliche trägt einen goldenen Glanzrand: oben links hell, unten rechts dunkel.
-function endless(name, art, pal) {
-  if (art.length !== 16 || art.some(r => r.length !== 16)) throw new Error(name + ': nicht 16x16: ' + art.map(r => r.length));
-  const full = (x, y) => art[y] && art[y][x] && art[y][x] !== '.';
-  write(name, 16, 16, (x, y) => {
-    if (full(x, y)) return pal[art[y][x]];
-    const right = full(x + 1, y), below = full(x, y + 1), left = full(x - 1, y), above = full(x, y - 1);
-    if (!right && !below && !left && !above) return null;
-    if ((right || below) && !left && !above) return right && below ? 'fffbd0' : 'ffe45c';
-    if ((left || above) && !right && !below) return left && above ? 'b86a08' : 'd98c14';
-    return 'f4b828';
-  });
-}
+// Unendliches Essen: schlicht wie Vanilla-Essen, aber der Umriss ist aus Gold statt dunkel (oben links hell, unten rechts dunkel).
+const GOLD = { 1: 'fdf27a', 2: 'e9b115', 3: 'b26411', 4: '752802' };
 
-// Unendliches Steak: dicke gebratene Beinscheibe mit rundem Markknochen, Fettrand und Grillstreifen.
-endless('item/endless_steak', [
+// Unendliches Steak: dicke gebratene Scheibe mit ruhigen Bratflächen und zwei Grillstreifen.
+rows('item/endless_steak', [
   '................',
   '................',
-  '...fffff........',
-  '..fllllmfff.....',
-  '.flhBBBmmmmff...',
-  '.flBWrcBmmdmmf..',
-  '.flBrrcBmdmmmdo.',
-  '.fmmBccmdmmmdbo.',
-  '.ofmmmmdmmmdmbo.',
-  '.xofmmmmmmdmmbo.',
-  '.oxoffmmmdmmbbo.',
-  '..oxxofffmmbboo.',
-  '...ooxxxoooooxo.',
-  '.....oooxxxxxo..',
-  '........ooooo...',
+  '.......11112....',
+  '.....11mlmmb2...',
+  '....1lmmldmmb3..',
+  '...1lmlmdmmlb3..',
+  '..1mllmdmmmmb3..',
+  '..1lmmdmmldmb3..',
+  '.1mlmmmlmdmbo4..',
+  '.1lmmlmmdmbbo4..',
+  '.2mmlmmdmmbo4...',
+  '.2bmmmmmbboo4...',
+  '..3bbbbbboo4....',
+  '...3ooooo44.....',
+  '....44444.......',
   '................'],
-{ f: 'e6c68c', o: '35160c', x: '5a2a16', b: '64301a', m: '8a4a26', l: 'b06a38', h: 'd8965a', d: '4c2212', B: 'f2e6cc', W: 'fffaf0', c: 'c2a888', r: 'a04838' });
+{ ...GOLD, o: '3a1d13', b: '5c3323', m: '834734', l: '9f6248', d: '4a2618' });
 
-// Unendliche goldene Karotte: dick am Grün, spitz am Ende, mit Querrillen.
-endless('item/endless_golden_carrot', [
+// Unendliche goldene Karotte: kurze dicke Rübe mit zwei Rillen, das Grün in drei Büscheln.
+rows('item/endless_golden_carrot', [
   '................',
-  '..........gg.gg.',
-  '.........gLMgLg.',
-  '.........gLMMMg.',
-  '.......kkkgMMLg.',
-  '......khhmDMDMg.',
-  '.....khWhmmDgg..',
-  '.....hWhmddkk...',
-  '....khhmmmbk....',
-  '....kddmmbbk....',
-  '...khhmmdbk.....',
-  '...khmmmbk......',
-  '..khddbkk.......',
-  '..kmbkk.........',
-  '.kkkk...........',
-  '................'],
-{ k: '8a4208', W: 'ffffff', h: 'ffe06c', m: 'f8ac28', b: 'd07c14', d: 'a4560c', g: '1c4818', L: 'a8e060', M: '58a83c', D: '2c6c22' });
+  '...........G....',
+  '.........G.LG.G.',
+  '.........LGMGLD.',
+  '.........GMMMD..',
+  '......1111GMDGG.',
+  '.....1hhhmGMMLD.',
+  '....1hwhmmoDDD..',
+  '....1hwmrrob4...',
+  '...1hhmmmmo4....',
+  '...1rrmmmo4.....',
+  '..1hhmmmo4......',
+  '..2hmrro4.......',
+  '.2hmmo44........',
+  '.2mo44..........',
+  '.444............'],
+{ ...GOLD, w: 'ffffff', h: 'fbe85a', m: 'eeb422', o: 'cf8514', b: 'cf8514', r: 'b26411', G: '2f7a1e', L: '6cc43c', M: '46992a', D: '1f5516' });
 
 // Sternensplitter: ein kleiner fünfzackiger Stern, dem unten rechts ein Zacken abgebrochen ist.
 rows('item/star_shard', [
