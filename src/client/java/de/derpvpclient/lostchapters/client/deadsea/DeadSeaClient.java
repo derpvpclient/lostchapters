@@ -12,6 +12,7 @@ public final class DeadSeaClient {
 
 	public static void init() {
 		DeadSeaRenderers.init();
+		LeviathanRenderers.init();
 		FluidRenderingRegistry.register(DeadSeaBlocks.BRINE_FLUID,
 			new FluidModel.Unbaked(new Material(Ids.of("block/brine_still")), new Material(Ids.of("block/brine_flow")), null, null));
 	}

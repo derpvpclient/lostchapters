@@ -1,6 +1,7 @@
 """Zeichnet die Block- und Item-Texturen des Nether-Updates. Aufruf: python3 tools/deadsea-textures.py
 Tiere und Gegner malt tools/deadsea-mobs.py."""
-import json
+import json, os
+from PIL import Image
 from storm_paint import *
 
 SALT = ['#a48d7c', '#c7b09a', '#dccab3', '#eaddc9', '#f7efe1']
@@ -359,4 +360,80 @@ sprite('item/salt_heart', ['', '...ooo...ooo', '..oeedo.oedco', '.oeeddcoeddcco'
        {'o': '#7d4560', 'e': CRYSTAL[4], 'd': CRYSTAL[3], 'c': CRYSTAL[2], 'b': CRYSTAL[1], 't': BRINE[2], 'u': BRINE[4]})
 sprite('item/moray_tooth', ['', '', '..........oo', '.........ogo', '.......oogGo', '......oeGGgo', '.....oeedggo', '....oeeddoo', '....oeddo', '...oeedo', '...oedso', '...oeso', '...oeso', '....oo'],
        {'o': '#6d5a49', 'e': '#fdf8ea', 'd': '#e8dcc2', 's': '#c6b594', 'g': '#9a4059', 'G': '#c4667a'})
+
+
+# ---------- Knochenharpune ----------
+BONE = ['#7d6a4c', '#a8946e', '#cdbb94', '#e8dcba', '#fbf4de']
+TURQ = ['#1c6f6d', '#2aa99c', '#77e2d0']
+
+
+def outlined(name, px, dark):
+    """Setzt um alle Pixel einen Rand im dunklen Ton des Materials, an das er grenzt."""
+    def pick(x, y):
+        if (x, y) in px:
+            return px[x, y][0]
+        for dx, dy in ((-1, 0), (0, -1), (1, 0), (0, 1)):
+            if (x + dx, y + dy) in px:
+                return dark[px[x + dx, y + dy][1]]
+    draw(name, pick)
+
+
+shaft, head = {}, {}
+for i in range(8):
+    shaft[(3 + i, 13 - i)] = (BARK[4] if i % 3 else BARK[3], 'w')
+    shaft[(3 + i, 12 - i)] = (BARK[3] if i % 3 else BARK[2], 'w')
+for x, y in ((1, 13), (1, 14), (2, 15), (3, 15), (4, 14)):
+    shaft[(x, y)] = (BONE[3] if x + y < 16 else BONE[2], 'b')
+for x, y, c in ((8, 6, 2), (9, 7, 1), (9, 6, 2), (8, 7, 1), (10, 7, 0), (9, 5, 2)):
+    shaft[(x, y)] = (TURQ[c], 't')
+for i in range(4):
+    head[(10 + i, 5 - i)] = (BONE[4], 'b')
+    head[(10 + i, 4 - i)] = (BONE[3], 'b')
+    head[(11 + i, 5 - i)] = (BONE[2], 'b')
+head[(14, 1)] = (BONE[4], 'b')
+for i, (x, y) in enumerate(((9, 3), (8, 2), (7, 2), (6, 2), (5, 3), (4, 4))):
+    head[(x, y)] = (BONE[4 if i < 4 else 3], 'b')
+    head[(15 - y, 15 - x)] = (BONE[3 if i < 3 else 2], 'b')
+EDGE = {'w': BARK[0], 'b': BONE[0], 't': TURQ[0]}
+outlined('item/bone_harpoon_empty', shaft, EDGE)
+outlined('item/bone_harpoon', {**shaft, **head}, EDGE)
+
+
+def harpoon(x, y):
+    # Vier Felder für das Modell in der Hand: Knochen, Schaft, Band, dunkler Knochen.
+    if y < 16:
+        if x < 16:
+            return BONE[4] if x % 5 == 1 else BONE[2] if (x * 3 + y // 3) % 7 == 0 else BONE[3]
+        return BARK[4] if (x + y // 5) % 4 == 0 else BARK[2] if (x + y // 5) % 4 == 2 else BARK[3]
+    if x < 16:
+        return TURQ[(y // 2) % 3]
+    return BONE[1] if (x + y // 2) % 4 else BONE[2]
+
+
+draw('item/bone_harpoon_in_hand', harpoon, 32, 32)
+# Kette: links Glieder von der Seite, rechts von oben; ein Bild deckt genau einen Block ab.
+
+
+def chain(x, y):
+    k, r = x % 8, (y + (4 if x >= 8 else 0)) % 8
+    if 1 <= r <= 6:
+        if r in (1, 6):
+            return BONE[1] if k in (3, 4) else BONE[0] if k in (2, 5) else None
+        return BONE[3] if k == 2 else BONE[1] if k == 5 else None
+    return BONE[2] if k in (3, 4) else None
+
+
+draw('entity/deadsea/harpoon_chain', chain)
+
+# ---------- Laugenring: heller Knochenreif, statt des Steins ein Tropfen Lauge ----------
+sprite('item/brine_ring', ['.......t', '......tut', '.....tuuut', '.....uwuuT', '.....uuuuT', '....b.TTT.bo', '...beb...bBo', '..beb.....bBo', '..be.......Bo', '..be.......Bo', '..bB.......Bo', '..oBb.....bBo', '...oBbb.bbBo', '....oBBBBBo', '.....ooooo'],
+       {'t': TURQ[1], 'u': TURQ[2], 'w': '#f0fffb', 'T': TURQ[0], 'b': BONE[3], 'e': BONE[4], 'B': BONE[2], 'o': BONE[0]})
+worn = Image.open(os.path.join(TEX, 'entity', 'artifact_worn.png')).convert('RGBA')
+for y in range(6):
+    for x in range(20):
+        worn.putpixel((40 + x, 46 + y), rgb(BONE[3 if x % 5 == 1 else 1 if y > 4 else 2]))
+for y in range(4):
+    for x in range(8):
+        worn.putpixel((40 + x, 53 + y), rgb(TURQ[2 if x < 4 and y < 3 else 1]))
+save('entity/artifact_worn', worn)
 print('Texturen des Nether-Updates gemalt')

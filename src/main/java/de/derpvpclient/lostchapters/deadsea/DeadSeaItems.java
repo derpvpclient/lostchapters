@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.item.ToolMaterial;
 
 /** Items des Nether-Updates ohne eigenen Block. */
 public final class DeadSeaItems {
@@ -37,6 +38,10 @@ public final class DeadSeaItems {
 	public static final Item COOKED_RAY = food("cooked_ray", 7, 0.8F);
 	public static final Item RAW_AMMONITE = food("raw_ammonite", 2, 0.2F);
 	public static final Item COOKED_AMMONITE = food("cooked_ammonite", 6, 0.7F);
+
+	/** Knochenharpune: Beute des Leviathans. 8 Schaden, 1,1 Angriffstempo, geflickt mit Muränenzähnen. */
+	public static final Item BONE_HARPOON = register("bone_harpoon", BoneHarpoonItem::new,
+		new Item.Properties().sword(ToolMaterial.DIAMOND, 4.0F, -2.9F).repairable(MORAY_TOOTH).fireResistant().rarity(Rarity.EPIC));
 
 	private static Item food(String name, int nutrition, float saturation) {
 		return register(name, Item::new, new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build()));

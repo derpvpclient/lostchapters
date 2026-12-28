@@ -121,12 +121,14 @@ const smelt = JSON.parse(fs.readFileSync(path.join(ROOT, NS, 'loot_table/entitie
 const drop = (item, lo, hi, more = []) => ({ rolls: 1, entries: [{ type: M('item'), name: item, modifier: [{ type: M('set_count'), count: uni(lo, hi) }, looting, ...more] }] });
 const rare = (item, chance, per) => ({ rolls: 1, entries: [{ type: M('item'), name: item }], condition: { type: M('all_of'), terms: [{ type: M('killed_by_player') },
   { type: M('random_chance_with_enchanted_bonus'), enchantment: M('looting'), unenchanted_chance: chance, enchanted_chance: { type: M('linear'), base: chance + per, per_level_above_first: per } }] } });
+const plain = item => ({ rolls: 1, entries: [{ type: M('item'), name: item }] });
 const loot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type: M('entity'), pools, random_sequence: id('entities/' + name) });
 loot('salt_ray', [drop(id('raw_ray'), 1, 2, [smelt])]);
 loot('ammonite', [drop(id('raw_ammonite'), 1, 2, [smelt]), rare(id('ammonite_shell'), 0.08, 0.03)]);
 loot('saltling', [drop(id('salt'), 1, 3), rare(id('salt_crystal'), 0.25, 0.08)]);
 loot('pickled_piglin', [drop(id('salt'), 0, 2), drop(M('gold_nugget'), 1, 4), rare(id('salt_heart'), 0.06, 0.02)]);
 loot('reef_moray', [drop(id('moray_tooth'), 1, 2)]);
+loot('leviathan', [plain(id('bone_harpoon')), plain(id('brine_ring')), drop(id('salt_crystal'), 6, 12), drop(M('bone_block'), 4, 9), drop(id('moray_tooth'), 2, 4)]);
 loot('fishbone_skeleton', [drop(M('bone'), 0, 2), drop(M('arrow'), 0, 2)]);
 
 // ---------- Item- und Wesen-Tags ----------

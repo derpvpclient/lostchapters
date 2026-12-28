@@ -35,6 +35,7 @@ public final class DeadSeaLang {
 		{"block.lostchapters.ammonite_shell", "Ammonitenhaus", "Ammonite Shell"},
 		{"block.lostchapters.petrified_heart", "Versteinertes Herz", "Petrified Heart"},
 		{"block.lostchapters.petrified_heart.desc", "Ein Salzherz bringt es wieder zum Schlagen.", "A Salt Heart sets it beating again."},
+		{"block.lostchapters.petrified_heart.peaceful", "Im friedlichen Modus bleibt das Herz still.", "In Peaceful, the heart stays silent."},
 		{"block.lostchapters.brine", "Lauge", "Brine"},
 		// Items
 		{"item.lostchapters.brine_bucket", "Laugeneimer", "Brine Bucket"},
@@ -51,8 +52,6 @@ public final class DeadSeaLang {
 		{"item.lostchapters.cooked_ammonite", "Gebratenes Ammonitenfleisch", "Cooked Ammonite"},
 		{"item.lostchapters.bone_harpoon", "Knochenharpune", "Bone Harpoon"},
 		{"item.lostchapters.bone_harpoon.desc", "Zieht kleine Gegner zu dir und dich zu großen.", "Pulls small foes to you, and you to big ones."},
-		{"item.lostchapters.brine_ring", "Laugenring", "Brine Ring"},
-		{"item.lostchapters.brine_ring.desc", "Löscht dich, sobald du aus dem Feuer bist.", "Puts you out the moment you leave the fire."},
 		// Wesen
 		{"entity.lostchapters.salt_ray", "Salzrochen", "Salt Ray"},
 		{"item.lostchapters.salt_ray_spawn_egg", "Salzrochen-Spawn-Ei", "Salt Ray Spawn Egg"},

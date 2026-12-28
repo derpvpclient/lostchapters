@@ -3,10 +3,12 @@ package de.derpvpclient.lostchapters.deadsea;
 import de.derpvpclient.lostchapters.Ids;
 import de.derpvpclient.lostchapters.deadsea.entity.Ammonite;
 import de.derpvpclient.lostchapters.deadsea.entity.FishboneSkeleton;
+import de.derpvpclient.lostchapters.deadsea.entity.Leviathan;
 import de.derpvpclient.lostchapters.deadsea.entity.PickledPiglin;
 import de.derpvpclient.lostchapters.deadsea.entity.ReefMoray;
 import de.derpvpclient.lostchapters.deadsea.entity.SaltRay;
 import de.derpvpclient.lostchapters.deadsea.entity.Saltling;
+import de.derpvpclient.lostchapters.deadsea.entity.ThrownHarpoon;
 import java.util.List;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -44,6 +46,9 @@ public final class DeadSeaEntities {
 	public static final EntityType<ReefMoray> REEF_MORAY = mob("reef_moray", EntityType.Builder.of(ReefMoray::new, MobCategory.MONSTER).sized(1.5F, 0.9F).eyeHeight(0.7F).clientTrackingRange(8).fireImmune());
 	public static final EntityType<FishboneSkeleton> FISHBONE_SKELETON = mob("fishbone_skeleton", EntityType.Builder.of(FishboneSkeleton::new, MobCategory.MONSTER).sized(0.6F, 1.99F).eyeHeight(1.74F).clientTrackingRange(8).fireImmune());
 
+	public static final EntityType<Leviathan> LEVIATHAN = mob("leviathan", EntityType.Builder.of(Leviathan::new, MobCategory.MONSTER).sized(4.6F, 3.2F).eyeHeight(2.0F).clientTrackingRange(10).updateInterval(1).fireImmune());
+	public static final EntityType<ThrownHarpoon> THROWN_HARPOON = register("thrown_harpoon", EntityType.Builder.<ThrownHarpoon>of(ThrownHarpoon::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.5F, 0.5F).clientTrackingRange(6).updateInterval(1).fireImmune());
+
 	private static <T extends Mob> EntityType<T> mob(String name, EntityType.Builder<T> builder) {
 		EntityType<T> type = register(name, builder);
 		DeadSeaItems.register(name + "_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(type));
@@ -71,6 +76,7 @@ public final class DeadSeaEntities {
 		FabricDefaultAttributeRegistry.register(PICKLED_PIGLIN, PickledPiglin.createAttributes());
 		FabricDefaultAttributeRegistry.register(REEF_MORAY, ReefMoray.createAttributes());
 		FabricDefaultAttributeRegistry.register(FISHBONE_SKELETON, Skeleton.createAttributes());
+		FabricDefaultAttributeRegistry.register(LEVIATHAN, Leviathan.createAttributes());
 		for (EntityType<? extends Animal> type : List.of(SALT_RAY, AMMONITE))
 			SpawnPlacements.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, DeadSeaEntities::onSeabed);
 		for (EntityType<? extends Monster> type : List.of(SALTLING, PICKLED_PIGLIN, REEF_MORAY, FISHBONE_SKELETON))

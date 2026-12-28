@@ -74,3 +74,39 @@ item('petrified_heart', 'block/petrified_heart')
 write('models/block/brine', {'textures': {'particle': ID + 'block/brine_still'}})
 write('blockstates/brine', {'variants': {'': {'model': ID + 'block/brine'}}})
 print('Modelle des Nether-Updates geschrieben')
+
+# ---------- Knochenharpune: im Inventar flach, in der Hand mit Ankerkopf; solange sie fliegt, bleibt nur der Schaft ----------
+def cuboid(a, b, at, rot=None):
+    u, v = at
+    w, h, d = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    uv = lambda x, y: [u, v, round(u + min(8, x / 2), 3), round(v + min(8, y / 2), 3)]
+    e = {'from': a, 'to': b, 'faces': {f: {'uv': uv(*s), 'texture': '#0'} for f, s in
+         {'north': (w, h), 'south': (w, h), 'east': (d, h), 'west': (d, h), 'up': (w, d), 'down': (w, d)}.items()}}
+    if rot:
+        e['rotation'] = rot
+    return e
+
+
+BONE, SHAFT, BAND, DARK = (0, 0), (8, 0), (0, 8), (8, 8)
+shaft = [cuboid([7, -9, 7], [9, 11, 9], SHAFT), cuboid([6.4, 9, 6.4], [9.6, 12, 9.6], BAND), cuboid([6.5, -4, 6.5], [9.5, -3, 9.5], BAND),
+         cuboid([5.5, -11, 7.25], [10.5, -9.5, 8.75], DARK), cuboid([5.5, -14.5, 7.25], [7, -11, 8.75], DARK), cuboid([9, -14.5, 7.25], [10.5, -11, 8.75], DARK), cuboid([5.5, -16, 7.25], [10.5, -14.5, 8.75], DARK)]
+tilt = lambda x, y, a: {'origin': [x, y, 8], 'axis': 'z', 'angle': a}
+head = [cuboid([6.75, 12, 6.75], [9.25, 21, 9.25], BONE), cuboid([7.25, 21, 7.25], [8.75, 24.5, 8.75], BONE),
+        cuboid([3, 16.5, 7.2], [7, 18.5, 8.8], BONE), cuboid([9, 16.5, 7.2], [13, 18.5, 8.8], BONE),
+        cuboid([2, 11, 7.2], [4, 17.5, 8.8], BONE, tilt(3, 17.5, -22.5)), cuboid([12, 11, 7.2], [14, 17.5, 8.8], BONE, tilt(13, 17.5, 22.5))]
+hand = {'thirdperson_righthand': {'rotation': [0, -90, 10], 'translation': [0, 5, 0.5], 'scale': [0.75, 0.75, 0.75]}, 'firstperson_righthand': {'rotation': [0, -90, 14], 'translation': [0, 3.0, 1.2], 'scale': [0.5, 0.5, 0.5]}}
+hand['thirdperson_lefthand'] = {**hand['thirdperson_righthand'], 'rotation': [0, 90, -10]}
+hand['firstperson_lefthand'] = {**hand['firstperson_righthand'], 'rotation': [0, 90, -14]}
+TX = {'0': ID + 'item/bone_harpoon_in_hand', 'particle': ID + 'item/bone_harpoon'}
+write('models/item/bone_harpoon_in_hand', {'textures': TX, 'elements': shaft + head, 'display': hand})
+write('models/item/bone_harpoon_empty_in_hand', {'textures': TX, 'elements': shaft, 'display': hand})
+for n in ('bone_harpoon', 'bone_harpoon_empty'):
+    write('models/item/' + n, {'parent': 'minecraft:item/generated', 'textures': {'layer0': ID + 'item/' + n}})
+
+
+def by_place(n):
+    return {'type': 'minecraft:select', 'property': 'minecraft:display_context', 'cases': [{'when': ['gui', 'ground', 'fixed', 'on_shelf'], 'model': {'type': 'minecraft:model', 'model': ID + 'item/' + n}}],
+            'fallback': {'type': 'minecraft:model', 'model': ID + 'item/' + n + '_in_hand'}}
+
+
+write('items/bone_harpoon', {'model': {'type': 'minecraft:condition', 'property': 'minecraft:has_component', 'component': ID + 'thrown_harpoon', 'on_true': by_place('bone_harpoon_empty'), 'on_false': by_place('bone_harpoon')}})
