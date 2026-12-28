@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_salt_crust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:salt_crust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:salt_from_crust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_salt_crust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:salt_from_crust"
+    ]
+  }
+}

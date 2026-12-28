@@ -1219,5 +1219,317 @@
       "lostchapters:weather/item_cloud_rocket_burst1",
       "lostchapters:weather/item_cloud_rocket_burst2"
     ]
+  },
+  "entity.salt_ray.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.salt_ray.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/salt_ray_ambient1",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:deadsea/salt_ray_ambient2",
+        "volume": 0.35
+      },
+      {
+        "name": "lostchapters:deadsea/salt_ray_ambient3",
+        "volume": 0.35
+      }
+    ]
+  },
+  "entity.salt_ray.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.salt_ray.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/salt_ray_hurt1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:deadsea/salt_ray_hurt2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.salt_ray.death": {
+    "subtitle": "subtitles.lostchapters.entity.salt_ray.death",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/salt_ray_death",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.ammonite.hide": {
+    "subtitle": "subtitles.lostchapters.entity.ammonite.hide",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/ammonite_hide1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostchapters:deadsea/ammonite_hide2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.ammonite.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.ammonite.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/ammonite_hurt1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:deadsea/ammonite_hurt2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.ammonite.death": {
+    "subtitle": "subtitles.lostchapters.entity.ammonite.death",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/ammonite_death",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.saltling.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.saltling.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/saltling_ambient1",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:deadsea/saltling_ambient2",
+        "volume": 0.5
+      },
+      {
+        "name": "lostchapters:deadsea/saltling_ambient3",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.saltling.wake": {
+    "subtitle": "subtitles.lostchapters.entity.saltling.wake",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/saltling_wake1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:deadsea/saltling_wake2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.saltling.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.saltling.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/saltling_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:deadsea/saltling_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.saltling.death": {
+    "subtitle": "subtitles.lostchapters.entity.saltling.death",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/saltling_death",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.pickled_piglin.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.pickled_piglin.ambient",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/pickled_piglin_ambient1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:deadsea/pickled_piglin_ambient2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:deadsea/pickled_piglin_ambient3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.pickled_piglin.wake": {
+    "subtitle": "subtitles.lostchapters.entity.pickled_piglin.wake",
+    "sounds": [
+      "lostchapters:deadsea/pickled_piglin_wake1",
+      "lostchapters:deadsea/pickled_piglin_wake2"
+    ]
+  },
+  "entity.pickled_piglin.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.pickled_piglin.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/pickled_piglin_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:deadsea/pickled_piglin_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.pickled_piglin.death": {
+    "subtitle": "subtitles.lostchapters.entity.pickled_piglin.death",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/pickled_piglin_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.reef_moray.warn": {
+    "subtitle": "subtitles.lostchapters.entity.reef_moray.warn",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/reef_moray_warn1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:deadsea/reef_moray_warn2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.reef_moray.snap": {
+    "subtitle": "subtitles.lostchapters.entity.reef_moray.snap",
+    "sounds": [
+      "lostchapters:deadsea/reef_moray_snap1",
+      "lostchapters:deadsea/reef_moray_snap2"
+    ]
+  },
+  "entity.reef_moray.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.reef_moray.hurt",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/reef_moray_hurt1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:deadsea/reef_moray_hurt2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.reef_moray.death": {
+    "subtitle": "subtitles.lostchapters.entity.reef_moray.death",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/reef_moray_death",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.petrified_heart.beat": {
+    "subtitle": "subtitles.lostchapters.block.petrified_heart.beat",
+    "sounds": [
+      "lostchapters:deadsea/block_petrified_heart_beat"
+    ]
+  },
+  "entity.leviathan.ambient": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.ambient",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_ambient1",
+      "lostchapters:deadsea/leviathan_ambient2"
+    ]
+  },
+  "entity.leviathan.rumble": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.rumble",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_rumble1",
+      "lostchapters:deadsea/leviathan_rumble2"
+    ]
+  },
+  "entity.leviathan.breach": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.breach",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_breach1",
+      "lostchapters:deadsea/leviathan_breach2"
+    ]
+  },
+  "entity.leviathan.roar": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.roar",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_roar"
+    ]
+  },
+  "entity.leviathan.snap": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.snap",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_snap1",
+      "lostchapters:deadsea/leviathan_snap2"
+    ]
+  },
+  "entity.leviathan.crust_break": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.crust_break",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_crust_break"
+    ]
+  },
+  "entity.leviathan.hurt": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.hurt",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_hurt1",
+      "lostchapters:deadsea/leviathan_hurt2"
+    ]
+  },
+  "entity.leviathan.death": {
+    "subtitle": "subtitles.lostchapters.entity.leviathan.death",
+    "sounds": [
+      "lostchapters:deadsea/leviathan_death"
+    ]
+  },
+  "item.bone_harpoon.throw": {
+    "subtitle": "subtitles.lostchapters.item.bone_harpoon.throw",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/item_bone_harpoon_throw1",
+        "volume": 0.8
+      },
+      {
+        "name": "lostchapters:deadsea/item_bone_harpoon_throw2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.bone_harpoon.hit": {
+    "subtitle": "subtitles.lostchapters.item.bone_harpoon.hit",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/item_bone_harpoon_hit1",
+        "volume": 0.9
+      },
+      {
+        "name": "lostchapters:deadsea/item_bone_harpoon_hit2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "item.bone_harpoon.reel": {
+    "subtitle": "subtitles.lostchapters.item.bone_harpoon.reel",
+    "sounds": [
+      {
+        "name": "lostchapters:deadsea/item_bone_harpoon_reel1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostchapters:deadsea/item_bone_harpoon_reel2",
+        "volume": 0.6
+      }
+    ]
   }
 }

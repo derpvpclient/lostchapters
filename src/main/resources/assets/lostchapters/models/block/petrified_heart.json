@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "lostchapters:block/petrified_heart",
+    "end": "lostchapters:block/petrified_heart_top"
+  }
+}

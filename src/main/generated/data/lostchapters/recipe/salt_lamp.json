@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:torch",
+    "K": "lostchapters:salt_crystal",
+    "P": "lostchapters:reefwood_planks"
+  },
+  "pattern": [
+    " K ",
+    "KFK",
+    " P "
+  ],
+  "result": {
+    "id": "lostchapters:salt_lamp"
+  }
+}

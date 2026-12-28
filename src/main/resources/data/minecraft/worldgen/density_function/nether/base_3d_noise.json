@@ -1,0 +1,440 @@
+{
+  "type": "minecraft:lerp",
+  "alpha": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "minecraft:clamp",
+      "input": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:max",
+          "left": {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/temperature",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 0.7
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/vegetation",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 0.66
+                      }
+                    },
+                    "right": -0.2314
+                  },
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/temperature",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 0.7
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/vegetation",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 1.6600000000000001
+                      }
+                    },
+                    "right": 0.01859999999999999
+                  }
+                },
+                "right": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "minecraft:nether/temperature",
+                        "xz_scale": 0.25,
+                        "y_scale": 0
+                      },
+                      "right": -0.10000000000000009
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "minecraft:nether/vegetation",
+                        "xz_scale": 0.25,
+                        "y_scale": 0
+                      },
+                      "right": 0.66
+                    }
+                  },
+                  "right": -0.07139999999999996
+                }
+              },
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:nether/temperature",
+                      "xz_scale": 0.25,
+                      "y_scale": 0
+                    },
+                    "right": 0.7
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:nether/vegetation",
+                      "xz_scale": 0.25,
+                      "y_scale": 0
+                    },
+                    "right": -0.33999999999999997
+                  }
+                },
+                "right": 0.159225
+              }
+            },
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:nether/temperature",
+                    "xz_scale": 0.25,
+                    "y_scale": 0
+                  },
+                  "right": 1.7
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:nether/vegetation",
+                    "xz_scale": 0.25,
+                    "y_scale": 0
+                  },
+                  "right": 0.66
+                }
+              },
+              "right": 0.049225000000000005
+            }
+          },
+          "right": {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/temperature",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 0.6
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/vegetation",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 1.16
+                      }
+                    },
+                    "right": -0.4264
+                  },
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/temperature",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 0.6
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/vegetation",
+                          "xz_scale": 0.25,
+                          "y_scale": 0
+                        },
+                        "right": 2.16
+                      }
+                    },
+                    "right": -0.17639999999999997
+                  }
+                },
+                "right": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "minecraft:nether/temperature",
+                        "xz_scale": 0.25,
+                        "y_scale": 0
+                      },
+                      "right": -0.20000000000000007
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "minecraft:nether/vegetation",
+                        "xz_scale": 0.25,
+                        "y_scale": 0
+                      },
+                      "right": 1.16
+                    }
+                  },
+                  "right": -0.26639999999999997
+                }
+              },
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:nether/temperature",
+                      "xz_scale": 0.25,
+                      "y_scale": 0
+                    },
+                    "right": 0.6
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:nether/vegetation",
+                      "xz_scale": 0.25,
+                      "y_scale": 0
+                    },
+                    "right": 0.15999999999999992
+                  }
+                },
+                "right": -0.035774999999999946
+              }
+            },
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:nether/temperature",
+                    "xz_scale": 0.25,
+                    "y_scale": 0
+                  },
+                  "right": 1.6
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:nether/vegetation",
+                    "xz_scale": 0.25,
+                    "y_scale": 0
+                  },
+                  "right": 1.16
+                }
+              },
+              "right": -0.14577499999999996
+            }
+          }
+        },
+        "right": 22
+      },
+      "min": 0,
+      "max": 1
+    }
+  },
+  "first": {
+    "type": "minecraft:old_blended_noise",
+    "smear_scale_multiplier": 8,
+    "xz_factor": 80,
+    "xz_scale": 0.25,
+    "y_factor": 60,
+    "y_scale": 0.375
+  },
+  "second": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:max",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": 0,
+          "from_value": 1,
+          "to_coordinate": 72,
+          "to_value": -1
+        },
+        "right": {
+          "type": "minecraft:cache",
+          "input": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:surface",
+                "xz_scale": 0.35,
+                "y_scale": 0
+              },
+              "right": 0.035
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:cache",
+                "input": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:noise",
+                            "noise": "minecraft:nether/temperature",
+                            "xz_scale": 0.25,
+                            "y_scale": 0
+                          },
+                          "right": -0.09999999999999998
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:noise",
+                            "noise": "minecraft:nether/vegetation",
+                            "xz_scale": 0.25,
+                            "y_scale": 0
+                          },
+                          "right": 0.4999999999999999
+                        }
+                      },
+                      "right": -0.19499999999999998
+                    },
+                    "right": 16
+                  },
+                  "min": 0,
+                  "max": 1
+                }
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:gravel",
+                      "xz_scale": 1.4,
+                      "y_scale": 0
+                    },
+                    "right": 0.32
+                  },
+                  "right": 0.02
+                },
+                "min": -0.02,
+                "max": 0.3
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": 60,
+          "from_value": -1,
+          "to_coordinate": 132,
+          "to_value": 1
+        },
+        "right": {
+          "type": "minecraft:cache",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "minecraft:surface_secondary",
+              "xz_scale": 0.6,
+              "y_scale": 0
+            },
+            "right": 0.16
+          }
+        }
+      }
+    },
+    "min": -1,
+    "max": 1
+  }
+}

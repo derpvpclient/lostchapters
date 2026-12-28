@@ -1,0 +1,24 @@
+{
+  "parent": "lostchapters:dead_sea/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:reef_sprout"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.dead_sea.ray_taxi.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.dead_sea.ray_taxi.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

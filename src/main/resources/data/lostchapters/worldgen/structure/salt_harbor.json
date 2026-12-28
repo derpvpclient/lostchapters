@@ -1,0 +1,8 @@
+{
+  "type": "lostchapters:dead_sea",
+  "kind": "harbor",
+  "biomes": "#lostchapters:has_structure/salt_harbor",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

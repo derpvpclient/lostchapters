@@ -5,6 +5,8 @@
     "lostchapters:chalk_wall",
     "lostchapters:chalk_brick_wall",
     "lostchapters:basalt_brick_wall",
-    "lostchapters:schist_brick_wall"
+    "lostchapters:schist_brick_wall",
+    "lostchapters:salt_wall",
+    "lostchapters:salt_brick_wall"
   ]
 }

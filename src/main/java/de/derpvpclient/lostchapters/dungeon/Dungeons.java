@@ -75,6 +75,9 @@ public final class Dungeons {
 	/** Trommelring des Donnergottes: wer aus mindestens drei Blöcken Höhe landet, schlägt eine Druckwelle (siehe Tick unten). */
 	public static final ArtifactItem DRUM_RING = artifact("drum_ring", Rarity.EPIC, ArtifactItem.Kind.RING);
 
+	/** Laugenring des Leviathans: löscht den Träger, sobald er nicht mehr im Feuer steht (siehe Tick unten). */
+	public static final ArtifactItem BRINE_RING = artifact("brine_ring", Rarity.EPIC, ArtifactItem.Kind.RING);
+
 	/** Öffnet den Tresor ganz unten im Dungeon. Fällt aus den Prüfungsspawnern. */
 	public static final Item DUNGEON_KEY = register("dungeon_key", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
@@ -155,7 +158,10 @@ public final class Dungeons {
 		});
 
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			for (ServerPlayer player : server.getPlayerList().getPlayers()) drumLanding(player);
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				drumLanding(player);
+				brineRing(player);
+			}
 			JUMPED.removeIf(p -> p.onGround() || p.isInWater() || p.onClimbable());
 			// Jede Sekunde: getragene Artefakte wirken, abgelegte hören auf.
 			if (server.getTickCount() % 20 != 0) return;
@@ -215,6 +221,14 @@ public final class Dungeons {
 			e.setDeltaMovement(out.x, 0.45, out.z);
 			e.needsSync = true;
 		}
+	}
+
+	private static void brineRing(ServerPlayer player) {
+		if (!player.isOnFire() || player.isInLava() || !wears(player, BRINE_RING)) return;
+		if (player.level().getBlockStates(player.getBoundingBox().deflate(1.0E-4)).anyMatch(s -> s.is(net.minecraft.tags.BlockTags.FIRE) || s.is(net.minecraft.tags.BlockTags.CAMPFIRES))) return;
+		player.clearFire();
+		player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.GENERIC_EXTINGUISH_FIRE, net.minecraft.sounds.SoundSource.PLAYERS, 0.5F, 1.3F);
+		player.level().sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, player.getX(), player.getY() + 0.8, player.getZ(), 8, 0.25, 0.5, 0.25, 0.02);
 	}
 
 	private static boolean isBoss(net.minecraft.world.entity.Entity e) {

@@ -69,5 +69,6 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 		PrehistoricTagGen.blocks(this::tag, this::tag);
 		StormTagGen.blocks(this::tag, this::tag);
 		WeatherTagGen.blocks(this::tag);
+		DeadSeaTagGen.blocks(this::tag, this::tag);
 	}
 }

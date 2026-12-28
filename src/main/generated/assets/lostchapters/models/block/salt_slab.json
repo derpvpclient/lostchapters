@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "lostchapters:block/salt_block",
+    "side": "lostchapters:block/salt_block",
+    "top": "lostchapters:block/salt_block"
+  }
+}
