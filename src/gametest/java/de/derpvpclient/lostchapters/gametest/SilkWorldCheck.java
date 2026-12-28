@@ -163,6 +163,37 @@ final class SilkWorldCheck {
 				if (name.equals("beetle_burrow")) {
 					shot(context, world, "end-" + name + "-0", x + 30, y + 16, z + 30, 135, 32);
 					for (int i = 0; i < 4; i++) shot(context, world, "end-" + name + "-hall-" + i, x + 0.5, y - 11, z + 0.5, i * 90 + 45, 8);
+					// Kommt man aus der Halle ins Freie und zu allen Truhen?
+					server.runOnServer(s -> {
+						ServerLevel end = s.getLevel(Level.END);
+						var open = new java.util.ArrayDeque<BlockPos>(List.of(at.below(11)));
+						var seen = new java.util.HashSet<BlockPos>(open);
+						int chests = 0;
+						BlockPos exit = null;
+						while (!open.isEmpty()) {
+							BlockPos p = open.poll();
+							if (p.getY() >= end.getHeight(Heightmap.Types.WORLD_SURFACE, p.getX(), p.getZ())) {
+								if (exit == null) exit = p;
+								continue;
+							}
+							for (var d : net.minecraft.core.Direction.values()) {
+								BlockPos q = p.relative(d);
+								var b = end.getBlockState(q);
+								if (Math.abs(q.getX() - x) > 30 || Math.abs(q.getZ() - z) > 30 || !seen.add(q)) continue;
+								if (b.is(Blocks.CHEST)) chests++;
+								if (b.getCollisionShape(end, q).isEmpty()) open.add(q);
+							}
+						}
+						out.append("  Ausgang bei ").append(exit).append(", erreichbare Truhen ").append(chests).append(", Höhlenraum ").append(seen.size()).append('\n');
+						for (BlockPos p : BlockPos.betweenClosed(at.offset(-26, -22, -26), at.offset(26, -4, 26))) if (end.getBlockState(p).is(Blocks.CHEST) && !seen.contains(p)) {
+							out.append("  nicht erreichbar: ").append(p.subtract(at));
+							for (var d : net.minecraft.core.Direction.values()) out.append(' ').append(d).append('=').append(BuiltInRegistries.BLOCK.getKey(end.getBlockState(p.relative(d)).getBlock()).getPath());
+							out.append('\n');
+						}
+						if (exit != null) StormCheck.run(s, "execute in the_end run tp @a " + (exit.getX() + 9) + " " + (exit.getY() + 9) + " " + (exit.getZ() + 9) + " 135 38");
+					});
+					context.waitTicks(25);
+					context.takeScreenshot("end-" + name + "-exit");
 					// Vor dem Eingang: (21, -13) in den Koordinaten des Baus, je nach Drehung.
 					for (int[] m : new int[][] {{21, -13, 10, -6}, {13, 21, 6, 10}, {-21, 13, -10, 6}, {-13, -21, -6, -10}}) {
 						boolean open = server.computeOnServer(s -> s.getLevel(Level.END).getBlockState(new BlockPos(x + m[2], y - 2, z + m[3])).isAir());

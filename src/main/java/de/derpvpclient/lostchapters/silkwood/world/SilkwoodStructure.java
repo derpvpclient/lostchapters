@@ -523,13 +523,16 @@ public class SilkwoodStructure extends Structure {
 		// ---------- Käferbau ----------
 		/** Kammern: Mitte, Halbmesser und Halbhöhe. Die erste ist die Halle, die letzte die Kinderstube. */
 		private static final double[][] ROOMS = {{0, -11, 0, 6.5, 4}, {13, -13, 6, 4.6, 2.8}, {-10, -14, 11, 4.8, 3}, {2, -15, -14, 4.6, 2.8}, {-14, -11, -6, 4.4, 2.8}};
+		/** Truhen der Vorratskammern: Kammer, x, z. */
+		private static final int[][] PANTRY_CHESTS = {{1, 14, 7}, {2, -11, 12}, {3, 2, -15}};
 		/** Der Eingang steigt aus der Halle bis über die Wiese. */
-		private static final double[] MOUTH = {21, 8, -13};
+		private static final double[] MOUTH = {22, 5, -14};
 
 		private static double line(double x, double y, double z, double[] a, double[] b, double r) {
 			double dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], t = Math.clamp(((x - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / (dx * dx + dy * dy + dz * dz), 0, 1);
-			double bend = Math.sin(t * Math.PI) * 1.6;
-			return Math.sqrt(Mth.square(x - a[0] - dx * t + bend) + Mth.square(y - a[1] - dy * t) * 1.2 + Mth.square(z - a[2] - dz * t - bend)) - r;
+			// Der Gang biegt sich quer zu seiner Richtung.
+			double bend = Math.sin(t * Math.PI) * 1.6 / Math.hypot(dx, dz);
+			return Math.sqrt(Mth.square(x - a[0] - dx * t + bend * dz) + Mth.square(y - a[1] - dy * t) * 1.2 + Mth.square(z - a[2] - dz * t - bend * dx)) - r;
 		}
 
 		/** Abstand zur nächsten Höhlenwand, innen negativ. */
@@ -539,15 +542,20 @@ public class SilkwoodStructure extends Structure {
 				double[] r = ROOMS[i];
 				// Kuppel mit ebenem Boden, die Gänge münden auf derselben Höhe.
 				double dome = (Math.sqrt((Mth.square(x - r[0]) + Mth.square(z - r[2])) / (r[3] * r[3]) + Mth.square(y - r[1]) / (r[4] * r[4])) - 1) * r[4];
-				best = Math.min(best, Math.max(dome + rough, floor(r) - y));
-				if (i > 0) best = Math.min(best, Math.max(line(x, y, z, new double[] {0, floor(ROOMS[0]) + 1.2, 0}, new double[] {r[0], floor(r) + 1.2, r[2]}, 2.0) + rough, floor(r) - y));
+				best = Math.min(best, Math.max(dome + rough, floor(r) - 1 - y));
+				if (i > 0) best = Math.min(best, Math.max(tunnel(r, x, y, z, 2.3) + rough, floor(r) - 1 - y));
 			}
-			return Math.min(best, Math.max(line(x, y, z, new double[] {3, floor(ROOMS[0]) + 1.4, -2}, MOUTH, 2.2) + rough, floor(ROOMS[0]) - y));
+			return Math.min(best, Math.max(line(x, y, z, new double[] {3, floor(ROOMS[0]) + 1.4, -2}, MOUTH, 2.2 + Math.max(0, y + 6) * 0.16) + rough, floor(ROOMS[0]) - 1 - y));
+		}
+
+		/** Gang aus der Halle in diese Kammer. */
+		private static double tunnel(double[] room, double x, double y, double z, double radius) {
+			return line(x, y, z, new double[] {0, floor(ROOMS[0]) + 1.2, 0}, new double[] {room[0], floor(room) + 1.2, room[2]}, radius);
 		}
 
 		/** Höhe der ersten Luft über dem Kammerboden. */
 		private static double floor(double[] room) {
-			return Math.ceil(room[1] - room[4] * 0.62);
+			return Math.ceil(room[1] - room[4] * 0.62) + 1;
 		}
 
 		/** Weltsäule in eigene Koordinaten, Umkehrung von at(). */
@@ -575,6 +583,12 @@ public class SilkwoodStructure extends Structure {
 					if (this.level.getBlockState(p.setY(y)).isAir()) this.raw(p, Blocks.END_STONE.defaultBlockState());
 				}
 			}
+			// Rand des Eingangs: ausgeworfener Endstein, Kacheln und ein paar Kugeln verraten den Bau von Weitem.
+			double rim = this.hollow(l[0], ground - this.cy, l[1]);
+			if (rim < 0 || rim > 2.2) return;
+			double n = this.rnd(wx, 90, wz);
+			this.raw(p.setY(ground), (n < 0.45 ? SilkBlocks.CHITIN_TILES : Blocks.END_STONE).defaultBlockState());
+			if (rim > 0.8 && n > 0.72) this.raw(p.setY(ground + 1), SilkBlocks.BEETLE_BALL.defaultBlockState());
 		}
 
 		/** Boden einer Kammer an dieser Stelle (erste Luft), oder 99 wenn die Säule nicht in diesem Chunk liegt. */
@@ -598,7 +612,7 @@ public class SilkwoodStructure extends Structure {
 					// Vorratskammern sind voller Kugeln, die Halle hat einen gekachelten Boden.
 					if (i == 0 && d < 0.62) this.put(mx + x, y - 1, mz + z, n < 0.8 ? SilkBlocks.CHITIN_TILES : Blocks.END_STONE);
 					else if (n < 0.45) this.put(mx + x, y - 1, mz + z, SilkBlocks.MOON_TURF);
-					if (i > 0 && i < 4 && d > 0.35 && n > 0.55) {
+					if (i > 0 && i < 4 && d > 0.35 && n > 0.55 && tunnel(r, mx + x, y, mz + z, 2.2) > 0 && Math.max(Math.abs(mx + x - PANTRY_CHESTS[i - 1][1]), Math.abs(mz + z - PANTRY_CHESTS[i - 1][2])) > 1) {
 						this.put(mx + x, y, mz + z, SilkBlocks.BEETLE_BALL);
 						if (n > 0.8) this.put(mx + x, y + 1, mz + z, SilkBlocks.BEETLE_BALL);
 					} else if (d > 0.3 && n < 0.12) this.put(mx + x, y, mz + z, SilkBlocks.MOON_GRASS);
@@ -608,7 +622,7 @@ public class SilkwoodStructure extends Structure {
 				}
 				if (i == 0) {
 					// Vier Pfeiler tragen die Halle.
-					for (int[] q : new int[][] {{4, 3}, {-3, 4}, {-4, -3}, {3, -4}}) {
+					for (int[] q : new int[][] {{4, 3}, {-1, 5}, {-4, -3}, {3, -4}}) {
 						int y = this.bottom(q[0], my, q[1]);
 						if (y != 99) for (int k = y; k <= my + 5; k++) this.put(q[0], k, q[1], k == y + 2 ? SilkBlocks.CHISELED_CHITIN_TILES : SilkBlocks.CHITIN_TILES);
 					}
@@ -621,7 +635,7 @@ public class SilkwoodStructure extends Structure {
 				}
 				this.guard("ball_beetle", mx + 1, (int) floor(r), mz, 0);
 			}
-			for (int[] c : new int[][] {{1, 14, 7}, {2, -11, 12}, {3, 2, -15}}) {
+			for (int[] c : PANTRY_CHESTS) {
 				int y = this.bottom(c[1], (int) ROOMS[c[0]][1], c[2]);
 				if (y == 99) continue;
 				this.put(c[1], y - 1, c[2], SilkBlocks.CHISELED_CHITIN_TILES);
