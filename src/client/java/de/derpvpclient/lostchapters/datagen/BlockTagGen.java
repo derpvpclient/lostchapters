@@ -58,6 +58,12 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 			de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_LAMP);
 		tag(BlockTags.NEEDS_STONE_TOOL, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.PURPLE_STAR_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.IRON_METEORITE, de.derpvpclient.lostchapters.meteor.Meteors.STAR_METEORITE);
 		tag(BlockTags.MINEABLE_WITH_SHOVEL, de.derpvpclient.lostchapters.meteor.Meteors.SCORCHED_EARTH);
+		for (var c : de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL) {
+			tag(BlockItemTags.STAIRS, c.stairs);
+			tag(BlockItemTags.SLABS, c.slab);
+			tag(BlockItemTags.WALLS, c.wall);
+			tag(BlockTags.MINEABLE_WITH_PICKAXE, c.stone().toArray(net.minecraft.world.level.block.Block[]::new));
+		}
 		tag(BlockTags.MINEABLE_WITH_HOE, ALDER_LEAVES, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL);
 
 		tag(ModTags.BOG_PLANTABLE, PEAT, DRIED_PEAT, SPHAGNUM_MOSS, WET_SPHAGNUM_MOSS, BOG_SOIL, Blocks.MUD, Blocks.MOSS_BLOCK);

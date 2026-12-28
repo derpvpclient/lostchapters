@@ -28,7 +28,7 @@ cabf66808cb2ed7b604db80213e0a657504582cb data/minecraft/tags/block/logs.json
 a710006e552dbc29ddfd83a930f6718a402ea50d data/minecraft/tags/block/logs_that_burn.json
 3d0b7137032a40607cec10d3343e3b0ac8414d86 data/minecraft/tags/block/mineable/axe.json
 aa1419c97976f677c81f9675817ea056ad1543f7 data/minecraft/tags/block/mineable/hoe.json
-c4f8e7379699a2a6274938d02bc49747107326de data/minecraft/tags/block/mineable/pickaxe.json
+7421483e03eaf2a2c5eba4902da66fb8a5cfd8bb data/minecraft/tags/block/mineable/pickaxe.json
 18de10bee2fed2b1102aaca57d93896b77709073 data/minecraft/tags/block/mineable/shovel.json
 51f15f309ed65e3c59329d6021313f1b36407f35 data/minecraft/tags/block/needs_diamond_tool.json
 e1fa1266255feee6fc4aa6d9deae365b37788a4b data/minecraft/tags/block/needs_iron_tool.json
@@ -39,11 +39,11 @@ b5da845456fdc6f5be93f5644b7dc7a949343d1d data/minecraft/tags/block/needs_stone_t
 07483a65a5cf599b1fe766b141a110017d414770 data/minecraft/tags/block/replaceable_by_trees.json
 6f1020f0716eabc7a4137d88f879e715c7cf6dbe data/minecraft/tags/block/sand.json
 d6f581ed67af766ba0e18760f95eab21d4f043e4 data/minecraft/tags/block/saplings.json
-c92db277193b52c766a3c4ccfce25dbeb08d6a3b data/minecraft/tags/block/slabs.json
+92863a252dbbf260fd837283cd4cb472d2753c64 data/minecraft/tags/block/slabs.json
 69866c41597d76f95a9d4c1019443875481f0202 data/minecraft/tags/block/small_flowers.json
 6f1020f0716eabc7a4137d88f879e715c7cf6dbe data/minecraft/tags/block/smelts_to_glass.json
 107eedb851db55bfb3c8ae1009127f298eefc483 data/minecraft/tags/block/snow.json
-5c561a42d240133ed867501a7ac623d5e85a7ce1 data/minecraft/tags/block/stairs.json
+595ae825cca7e3ca1c5e9dd6fdb1ff81f2eaf9be data/minecraft/tags/block/stairs.json
 a2733f65e254716519e1c8a09ff8e5e33d6f8cc9 data/minecraft/tags/block/standing_signs.json
 37f2993ac0523fed1c106fae5ca9501c1c27c704 data/minecraft/tags/block/stone_ore_replaceables.json
 0159bb6dc35393651564dbb62ecc0ec7ccd9a312 data/minecraft/tags/block/supports_vegetation.json
@@ -52,7 +52,7 @@ a2733f65e254716519e1c8a09ff8e5e33d6f8cc9 data/minecraft/tags/block/standing_sign
 0db7157973b92a245b34acca8b9310f565e6c13d data/minecraft/tags/block/valid_spawn.json
 9fd93e9bdff3de34a1a3ac48ae57dc459c493f37 data/minecraft/tags/block/wall_hanging_signs.json
 d8342f02fddefcf1d9547309000fec20a759e142 data/minecraft/tags/block/wall_signs.json
-42a901060e04ed750102fec30f76cc0e9ba13ccf data/minecraft/tags/block/walls.json
+b97b2747e3eaae57bf5b62712149b0b49c143130 data/minecraft/tags/block/walls.json
 0db7157973b92a245b34acca8b9310f565e6c13d data/minecraft/tags/block/wolves_spawnable_on.json
 9cdf0a80599165f764372f89ad7d8eaa119f0f7b data/minecraft/tags/block/wooden_buttons.json
 51ff316dc3e43d13439d2edcd7c9095efe417d5e data/minecraft/tags/block/wooden_doors.json

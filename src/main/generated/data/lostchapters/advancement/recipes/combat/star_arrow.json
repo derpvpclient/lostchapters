@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_purple_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:purple_star_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:star_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lostchapters:star_arrow"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shard",
+      "has_purple_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lostchapters:star_arrow"
+    ]
+  }
+}

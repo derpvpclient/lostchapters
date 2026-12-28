@@ -176,6 +176,58 @@ final class MeteorCheck {
 				"setblock " + (purple[0].getX() + 5) + " " + (purple[0].getY() + 1) + " " + (purple[0].getZ() + 1) + " lostchapters:purple_star_lamp", "time set noon");
 			context.waitTicks(40);
 			context.takeScreenshot("lila-kalt");
+			// Ein kleiner Raum aus allen Bau- und Dekoblöcken, bei Nacht. Links normal, rechts lila.
+			BlockPos room = purple[0].offset(30, 0, 30);
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				int y = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, room).getY();
+				var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+				for (int side = 0; side < 2; side++) {
+					var c = de.derpvpclient.lostchapters.meteor.MeteorBlocks.ALL.get(side);
+					int x0 = room.getX() + side * 8;
+					for (int x = 0; x < 8; x++) {
+						for (int z = 0; z < 8; z++) {
+							level.setBlockAndUpdate(new BlockPos(x0 + x, y - 1, room.getZ() + z), (x + z) % 2 == 0 ? c.tile.defaultBlockState() : c.polished.defaultBlockState());
+							for (int h = 0; h < 6; h++) level.setBlockAndUpdate(new BlockPos(x0 + x, y + h, room.getZ() + z), air);
+						}
+						for (int h = 0; h < 5; h++) {
+							var wall = h == 4 ? c.chiseled : h > 0 && x > 1 && x < 4 ? c.sky : h > 0 && x > 4 && x < 7 ? c.glass : c.bricks;
+							level.setBlockAndUpdate(new BlockPos(x0 + x, y + h, room.getZ()), wall.defaultBlockState());
+						}
+						level.setBlockAndUpdate(new BlockPos(x0 + x, y + 4, room.getZ() + 1), c.slab.defaultBlockState().setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.DOUBLE));
+						if (x % 3 == 1) level.setBlockAndUpdate(new BlockPos(x0 + x, y + 3, room.getZ() + 1), c.hangingStar.defaultBlockState());
+					}
+					for (int z = 5; z < 8; z++) level.setBlockAndUpdate(new BlockPos(x0 + (side == 0 ? 0 : 7), y, room.getZ() + z), c.wall.defaultBlockState());
+					level.setBlockAndUpdate(new BlockPos(x0 + 2, y, room.getZ() + 1), c.stairs.defaultBlockState());
+					level.setBlockAndUpdate(new BlockPos(x0 + 5, y, room.getZ() + 1), c.slab.defaultBlockState());
+					for (int i = 0; i < 3; i++) {
+						BlockPos p = new BlockPos(x0 + 2 + i * 2, y - 1, room.getZ() + 4);
+						var pig = new net.minecraft.world.entity.animal.pig.Pig(net.minecraft.world.entity.EntityTypes.PIG, level);
+						if (i == 1) {
+							pig.setNoAi(true);
+							pig.snapTo(p.getX() + 0.5, y + 0.2, p.getZ() + 0.5, 0, 0);
+							level.addFreshEntity(pig);
+						}
+						level.getBlockState(p).getBlock().stepOn(level, p, level.getBlockState(p), pig);
+						check(level.getBlockState(p).getValue(de.derpvpclient.lostchapters.meteor.StarTileBlock.LIT), "Fliese leuchtet nicht");
+					}
+				}
+				for (var command : new String[] {"clear @a", "gamemode spectator @a", "time set midnight", "tp @a " + (room.getX() + 8) + " " + (y + 3) + " " + (room.getZ() + 12) + " 180 12"})
+					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("sternenraum");
+			context.waitTicks(100);
+			world.getServer().runOnServer(server -> {
+				var level = server.overworld();
+				int lit = 0;
+				for (BlockPos p : BlockPos.betweenClosed(room.offset(-1, -8, -1), room.offset(17, 8, 9))) {
+					var s = level.getBlockState(p);
+					if (s.getBlock() instanceof de.derpvpclient.lostchapters.meteor.StarTileBlock && s.getValue(de.derpvpclient.lostchapters.meteor.StarTileBlock.LIT)) lit++;
+				}
+				System.out.println("[meteor] Fliesen noch an: " + lit);
+				check(lit <= 2, "Fliesen gehen nicht aus: " + lit);
+			});
 			// Neben Gebautem schlägt nichts ein: überall Bretter, also keine freie Stelle.
 			world.getServer().runOnServer(server -> {
 				var level = server.overworld();
