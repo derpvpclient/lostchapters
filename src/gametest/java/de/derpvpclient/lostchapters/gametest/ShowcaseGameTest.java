@@ -50,6 +50,10 @@ public class ShowcaseGameTest implements FabricClientGameTest {
 			StarBlocksCheck.run(context);
 			return;
 		}
+		if ("marmor".equals(System.getProperty("lostchapters.test"))) {
+			MarbleCheck.run(context);
+			return;
+		}
 		if ("sterne".equals(System.getProperty("lostchapters.test"))) {
 			StarItemsCheck.run(context);
 			return;

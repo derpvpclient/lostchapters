@@ -25,14 +25,14 @@ a710006e552dbc29ddfd83a930f6718a402ea50d data/minecraft/tags/item/logs_that_burn
 d251e2d3c07ee51c6fa5fdd79a720ffbcfc3685b data/minecraft/tags/item/sand.json
 29cc0c3235d0002071c2c6fe66b9c34223683730 data/minecraft/tags/item/saplings.json
 9fca4279971640c06a913da6dfb8e9264b49ac0a data/minecraft/tags/item/signs.json
-cb86d1dc91a9ff7dd8f7937c05d1c9c0f43763f1 data/minecraft/tags/item/slabs.json
+a8c085186bcf4de5e02cd84f4ae2c7ca2ed38e80 data/minecraft/tags/item/slabs.json
 a9a6c00e8699c9ebefcdd2babb420027ccb371c8 data/minecraft/tags/item/small_flowers.json
 d251e2d3c07ee51c6fa5fdd79a720ffbcfc3685b data/minecraft/tags/item/smelts_to_glass.json
-21290d42e5055ec9b5b32dca0bd6dc17ca59f553 data/minecraft/tags/item/stairs.json
+b129e6a92764f1131fb6062827f3ddddd15d457b data/minecraft/tags/item/stairs.json
 c1553abc8db956f7defaa6731c83f08ce4ea9d05 data/minecraft/tags/item/stone_crafting_materials.json
 c1553abc8db956f7defaa6731c83f08ce4ea9d05 data/minecraft/tags/item/stone_tool_materials.json
 e60e283a8699da963242732f5c143b24a8b8c89b data/minecraft/tags/item/trim_materials.json
-28d7e42bbd76a82933c23897e0c23026b42c2ffe data/minecraft/tags/item/walls.json
+b7b32259b15775b7cc1749f41e1e961143a5cea7 data/minecraft/tags/item/walls.json
 ddd9ddbd9ef033a69c4d32fe9c6f2335ca97eecd data/minecraft/tags/item/wooden_buttons.json
 c83a756fe0a515130fb528cf99989bb16804f902 data/minecraft/tags/item/wooden_doors.json
 36ab9bb96310f56a1b321978e7c7cdbe8c5d1c58 data/minecraft/tags/item/wooden_fences.json

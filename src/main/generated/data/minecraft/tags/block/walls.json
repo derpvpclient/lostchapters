@@ -10,6 +10,9 @@
     "lostchapters:schist_brick_wall",
     "lostchapters:salt_wall",
     "lostchapters:salt_brick_wall",
-    "lostchapters:chitin_tile_wall"
+    "lostchapters:chitin_tile_wall",
+    "lostchapters:marble_wall",
+    "lostchapters:polished_marble_wall",
+    "lostchapters:marble_brick_wall"
   ]
 }

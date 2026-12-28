@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:polished_marble",
+  "result": {
+    "id": "lostchapters:polished_marble_wall"
+  }
+}

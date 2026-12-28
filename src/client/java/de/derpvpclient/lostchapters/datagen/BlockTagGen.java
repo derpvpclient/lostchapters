@@ -78,5 +78,6 @@ public class BlockTagGen extends FabricTagsProvider.BlockTagsProvider {
 		DeadSeaTagGen.blocks(this::tag, this::tag);
 		SilkWorldTagGen.blocks(this::tag, this::tag);
 		QueenTagGen.blocks(this::tag);
+		MarbleGen.blockTags(this::tag, this::tag);
 	}
 }

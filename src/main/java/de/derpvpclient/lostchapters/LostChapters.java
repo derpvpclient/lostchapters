@@ -27,6 +27,7 @@ public class LostChapters implements ModInitializer {
 		de.derpvpclient.lostchapters.weather.WeatherSetup.init();
 		de.derpvpclient.lostchapters.deadsea.DeadSeaSetup.init();
 		de.derpvpclient.lostchapters.silkwood.SilkwoodSetup.init();
+		de.derpvpclient.lostchapters.marble.Marble.init();
 		LOG.info("Lost Chapters geladen");
 	}
 }

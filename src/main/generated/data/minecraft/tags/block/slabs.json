@@ -11,6 +11,9 @@
     "lostchapters:schist_brick_slab",
     "lostchapters:salt_slab",
     "lostchapters:salt_brick_slab",
-    "lostchapters:chitin_tile_slab"
+    "lostchapters:chitin_tile_slab",
+    "lostchapters:marble_slab",
+    "lostchapters:polished_marble_slab",
+    "lostchapters:marble_brick_slab"
   ]
 }
