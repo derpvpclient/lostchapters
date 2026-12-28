@@ -31,7 +31,9 @@ public final class DeadSeaSetup {
 
 	public static void init() {
 		DeadSeaBlocks.init();
+		DeadSeaSounds.init();
 		DeadSeaItems.init();
+		DeadSeaEntities.init();
 		DeadSeaBiomes.init();
 		DeadSeaFeature.init();
 

@@ -24,8 +24,64 @@
       "argument": {
         "spawn_costs": {},
         "spawns_by_category": {
-          "creature": [],
-          "monster": []
+          "creature": [
+            {
+              "type": "lostchapters:salt_ray",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 3,
+                "max_inclusive": 5
+              },
+              "weight": 10
+            },
+            {
+              "type": "lostchapters:ammonite",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 7
+            }
+          ],
+          "monster": [
+            {
+              "type": "lostchapters:saltling",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 40
+            },
+            {
+              "type": "lostchapters:pickled_piglin",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 25
+            },
+            {
+              "type": "lostchapters:fishbone_skeleton",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 35
+            },
+            {
+              "type": "minecraft:enderman",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 2
+            }
+          ]
         }
       },
       "modifier": "overlay"

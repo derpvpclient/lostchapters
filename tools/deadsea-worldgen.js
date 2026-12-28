@@ -88,7 +88,13 @@ grow(BOTH, 'ceiling_crystals', 'ceiling', 2);
 // ---------- Biome ----------
 const group = (type, lo, hi, weight) => ({ type, count: { type: M('uniform'), min_inclusive: lo, max_inclusive: hi }, weight });
 const ORES = ['ore_gravel_nether', 'ore_blackstone', 'ore_gold_nether', 'ore_quartz_nether', 'ore_ancient_debris_large', 'ore_debris_small'].map(M);
-const MOBS = { salt_sea: { creature: [], monster: [] }, bone_reef: { creature: [], monster: [] } };
+const ENDERMAN = group(M('enderman'), 1, 2, 2);
+const MOBS = {
+  salt_sea: { creature: [group(id('salt_ray'), 3, 5, 10), group(id('ammonite'), 1, 3, 7)],
+    monster: [group(id('saltling'), 1, 3, 40), group(id('pickled_piglin'), 1, 2, 25), group(id('fishbone_skeleton'), 1, 3, 35), ENDERMAN] },
+  bone_reef: { creature: [group(id('ammonite'), 2, 4, 10), group(id('salt_ray'), 2, 3, 4)],
+    monster: [group(id('reef_moray'), 1, 2, 50), group(id('fishbone_skeleton'), 1, 3, 40), group(id('pickled_piglin'), 1, 2, 8), ENDERMAN] },
+};
 function biome(name, o) {
   const b = vanilla('biome/nether_wastes');
   b.effects = { water_color: '#3fc4b4' };
@@ -107,4 +113,25 @@ const BIOMES = BOTH.map(id);
 write(NS, 'tags/worldgen/biome/is_dead_sea', { values: BIOMES });
 for (const t of ['is_nether', 'has_structure/ruined_portal_nether', 'has_structure/nether_fossil']) addToTag('worldgen/biome/' + t, BIOMES);
 addToTag('fluid/water', [id('brine')]);
+
+// ---------- Beute ----------
+const uni = (min, max) => ({ type: M('uniform'), min, max });
+const looting = { type: M('enchanted_count_increase'), count: uni(0, 1), enchantment: M('looting') };
+const smelt = JSON.parse(fs.readFileSync(path.join(ROOT, NS, 'loot_table/entities/monitor_lizard.json'), 'utf8')).pools[0].entries[0].modifier.find(m => m.type === M('furnace_smelt'));
+const drop = (item, lo, hi, more = []) => ({ rolls: 1, entries: [{ type: M('item'), name: item, modifier: [{ type: M('set_count'), count: uni(lo, hi) }, looting, ...more] }] });
+const rare = (item, chance, per) => ({ rolls: 1, entries: [{ type: M('item'), name: item }], condition: { type: M('all_of'), terms: [{ type: M('killed_by_player') },
+  { type: M('random_chance_with_enchanted_bonus'), enchantment: M('looting'), unenchanted_chance: chance, enchanted_chance: { type: M('linear'), base: chance + per, per_level_above_first: per } }] } });
+const loot = (name, pools) => write(NS, 'loot_table/entities/' + name, { type: M('entity'), pools, random_sequence: id('entities/' + name) });
+loot('salt_ray', [drop(id('raw_ray'), 1, 2, [smelt])]);
+loot('ammonite', [drop(id('raw_ammonite'), 1, 2, [smelt]), rare(id('ammonite_shell'), 0.08, 0.03)]);
+loot('saltling', [drop(id('salt'), 1, 3), rare(id('salt_crystal'), 0.25, 0.08)]);
+loot('pickled_piglin', [drop(id('salt'), 0, 2), drop(M('gold_nugget'), 1, 4), rare(id('salt_heart'), 0.06, 0.02)]);
+loot('reef_moray', [drop(id('moray_tooth'), 1, 2)]);
+loot('fishbone_skeleton', [drop(M('bone'), 0, 2), drop(M('arrow'), 0, 2)]);
+
+// ---------- Item- und Wesen-Tags ----------
+const itemTag = (name, values) => write(NS, 'tags/item/' + name, { values });
+itemTag('salt_ray_food', [id('reef_sprout')]);
+itemTag('ammonite_food', [id('reef_polyps')]);
+addToTag('entity_type/skeletons', [id('fishbone_skeleton')]);
 console.log('Nether-Weltgenerierung geschrieben.');

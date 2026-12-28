@@ -27,9 +27,9 @@ CRUST = cells([(2, 3), (8, 1), (13, 5), (5, 8), (11, 11), (1, 13), (7, 14)])
 def crust(x, y):
     # Aufgeplatzte Schollen: dunkler Riss, die Kante zum Licht hin hochgewölbt.
     cell, edge = CRUST(x, y)
-    pal = [ROSE[2], '#efd6c6', '#f4e0d2', '#f9ebdf'] if cell == 3 else [SALT[1], SALT[2], SALT[3], SALT[4]]
+    pal = [ROSE[2], '#efd6c6', '#f4e0d2', '#f9ebdf'] if cell == 3 else [SALT[1], '#e0d5c4', SALT[3], '#f6f0e5']
     if edge < 0.75:
-        return ROSE[1] if (x * 5 + y * 3) % 4 == 0 else SALT[1]
+        return '#ddc0b2' if (x * 5 + y * 3) % 5 == 0 else '#d3c5b2'
     left = CRUST((x - 1) % 16, y)[1] < 0.75 or CRUST(x, (y - 1) % 16)[1] < 0.75
     right = CRUST((x + 1) % 16, y)[1] < 0.75 or CRUST(x, (y + 1) % 16)[1] < 0.75
     return pal[3] if left else pal[1] if right else pal[2]
@@ -345,4 +345,18 @@ sprite('item/salt', ['', '', '', '.......ee', '......eddc', '.....eedddb', '....
        {'e': SALT[4], 'd': SALT[3], 'c': SALT[2], 'b': SALT[0]})
 sprite('item/brine_bucket', ['', '', '...ssssssssss', '..sSbcccdccbSs', '..sBbccdcccbBs', '..sSBBBBBBBBSk', '..sSmSSSSSmmMk', '...sSmSSSmmMk', '...sSmSSSmmMk', '...sSmSSSmmMk', '....sSmSSmMk', '....sSmSSmMk', '....sSmSSmMk', '.....kkkkkk'],
        {'s': '#5f5f66', 'S': '#d6d6d8', 'm': '#a9a9ad', 'M': '#828287', 'k': '#3b3b40', 'b': BRINE[1], 'B': BRINE[2], 'c': BRINE[3], 'd': BRINE[4]})
+# Rochenflügel: dreieckiges Filet mit strahlenförmigen Knorpeln.
+WING = ['', '...oo', '..ohhoo', '..ohmlhoo', '..ommlmmhoo', '.ohmlmmlmmhoo', '.ommlmlmmlmmho', '.omlmmlmlmmlmmo', '.omlmlmmlmmlmmo', '.ollmlmlmmlmmso', '.oslmlmlmlmmso', '..oslmlmlmsso', '...osslmsso', '....oosooo', '......o']
+sprite('item/raw_ray', WING, {'o': '#8a4a4e', 's': '#c07a78', 'm': '#dfa29a', 'l': '#f3cdbd', 'h': '#fbe6d6'})
+GRILLED = [''.join('g' if c in 'mlhs' and (x + 2 * y) % 9 in (0, 1) and y > 2 else c for x, c in enumerate(r)) for y, r in enumerate(WING)]
+sprite('item/cooked_ray', GRILLED, {'o': '#4e2a18', 's': '#8a5228', 'm': '#b97a3c', 'l': '#dba75c', 'h': '#f0cd86', 'g': '#6b3a1c'})
+# Ammonitenfleisch: eingerollter Fuß mit Fangarmen.
+CURL = ['', '....ooooo', '..oohhhhmoo', '..ohhmmmmmmo', '.ohmmoooommmo', '.ohmoo..oommo', '.ohmo.oo.ommo', '.ommo.omoommso', '.ommooohmmmso', '..ommmhmmmso.oo', '..osmmmmmssoomo', '...oosssmmmmmo', '.....ooommsoo', '....omoomoomo', '....oo.oo..oo']
+sprite('item/raw_ammonite', CURL, {'o': '#7c4a68', 's': '#a8708c', 'm': '#cf9aac', 'h': '#efc9cc'})
+sprite('item/cooked_ammonite', [''.join('g' if c in 'mhs' and (x - y) % 5 == 0 else c for x, c in enumerate(r)) for y, r in enumerate(CURL)], {'o': '#4a2414', 's': '#8f4d24', 'm': '#c07a3a', 'h': '#eab968', 'g': '#743c1c'})
+# Salzherz: kantiges Kristallherz, durch das ein türkiser Riss läuft.
+sprite('item/salt_heart', ['', '...ooo...ooo', '..oeedo.oedco', '.oeeddcoeddcco', '.oeddddtcdddco', '.oedddttcddcbo', '.oddddtcdddcbo', '.oddcddttcccbo', '..ocddctuccbo', '...ocdcttcbo', '....occctbo', '.....occbo', '......obo', '.......o'],
+       {'o': '#7d4560', 'e': CRYSTAL[4], 'd': CRYSTAL[3], 'c': CRYSTAL[2], 'b': CRYSTAL[1], 't': BRINE[2], 'u': BRINE[4]})
+sprite('item/moray_tooth', ['', '', '..........oo', '.........ogo', '.......oogGo', '......oeGGgo', '.....oeedggo', '....oeeddoo', '....oeddo', '...oeedo', '...oedso', '...oeso', '...oeso', '....oo'],
+       {'o': '#6d5a49', 'e': '#fdf8ea', 'd': '#e8dcc2', 's': '#c6b594', 'g': '#9a4059', 'G': '#c4667a'})
 print('Texturen des Nether-Updates gemalt')
