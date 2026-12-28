@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lostchapters:raw_marble",
+  "result": {
+    "count": 2,
+    "id": "lostchapters:marble_brick_slab"
+  }
+}
