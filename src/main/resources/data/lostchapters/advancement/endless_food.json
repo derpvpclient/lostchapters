@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "eat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "lostchapters:endless_steak",
+            "lostchapters:endless_golden_carrot"
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:endless_steak"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.endless_food.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.endless_food.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "eat"
+    ]
+  ]
+}

@@ -34,6 +34,13 @@ public class ModelGen extends FabricModelProvider {
 		gen.createTrivialCube(ModBlocks.BOG_IRON_ORE);
 		gen.createTrivialBlock(ModBlocks.BOG_ALTAR, net.minecraft.client.data.models.model.TexturedModel.CUBE_BOTTOM_TOP);
 		gen.createTrivialCube(ModBlocks.AMBER_BLOCK);
+		gen.createTrivialCube(de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP);
+		// Meteorit: heiß mit glühenden Rissen, abgekühlt dunkel.
+		var meteorite = de.derpvpclient.lostchapters.meteor.Meteors.METEORITE;
+		var cold = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(meteorite, gen.modelOutput));
+		var hot = BlockModelGenerators.plainVariant(gen.createSuffixedVariant(meteorite, "_hot", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+		gen.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator.dispatch(meteorite)
+			.with(BlockModelGenerators.createBooleanModelDispatch(de.derpvpclient.lostchapters.meteor.MeteoriteBlock.HOT, hot, cold)));
 		gen.createBrushableBlock(ModBlocks.SUSPICIOUS_PEAT);
 		gen.createLantern(ModBlocks.AMBER_LANTERN);
 		gen.createTrivialBlock(ModBlocks.BOG_SOIL, TexturedModel.createDefault(
@@ -51,6 +58,7 @@ public class ModelGen extends FabricModelProvider {
 	public void generateItemModels(ItemModelGenerators gen) {
 		for (var item : de.derpvpclient.lostchapters.dungeon.Dungeons.CREATIVE) gen.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(de.derpvpclient.lostchapters.dungeon.Crypt.CRYPT_KNIGHT_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+		gen.generateFlatItem(de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.PEAT_BRICK, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.BOG_AMBER, ModelTemplates.FLAT_ITEM);
 		gen.generateFlatItem(ModItems.CRANBERRY_PIE, ModelTemplates.FLAT_ITEM);

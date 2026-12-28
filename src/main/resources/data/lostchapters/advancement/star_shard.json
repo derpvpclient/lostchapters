@@ -1,0 +1,31 @@
+{
+  "parent": "lostchapters:make_a_wish",
+  "criteria": {
+    "shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostchapters:star_shard"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "lostchapters:star_shard"
+    },
+    "title": {
+      "translate": "advancements.lostchapters.star_shard.title"
+    },
+    "description": {
+      "translate": "advancements.lostchapters.star_shard.description"
+    }
+  },
+  "requirements": [
+    [
+      "shard"
+    ]
+  ]
+}

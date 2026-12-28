@@ -43,6 +43,9 @@ public class BlockLootGen extends FabricBlockLootSubProvider {
 		var fortune = this.enchantments.getOrThrow(Enchantments.FORTUNE);
 		add(ModBlocks.BOG_IRON_ORE, b -> createSilkTouchDispatchTable(b, (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(b,
 			LootItem.lootTableItem(Items.IRON_NUGGET).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 7))).apply(ApplyBonusCount.addOreBonusCount(fortune)))));
+		dropSelf(de.derpvpclient.lostchapters.meteor.Meteors.STAR_LAMP);
+		add(de.derpvpclient.lostchapters.meteor.Meteors.METEORITE, b -> createSilkTouchDispatchTable(b, (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(b,
+			LootItem.lootTableItem(de.derpvpclient.lostchapters.meteor.Meteors.STAR_SHARD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).apply(ApplyBonusCount.addOreBonusCount(fortune)))));
 		// Wollgras fällt immer als Pflanze ab, daraus wird weißer Farbstoff.
 		dropSelf(ModBlocks.COTTON_GRASS);
 	}
